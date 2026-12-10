@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "bc1a94127609e0d87af0278e0ddc7ae2cca6f3e8963db7c0e0f21c5ed482b7b8",
     "sources": {
       "https://raw.githubusercontent.com/haproxytech/dataplaneapi/master/specification/build/dataplane_spec.yaml": {
-        "etag": "W/\"6bc32dfc63d2068571382db3577dddf36d3113e35696bea2eac9f25fbe296120\"",
-        "sha256": "b8b2504908a1c3a6252b5472c688c8c4e71097b644a97f7f8be1df1de14d1aad"
+        "etag": "W/\"725b154a89c60ca8e1d8da90ae6e7815072886760228ce41bb8a1a6232037ebb\"",
+        "sha256": "040d509477f6f27ac01427492848eb4e0d70dffa0f04b6b620b7f8ed9dcf980f"
       }
     },
     "typecheck": {

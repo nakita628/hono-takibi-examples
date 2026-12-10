@@ -1600,7 +1600,6 @@ This will provide list of the avalable instances of the collection Use content n
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -2325,7 +2324,6 @@ Query end point for position queries
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -2919,7 +2917,6 @@ Query end point for position queries
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Point definition|
 |» z|body|string|false|none|
@@ -3501,7 +3498,6 @@ Query end point for to return values within a defined radius of a point queries
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -4099,7 +4095,6 @@ Query end point for to return values within a defined radius of a point queries
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Point definition|
 |» within|body|number|true|none|
@@ -4683,7 +4678,6 @@ Return the data values for the data area defined by the query parameters
 |resolution-y|query|string|false|Defined if the user requires data at a different resolution from the native resolution of the data along the y-axis<br><br>This is a single value it denotes the number of intervals to retrieve data for along the y-axis<br>  <br>  i.e. resolution-y=10 <br>  <br>would retrieve 10 values along the y-axis from the minimum y coordinate to maximum y coordinate (i.e. a value at both the minimum y and maximum y coordinates and 8 values between).<br>|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -5281,7 +5275,6 @@ Return the data values for the data area defined by the query parameters
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Polygon definition|
 |» z|body|string|false|none|
@@ -5865,7 +5858,6 @@ Return the data values for the data Cube defined by the query parameters
 |resolution-z|query|string|false|Defined if the user requires data at a different resolution from the native resolution of the data along the z-axis<br><br>This is a single value it denotes the number of intervals to retrieve data for along the z-axis<br>  <br>  i.e. resolution-z=10 <br>  <br>would retrieve 10 values along the z-axis from the minimum z coordinate to maximum z  coordinate (i.e. a value at both the minimum z and maximum z coordinates and 8 values between).<br>|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -6457,7 +6449,6 @@ Return the data values for the data Cube defined by the query parameters
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» bbox|body|string|true|none|
 |» z|body|string|false|none|
@@ -7035,7 +7026,6 @@ Return the data values for the data Polygon defined by the query parameters
 |parameter-name|query|string|false|comma delimited list of parameters to retrieve data for.  Valid parameters are listed in the collections metadata|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -7627,7 +7617,6 @@ Return the data values for the data Polygon defined by the query parameters
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text LineString definition|
 |» z|body|string|false|none|
@@ -8211,7 +8200,6 @@ Return the data values for the Corridor defined by the query parameters
 |resolution-y|query|string|false|Defined if the user requires data at a different resolution from the native resolution of the data along the y-axis<br><br>This is a single value it denotes the number of intervals to retrieve data for along the y-axis<br>  <br>  i.e. resolution-y=10 <br>  <br>would retrieve 10 values along the y-axis from the minimum y coordinate to maximum y coordinate (i.e. a value at both the minimum y and maximum y coordinates and 8 values between).<br>|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -8815,7 +8803,6 @@ Return the data values for the Corridor defined by the query parameters
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text LineString definition|
 |» z|body|string|false|none|
@@ -9396,7 +9383,6 @@ List the items available in the collection accessible via a unique identifier
 |bbox|query|[number]|false|Only features that have a geometry that intersects the bounding box are selected.<br>The bounding box is provided as four or six numbers, depending on whether the<br>coordinate reference system includes a vertical axis (height or depth):<br>* Lower left corner, coordinate axis 1<br>* Lower left corner, coordinate axis 2<br>* Minimum value, coordinate axis 3 (optional)<br>* Upper right corner, coordinate axis 1<br>* Upper right corner, coordinate axis 2<br>* Maximum value, coordinate axis 3 (optional)<br>The coordinate reference system of the values is WGS 84 longitude/latitude<br>(https://www.opengis.net/def/crs/OGC/1.3/CRS84) unless a different coordinate<br>reference system is specified in the parameter `bbox-crs`.<br>For WGS 84 longitude/latitude the values are in most cases the sequence of<br>minimum longitude, minimum latitude, maximum longitude and maximum latitude.<br>However, in cases where the box spans the antimeridian the first value<br>(west-most box edge) is larger than the third value (east-most box edge).<br>If the vertical axis is included, the third and the sixth number are the<br>bottom and the top of the 3-dimensional bounding box.<br>If a feature has multiple spatial geometry properties, it is the decision of the<br>server whether only a single spatial geometry property is used to determine<br>the extent or all relevant geometries.|
 |datetime|query|string|false|Either a date-time or an interval, open or closed. Date and time expressions adhere to RFC 3339. Open intervals are expressed using double-dots.<br>Examples:<br>* A date-time: "2018-02-12T23:20:50Z" * A closed interval: "2018-02-12T00:00:00Z/2018-03-18T12:31:12Z" * Open intervals: "2018-02-12T00:00:00Z/.." or "../2018-03-18T12:31:12Z"<br>Only features that have a temporal property that intersects the value of `datetime` are selected.<br>If a feature has multiple temporal properties, it is the decision of the server whether only a single temporal property is used to determine the extent or all relevant temporal properties.|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -9523,7 +9509,6 @@ List the items available in the collection accessible via a unique identifier
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» bbox|body|string|true|none|
 |» datetime|body|string|false|none|
@@ -9639,7 +9624,6 @@ Query end point to retrieve data from collection {collectionId} using a unique i
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |itemId|path|string|true|Retrieve data from the collection using a unique identifier.|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -10206,8 +10190,6 @@ Query end point to retrieve data from collection {collectionId} using a unique i
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |itemId|path|string|true|Retrieve data from the collection using a unique identifier.|
-|collectionId|path|string|true|none|
-|itemId|path|string|true|none|
 
 > Example responses
 
@@ -10775,7 +10757,6 @@ List the locations available for the collection
 |bbox|query|[number]|false|Only features that have a geometry that intersects the bounding box are selected.<br>The bounding box is provided as four or six numbers, depending on whether the<br>coordinate reference system includes a vertical axis (height or depth):<br>* Lower left corner, coordinate axis 1<br>* Lower left corner, coordinate axis 2<br>* Minimum value, coordinate axis 3 (optional)<br>* Upper right corner, coordinate axis 1<br>* Upper right corner, coordinate axis 2<br>* Maximum value, coordinate axis 3 (optional)<br>The coordinate reference system of the values is WGS 84 longitude/latitude<br>(https://www.opengis.net/def/crs/OGC/1.3/CRS84) unless a different coordinate<br>reference system is specified in the parameter `bbox-crs`.<br>For WGS 84 longitude/latitude the values are in most cases the sequence of<br>minimum longitude, minimum latitude, maximum longitude and maximum latitude.<br>However, in cases where the box spans the antimeridian the first value<br>(west-most box edge) is larger than the third value (east-most box edge).<br>If the vertical axis is included, the third and the sixth number are the<br>bottom and the top of the 3-dimensional bounding box.<br>If a feature has multiple spatial geometry properties, it is the decision of the<br>server whether only a single spatial geometry property is used to determine<br>the extent or all relevant geometries.|
 |datetime|query|string|false|Either a date-time or an interval, open or closed. Date and time expressions adhere to RFC 3339. Open intervals are expressed using double-dots.<br>Examples:<br>* A date-time: "2018-02-12T23:20:50Z" * A closed interval: "2018-02-12T00:00:00Z/2018-03-18T12:31:12Z" * Open intervals: "2018-02-12T00:00:00Z/.." or "../2018-03-18T12:31:12Z"<br>Only features that have a temporal property that intersects the value of `datetime` are selected.<br>If a feature has multiple temporal properties, it is the decision of the server whether only a single temporal property is used to determine the extent or all relevant temporal properties.|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -10904,7 +10885,6 @@ List the locations available for the collection
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
-|collectionId|path|string|true|none|
 |body|body|object|false|none|
 |» bbox|body|string|false|none|
 |» datetime|body|string|false|none|
@@ -11479,7 +11459,6 @@ Return data the for the location defined by locid
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -12070,8 +12049,6 @@ Return data the for the location defined by locid
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |locationId|path|string|true|Comma delimited list of location identifiers (i.e. EGLL or EGLL,YBBN,CYOW or London,Brisbane)|
-|collectionId|path|string|true|none|
-|locationId|path|string|true|none|
 |body|body|object|false|none|
 |» datetime|body|string|false|none|
 |» parameter-name|body|[string]|false|none|
@@ -12654,8 +12631,6 @@ Query end point for position queries
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -13250,8 +13225,6 @@ Query end point for position queries
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Point definition|
 |» z|body|string|false|none|
@@ -13834,8 +13807,6 @@ Query end point to return all data within a defined radius of the defined point 
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -14434,8 +14405,6 @@ Query end point to return all data within a defined radius of the defined point 
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Point definition|
 |» within|body|number|true|none|
@@ -15020,7 +14989,6 @@ Return the data values for the data area defined by the query parameters
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
 
 > Example responses
 
@@ -15619,8 +15587,6 @@ Return the data values for the data area defined by the query parameters
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text Polygon definition|
 |» z|body|string|false|none|
@@ -16205,8 +16171,6 @@ Return the data values for the data Cube defined by the query parameters
 |resolution-z|query|string|false|Defined if the user requires data at a different resolution from the native resolution of the data along the z-axis<br><br>This is a single value it denotes the number of intervals to retrieve data for along the z-axis<br>  <br>  i.e. resolution-z=10 <br>  <br>would retrieve 10 values along the z-axis from the minimum z coordinate to maximum z  coordinate (i.e. a value at both the minimum z and maximum z coordinates and 8 values between).<br>|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -16799,8 +16763,6 @@ Return the data values for the data Cube defined by the query parameters
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» bbox|body|string|true|none|
 |» z|body|string|false|none|
@@ -17379,8 +17341,6 @@ Return the data values for the data Polygon defined by the query parameters
 |parameter-name|query|string|false|comma delimited list of parameters to retrieve data for.  Valid parameters are listed in the collections metadata|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -17973,8 +17933,6 @@ Return the data values for the data Polygon defined by the query parameters
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text LineString definition|
 |» z|body|string|false|none|
@@ -18559,8 +18517,6 @@ Return the data values for the Corridor defined by the query parameters
 |resolution-z|query|string|false|Defined if the user requires data at a different resolution from the native resolution of the data along the z-axis<br><br>This is a single value it denotes the number of intervals to retrieve data for along the z-axis<br>  <br>  i.e. resolution-z=10 <br>  <br>would retrieve 10 values along the z-axis from the minimum z coordinate to maximum z  coordinate (i.e. a value at both the minimum z and maximum z coordinates and 8 values between).<br>|
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -19165,8 +19121,6 @@ Return the data values for the Corridor defined by the query parameters
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» coords|body|string|true|Well Known Text LineString definition|
 |» z|body|string|false|none|
@@ -19748,8 +19702,6 @@ List the locations available for the instance of the collection
 |bbox|query|[number]|false|Only features that have a geometry that intersects the bounding box are selected.<br>The bounding box is provided as four or six numbers, depending on whether the<br>coordinate reference system includes a vertical axis (height or depth):<br>* Lower left corner, coordinate axis 1<br>* Lower left corner, coordinate axis 2<br>* Minimum value, coordinate axis 3 (optional)<br>* Upper right corner, coordinate axis 1<br>* Upper right corner, coordinate axis 2<br>* Maximum value, coordinate axis 3 (optional)<br>The coordinate reference system of the values is WGS 84 longitude/latitude<br>(https://www.opengis.net/def/crs/OGC/1.3/CRS84) unless a different coordinate<br>reference system is specified in the parameter `bbox-crs`.<br>For WGS 84 longitude/latitude the values are in most cases the sequence of<br>minimum longitude, minimum latitude, maximum longitude and maximum latitude.<br>However, in cases where the box spans the antimeridian the first value<br>(west-most box edge) is larger than the third value (east-most box edge).<br>If the vertical axis is included, the third and the sixth number are the<br>bottom and the top of the 3-dimensional bounding box.<br>If a feature has multiple spatial geometry properties, it is the decision of the<br>server whether only a single spatial geometry property is used to determine<br>the extent or all relevant geometries.|
 |datetime|query|string|false|Either a date-time or an interval, open or closed. Date and time expressions adhere to RFC 3339. Open intervals are expressed using double-dots.<br>Examples:<br>* A date-time: "2018-02-12T23:20:50Z" * A closed interval: "2018-02-12T00:00:00Z/2018-03-18T12:31:12Z" * Open intervals: "2018-02-12T00:00:00Z/.." or "../2018-03-18T12:31:12Z"<br>Only features that have a temporal property that intersects the value of `datetime` are selected.<br>If a feature has multiple temporal properties, it is the decision of the server whether only a single temporal property is used to determine the extent or all relevant temporal properties.|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 
 > Example responses
 
@@ -19879,8 +19831,6 @@ List the locations available for the instance of the collection
 |---|---|---|---|---|
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
 |body|body|object|false|none|
 |» bbox|body|string|false|none|
 |» datetime|body|string|false|none|
@@ -20455,9 +20405,6 @@ Return data the for the location defined by locid
 |crs|query|string|false|identifier (id) of the coordinate system to return data in list of valid crs identifiers for the chosen collection are defined in the metadata responses.  If not supplied the coordinate reference system will default to WGS84.|
 |f|query|string|false|format to return the data response in|
 |limit|query|number|false|Defines the maximum number of features to return in a request|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
-|locationId|path|string|true|none|
 
 > Example responses
 
@@ -21049,9 +20996,6 @@ Return data the for the location defined by locid
 |collectionId|path|string|true|Identifier (id) of a specific collection|
 |instanceId|path|string|true|Identifier (id) of a specific instance of a collection|
 |locationId|path|string|true|Comma delimited list of location identifiers (i.e. EGLL or EGLL,YBBN,CYOW or London,Brisbane)|
-|collectionId|path|string|true|none|
-|instanceId|path|string|true|none|
-|locationId|path|string|true|none|
 |body|body|object|false|none|
 |» datetime|body|string|false|none|
 |» parameter-name|body|[string]|false|none|

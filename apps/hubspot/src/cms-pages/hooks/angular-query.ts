@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -92,7 +84,6 @@ export function injectCmsPages202609LandingPages<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -100,7 +91,7 @@ export function injectCmsPages202609LandingPages<
       ...getCmsPages202609LandingPagesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesMutationKey() {
@@ -154,7 +145,6 @@ export function injectPostCmsPages202609LandingPages<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -167,7 +157,7 @@ export function injectPostCmsPages202609LandingPages<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesAbTestCreateVariationMutationKey() {
@@ -240,7 +230,6 @@ export function injectPostCmsPages202609LandingPagesAbTestCreateVariation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -253,7 +242,7 @@ export function injectPostCmsPages202609LandingPagesAbTestCreateVariation<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesAbTestEndMutationKey() {
@@ -325,7 +314,6 @@ export function injectPostCmsPages202609LandingPagesAbTestEnd<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -338,7 +326,7 @@ export function injectPostCmsPages202609LandingPagesAbTestEnd<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesAbTestRerunMutationKey() {
@@ -410,7 +398,6 @@ export function injectPostCmsPages202609LandingPagesAbTestRerun<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -423,7 +410,7 @@ export function injectPostCmsPages202609LandingPagesAbTestRerun<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesBatchArchiveMutationKey() {
@@ -495,7 +482,6 @@ export function injectPostCmsPages202609LandingPagesBatchArchive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -508,7 +494,7 @@ export function injectPostCmsPages202609LandingPagesBatchArchive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesBatchCreateMutationKey() {
@@ -578,7 +564,6 @@ export function injectPostCmsPages202609LandingPagesBatchCreate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -591,7 +576,7 @@ export function injectPostCmsPages202609LandingPagesBatchCreate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesBatchReadMutationKey() {
@@ -661,7 +646,6 @@ export function injectPostCmsPages202609LandingPagesBatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -674,7 +658,7 @@ export function injectPostCmsPages202609LandingPagesBatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesBatchUpdateMutationKey() {
@@ -744,7 +728,6 @@ export function injectPostCmsPages202609LandingPagesBatchUpdate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -757,7 +740,7 @@ export function injectPostCmsPages202609LandingPagesBatchUpdate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesCloneMutationKey() {
@@ -817,7 +800,6 @@ export function injectPostCmsPages202609LandingPagesClone<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -830,7 +812,7 @@ export function injectPostCmsPages202609LandingPagesClone<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesFoldersQueryKey(
@@ -915,7 +897,6 @@ export function injectCmsPages202609LandingPagesFolders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -923,7 +904,7 @@ export function injectCmsPages202609LandingPagesFolders<
       ...getCmsPages202609LandingPagesFoldersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersMutationKey() {
@@ -987,7 +968,6 @@ export function injectPostCmsPages202609LandingPagesFolders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1000,7 +980,7 @@ export function injectPostCmsPages202609LandingPagesFolders<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersBatchArchiveMutationKey() {
@@ -1072,7 +1052,6 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchArchive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1085,7 +1064,7 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchArchive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersBatchCreateMutationKey() {
@@ -1155,7 +1134,6 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchCreate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1168,7 +1146,7 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchCreate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersBatchReadMutationKey() {
@@ -1238,7 +1216,6 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1251,7 +1228,7 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersBatchUpdateMutationKey() {
@@ -1321,7 +1298,6 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchUpdate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1334,7 +1310,7 @@ export function injectPostCmsPages202609LandingPagesFoldersBatchUpdate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesFoldersObjectIdQueryKey(
@@ -1431,7 +1407,6 @@ export function injectCmsPages202609LandingPagesFoldersObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1442,7 +1417,7 @@ export function injectCmsPages202609LandingPagesFoldersObjectId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCmsPages202609LandingPagesFoldersObjectIdMutationKey() {
@@ -1514,7 +1489,6 @@ export function injectDeleteCmsPages202609LandingPagesFoldersObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1527,7 +1501,7 @@ export function injectDeleteCmsPages202609LandingPagesFoldersObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCmsPages202609LandingPagesFoldersObjectIdMutationKey() {
@@ -1597,7 +1571,6 @@ export function injectPatchCmsPages202609LandingPagesFoldersObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1610,7 +1583,7 @@ export function injectPatchCmsPages202609LandingPagesFoldersObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesFoldersObjectIdRevisionsQueryKey(
@@ -1707,7 +1680,6 @@ export function injectCmsPages202609LandingPagesFoldersObjectIdRevisions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1718,7 +1690,7 @@ export function injectCmsPages202609LandingPagesFoldersObjectIdRevisions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdQueryKey(
@@ -1818,7 +1790,6 @@ export function injectCmsPages202609LandingPagesFoldersObjectIdRevisionsRevision
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1829,7 +1800,7 @@ export function injectCmsPages202609LandingPagesFoldersObjectIdRevisionsRevision
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdRestoreMutationKey() {
@@ -1906,7 +1877,6 @@ export function injectPostCmsPages202609LandingPagesFoldersObjectIdRevisionsRevi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1920,7 +1890,7 @@ export function injectPostCmsPages202609LandingPagesFoldersObjectIdRevisionsRevi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesMultiLanguageAttachToLangGroupMutationKey() {
@@ -1996,7 +1966,6 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageAttachToLangGro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2010,7 +1979,7 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageAttachToLangGro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesMultiLanguageCreateLanguageVariationMutationKey() {
@@ -2086,7 +2055,6 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageCreateLanguageV
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2100,7 +2068,7 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageCreateLanguageV
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesMultiLanguageDetachFromLangGroupMutationKey() {
@@ -2176,7 +2144,6 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageDetachFromLangG
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2190,7 +2157,7 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageDetachFromLangG
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCmsPages202609LandingPagesMultiLanguageSetNewLangPrimaryMutationKey() {
@@ -2269,7 +2236,6 @@ export function injectPutCmsPages202609LandingPagesMultiLanguageSetNewLangPrimar
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2283,7 +2249,7 @@ export function injectPutCmsPages202609LandingPagesMultiLanguageSetNewLangPrimar
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesMultiLanguageUpdateLanguagesMutationKey() {
@@ -2360,7 +2326,6 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageUpdateLanguages
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2374,7 +2339,7 @@ export function injectPostCmsPages202609LandingPagesMultiLanguageUpdateLanguages
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesScheduleMutationKey() {
@@ -2442,7 +2407,6 @@ export function injectPostCmsPages202609LandingPagesSchedule<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2455,7 +2419,7 @@ export function injectPostCmsPages202609LandingPagesSchedule<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesObjectIdQueryKey(
@@ -2546,7 +2510,6 @@ export function injectCmsPages202609LandingPagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2554,7 +2517,7 @@ export function injectCmsPages202609LandingPagesObjectId<
       ...getCmsPages202609LandingPagesObjectIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCmsPages202609LandingPagesObjectIdMutationKey() {
@@ -2624,7 +2587,6 @@ export function injectDeleteCmsPages202609LandingPagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2637,7 +2599,7 @@ export function injectDeleteCmsPages202609LandingPagesObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCmsPages202609LandingPagesObjectIdMutationKey() {
@@ -2703,7 +2665,6 @@ export function injectPatchCmsPages202609LandingPagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2716,7 +2677,7 @@ export function injectPatchCmsPages202609LandingPagesObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesObjectIdDraftQueryKey(
@@ -2813,7 +2774,6 @@ export function injectCmsPages202609LandingPagesObjectIdDraft<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2824,7 +2784,7 @@ export function injectCmsPages202609LandingPagesObjectIdDraft<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCmsPages202609LandingPagesObjectIdDraftMutationKey() {
@@ -2894,7 +2854,6 @@ export function injectPatchCmsPages202609LandingPagesObjectIdDraft<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2907,7 +2866,7 @@ export function injectPatchCmsPages202609LandingPagesObjectIdDraft<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesObjectIdDraftPushLiveMutationKey() {
@@ -2982,7 +2941,6 @@ export function injectPostCmsPages202609LandingPagesObjectIdDraftPushLive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2995,7 +2953,7 @@ export function injectPostCmsPages202609LandingPagesObjectIdDraftPushLive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesObjectIdDraftResetMutationKey() {
@@ -3067,7 +3025,6 @@ export function injectPostCmsPages202609LandingPagesObjectIdDraftReset<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3080,7 +3037,7 @@ export function injectPostCmsPages202609LandingPagesObjectIdDraftReset<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesObjectIdRevisionsQueryKey(
@@ -3177,7 +3134,6 @@ export function injectCmsPages202609LandingPagesObjectIdRevisions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3188,7 +3144,7 @@ export function injectCmsPages202609LandingPagesObjectIdRevisions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609LandingPagesObjectIdRevisionsRevisionIdQueryKey(
@@ -3285,7 +3241,6 @@ export function injectCmsPages202609LandingPagesObjectIdRevisionsRevisionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3296,7 +3251,7 @@ export function injectCmsPages202609LandingPagesObjectIdRevisionsRevisionId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreMutationKey() {
@@ -3372,7 +3327,6 @@ export function injectPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3386,7 +3340,7 @@ export function injectPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreToDraftMutationKey() {
@@ -3463,7 +3417,6 @@ export function injectPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3477,7 +3430,7 @@ export function injectPostCmsPages202609LandingPagesObjectIdRevisionsRevisionIdR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609SitePagesQueryKey(
@@ -3552,7 +3505,6 @@ export function injectCmsPages202609SitePages<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3560,7 +3512,7 @@ export function injectCmsPages202609SitePages<
       ...getCmsPages202609SitePagesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesMutationKey() {
@@ -3611,7 +3563,6 @@ export function injectPostCmsPages202609SitePages<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3623,7 +3574,7 @@ export function injectPostCmsPages202609SitePages<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesAbTestCreateVariationMutationKey() {
@@ -3696,7 +3647,6 @@ export function injectPostCmsPages202609SitePagesAbTestCreateVariation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3709,7 +3659,7 @@ export function injectPostCmsPages202609SitePagesAbTestCreateVariation<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesAbTestEndMutationKey() {
@@ -3779,7 +3729,6 @@ export function injectPostCmsPages202609SitePagesAbTestEnd<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3792,7 +3741,7 @@ export function injectPostCmsPages202609SitePagesAbTestEnd<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesAbTestRerunMutationKey() {
@@ -3864,7 +3813,6 @@ export function injectPostCmsPages202609SitePagesAbTestRerun<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3877,7 +3825,7 @@ export function injectPostCmsPages202609SitePagesAbTestRerun<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesBatchArchiveMutationKey() {
@@ -3949,7 +3897,6 @@ export function injectPostCmsPages202609SitePagesBatchArchive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3962,7 +3909,7 @@ export function injectPostCmsPages202609SitePagesBatchArchive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesBatchCreateMutationKey() {
@@ -4032,7 +3979,6 @@ export function injectPostCmsPages202609SitePagesBatchCreate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4045,7 +3991,7 @@ export function injectPostCmsPages202609SitePagesBatchCreate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesBatchReadMutationKey() {
@@ -4111,7 +4057,6 @@ export function injectPostCmsPages202609SitePagesBatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4124,7 +4069,7 @@ export function injectPostCmsPages202609SitePagesBatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesBatchUpdateMutationKey() {
@@ -4194,7 +4139,6 @@ export function injectPostCmsPages202609SitePagesBatchUpdate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4207,7 +4151,7 @@ export function injectPostCmsPages202609SitePagesBatchUpdate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesCloneMutationKey() {
@@ -4263,7 +4207,6 @@ export function injectPostCmsPages202609SitePagesClone<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4276,7 +4219,7 @@ export function injectPostCmsPages202609SitePagesClone<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesMultiLanguageAttachToLangGroupMutationKey() {
@@ -4353,7 +4296,6 @@ export function injectPostCmsPages202609SitePagesMultiLanguageAttachToLangGroup<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4367,7 +4309,7 @@ export function injectPostCmsPages202609SitePagesMultiLanguageAttachToLangGroup<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesMultiLanguageCreateLanguageVariationMutationKey() {
@@ -4443,7 +4385,6 @@ export function injectPostCmsPages202609SitePagesMultiLanguageCreateLanguageVari
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4457,7 +4398,7 @@ export function injectPostCmsPages202609SitePagesMultiLanguageCreateLanguageVari
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesMultiLanguageDetachFromLangGroupMutationKey() {
@@ -4534,7 +4475,6 @@ export function injectPostCmsPages202609SitePagesMultiLanguageDetachFromLangGrou
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4548,7 +4488,7 @@ export function injectPostCmsPages202609SitePagesMultiLanguageDetachFromLangGrou
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCmsPages202609SitePagesMultiLanguageSetNewLangPrimaryMutationKey() {
@@ -4627,7 +4567,6 @@ export function injectPutCmsPages202609SitePagesMultiLanguageSetNewLangPrimary<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4641,7 +4580,7 @@ export function injectPutCmsPages202609SitePagesMultiLanguageSetNewLangPrimary<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesMultiLanguageUpdateLanguagesMutationKey() {
@@ -4714,7 +4653,6 @@ export function injectPostCmsPages202609SitePagesMultiLanguageUpdateLanguages<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4728,7 +4666,7 @@ export function injectPostCmsPages202609SitePagesMultiLanguageUpdateLanguages<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesScheduleMutationKey() {
@@ -4792,7 +4730,6 @@ export function injectPostCmsPages202609SitePagesSchedule<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4805,7 +4742,7 @@ export function injectPostCmsPages202609SitePagesSchedule<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609SitePagesObjectIdQueryKey(
@@ -4886,7 +4823,6 @@ export function injectCmsPages202609SitePagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4894,7 +4830,7 @@ export function injectCmsPages202609SitePagesObjectId<
       ...getCmsPages202609SitePagesObjectIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCmsPages202609SitePagesObjectIdMutationKey() {
@@ -4962,7 +4898,6 @@ export function injectDeleteCmsPages202609SitePagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4975,7 +4910,7 @@ export function injectDeleteCmsPages202609SitePagesObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCmsPages202609SitePagesObjectIdMutationKey() {
@@ -5039,7 +4974,6 @@ export function injectPatchCmsPages202609SitePagesObjectId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5052,7 +4986,7 @@ export function injectPatchCmsPages202609SitePagesObjectId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609SitePagesObjectIdDraftQueryKey(
@@ -5149,7 +5083,6 @@ export function injectCmsPages202609SitePagesObjectIdDraft<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5157,7 +5090,7 @@ export function injectCmsPages202609SitePagesObjectIdDraft<
       ...getCmsPages202609SitePagesObjectIdDraftQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCmsPages202609SitePagesObjectIdDraftMutationKey() {
@@ -5227,7 +5160,6 @@ export function injectPatchCmsPages202609SitePagesObjectIdDraft<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5240,7 +5172,7 @@ export function injectPatchCmsPages202609SitePagesObjectIdDraft<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesObjectIdDraftPushLiveMutationKey() {
@@ -5315,7 +5247,6 @@ export function injectPostCmsPages202609SitePagesObjectIdDraftPushLive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5328,7 +5259,7 @@ export function injectPostCmsPages202609SitePagesObjectIdDraftPushLive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesObjectIdDraftResetMutationKey() {
@@ -5400,7 +5331,6 @@ export function injectPostCmsPages202609SitePagesObjectIdDraftReset<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5413,7 +5343,7 @@ export function injectPostCmsPages202609SitePagesObjectIdDraftReset<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609SitePagesObjectIdRevisionsQueryKey(
@@ -5510,7 +5440,6 @@ export function injectCmsPages202609SitePagesObjectIdRevisions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5521,7 +5450,7 @@ export function injectCmsPages202609SitePagesObjectIdRevisions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsPages202609SitePagesObjectIdRevisionsRevisionIdQueryKey(
@@ -5618,7 +5547,6 @@ export function injectCmsPages202609SitePagesObjectIdRevisionsRevisionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5629,7 +5557,7 @@ export function injectCmsPages202609SitePagesObjectIdRevisionsRevisionId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreMutationKey() {
@@ -5705,7 +5633,6 @@ export function injectPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRest
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5719,7 +5646,7 @@ export function injectPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRest
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreToDraftMutationKey() {
@@ -5796,7 +5723,6 @@ export function injectPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRest
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5810,5 +5736,5 @@ export function injectPostCmsPages202609SitePagesObjectIdRevisionsRevisionIdRest
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

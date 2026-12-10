@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAdvancedGuidRoute,
-  getAdvancedGuidRoute,
   getAdvancedRoute,
   postAdvancedRoute,
+  getAdvancedGuidRoute,
   putAdvancedGuidRoute,
+  deleteAdvancedGuidRoute,
 } from '../routes'
 
 export const getAdvancedRouteHandler: RouteHandler<typeof getAdvancedRoute> = async (c) => {

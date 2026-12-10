@@ -221,6 +221,10 @@ export async function postMappings(
   return await parseResponse(client.mappings.$post(args, options))
 }
 
+export async function postMappingsReset(options?: ClientRequestOptions) {
+  return await parseResponse(client.mappings.reset.$post(undefined, options))
+}
+
 export async function getMappingsMappingId(
   args: InferRequestType<(typeof client.mappings)[':mappingId']['$get']>,
   options?: ClientRequestOptions,

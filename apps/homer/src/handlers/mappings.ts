@@ -1,11 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMappingsMappingIdRoute,
-  getMappingsFieldsRoute,
-  getMappingsMappingIdRoute,
   getMappingsRoute,
   postMappingsRoute,
+  postMappingsResetRoute,
+  getMappingsMappingIdRoute,
   putMappingsMappingIdRoute,
+  deleteMappingsMappingIdRoute,
+  getMappingsFieldsRoute,
 } from '../routes'
 
 export const getMappingsRouteHandler: RouteHandler<typeof getMappingsRoute> = async (c) => {
@@ -13,6 +14,12 @@ export const getMappingsRouteHandler: RouteHandler<typeof getMappingsRoute> = as
 }
 
 export const postMappingsRouteHandler: RouteHandler<typeof postMappingsRoute> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postMappingsResetRouteHandler: RouteHandler<typeof postMappingsResetRoute> = async (
+  c,
+) => {
   throw new Error('Not implemented')
 }
 

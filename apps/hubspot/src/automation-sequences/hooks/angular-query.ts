@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -92,7 +84,6 @@ export function injectAutomationSequences202609<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -100,7 +91,7 @@ export function injectAutomationSequences202609<
       ...getAutomationSequences202609QueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostAutomationSequences202609EnrollmentsMutationKey() {
@@ -160,7 +151,6 @@ export function injectPostAutomationSequences202609Enrollments<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -173,7 +163,7 @@ export function injectPostAutomationSequences202609Enrollments<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationSequences202609EnrollmentsContactContactIdQueryKey(
@@ -274,7 +264,6 @@ export function injectAutomationSequences202609EnrollmentsContactContactId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -285,7 +274,7 @@ export function injectAutomationSequences202609EnrollmentsContactContactId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostAutomationSequences202609ServiceaccountsEnrollmentsMutationKey() {
@@ -359,7 +348,6 @@ export function injectPostAutomationSequences202609ServiceaccountsEnrollments<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -373,7 +361,7 @@ export function injectPostAutomationSequences202609ServiceaccountsEnrollments<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationSequences202609ServiceaccountsSequencesQueryKey(
@@ -470,7 +458,6 @@ export function injectAutomationSequences202609ServiceaccountsSequences<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -481,7 +468,7 @@ export function injectAutomationSequences202609ServiceaccountsSequences<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostAutomationSequences202609ServiceaccountsSequencesMutationKey() {
@@ -551,7 +538,6 @@ export function injectPostAutomationSequences202609ServiceaccountsSequences<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -565,7 +551,7 @@ export function injectPostAutomationSequences202609ServiceaccountsSequences<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationSequences202609ServiceaccountsSequencesSequenceIdQueryKey(
@@ -666,7 +652,6 @@ export function injectAutomationSequences202609ServiceaccountsSequencesSequenceI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -677,7 +662,7 @@ export function injectAutomationSequences202609ServiceaccountsSequencesSequenceI
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutAutomationSequences202609ServiceaccountsSequencesSequenceIdMutationKey() {
@@ -754,7 +739,6 @@ export function injectPutAutomationSequences202609ServiceaccountsSequencesSequen
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -768,7 +752,7 @@ export function injectPutAutomationSequences202609ServiceaccountsSequencesSequen
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteAutomationSequences202609ServiceaccountsSequencesSequenceIdMutationKey() {
@@ -847,7 +831,6 @@ export function injectDeleteAutomationSequences202609ServiceaccountsSequencesSeq
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -861,7 +844,7 @@ export function injectDeleteAutomationSequences202609ServiceaccountsSequencesSeq
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationSequences202609ServiceaccountsSequencesSequenceIdPerformanceQueryKey(
@@ -966,7 +949,6 @@ export function injectAutomationSequences202609ServiceaccountsSequencesSequenceI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -977,7 +959,7 @@ export function injectAutomationSequences202609ServiceaccountsSequencesSequenceI
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationSequences202609SequenceIdQueryKey(
@@ -1058,7 +1040,6 @@ export function injectAutomationSequences202609SequenceId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1066,5 +1047,5 @@ export function injectAutomationSequences202609SequenceId<
       ...getAutomationSequences202609SequenceIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postStatisticsQueryRoute,
   getStatisticsDatabasesRoute,
   getStatisticsMeasurementsRoute,
   getStatisticsMetricsRoute,
   getStatisticsTagsRoute,
-  postStatisticsQueryRoute,
 } from '../routes'
 
 export const postStatisticsQueryRouteHandler: RouteHandler<

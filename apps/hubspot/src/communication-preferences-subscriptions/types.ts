@@ -1,19 +1,19 @@
 type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
+  code?: string
+  context?: { [key: string]: string[] }
+  in?: string
   message: string
-  subCategory?: string | undefined
+  subCategory?: string
 }
 type StandardError = {
   category: string
-  context: { [x: string]: string[] }
+  context: { [key: string]: string[] }
   errors: ErrorDetail[]
-  id?: string | undefined
-  links: { [x: string]: string }
+  id?: string
+  links: { [key: string]: string }
   message: string
   status: string
-  subCategory?: { [x: string]: unknown } | undefined
+  subCategory?: { [key: string]: unknown }
 }
 type PublicSubscriptionTranslation = {
   createdAt: bigint
@@ -24,8 +24,8 @@ type PublicSubscriptionTranslation = {
   updatedAt: bigint
 }
 type SubscriptionDefinition = {
-  businessUnitId?: bigint | undefined
-  communicationMethod?: string | undefined
+  businessUnitId?: bigint
+  communicationMethod?: string
   createdAt: string
   description: string
   id: string
@@ -33,43 +33,23 @@ type SubscriptionDefinition = {
   isDefault: boolean
   isInternal: boolean
   name: string
-  purpose?: string | undefined
-  subscriptionTranslations?: PublicSubscriptionTranslation[] | undefined
+  purpose?: string
+  subscriptionTranslations?: PublicSubscriptionTranslation[]
   updatedAt: string
 }
 type ActionResponseWithResultsSubscriptionDefinition = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: SubscriptionDefinition[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type LinkGenerationRequest = {
-  language?: string | undefined
-  subscriberIdString: string
-  subscriptionId?: bigint | undefined
-}
-type LinkGenerationResponse = {
-  managePreferencesUrl: string
-  subscriberIdString: string
-  unsubscribeAllUrl: string
-  unsubscribeSingleUrl?: string | undefined
-}
 type BatchInputString = { inputs: string[] }
 type PublicStatus = {
-  businessUnitId?: bigint | undefined
+  businessUnitId?: bigint
   channel: 'EMAIL'
   legalBasis?:
     | 'CONSENT_WITH_NOTICE'
@@ -79,56 +59,51 @@ type PublicStatus = {
     | 'NON_GDPR'
     | 'PERFORMANCE_OF_CONTRACT'
     | 'PROCESS_AND_STORE'
-    | undefined
-  legalBasisExplanation?: string | undefined
+  legalBasisExplanation?: string
   setStatusSuccessReason?:
     | 'NO_STATUS_CHANGE'
     | 'REQUESTED_CHANGE_OCCURRED'
     | 'RESUBSCRIBE_OCCURRED'
     | 'UNSUBSCRIBE_FROM_ALL_OCCURRED'
-    | undefined
   source: string
   status: 'NOT_SPECIFIED' | 'SUBSCRIBED' | 'UNSUBSCRIBED'
   subscriberIdString: string
   subscriptionId: bigint
-  subscriptionName?: string | undefined
+  subscriptionName?: string
   timestamp: string
 }
 type PublicStatusBulkResponse = { statuses: PublicStatus[]; subscriberIdString: string }
 type BatchResponsePublicStatusBulkResponse = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: PublicStatusBulkResponse[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type BatchResponsePublicStatusBulkResponseWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicStatusBulkResponse[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
-type PublicBulkOptOutFromAllResponse = {
-  statuses?: PublicStatus[] | undefined
-  subscriberIdString: string
-}
+type PublicBulkOptOutFromAllResponse = { statuses?: PublicStatus[]; subscriberIdString: string }
 type BatchResponsePublicBulkOptOutFromAllResponse = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicBulkOptOutFromAllResponse[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type PublicWideStatus = {
-  businessUnitId?: bigint | undefined
+  businessUnitId?: bigint
   channel: 'EMAIL'
   status: 'NOT_SPECIFIED' | 'SUBSCRIBED' | 'UNSUBSCRIBED'
   subscriberIdString: string
@@ -138,18 +113,18 @@ type PublicWideStatus = {
 type PublicWideStatusBulkResponse = { subscriberIdString: string; wideStatuses: PublicWideStatus[] }
 type BatchResponsePublicWideStatusBulkResponse = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: PublicWideStatusBulkResponse[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type BatchResponsePublicWideStatusBulkResponseWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicWideStatusBulkResponse[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -164,8 +139,7 @@ type PublicStatusRequest = {
     | 'NON_GDPR'
     | 'PERFORMANCE_OF_CONTRACT'
     | 'PROCESS_AND_STORE'
-    | undefined
-  legalBasisExplanation?: string | undefined
+  legalBasisExplanation?: string
   statusState: 'NOT_SPECIFIED' | 'SUBSCRIBED' | 'UNSUBSCRIBED'
   subscriberIdString: string
   subscriptionId: bigint
@@ -173,20 +147,20 @@ type PublicStatusRequest = {
 type BatchInputPublicStatusRequest = { inputs: PublicStatusRequest[] }
 type BatchResponsePublicStatus = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicStatus[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type ActionResponseWithResultsPublicStatus = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicStatus[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -201,17 +175,16 @@ type PartialPublicStatusRequest = {
     | 'NON_GDPR'
     | 'PERFORMANCE_OF_CONTRACT'
     | 'PROCESS_AND_STORE'
-    | undefined
-  legalBasisExplanation?: string | undefined
+  legalBasisExplanation?: string
   statusState: 'NOT_SPECIFIED' | 'SUBSCRIBED' | 'UNSUBSCRIBED'
   subscriptionId: bigint
 }
 type ActionResponseWithResultsPublicWideStatus = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicWideStatus[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -222,45 +195,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/communication-preferences/2026-09/definitions': {
       $get:
         | {
-            input: {
-              query: {
-                businessUnitId?: bigint | undefined
-                includeTranslations?: boolean | undefined
-              }
-            }
+            input: { query: { businessUnitId?: unknown; includeTranslations?: string } }
             output: ActionResponseWithResultsSubscriptionDefinition
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                businessUnitId?: bigint | undefined
-                includeTranslations?: boolean | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
-    }
-  } & {
-    '/communication-preferences/2026-09/links/generate': {
-      $post:
-        | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
-              json: LinkGenerationRequest
-            }
-            output: LinkGenerationResponse
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
-              json: LinkGenerationRequest
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { businessUnitId?: unknown; includeTranslations?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -268,7 +211,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/communication-preferences/2026-09/statuses/batch/read': {
       $post:
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
             output: BatchResponsePublicStatusBulkResponse
@@ -276,7 +219,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
             output: BatchResponsePublicStatusBulkResponseWithErrors
@@ -284,11 +227,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 207
           }
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -296,27 +239,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/communication-preferences/2026-09/statuses/batch/unsubscribe-all': {
       $post:
         | {
-            input: {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
-            } & { json: BatchInputString }
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string } } & {
+              json: BatchInputString
+            }
             output: BatchResponsePublicBulkOptOutFromAllResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
-            } & { json: BatchInputString }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string } } & {
+              json: BatchInputString
+            }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -324,7 +259,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/communication-preferences/2026-09/statuses/batch/unsubscribe-all/read': {
       $post:
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
             output: BatchResponsePublicWideStatusBulkResponse
@@ -332,7 +267,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
             output: BatchResponsePublicWideStatusBulkResponseWithErrors
@@ -340,11 +275,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 207
           }
         | {
-            input: { query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined } } & {
+            input: { query: { channel: 'EMAIL'; businessUnitId?: unknown } } & {
               json: BatchInputString
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -359,8 +294,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: BatchInputPublicStatusRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -369,7 +304,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown }
             }
             output: ActionResponseWithResultsPublicStatus
             outputFormat: 'json'
@@ -377,10 +312,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: { channel: 'EMAIL'; businessUnitId?: bigint | undefined }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
@@ -392,8 +327,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscriberIdString: string } } & { json: PartialPublicStatusRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -402,11 +337,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string }
             }
             output: ActionResponseWithResultsPublicWideStatus
             outputFormat: 'json'
@@ -414,24 +345,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string }
             }
             output: ActionResponseWithResultsPublicStatus
             outputFormat: 'json'
@@ -439,14 +362,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscriberIdString: string } } & {
-              query: {
-                channel: 'EMAIL'
-                businessUnitId?: bigint | undefined
-                verbose?: boolean | undefined
-              }
+              query: { channel: 'EMAIL'; businessUnitId?: unknown; verbose?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

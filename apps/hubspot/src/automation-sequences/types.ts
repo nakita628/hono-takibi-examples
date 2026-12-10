@@ -1,38 +1,22 @@
-type NextPage = { after: string; link?: string | undefined }
-type PreviousPage = { before: string; link?: string | undefined }
-type Paging = { next?: NextPage | undefined; prev?: PreviousPage | undefined }
+type NextPage = { after: string; link?: string }
+type PreviousPage = { before: string; link?: string }
+type Paging = { next?: NextPage; prev?: PreviousPage }
 type PublicSequenceLiteResponse = {
   createdAt: string
-  folderId?: string | undefined
+  folderId?: string
   id: string
   name: string
   updatedAt: string
   userId: string
 }
 type CollectionResponseWithTotalPublicSequenceLiteResponse = {
-  paging?: Paging | undefined
+  paging?: Paging
   results: PublicSequenceLiteResponse[]
   total: number
 }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
 type PublicSequenceEnrollmentRequest = {
   contactId: string
-  senderAliasAddress?: string | undefined
+  senderAliasAddress?: string
   senderEmail: string
   sequenceId: string
 }
@@ -58,10 +42,7 @@ type PublicSequenceStepDependencyRequest = {
   reliesOnStepOrder: number
   requiredByStepOrder: number
 }
-type PublicSequenceEngagementTriggersRequest = {
-  numberOfClicks?: number | undefined
-  numberOfOpens?: number | undefined
-}
+type PublicSequenceEngagementTriggersRequest = { numberOfClicks?: number; numberOfOpens?: number }
 type EmailSettingsResponse = {
   criteria: 'ALL' | 'NONE'
   sellingStrategy: 'ACCOUNT_BASED' | 'LEAD_BASED'
@@ -85,42 +66,39 @@ type PublicSequenceSettingsRequest = {
   unenrollmentSettings: UnenrollmentSettingsResponse
   useThreadedFollowUps: boolean
 }
-type PublicSequenceEmailPatternRequest = {
-  templateId: string
-  threadEmailToStepOrder?: number | undefined
-}
+type PublicSequenceEmailPatternRequest = { templateId: string; threadEmailToStepOrder?: number }
 type PublicSequenceTaskPatternRequest = {
-  notes?: string | undefined
-  queueId?: string | undefined
-  subject?: string | undefined
+  notes?: string
+  queueId?: string
+  subject?: string
   taskPriority: 'HIGH' | 'LOW' | 'MEDIUM' | 'NONE'
   taskType: 'CALL' | 'EMAIL' | 'LINKED_IN_CONNECT' | 'LINKED_IN_MESSAGE' | 'MEETING' | 'TODO'
-  templateId?: string | undefined
-  threadEmailToStepOrder?: number | undefined
+  templateId?: string
+  threadEmailToStepOrder?: number
 }
 type PublicSequenceStepVariantRequest = {
   activated: boolean
-  emailPattern?: PublicSequenceEmailPatternRequest | undefined
-  taskPattern?: PublicSequenceTaskPatternRequest | undefined
+  emailPattern?: PublicSequenceEmailPatternRequest
+  taskPattern?: PublicSequenceTaskPatternRequest
   variantOrdinal: number
 }
 type PublicSequenceStepRequest = {
   actionType: 'ADAPTIVE_CONTAINER' | 'EMAIL' | 'FINISH_ENROLLMENT' | 'TASK'
   branchNumber: number
   delayMillis: bigint
-  delayMillisMax?: bigint | undefined
-  delayMillisMin?: bigint | undefined
+  delayMillisMax?: bigint
+  delayMillisMin?: bigint
   dynamic: boolean
-  emailPattern?: PublicSequenceEmailPatternRequest | undefined
+  emailPattern?: PublicSequenceEmailPatternRequest
   stepOrder: number
-  taskPattern?: PublicSequenceTaskPatternRequest | undefined
+  taskPattern?: PublicSequenceTaskPatternRequest
   variants: PublicSequenceStepVariantRequest[]
 }
 type PublicSequenceRequest = {
   dependencies: PublicSequenceStepDependencyRequest[]
   dynamic: boolean
-  engagementTriggers?: PublicSequenceEngagementTriggersRequest | undefined
-  folderId?: string | undefined
+  engagementTriggers?: PublicSequenceEngagementTriggersRequest
+  folderId?: string
   name: string
   settings: PublicSequenceSettingsRequest
   steps: PublicSequenceStepRequest[]
@@ -150,50 +128,50 @@ type PublicEmailPatternResponse = {
   createdAt: string
   id: string
   templateId: string
-  threadEmailToStepOrder?: number | undefined
+  threadEmailToStepOrder?: number
   updatedAt: string
 }
 type PublicTaskPatternResponseV2 = {
   createdAt: string
   id: string
-  notes?: string | undefined
-  queueId?: string | undefined
-  subject?: string | undefined
+  notes?: string
+  queueId?: string
+  subject?: string
   taskPriority: 'HIGH' | 'LOW' | 'MEDIUM' | 'NONE'
   taskType: 'CALL' | 'EMAIL' | 'LINKED_IN_CONNECT' | 'LINKED_IN_MESSAGE' | 'MEETING' | 'TODO'
-  templateId?: string | undefined
-  threadEmailToStepOrder?: number | undefined
+  templateId?: string
+  threadEmailToStepOrder?: number
   updatedAt: string
 }
 type PublicSequenceStepResponseV2 = {
   actionType: 'ADAPTIVE_CONTAINER' | 'EMAIL' | 'FINISH_ENROLLMENT' | 'TASK'
   createdAt: string
   delayMillis: bigint
-  emailPattern?: PublicEmailPatternResponse | undefined
+  emailPattern?: PublicEmailPatternResponse
   id: string
   stepOrder: number
-  taskPattern?: PublicTaskPatternResponseV2 | undefined
+  taskPattern?: PublicTaskPatternResponseV2
   updatedAt: string
 }
 type PublicSequenceResponseV2 = {
   createdAt: string
   dependencies: PublicSequenceStepDependencyResponse[]
-  folderId?: string | undefined
+  folderId?: string
   id: string
   name: string
-  settings?: PublicSequenceSettingsResponse | undefined
+  settings?: PublicSequenceSettingsResponse
   steps: PublicSequenceStepResponseV2[]
   updatedAt: string
   userId: string
 }
 type PublicCreateSequenceUserViewResponse = {
-  email?: string | undefined
-  firstName?: string | undefined
-  lastName?: string | undefined
+  email?: string
+  firstName?: string
+  lastName?: string
 }
 type PublicCreateSequenceResponse = {
   sequence: PublicSequenceResponseV2
-  userView?: PublicCreateSequenceUserViewResponse | undefined
+  userView?: PublicCreateSequenceUserViewResponse
 }
 type PublicSequenceCompanyMetricsResponse = {
   companiesEngaged: bigint
@@ -215,7 +193,7 @@ type PublicSequenceStepPerformanceResponse = {
   onTimeTaskCompletionCount: bigint
   onTimeTaskCompletionSum: bigint
   opened: bigint
-  personalizationRateAvg?: number | undefined
+  personalizationRateAvg?: number
   personalizationRateCount: bigint
   replied: bigint
   stepKey: string
@@ -223,18 +201,18 @@ type PublicSequenceStepPerformanceResponse = {
   tasksCompleted: bigint
 }
 type PublicSequencePerformanceSummaryResponse = {
-  associatedDeals?: bigint | undefined
+  associatedDeals?: bigint
   bounced: bigint
   clicked: bigint
   contacts: bigint
-  dealsClosed?: bigint | undefined
+  dealsClosed?: bigint
   engaged: bigint
   enrolled: bigint
   meetingsBooked: bigint
   noResponse: bigint
   opened: bigint
   replied: bigint
-  totalRevenue?: number | undefined
+  totalRevenue?: number
   unsubscribed: bigint
 }
 type PublicSequenceTimelinePointResponse = {
@@ -243,7 +221,7 @@ type PublicSequenceTimelinePointResponse = {
   meetingsBooked: bigint
 }
 type PublicSequencePerformanceResponse = {
-  companyMetrics?: PublicSequenceCompanyMetricsResponse | undefined
+  companyMetrics?: PublicSequenceCompanyMetricsResponse
   sequenceId: string
   statusByStep: PublicSequenceEnrollmentStatusByStepResponse[]
   steps: PublicSequenceStepPerformanceResponse[]
@@ -253,32 +231,32 @@ type PublicSequencePerformanceResponse = {
 type PublicTaskPatternResponse = {
   createdAt: string
   id: string
-  notes?: string | undefined
-  queueId?: number | undefined
-  subject?: string | undefined
+  notes?: string
+  queueId?: number
+  subject?: string
   taskPriority: 'HIGH' | 'LOW' | 'MEDIUM' | 'NONE'
   taskType: 'CALL' | 'EMAIL' | 'LINKED_IN_CONNECT' | 'LINKED_IN_MESSAGE' | 'MEETING' | 'TODO'
-  templateId?: bigint | undefined
-  threadEmailToStepOrder?: number | undefined
+  templateId?: bigint
+  threadEmailToStepOrder?: number
   updatedAt: string
 }
 type PublicSequenceStepResponse = {
   actionType: 'ADAPTIVE_CONTAINER' | 'EMAIL' | 'FINISH_ENROLLMENT' | 'TASK'
   createdAt: string
   delayMillis: bigint
-  emailPattern?: PublicEmailPatternResponse | undefined
+  emailPattern?: PublicEmailPatternResponse
   id: string
   stepOrder: number
-  taskPattern?: PublicTaskPatternResponse | undefined
+  taskPattern?: PublicTaskPatternResponse
   updatedAt: string
 }
 type PublicSequenceResponse = {
   createdAt: string
   dependencies: PublicSequenceStepDependencyResponse[]
-  folderId?: string | undefined
+  folderId?: string
   id: string
   name: string
-  settings?: PublicSequenceSettingsResponse | undefined
+  settings?: PublicSequenceSettingsResponse
   steps: PublicSequenceStepResponse[]
   updatedAt: string
   userId: string
@@ -289,29 +267,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/automation/sequences/2026-09': {
       $get:
         | {
-            input: {
-              query: {
-                userId: string
-                after?: string | undefined
-                limit?: number | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { userId: string; after?: string; limit?: unknown; name?: string } }
             output: CollectionResponseWithTotalPublicSequenceLiteResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId: string
-                after?: string | undefined
-                limit?: number | undefined
-                name?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { userId: string; after?: string; limit?: unknown; name?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -326,8 +290,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { userId: string } } & { json: PublicSequenceEnrollmentRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -340,12 +304,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { param: { contactId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { contactId: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/automation/sequences/2026-09/serviceaccounts/enrollments': {
@@ -358,8 +317,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: PublicSequenceEnrollmentRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -367,27 +326,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/automation/sequences/2026-09/serviceaccounts/sequences': {
       $get:
         | {
-            input: {
-              query: {
-                after?: string | undefined
-                limit?: number | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { after?: string; limit?: unknown; name?: string } }
             output: CollectionResponseWithTotalPublicSequenceLiteResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                after?: string | undefined
-                limit?: number | undefined
-                name?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { after?: string; limit?: unknown; name?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
@@ -397,12 +344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { json: PublicSequenceRequest }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { json: PublicSequenceRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/automation/sequences/2026-09/serviceaccounts/sequences/:sequenceId': {
@@ -415,8 +357,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { sequenceId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $put:
@@ -428,14 +370,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { sequenceId: string } } & { json: PublicSequenceRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $delete:
         | {
             input: { param: { sequenceId: string } } & {
-              query: { overrideActiveEnrollment?: boolean | undefined }
+              query: { overrideActiveEnrollment?: string }
             }
             output: {}
             outputFormat: string
@@ -443,10 +385,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { sequenceId: string } } & {
-              query: { overrideActiveEnrollment?: boolean | undefined }
+              query: { overrideActiveEnrollment?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -454,19 +396,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/automation/sequences/2026-09/serviceaccounts/sequences/:sequenceId/performance': {
       $get:
         | {
-            input: { param: { sequenceId: string } } & {
-              query: { timelineInterval?: string | undefined }
-            }
+            input: { param: { sequenceId: string } } & { query: { timelineInterval?: string } }
             output: PublicSequencePerformanceResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { sequenceId: string } } & {
-              query: { timelineInterval?: string | undefined }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { sequenceId: string } } & { query: { timelineInterval?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -481,8 +419,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { sequenceId: string } } & { query: { userId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

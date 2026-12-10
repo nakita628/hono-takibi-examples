@@ -7479,6 +7479,119 @@ export function usePatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketId
   )
 }
 
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+  >,
+) {
+  return ['api', '/api/atlas/v2/groups/:groupId/backup/schedule', toValue(args)] as const
+}
+
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiAtlasV2GroupsGroupIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getApiAtlasV2GroupsGroupIdBackupCompliancePolicyQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -51324,6 +51437,117 @@ export function useApiAtlasV2OrgsOrgIdAssociatedInvoices<
       queryFn({ signal }) {
         return parseResponse(
           client.api.atlas.v2.orgs[':orgId'].associatedInvoices.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+  >,
+) {
+  return ['api', '/api/atlas/v2/orgs/:orgId/backup/schedule', toValue(args)] as const
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiAtlasV2OrgsOrgIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(toValue(args), {
             ...clientOptions,
             init: { ...clientOptions?.init, signal },
           }),

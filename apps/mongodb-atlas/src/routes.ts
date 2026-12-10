@@ -879,9 +879,8 @@ const ClusterConnectionStringsSchema = z
         z
           .string()
           .openapi({
-            deprecated: true,
             description:
-              'Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.',
+              'Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.',
             externalDocs: {
               description: 'Private Endpoints',
               url: 'https://www.mongodb.com/docs/atlas/security-private-endpoint',
@@ -891,9 +890,8 @@ const ClusterConnectionStringsSchema = z
       )
       .exactOptional()
       .openapi({
-        deprecated: true,
         description:
-          'Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.',
+          'Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.',
         externalDocs: {
           description: 'Private Endpoints',
           url: 'https://www.mongodb.com/docs/atlas/security-private-endpoint',
@@ -906,9 +904,8 @@ const ClusterConnectionStringsSchema = z
         z
           .string()
           .openapi({
-            deprecated: true,
             description:
-              'Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.',
+              'Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.',
             externalDocs: {
               description: 'Private Endpoints',
               url: 'https://www.mongodb.com/docs/atlas/security-private-endpoint',
@@ -918,9 +915,8 @@ const ClusterConnectionStringsSchema = z
       )
       .exactOptional()
       .openapi({
-        deprecated: true,
         description:
-          'Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.',
+          'Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.',
         externalDocs: {
           description: 'Private Endpoints',
           url: 'https://www.mongodb.com/docs/atlas/security-private-endpoint',
@@ -943,9 +939,8 @@ const ClusterConnectionStringsSchema = z
       .array(ClusterDescriptionConnectionStringsPrivateEndpointSchema)
       .exactOptional()
       .openapi({
-        deprecated: true,
         description:
-          "Deprecated: Use the Private Endpoint Connection Strings resource instead. List of private endpoint-aware connection strings that you can use to connect to this cluster through a private endpoint. This parameter returns only if you deployed a private endpoint to all regions to which you deployed this clusters' nodes.",
+          "List of private endpoint-aware connection strings that you can use to connect to this cluster through a private endpoint. This parameter returns only if you deployed a private endpoint to all regions to which you deployed this clusters' nodes.",
         externalDocs: {
           description: 'Private Endpoints',
           url: 'https://www.mongodb.com/docs/atlas/security-private-endpoint',
@@ -7585,39 +7580,41 @@ const StreamsDataCatalogConnectionSchema = (() => {
         })
         .openapi({ required: [] }),
     )
-  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-    const reported = ctx.issues.length
-    try {
-      ;((ctx) => {
-        const val = ctx.value
-        if (
-          (StreamsDatabricksUnityCatalogConnectionSchema.safeParse(val).success ? 1 : 0) +
-            (StreamsSnowflakeHorizonCatalogConnectionSchema.safeParse(val).success ? 1 : 0) !==
-          1
-        ) {
-          ctx.issues.push({ code: 'custom', input: val })
-        }
-      })(ctx)
-    } catch (error) {
-      if (!(error instanceof z.core.$ZodAsyncError)) throw error
-      ctx.issues.length = reported
-      return (async (ctx) => {
-        const val = ctx.value
-        if (
-          ((await StreamsDatabricksUnityCatalogConnectionSchema.safeParseAsync(val)).success
-            ? 1
-            : 0) +
-            ((await StreamsSnowflakeHorizonCatalogConnectionSchema.safeParseAsync(val)).success
+  return z
+    .transform((val: z.input<typeof Schema>) => val)
+    .check((ctx: z.core.ParsePayload) => {
+      const reported = ctx.issues.length
+      try {
+        return ((ctx) => {
+          const val = ctx.value
+          if (
+            (StreamsDatabricksUnityCatalogConnectionSchema.safeParse(val).success ? 1 : 0) +
+              (StreamsSnowflakeHorizonCatalogConnectionSchema.safeParse(val).success ? 1 : 0) !==
+            1
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+      } catch (error) {
+        if (!(error instanceof z.core.$ZodAsyncError)) throw error
+        ctx.issues.length = reported
+        return (async (ctx) => {
+          const val = ctx.value
+          if (
+            ((await StreamsDatabricksUnityCatalogConnectionSchema.safeParseAsync(val)).success
               ? 1
-              : 0) !==
-          1
-        ) {
-          ctx.issues.push({ code: 'custom', input: val })
-        }
-      })(ctx).then(() => val)
-    }
-    return val
-  }, Schema)
+              : 0) +
+              ((await StreamsSnowflakeHorizonCatalogConnectionSchema.safeParseAsync(val)).success
+                ? 1
+                : 0) !==
+            1
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+      }
+    })
+    .pipe(Schema)
 })()
   .openapi({
     oneOf: [
@@ -13122,7 +13119,7 @@ const SearchIndexDefinitionSchema = z
       .exactOptional()
       .openapi({
         description:
-          "Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
+          "Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
         example: { 'include | exclude': ['field1', 'field2'] },
         externalDocs: {
           description: 'Stored Source Fields',
@@ -13253,28 +13250,134 @@ const SearchHostStatusDetailSchema = z
   .openapi({ title: 'Search Host Status Detail', required: [] })
   .openapi('SearchHostStatusDetail')
 
-const SearchIndexResponseSchema = z
+const BasicDBObjectSchema = z.record(z.string(), z.looseObject({})).openapi('BasicDBObject')
+
+const VectorSearchIndexDefinitionSchema = z
+  .object({
+    fields: z
+      .array(BasicDBObjectSchema)
+      .openapi({
+        description:
+          'Settings that configure the fields, one per object, to index. You must define at least one "vector" type field. You can optionally define "filter" type fields also.',
+        externalDocs: {
+          description: 'Vector Search Fields',
+          url: 'https://dochub.mongodb.org/core/avs-vector-type',
+        },
+      }),
+    nestedRoot: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Top-level path to the array that contains vector fields. When provided, vector fields under this path are treated as nested.',
+        example: 'sections',
+      }),
+    numPartitions: z
+      .int32()
+      .default(1)
+      .exactOptional()
+      .openapi({ description: 'Number of index partitions. Allowed values are [1, 2, 4].' }),
+    storedSource: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({
+        description:
+          "Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
+        example: { 'include | exclude': ['field1', 'field2'] },
+        externalDocs: {
+          description: 'Stored Source Fields',
+          url: 'https://dochub.mongodb.org/core/atlas-search-stored-source',
+        },
+      }),
+  })
+  .openapi({
+    description: 'The vector search index definition set by the user.',
+    required: ['fields'],
+    title: 'Vector Search Index Definition',
+  })
+  .openapi('VectorSearchIndexDefinition')
+
+const VectorSearchIndexStatusDetailSchema = z
+  .object({
+    definition: VectorSearchIndexDefinitionSchema.exactOptional(),
+    definitionVersion: SearchIndexDefinitionVersionSchema.exactOptional(),
+    message: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Optional message describing an error.' }),
+    queryable: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Flag that indicates whether the index generation is queryable on the host.',
+      }),
+    status: z
+      .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
+      }),
+  })
+  .openapi({
+    description: 'Contains status information about a vector search index.',
+    title: 'Vector Search Index Status Detail',
+    required: [],
+  })
+  .openapi('VectorSearchIndexStatusDetail')
+
+const VectorSearchHostStatusDetailSchema = z
+  .object({
+    hostname: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Hostname that corresponds to the status detail.' }),
+    mainIndex: VectorSearchIndexStatusDetailSchema.exactOptional(),
+    queryable: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Flag that indicates whether the index is queryable on the host.' }),
+    stagedIndex: VectorSearchIndexStatusDetailSchema.exactOptional(),
+    status: z
+      .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
+      }),
+  })
+  .openapi({ title: 'Vector Search Host Status Detail', required: [] })
+  .openapi('VectorSearchHostStatusDetail')
+
+const VectorSearchIndexResponseSchema = z
   .object({
     collectionName: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          'Label that identifies the collection that contains one or more Atlas Search indexes.',
+          'Label that identifies the collection that contains one or more MongoDB Search indexes.',
       }),
     database: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          'Label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+          'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
+      }),
+    effectiveNumPartitions: z
+      .int32()
+      .openapi({
+        description: 'Number of partitions the index is configured to use.',
+        readOnly: true,
       }),
     indexID: z
       .string()
       .regex(/^([a-f0-9]{24})$/)
       .exactOptional()
       .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this Atlas Search index.',
+        description:
+          'Unique 24-hexadecimal digit string that identifies this MongoDB Search index.',
         example: '32b6e34b3d91647abb20e7b8',
       }),
     latestDefinition: SearchIndexDefinitionSchema.exactOptional(),
@@ -13309,6 +13412,97 @@ const SearchIndexResponseSchema = z
       .exactOptional()
       .openapi({ description: 'Type of the index. The default type is search.' }),
   })
+  .openapi({ required: ['effectiveNumPartitions'] })
+  .and(z.looseObject({}).openapi({ required: ['effectiveNumPartitions'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'effectiveNumPartitions')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        latestDefinition: VectorSearchIndexDefinitionSchema.exactOptional(),
+        statusDetail: z
+          .array(VectorSearchHostStatusDetailSchema)
+          .exactOptional()
+          .openapi({ description: 'List of documents detailing index status on each host.' }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['effectiveNumPartitions'], title: 'Vector Search Index Response' })
+  .openapi('VectorSearchIndexResponse')
+
+const SearchIndexResponseSchema: z.ZodType<SearchIndexResponseType> = z
+  .xor([TextSearchIndexResponseSchema, VectorSearchIndexResponseSchema])
+  .and(
+    z
+      .object({
+        collectionName: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Label that identifies the collection that contains one or more MongoDB Search indexes.',
+          }),
+        database: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
+          }),
+        effectiveNumPartitions: z
+          .int32()
+          .openapi({
+            description: 'Number of partitions the index is configured to use.',
+            readOnly: true,
+          }),
+        indexID: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies this MongoDB Search index.',
+            example: '32b6e34b3d91647abb20e7b8',
+          }),
+        latestDefinition: SearchIndexDefinitionSchema.exactOptional(),
+        latestDefinitionVersion: SearchIndexDefinitionVersionSchema.exactOptional(),
+        name: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Label that identifies this index. Within each namespace, the names of all indexes must be unique.',
+          }),
+        queryable: z
+          .boolean()
+          .exactOptional()
+          .openapi({
+            description:
+              'Flag that indicates whether the index is queryable on the nodes currently receiving query traffic.',
+          }),
+        status: z
+          .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
+          }),
+        statusDetail: z
+          .array(SearchHostStatusDetailSchema)
+          .exactOptional()
+          .openapi({ description: 'List of documents detailing index status on each host.' }),
+        type: z
+          .enum(['search', 'vectorSearch'])
+          .exactOptional()
+          .openapi({ description: 'Type of the index. The default type is search.' }),
+      })
+      .openapi({ required: ['effectiveNumPartitions'] }),
+  )
   .openapi({
     discriminator: {
       propertyName: 'type',
@@ -13317,12 +13511,10 @@ const SearchIndexResponseSchema = z
         vectorSearch: '#/components/schemas/VectorSearchIndexResponse',
       },
     },
+    required: ['effectiveNumPartitions'],
     title: 'Search Index Response',
-    required: [],
   })
   .openapi('SearchIndexResponse')
-
-const BasicDBObjectSchema = z.record(z.string(), z.looseObject({})).openapi('BasicDBObject')
 
 const AtlasSearchAnalyzerSchema = z
   .object({
@@ -13353,22 +13545,22 @@ const AtlasSearchAnalyzerSchema = z
           .looseObject({})
           .openapi({
             description:
-              'Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.',
+              'Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.',
           }),
       )
       .openapi({
         description:
-          'Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.',
+          'Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.',
       }),
   })
-  .openapi({ required: ['name', 'tokenizer'], title: 'Atlas Search Analyzer' })
+  .openapi({ required: ['name', 'tokenizer'], title: 'MongoDB Search Analyzer' })
   .openapi('AtlasSearchAnalyzer')
 
 const FieldsSchema = z
   .looseObject({})
   .openapi({
     externalDocs: {
-      description: 'Atlas Search Field Mappings',
+      description: 'MongoDB Search Field Mappings',
       url: 'https://dochub.mongodb.org/core/field-mapping-definition-fts#define-field-mappings',
     },
   })
@@ -13393,9 +13585,9 @@ const SearchMappingsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'One or more field specifications for the Atlas Search index. Required if `mappings.dynamic` is omitted or set to `false`.',
+          'One or more field specifications for the MongoDB Search index. Required if `mappings.dynamic` is omitted or set to `false`.',
         externalDocs: {
-          description: 'Atlas Search Index',
+          description: 'MongoDB Search Index',
           url: 'https://dochub.mongodb.org/core/index-definitions-fts',
         },
         'x-additionalPropertiesName': 'Field Name',
@@ -13509,7 +13701,7 @@ const SearchTypeSetsSchema = z
       }),
   })
   .openapi({
-    description: 'Type sets for an Atlas Search index definition.',
+    description: 'Type sets for a MongoDB Search index definition.',
     externalDocs: {
       description: 'Type Sets',
       url: 'https://dochub.mongodb.org/core/atlas-search-configure-dynamic-indexing',
@@ -13574,9 +13766,9 @@ const TextSearchIndexDefinitionSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves making the following changes to the text in fields:\n\n- extracting words\n- removing punctuation\n- removing accents\n- changing to lowercase\n- removing common words\n- reducing words to their root form (stemming)\n- changing words to their base form (lemmatization)\n MongoDB Cloud uses the process you select to build the Atlas Search index.',
+          'Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves making the following changes to the text in fields:\n\n- extracting words\n- removing punctuation\n- removing accents\n- changing to lowercase\n- removing common words\n- reducing words to their root form (stemming)\n- changing words to their base form (lemmatization)\n MongoDB Cloud uses the process you select to build the MongoDB Search index.',
         externalDocs: {
-          description: 'Atlas Search Analyzers',
+          description: 'MongoDB Search Analyzers',
           url: 'https://dochub.mongodb.org/core/analyzers--fts',
         },
       }),
@@ -13587,7 +13779,7 @@ const TextSearchIndexDefinitionSchema = z
         description:
           'List of user-defined methods to convert database field text into searchable words.',
         externalDocs: {
-          description: 'Custom Atlas Search Analyzers',
+          description: 'Custom MongoDB Search Analyzers',
           url: 'https://dochub.mongodb.org/core/custom-fts',
         },
       }),
@@ -13662,7 +13854,7 @@ const TextSearchIndexDefinitionSchema = z
       .exactOptional()
       .openapi({
         description:
-          "Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
+          "Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
         example: { 'include | exclude': ['field1', 'field2'] },
         externalDocs: {
           description: 'Stored Source Fields',
@@ -13794,6 +13986,110 @@ type TextSearchIndexResponseType = z.infer<typeof SearchIndexResponseSchema> & {
   synonymMappingStatus?: 'FAILED' | 'BUILDING' | 'READY'
   synonymMappingStatusDetail?: { [key: string]: z.infer<typeof SynonymMappingStatusDetailSchema> }[]
 }
+
+const TextSearchIndexResponseSchema: z.ZodType<TextSearchIndexResponseType> = z
+  .object({
+    collectionName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Label that identifies the collection that contains one or more MongoDB Search indexes.',
+      }),
+    database: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
+      }),
+    effectiveNumPartitions: z
+      .int32()
+      .openapi({
+        description: 'Number of partitions the index is configured to use.',
+        readOnly: true,
+      }),
+    indexID: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies this MongoDB Search index.',
+        example: '32b6e34b3d91647abb20e7b8',
+      }),
+    latestDefinition: SearchIndexDefinitionSchema.exactOptional(),
+    latestDefinitionVersion: SearchIndexDefinitionVersionSchema.exactOptional(),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Label that identifies this index. Within each namespace, the names of all indexes must be unique.',
+      }),
+    queryable: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether the index is queryable on the nodes currently receiving query traffic.',
+      }),
+    status: z
+      .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
+      }),
+    statusDetail: z
+      .array(SearchHostStatusDetailSchema)
+      .exactOptional()
+      .openapi({ description: 'List of documents detailing index status on each host.' }),
+    type: z
+      .enum(['search', 'vectorSearch'])
+      .exactOptional()
+      .openapi({ description: 'Type of the index. The default type is search.' }),
+  })
+  .openapi({ required: ['effectiveNumPartitions'] })
+  .and(z.looseObject({}).openapi({ required: ['effectiveNumPartitions'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'effectiveNumPartitions')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        latestDefinition: TextSearchIndexDefinitionSchema.exactOptional(),
+        statusDetail: z
+          .array(TextSearchHostStatusDetailSchema)
+          .exactOptional()
+          .openapi({ description: 'List of documents detailing index status on each host.' }),
+        synonymMappingStatus: z
+          .enum(['FAILED', 'BUILDING', 'READY'])
+          .exactOptional()
+          .openapi({
+            description:
+              "Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined.",
+          }),
+        synonymMappingStatusDetail: z
+          .array(z.record(z.string(), SynonymMappingStatusDetailSchema))
+          .exactOptional()
+          .openapi({
+            description:
+              "A list of documents describing the status of the index's synonym mappings on each search host. Only appears if the index has synonyms defined.",
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['effectiveNumPartitions'], title: 'Text Search Index Response' })
+  .openapi('TextSearchIndexResponse')
+
+type SearchIndexResponseType =
+  | z.infer<typeof TextSearchIndexResponseSchema>
+  | z.infer<typeof VectorSearchIndexResponseSchema>
 
 const AWSAccountDetailsSchema = z
   .object({
@@ -14000,7 +14296,7 @@ const AWSCustomDNSEnabledViewSchema = z
   .openapi({ required: ['enabled'] })
   .openapi('AWSCustomDNSEnabledView')
 
-const DataProcessRegionViewSchema = z
+const AWSDataProcessRegionViewSchema = z
   .object({
     cloudProvider: z
       .enum(['AWS', 'AZURE', 'GCP'])
@@ -14011,46 +14307,33 @@ const DataProcessRegionViewSchema = z
         readOnly: true,
       }),
   })
-  .openapi({
-    description: 'Settings to configure the region where you wish to store your archived data.',
-    discriminator: {
-      propertyName: 'cloudProvider',
-      mapping: {
-        AWS: '#/components/schemas/AWSDataProcessRegionView',
-        AZURE: '#/components/schemas/AzureDataProcessRegionView',
-        GCP: '#/components/schemas/GCPDataProcessRegionView',
-      },
-    },
-    readOnly: true,
-    required: [],
-  })
-  .openapi('DataProcessRegionView')
-
-const AWSDataProcessRegionViewSchema = DataProcessRegionViewSchema.and(
-  z
-    .object({
-      region: z
-        .enum([
-          'US_EAST_1',
-          'US_WEST_2',
-          'SA_EAST_1',
-          'EU_WEST_1',
-          'EU_WEST_2',
-          'EU_CENTRAL_1',
-          'AP_SOUTH_1',
-          'AP_SOUTHEAST_1',
-          'AP_SOUTHEAST_2',
-          'AP_NORTHEAST_2',
-        ])
-        .exactOptional()
-        .openapi({
-          description:
-            'Human-readable label that identifies the geographic location of the region where you store your archived data.',
-          readOnly: true,
-        }),
-    })
-    .openapi({ required: [] }),
-).openapi('AWSDataProcessRegionView')
+  .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        region: z
+          .enum([
+            'US_EAST_1',
+            'US_WEST_2',
+            'SA_EAST_1',
+            'EU_WEST_1',
+            'EU_WEST_2',
+            'EU_CENTRAL_1',
+            'AP_SOUTH_1',
+            'AP_SOUTHEAST_1',
+            'AP_SOUTHEAST_2',
+            'AP_NORTHEAST_2',
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that identifies the geographic location of the region where you store your archived data.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi('AWSDataProcessRegionView')
 
 const AWSInterfaceEndpointSchema = z
   .object({
@@ -15352,6 +15635,8 @@ const AlertConfigAuditTypeViewSchema = z
     'ALERT_CONFIG_ADDED_AUDIT',
     'ALERT_CONFIG_DELETED_AUDIT',
     'ALERT_CONFIG_CHANGED_AUDIT',
+    'ALERT_CONFIG_SNOOZED_AUDIT',
+    'ALERT_CONFIG_UNSNOOZED_AUDIT',
   ])
   .openapi({
     description: 'Unique identifier of event type.',
@@ -16390,6 +16675,36 @@ const FlexMetricAlertSchema = z
   })
   .openapi('FlexMetricAlert')
 
+const RawMetricUnitsSchema = z
+  .literal('RAW')
+  .default('RAW')
+  .openapi({
+    description:
+      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
+    title: 'Raw Metric Units',
+  })
+  .openapi('RawMetricUnits')
+
+const RawMetricValueViewSchema = z
+  .object({
+    number: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
+        readOnly: true,
+      }),
+    units: RawMetricUnitsSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Measurement of the `metricName` recorded at the time of the event.',
+    readOnly: true,
+    title: 'Raw Metric Value',
+    required: [],
+  })
+  .openapi('RawMetricValueView')
+
 const HostMetricEventTypeViewAlertableSchema = z
   .literal('OUTSIDE_METRIC_THRESHOLD')
   .openapi({
@@ -16403,7 +16718,7 @@ const HostMetricEventTypeViewAlertableSchema = z
   })
   .openapi('HostMetricEventTypeViewAlertable')
 
-const HostMetricAlertSchema = z
+const RawMetricAlertViewSchema = z
   .object({
     acknowledgedUntil: z.iso
       .datetime({ offset: true })
@@ -16456,7 +16771,7 @@ const HostMetricAlertSchema = z
         externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
         readOnly: true,
       }),
-    currentValue: HostMetricValueSchema.exactOptional(),
+    currentValue: RawMetricValueViewSchema.exactOptional(),
     eventTypeName: HostMetricEventTypeViewAlertableSchema,
     groupId: z
       .string()
@@ -16564,6 +16879,791 @@ const HostMetricAlertSchema = z
         readOnly: true,
       }),
   })
+  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
+  .openapi('RawMetricAlertView')
+
+const TimeMetricUnitsSchema = z
+  .enum(['NANOSECONDS', 'MILLISECONDS', 'MILLION_MINUTES', 'SECONDS', 'MINUTES', 'HOURS', 'DAYS'])
+  .default('HOURS')
+  .openapi({
+    description:
+      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
+    title: 'Time Metric Units',
+  })
+  .openapi('TimeMetricUnits')
+
+const TimeMetricValueViewSchema = z
+  .object({
+    number: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
+        readOnly: true,
+      }),
+    units: TimeMetricUnitsSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Measurement of the `metricName` recorded at the time of the event.',
+    readOnly: true,
+    title: 'Time Metric Value',
+    required: [],
+  })
+  .openapi('TimeMetricValueView')
+
+const TimeMetricAlertViewSchema = z
+  .object({
+    acknowledgedUntil: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+      }),
+    acknowledgementComment: z
+      .string()
+      .max(200)
+      .exactOptional()
+      .openapi({
+        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
+        example: 'Expiration on 3/19.  Silencing for 7 days.',
+      }),
+    acknowledgingUsername: z
+      .email()
+      .exactOptional()
+      .openapi({
+        description:
+          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
+        readOnly: true,
+      }),
+    alertConfigId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    clusterName: z
+      .string()
+      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
+        example: 'cluster1',
+        readOnly: true,
+      }),
+    created: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    currentValue: TimeMetricValueViewSchema.exactOptional(),
+    eventTypeName: HostMetricEventTypeViewAlertableSchema,
+    groupId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    hostnameAndPort: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
+        example: 'cloud-test.mongodb.com:27017',
+        readOnly: true,
+      }),
+    id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    lastNotified: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    links: z
+      .array(LinkSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+        externalDocs: {
+          description: 'Web Linking Specification (RFC 5988)',
+          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+        },
+        readOnly: true,
+      }),
+    metricName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
+        example: 'ASSERT_USER',
+        readOnly: true,
+      }),
+    orgId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    replicaSetName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
+        example: 'event-replica-set',
+        readOnly: true,
+      }),
+    resolved: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    severity: z
+      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
+      .exactOptional()
+      .openapi({ description: 'Severity of the event.', readOnly: true }),
+    status: z
+      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
+      .openapi({
+        description:
+          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
+        example: 'OPEN',
+        readOnly: true,
+      }),
+    updated: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
+  .openapi('TimeMetricAlertView')
+
+const DataMetricUnitsSchema = z
+  .enum([
+    'BITS',
+    'KILOBITS',
+    'MEGABITS',
+    'GIGABITS',
+    'BYTES',
+    'KILOBYTES',
+    'MEGABYTES',
+    'GIGABYTES',
+    'TERABYTES',
+    'PETABYTES',
+  ])
+  .openapi({
+    description:
+      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
+    example: 'BYTES',
+    title: 'Data Metric Units',
+  })
+  .openapi('DataMetricUnits')
+
+const DataMetricValueViewSchema = z
+  .object({
+    number: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
+        readOnly: true,
+      }),
+    units: DataMetricUnitsSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Measurement of the `metricName` recorded at the time of the event.',
+    readOnly: true,
+    title: 'Data Metric Value',
+    required: [],
+  })
+  .openapi('DataMetricValueView')
+
+const DataMetricAlertViewSchema = z
+  .object({
+    acknowledgedUntil: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+      }),
+    acknowledgementComment: z
+      .string()
+      .max(200)
+      .exactOptional()
+      .openapi({
+        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
+        example: 'Expiration on 3/19.  Silencing for 7 days.',
+      }),
+    acknowledgingUsername: z
+      .email()
+      .exactOptional()
+      .openapi({
+        description:
+          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
+        readOnly: true,
+      }),
+    alertConfigId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    clusterName: z
+      .string()
+      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
+        example: 'cluster1',
+        readOnly: true,
+      }),
+    created: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    currentValue: DataMetricValueViewSchema.exactOptional(),
+    eventTypeName: HostMetricEventTypeViewAlertableSchema,
+    groupId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    hostnameAndPort: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
+        example: 'cloud-test.mongodb.com:27017',
+        readOnly: true,
+      }),
+    id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    lastNotified: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    links: z
+      .array(LinkSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+        externalDocs: {
+          description: 'Web Linking Specification (RFC 5988)',
+          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+        },
+        readOnly: true,
+      }),
+    metricName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
+        example: 'ASSERT_USER',
+        readOnly: true,
+      }),
+    orgId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    replicaSetName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
+        example: 'event-replica-set',
+        readOnly: true,
+      }),
+    resolved: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    severity: z
+      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
+      .exactOptional()
+      .openapi({ description: 'Severity of the event.', readOnly: true }),
+    status: z
+      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
+      .openapi({
+        description:
+          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
+        example: 'OPEN',
+        readOnly: true,
+      }),
+    updated: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
+  .openapi('DataMetricAlertView')
+
+const NumberMetricUnitsSchema = z
+  .enum(['COUNT', 'THOUSAND', 'MILLION', 'BILLION'])
+  .openapi({
+    description:
+      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
+    example: 'COUNT',
+    title: 'Number Metric Units',
+  })
+  .openapi('NumberMetricUnits')
+
+const NumberMetricValueViewSchema = z
+  .object({
+    number: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
+        readOnly: true,
+      }),
+    units: NumberMetricUnitsSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Measurement of the `metricName` recorded at the time of the event.',
+    readOnly: true,
+    title: 'Number Metric Value',
+    required: [],
+  })
+  .openapi('NumberMetricValueView')
+
+const NumberMetricAlertViewSchema = z
+  .object({
+    acknowledgedUntil: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+      }),
+    acknowledgementComment: z
+      .string()
+      .max(200)
+      .exactOptional()
+      .openapi({
+        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
+        example: 'Expiration on 3/19.  Silencing for 7 days.',
+      }),
+    acknowledgingUsername: z
+      .email()
+      .exactOptional()
+      .openapi({
+        description:
+          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
+        readOnly: true,
+      }),
+    alertConfigId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    clusterName: z
+      .string()
+      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
+        example: 'cluster1',
+        readOnly: true,
+      }),
+    created: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    currentValue: NumberMetricValueViewSchema.exactOptional(),
+    eventTypeName: HostMetricEventTypeViewAlertableSchema,
+    groupId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    hostnameAndPort: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
+        example: 'cloud-test.mongodb.com:27017',
+        readOnly: true,
+      }),
+    id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    lastNotified: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    links: z
+      .array(LinkSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+        externalDocs: {
+          description: 'Web Linking Specification (RFC 5988)',
+          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+        },
+        readOnly: true,
+      }),
+    metricName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
+        example: 'ASSERT_USER',
+        readOnly: true,
+      }),
+    orgId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    replicaSetName: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
+        example: 'event-replica-set',
+        readOnly: true,
+      }),
+    resolved: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+    severity: z
+      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
+      .exactOptional()
+      .openapi({ description: 'Severity of the event.', readOnly: true }),
+    status: z
+      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
+      .openapi({
+        description:
+          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
+        example: 'OPEN',
+        readOnly: true,
+      }),
+    updated: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
+  .openapi('NumberMetricAlertView')
+
+const HostMetricAlertSchema = z
+  .xor([
+    RawMetricAlertViewSchema,
+    TimeMetricAlertViewSchema,
+    DataMetricAlertViewSchema,
+    NumberMetricAlertViewSchema,
+  ])
+  .and(
+    z
+      .object({
+        acknowledgedUntil: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
+            externalDocs: {
+              description: 'ISO 8601',
+              url: 'https://en.wikipedia.org/wiki/ISO_8601',
+            },
+          }),
+        acknowledgementComment: z
+          .string()
+          .max(200)
+          .exactOptional()
+          .openapi({
+            description:
+              'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
+            example: 'Expiration on 3/19.  Silencing for 7 days.',
+          }),
+        acknowledgingUsername: z
+          .email()
+          .exactOptional()
+          .openapi({
+            description:
+              'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
+            readOnly: true,
+          }),
+        alertConfigId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        clusterName: z
+          .string()
+          .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
+            example: 'cluster1',
+            readOnly: true,
+          }),
+        created: z.iso
+          .datetime({ offset: true })
+          .openapi({
+            description:
+              'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            externalDocs: {
+              description: 'ISO 8601',
+              url: 'https://en.wikipedia.org/wiki/ISO_8601',
+            },
+            readOnly: true,
+          }),
+        currentValue: HostMetricValueSchema.exactOptional(),
+        eventTypeName: HostMetricEventTypeViewAlertableSchema,
+        groupId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        hostnameAndPort: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
+            example: 'cloud-test.mongodb.com:27017',
+            readOnly: true,
+          }),
+        id: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .openapi({
+            description: 'Unique 24-hexadecimal digit string that identifies this alert.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        lastNotified: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
+            externalDocs: {
+              description: 'ISO 8601',
+              url: 'https://en.wikipedia.org/wiki/ISO_8601',
+            },
+            readOnly: true,
+          }),
+        links: z
+          .array(LinkSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+            externalDocs: {
+              description: 'Web Linking Specification (RFC 5988)',
+              url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+            },
+            readOnly: true,
+          }),
+        metricName: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
+            example: 'ASSERT_USER',
+            readOnly: true,
+          }),
+        orgId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        replicaSetName: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
+            example: 'event-replica-set',
+            readOnly: true,
+          }),
+        resolved: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
+            externalDocs: {
+              description: 'ISO 8601',
+              url: 'https://en.wikipedia.org/wiki/ISO_8601',
+            },
+            readOnly: true,
+          }),
+        severity: z
+          .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
+          .exactOptional()
+          .openapi({ description: 'Severity of the event.', readOnly: true }),
+        status: z
+          .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
+          .openapi({
+            description:
+              'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
+            example: 'OPEN',
+            readOnly: true,
+          }),
+        updated: z.iso
+          .datetime({ offset: true })
+          .openapi({
+            description:
+              'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            externalDocs: {
+              description: 'ISO 8601',
+              url: 'https://en.wikipedia.org/wiki/ISO_8601',
+            },
+            readOnly: true,
+          }),
+      })
+      .openapi({
+        required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'],
+      }),
+  )
   .openapi({
     description:
       'Host Metric Alert notifies about changes of measurements or metrics for mongod host.',
@@ -17257,6 +18357,17 @@ const DefaultAlertViewForNdsGroupSchema = z
           .and(
             z
               .enum([
+                'SEARCH_COMPUTE_AUTO_SCALE_INITIATED',
+                'SEARCH_COMPUTE_AUTO_SCALE_MAX_TIER_FAIL',
+                'SEARCH_COMPUTE_AUTO_SCALE_HEAP_BLOCKED',
+              ])
+              .openapi({ title: 'Search Auto Scaling Audit Types' }),
+          ),
+        z
+          .looseObject({})
+          .and(
+            z
+              .enum([
                 'USERS_WITHOUT_MULTI_FACTOR_AUTH',
                 'ENCRYPTION_AT_REST_KMS_NETWORK_ACCESS_DENIED',
                 'ENCRYPTION_AT_REST_CONFIG_NO_LONGER_VALID',
@@ -17290,6 +18401,8 @@ const DefaultAlertViewForNdsGroupSchema = z
                 'LOG_STREAMING_EXPORT_FAILED_NONRETRYABLE',
                 'LOG_STREAMING_EXPORT_FAILED_RETRIES_EXHAUSTED',
                 'LOG_STREAMING_REPLAY_FAILED',
+                'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+                'LOG_STREAMING_EVENT_BACKFILL_FAILED',
               ])
               .openapi({ title: 'Atlas Audit Types' }),
           ),
@@ -19248,7 +20361,7 @@ const TokenFilterdaitchMokotoffSoundexSchema = z
   })
   .openapi({
     description:
-      "Filter that creates tokens for words that sound the same based on the Daitch-Mokotoff Soundex phonetic algorithm. This filter can generate multiple encodings for each input, where each encoded token is a 6 digit number.\n\n**NOTE**: Don't use the `daitchMokotoffSoundex` token filter in:\n\n-Synonym or autocomplete mapping definitions\n- Operators where **fuzzy** is enabled. Atlas Search supports the **fuzzy** option only for the **autocomplete**, **term**, and **text** operators.",
+      "Filter that creates tokens for words that sound the same based on the Daitch-Mokotoff Soundex phonetic algorithm. This filter can generate multiple encodings for each input, where each encoded token is a 6 digit number.\n\n**NOTE**: Don't use the `daitchMokotoffSoundex` token filter in:\n\n-Synonym or autocomplete mapping definitions\n- Operators where **fuzzy** is enabled. MongoDB Search supports the **fuzzy** option only for the **autocomplete**, **term**, and **text** operators.",
     externalDocs: {
       description: 'Daitch-Mokotoff Soundex phonetic algorithm',
       url: 'https://en.wikipedia.org/wiki/Daitch%E2%80%93Mokotoff_Soundex',
@@ -19763,12 +20876,12 @@ const TokenizeredgeGramSchema = z
     maxGram: z
       .int()
       .openapi({
-        description: 'Characters to include in the longest token that Atlas Search creates.',
+        description: 'Characters to include in the longest token that MongoDB Search creates.',
       }),
     minGram: z
       .int()
       .openapi({
-        description: 'Characters to include in the shortest token that Atlas Search creates.',
+        description: 'Characters to include in the shortest token that MongoDB Search creates.',
       }),
     type: z
       .literal('edgeGram')
@@ -19800,12 +20913,12 @@ const TokenizernGramSchema = z
     maxGram: z
       .int()
       .openapi({
-        description: 'Characters to include in the longest token that Atlas Search creates.',
+        description: 'Characters to include in the longest token that MongoDB Search creates.',
       }),
     minGram: z
       .int()
       .openapi({
-        description: 'Characters to include in the shortest token that Atlas Search creates.',
+        description: 'Characters to include in the shortest token that MongoDB Search creates.',
       }),
     type: z
       .literal('edgeGram')
@@ -19992,7 +21105,7 @@ const ApiAtlasFTSAnalyzersViewManualSchema = z
       ])
       .openapi({
         description:
-          'Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.',
+          'Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.',
         discriminator: {
           propertyName: 'type',
           mapping: {
@@ -20009,7 +21122,7 @@ const ApiAtlasFTSAnalyzersViewManualSchema = z
       }),
   })
   .openapi({
-    description: 'Settings that describe one Atlas Search custom analyzer.',
+    description: 'Settings that describe one MongoDB Search custom analyzer.',
     required: ['name', 'tokenizer'],
     title: 'analyzers',
   })
@@ -20036,7 +21149,7 @@ const ApiAtlasFTSMappingsViewManualSchema = z
           .looseObject({})
           .openapi({
             externalDocs: {
-              description: 'Atlas Search Field Mappings',
+              description: 'MongoDB Search Field Mappings',
               url: 'https://dochub.mongodb.org/core/field-mapping-definition-fts#define-field-mappings',
             },
           }),
@@ -20044,9 +21157,9 @@ const ApiAtlasFTSMappingsViewManualSchema = z
       .exactOptional()
       .openapi({
         description:
-          'One or more field specifications for the Atlas Search index. Required if `mappings.dynamic` is omitted or set to `false`.',
+          'One or more field specifications for the MongoDB Search index. Required if `mappings.dynamic` is omitted or set to `false`.',
         externalDocs: {
-          description: 'Atlas Search Index',
+          description: 'MongoDB Search Index',
           url: 'https://dochub.mongodb.org/core/index-definitions-fts',
         },
       }),
@@ -20322,11 +21435,7 @@ const ApiAtlasUserMetadataViewSchema = z
       .exactOptional()
       .openapi({ description: 'Human-readable label that describes a user.', readOnly: true }),
   })
-  .openapi({
-    description: 'The user that last updated the atlas resource policy.',
-    readOnly: true,
-    required: [],
-  })
+  .openapi({ description: 'The user that last updated the atlas resource policy.', required: [] })
   .openapi('ApiAtlasUserMetadataView')
 
 const ApiAtlasResourcePolicyViewSchema = z
@@ -20335,14 +21444,11 @@ const ApiAtlasResourcePolicyViewSchema = z
     createdDate: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({
-        description: 'Date and time in UTC when the atlas resource policy was created.',
-        readOnly: true,
-      }),
+      .openapi({ description: 'Date and time in UTC when the atlas resource policy was created.' }),
     description: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Description of the atlas resource policy.', readOnly: true }),
+      .openapi({ description: 'Description of the atlas resource policy.' }),
     id: z
       .string()
       .regex(/^([a-f0-9]{24})$/)
@@ -20351,7 +21457,6 @@ const ApiAtlasResourcePolicyViewSchema = z
         description:
           'Unique 24-hexadecimal character string that identifies the atlas resource policy.',
         example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
       }),
     lastUpdatedByUser: ApiAtlasUserMetadataViewSchema.exactOptional(),
     lastUpdatedDate: z.iso
@@ -20359,15 +21464,11 @@ const ApiAtlasResourcePolicyViewSchema = z
       .exactOptional()
       .openapi({
         description: 'Date and time in UTC when the atlas resource policy was last updated.',
-        readOnly: true,
       }),
     name: z
       .string()
       .exactOptional()
-      .openapi({
-        description: 'Human-readable label that describes the atlas resource policy.',
-        readOnly: true,
-      }),
+      .openapi({ description: 'Human-readable label that describes the atlas resource policy.' }),
     orgId: z
       .string()
       .regex(/^([a-f0-9]{24})$/)
@@ -20376,22 +21477,17 @@ const ApiAtlasResourcePolicyViewSchema = z
         description:
           'Unique 24-hexadecimal character string that identifies the organization the atlas resource policy belongs to.',
         example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
       }),
     policies: z
       .array(ApiAtlasPolicyViewSchema)
       .exactOptional()
-      .openapi({
-        description: 'List of policies that make up the atlas resource policy.',
-        readOnly: true,
-      }),
+      .openapi({ description: 'List of policies that make up the atlas resource policy.' }),
     version: z
       .string()
       .exactOptional()
       .openapi({
         description: 'A string that identifies the version of the atlas resource policy.',
         example: 'v1',
-        readOnly: true,
       }),
   })
   .openapi({ required: [] })
@@ -21399,19 +22495,12 @@ const ApiSearchDeploymentEffectiveSpecViewSchema = z
   .openapi({ required: [] })
   .openapi('ApiSearchDeploymentEffectiveSpecView')
 
-const ApiSearchDeploymentPreviewResponseViewSchema = z
+const ApiSearchDeployment20261209ResponseViewSchema = z
   .object({
     autoScaling: ApiSearchAutoScalingViewSchema.exactOptional().openapi({
       description: 'Autoscaling settings configured for this Search deployment.',
       readOnly: true,
     }),
-    baselineSpecs: z
-      .array(ApiSearchDeploymentEffectiveSpecViewSchema)
-      .exactOptional()
-      .openapi({
-        description: 'List of starting settings for the Search Nodes in each cluster region.',
-        readOnly: true,
-      }),
     effectiveSpecs: z
       .array(ApiSearchDeploymentEffectiveSpecViewSchema)
       .exactOptional()
@@ -21455,9 +22544,73 @@ const ApiSearchDeploymentPreviewResponseViewSchema = z
       .array(ApiSearchDeploymentSpecViewSchema)
       .exactOptional()
       .openapi({
-        deprecated: true,
         description:
-          'Deprecated: `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.',
+          'Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.',
+        readOnly: true,
+      }),
+    stateName: z
+      .enum(['IDLE', 'PAUSED', 'UPDATING'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that indicates the current operating condition of this search deployment.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('ApiSearchDeployment20261209ResponseView')
+
+const ApiSearchDeploymentPreviewResponseViewSchema = z
+  .object({
+    autoScaling: ApiSearchAutoScalingViewSchema.exactOptional().openapi({
+      description: 'Autoscaling settings configured for this Search deployment.',
+      readOnly: true,
+    }),
+    effectiveSpecs: z
+      .array(ApiSearchDeploymentEffectiveSpecViewSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when `shardId` is present, one shard in one region.',
+        readOnly: true,
+      }),
+    encryptionAtRestProvider: z
+      .enum(['NONE', 'AWS', 'AZURE', 'GCP'])
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.',
+        externalDocs: {
+          description: 'Encryption at Rest using Customer Key Management',
+          url: 'https://www.mongodb.com/docs/atlas/security-kms-encryption/',
+        },
+        readOnly: true,
+      }),
+    groupId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description: 'Unique 24-hexadecimal character string that identifies the project.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description: 'Unique 24-hexadecimal digit string that identifies the search deployment.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    specs: z
+      .array(ApiSearchDeploymentSpecViewSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.',
         readOnly: true,
       }),
     stateName: z
@@ -21571,13 +22724,6 @@ const ApiSearchDeploymentResponseViewSchema = z
       description: 'Autoscaling settings configured for this Search deployment.',
       readOnly: true,
     }),
-    baselineSpecs: z
-      .array(ApiSearchDeploymentEffectiveSpecViewSchema)
-      .exactOptional()
-      .openapi({
-        description: 'List of starting settings for the Search Nodes in each cluster region.',
-        readOnly: true,
-      }),
     effectiveSpecs: z
       .array(ApiSearchDeploymentEffectiveSpecViewSchema)
       .exactOptional()
@@ -21621,9 +22767,8 @@ const ApiSearchDeploymentResponseViewSchema = z
       .array(ApiSearchDeploymentSpecViewSchema)
       .exactOptional()
       .openapi({
-        deprecated: true,
         description:
-          'Deprecated: `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.',
+          'Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.',
         readOnly: true,
       }),
     stateName: z
@@ -22413,16 +23558,6 @@ const AppServiceEventViewSchema = z
   })
   .openapi('AppServiceEventView')
 
-const RawMetricUnitsSchema = z
-  .literal('RAW')
-  .default('RAW')
-  .openapi({
-    description:
-      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
-    title: 'Raw Metric Units',
-  })
-  .openapi('RawMetricUnits')
-
 const RawMetricThresholdViewSchema = z
   .object({
     metricName: z
@@ -22450,27 +23585,6 @@ const RawMetricThresholdViewSchema = z
   .openapi({ required: ['metricName'] })
   .openapi('RawMetricThresholdView')
 
-const DataMetricUnitsSchema = z
-  .enum([
-    'BITS',
-    'KILOBITS',
-    'MEGABITS',
-    'GIGABITS',
-    'BYTES',
-    'KILOBYTES',
-    'MEGABYTES',
-    'GIGABYTES',
-    'TERABYTES',
-    'PETABYTES',
-  ])
-  .openapi({
-    description:
-      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
-    example: 'BYTES',
-    title: 'Data Metric Units',
-  })
-  .openapi('DataMetricUnits')
-
 const DataMetricThresholdViewSchema = z
   .object({
     metricName: z
@@ -22497,16 +23611,6 @@ const DataMetricThresholdViewSchema = z
   })
   .openapi({ required: ['metricName'] })
   .openapi('DataMetricThresholdView')
-
-const TimeMetricUnitsSchema = z
-  .enum(['NANOSECONDS', 'MILLISECONDS', 'MILLION_MINUTES', 'SECONDS', 'MINUTES', 'HOURS', 'DAYS'])
-  .default('HOURS')
-  .openapi({
-    description:
-      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
-    title: 'Time Metric Units',
-  })
-  .openapi('TimeMetricUnits')
 
 const TimeMetricThresholdViewSchema = z
   .object({
@@ -22890,6 +23994,92 @@ const AtlasClusterOutageSimulationOutageFilterSchema = z
   })
   .openapi({ required: [] })
   .openapi('AtlasClusterOutageSimulationOutageFilter')
+
+const AtlasGroupBackupPolicyPreviewSchema = z
+  .object({
+    groupId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description: 'Unique identifier of the project.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    pitEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Flag that indicates whether continuous cloud backup is enabled.',
+        readOnly: true,
+      }),
+    policies: z
+      .array(AdvancedDiskBackupSnapshotSchedulePolicySchema)
+      .max(1)
+      .exactOptional()
+      .openapi({ description: 'Rules that make up the backup policy.', readOnly: true }),
+    policySource: z
+      .enum(['INHERITING_ORG', 'OVERRIDE', 'UNLINKED'])
+      .exactOptional()
+      .openapi({ description: 'Source of the project backup policy.', readOnly: true }),
+    referenceTimeInMins: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'Reference time for scheduled snapshots, in minutes after midnight UTC.',
+        readOnly: true,
+      }),
+    restoreWindowDays: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'Number of days that continuous cloud backups are retained.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('AtlasGroupBackupPolicyPreview')
+
+const AtlasOrgBackupPolicyPreviewSchema = z
+  .object({
+    orgId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description: 'Unique identifier of the organization.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    pitEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Flag that indicates whether continuous cloud backup is enabled.',
+        readOnly: true,
+      }),
+    policies: z
+      .array(AdvancedDiskBackupSnapshotSchedulePolicySchema)
+      .max(1)
+      .exactOptional()
+      .openapi({ description: 'Rules that make up the backup policy.', readOnly: true }),
+    referenceTimeInMins: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'Reference time for scheduled snapshots, in minutes after midnight UTC.',
+        readOnly: true,
+      }),
+    restoreWindowDays: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'Number of days that continuous cloud backups are retained.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('AtlasOrgBackupPolicyPreview')
 
 const AtlasOrganizationSchema = z
   .object({
@@ -24305,20 +25495,33 @@ const AzureCreateDataProcessRegionViewSchema = CreateDataProcessRegionViewSchema
     .openapi({ required: [] }),
 ).openapi('AzureCreateDataProcessRegionView')
 
-const AzureDataProcessRegionViewSchema = DataProcessRegionViewSchema.and(
-  z
-    .object({
-      region: z
-        .enum(['US_EAST_2', 'EUROPE_WEST', 'BRAZIL_SOUTH'])
-        .exactOptional()
-        .openapi({
-          description:
-            'Human-readable label that identifies the geographic location of the region where you store your archived data.',
-          readOnly: true,
-        }),
-    })
-    .openapi({ required: [] }),
-).openapi('AzureDataProcessRegionView')
+const AzureDataProcessRegionViewSchema = z
+  .object({
+    cloudProvider: z
+      .enum(['AWS', 'AZURE', 'GCP'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the Cloud service provider where you store your archived data.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        region: z
+          .enum(['US_EAST_2', 'EUROPE_WEST', 'BRAZIL_SOUTH'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that identifies the geographic location of the region where you store your archived data.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi('AzureDataProcessRegionView')
 
 const AzureKeyVaultSchema = z
   .object({
@@ -24600,6 +25803,24 @@ const AzureKeyVaultEARPrivateEndpointSchema = z
   })
   .openapi('AzureKeyVaultEARPrivateEndpoint')
 
+const EventBackfillRequestSchema = z
+  .object({
+    earliestCreatedDate: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Earliest event created date to include in the backfill, in ISO 8601 UTC format. When omitted, the entire available history is backfilled.',
+      }),
+  })
+  .openapi({
+    description: 'Request to backfill historical events to an external log sink.',
+    title: 'Event Backfill Request',
+    required: [],
+  })
+  .openapi('EventBackfillRequest')
+
 const AzureLogIntegrationRequestSchema = z
   .object({
     logTypes: z
@@ -24671,6 +25892,13 @@ const AzureLogIntegrationRequestSchema = z
   .and(
     z
       .object({
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         prefixPath: z
           .string()
           .exactOptional()
@@ -25268,7 +26496,7 @@ const BackupLabelSchema = z
   })
   .openapi('BackupLabel')
 
-const CriteriaViewSchema = z
+const DateCriteriaViewSchema = z
   .object({
     type: z
       .enum(['DATE', 'CUSTOM'])
@@ -25278,6 +26506,92 @@ const CriteriaViewSchema = z
           'Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.\n`DATE` selects documents to archive based on a date.\n`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn\'t support `CUSTOM` when `"collectionType": "TIMESERIES"`.',
       }),
   })
+  .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        dateField: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Indexed database parameter that stores the date that determines when data moves to the online archive. MongoDB Cloud archives the data when the current date exceeds the date in this database parameter plus the number of days specified through the `expireAfterDays` parameter. Set this parameter when you set `"criteria.type" : "DATE"`.',
+          }),
+        dateFormat: z
+          .enum(['ISODATE', 'EPOCH_SECONDS', 'EPOCH_MILLIS', 'EPOCH_NANOSECONDS', 'OBJECT_ID'])
+          .default('ISODATE')
+          .exactOptional()
+          .openapi({
+            description:
+              'Syntax used to write the date after which data moves to the online archive. Date can be expressed as ISO 8601, Epoch timestamps, or Object ID. The Epoch timestamp can be expressed as nanoseconds, milliseconds, or seconds. Set this parameter when `criteria.type` : `DATE`.\nYou must set `criteria.type` : `DATE` if `collectionType`: `TIMESERIES`.',
+          }),
+        expireAfterDays: z
+          .int32()
+          .exactOptional()
+          .openapi({
+            description:
+              'Number of days after the value in the `criteria.dateField` when MongoDB Cloud archives data in the specified cluster. Set this parameter when you set `"criteria.type" : "DATE"`.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ description: 'Date-Based archival criteria.', title: 'Archival Criteria' })
+  .openapi('DateCriteriaView')
+
+const CustomCriteriaViewSchema = z
+  .object({
+    type: z
+      .enum(['DATE', 'CUSTOM'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.\n`DATE` selects documents to archive based on a date.\n`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn\'t support `CUSTOM` when `"collectionType": "TIMESERIES"`.',
+      }),
+  })
+  .openapi({ required: [] })
+  .and(z.looseObject({}).openapi({ required: ['query'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'query')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        query: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'MongoDB find query that selects documents to archive. The specified query follows the syntax of the `db.collection.find(query)` command. This query can\'t use the empty document (`{}`) to return all documents. Set this parameter when `"criteria.type" : "CUSTOM"`.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Custom archival criteria.',
+    required: ['query'],
+    title: 'Archival Criteria',
+  })
+  .openapi('CustomCriteriaView')
+
+const CriteriaViewSchema = z
+  .xor([DateCriteriaViewSchema, CustomCriteriaViewSchema])
+  .and(
+    z
+      .object({
+        type: z
+          .enum(['DATE', 'CUSTOM'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.\n`DATE` selects documents to archive based on a date.\n`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn\'t support `CUSTOM` when `"collectionType": "TIMESERIES"`.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
   .openapi({
     description:
       'Rules by which MongoDB Cloud archives data.\n\nUse the `criteria.type` field to choose how MongoDB Cloud selects data to archive. Choose data using the age of the data or a MongoDB query.\n`"criteria.type": "DATE"` selects documents to archive based on a date.\n`"criteria.type": "CUSTOM"` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn\'t support `"criteria.type": "CUSTOM"` when `"collectionType": "TIMESERIES"`.',
@@ -25288,7 +26602,6 @@ const CriteriaViewSchema = z
         DATE: '#/components/schemas/DateCriteriaView',
       },
     },
-    required: [],
   })
   .openapi('CriteriaView')
 
@@ -25309,6 +26622,68 @@ const DataExpirationRuleViewSchema = z
     required: [],
   })
   .openapi('DataExpirationRuleView')
+
+const GCPDataProcessRegionViewSchema = z
+  .object({
+    cloudProvider: z
+      .enum(['AWS', 'AZURE', 'GCP'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the Cloud service provider where you store your archived data.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        region: z
+          .enum(['CENTRAL_US', 'WESTERN_EUROPE'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that identifies the geographic location of the region where you store your archived data.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi('GCPDataProcessRegionView')
+
+const DataProcessRegionViewSchema = z
+  .xor([
+    AWSDataProcessRegionViewSchema,
+    AzureDataProcessRegionViewSchema,
+    GCPDataProcessRegionViewSchema,
+  ])
+  .and(
+    z
+      .object({
+        cloudProvider: z
+          .enum(['AWS', 'AZURE', 'GCP'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that identifies the Cloud service provider where you store your archived data.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Settings to configure the region where you wish to store your archived data.',
+    discriminator: {
+      propertyName: 'cloudProvider',
+      mapping: {
+        AWS: '#/components/schemas/AWSDataProcessRegionView',
+        AZURE: '#/components/schemas/AzureDataProcessRegionView',
+        GCP: '#/components/schemas/GCPDataProcessRegionView',
+      },
+    },
+    readOnly: true,
+  })
+  .openapi('DataProcessRegionView')
 
 const PartitionFieldViewSchema = z
   .object({
@@ -26639,6 +28014,10 @@ const BillingEventTypeViewForOrgSchema = z
     'PAYMENT_METHOD_UNFLAGGED',
     'MARKETPLACE_REFUND_ISSUED',
     'PAYMENT_DUE_DATE_EXTENDED',
+    'CREDIT_LINE_ITEMS_DELETED',
+    'CREDIT_APPLIED_RETROACTIVELY',
+    'PAYMENT_CANCELLED',
+    'CREDIT_BACKFILLED',
   ])
   .openapi({
     description: 'Unique identifier of event type.',
@@ -28294,7 +29673,7 @@ const CloudProviderAccessAWSIAMRoleRequestSchema = z
   })
   .openapi('CloudProviderAccessAWSIAMRoleRequest')
 
-const CloudProviderAccessRoleRequestUpdateSchema = z
+const CloudProviderAccessAWSIAMRoleRequestUpdateSchema = z
   .object({
     providerName: z
       .enum(['AWS', 'AZURE', 'GCP'])
@@ -28302,105 +29681,89 @@ const CloudProviderAccessRoleRequestUpdateSchema = z
         description: 'Human-readable label that identifies the cloud provider of the role.',
       }),
   })
+  .openapi({ required: ['providerName'] })
+  .and(z.looseObject({}).openapi({ required: ['providerName'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'providerName')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        atlasAWSAccountArn: z
+          .string()
+          .min(20)
+          .max(2048)
+          .exactOptional()
+          .openapi({
+            description:
+              'Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role.',
+            example: 'arn:aws:iam::772401394250:role/my-test-aws-role',
+            readOnly: true,
+          }),
+        atlasAssumedRoleExternalId: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique external ID that MongoDB Cloud uses when it assumes the IAM role in your Amazon Web Services (AWS) account.',
+            readOnly: true,
+          }),
+        authorizedDate: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when someone authorized this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        createdDate: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when someone created this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        featureUsages: z
+          .array(CloudProviderAccessFeatureUsageSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'List that contains application features associated with this Amazon Web Services (AWS) Identity and Access Management (IAM) role.',
+            readOnly: true,
+          }),
+        iamAssumedRoleArn: z
+          .string()
+          .min(20)
+          .max(2048)
+          .exactOptional()
+          .openapi({
+            description:
+              'Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.',
+            example: 'arn:aws:iam::123456789012:root',
+          }),
+        roleId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description: 'Unique 24-hexadecimal digit string that identifies the role.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
   .openapi({
-    description: 'Cloud provider access role.',
-    discriminator: {
-      propertyName: 'providerName',
-      mapping: {
-        AWS: '#/components/schemas/CloudProviderAccessAWSIAMRoleRequestUpdate',
-        AZURE: '#/components/schemas/CloudProviderAccessAzureServicePrincipalRequestUpdate',
-        GCP: '#/components/schemas/CloudProviderAccessGCPServiceAccountRequestUpdate',
-      },
-    },
+    description:
+      'Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.',
     required: ['providerName'],
   })
-  .openapi('CloudProviderAccessRoleRequestUpdate')
-
-const CloudProviderAccessAWSIAMRoleRequestUpdateSchema =
-  CloudProviderAccessRoleRequestUpdateSchema.and(
-    z.looseObject({}).openapi({ required: ['providerName'] }),
-  )
-    .superRefine((val, ctx) => {
-      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-        if (!Object.hasOwn(val, 'providerName')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-      }
-    })
-    .and(
-      z
-        .object({
-          atlasAWSAccountArn: z
-            .string()
-            .min(20)
-            .max(2048)
-            .exactOptional()
-            .openapi({
-              description:
-                'Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role.',
-              example: 'arn:aws:iam::772401394250:role/my-test-aws-role',
-              readOnly: true,
-            }),
-          atlasAssumedRoleExternalId: z
-            .uuid()
-            .exactOptional()
-            .openapi({
-              description:
-                'Unique external ID that MongoDB Cloud uses when it assumes the IAM role in your Amazon Web Services (AWS) account.',
-              readOnly: true,
-            }),
-          authorizedDate: z.iso
-            .datetime({ offset: true })
-            .exactOptional()
-            .openapi({
-              description:
-                'Date and time when someone authorized this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-              readOnly: true,
-            }),
-          createdDate: z.iso
-            .datetime({ offset: true })
-            .exactOptional()
-            .openapi({
-              description:
-                'Date and time when someone created this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-              readOnly: true,
-            }),
-          featureUsages: z
-            .array(CloudProviderAccessFeatureUsageSchema)
-            .exactOptional()
-            .openapi({
-              description:
-                'List that contains application features associated with this Amazon Web Services (AWS) Identity and Access Management (IAM) role.',
-              readOnly: true,
-            }),
-          iamAssumedRoleArn: z
-            .string()
-            .min(20)
-            .max(2048)
-            .exactOptional()
-            .openapi({
-              description:
-                'Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.',
-              example: 'arn:aws:iam::123456789012:root',
-            }),
-          roleId: z
-            .string()
-            .regex(/^([a-f0-9]{24})$/)
-            .exactOptional()
-            .openapi({
-              description: 'Unique 24-hexadecimal digit string that identifies the role.',
-              example: '32b6e34b3d91647abb20e7b8',
-              readOnly: true,
-            }),
-        })
-        .openapi({ required: [] }),
-    )
-    .openapi({
-      description:
-        'Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.',
-      required: ['providerName'],
-    })
-    .openapi('CloudProviderAccessAWSIAMRoleRequestUpdate')
+  .openapi('CloudProviderAccessAWSIAMRoleRequestUpdate')
 
 const CloudProviderAccessFeatureUsageAtlasLogIntegrationFeatureIdSchema = z
   .object({
@@ -28598,78 +29961,84 @@ const CloudProviderAccessAzureServicePrincipalRequestSchema = z
   })
   .openapi('CloudProviderAccessAzureServicePrincipalRequest')
 
-const CloudProviderAccessAzureServicePrincipalRequestUpdateSchema =
-  CloudProviderAccessRoleRequestUpdateSchema.and(
-    z.looseObject({}).openapi({ required: ['providerName'] }),
-  )
-    .superRefine((val, ctx) => {
-      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-        if (!Object.hasOwn(val, 'providerName')) {
-          ctx.addIssue({ code: 'custom' })
-        }
+const CloudProviderAccessAzureServicePrincipalRequestUpdateSchema = z
+  .object({
+    providerName: z
+      .enum(['AWS', 'AZURE', 'GCP'])
+      .openapi({
+        description: 'Human-readable label that identifies the cloud provider of the role.',
+      }),
+  })
+  .openapi({ required: ['providerName'] })
+  .and(z.looseObject({}).openapi({ required: ['providerName'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'providerName')) {
+        ctx.addIssue({ code: 'custom' })
       }
-    })
-    .and(
-      z
-        .object({
-          _id: z
-            .string()
-            .regex(/^([a-f0-9]{24})$/)
-            .exactOptional()
-            .openapi({
-              description: 'Unique 24-hexadecimal digit string that identifies the role.',
-              example: '32b6e34b3d91647abb20e7b8',
-              readOnly: true,
-            }),
-          atlasAzureAppId: z
-            .uuid()
-            .exactOptional()
-            .openapi({
-              description:
-                'Azure Active Directory Application ID of Atlas. This field is optional and will be derived from the Azure subscription if not provided.',
-            }),
-          createdDate: z.iso
-            .datetime({ offset: true })
-            .exactOptional()
-            .openapi({
-              description:
-                'Date and time when this Azure Service Principal was created. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-              readOnly: true,
-            }),
-          featureUsages: z
-            .array(CloudProviderAccessFeatureUsageSchema)
-            .exactOptional()
-            .openapi({
-              description:
-                'List that contains application features associated with this Azure Service Principal.',
-              readOnly: true,
-            }),
-          lastUpdatedDate: z.iso
-            .datetime({ offset: true })
-            .exactOptional()
-            .openapi({
-              description:
-                'Date and time when this Azure Service Principal was last updated. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-              readOnly: true,
-            }),
-          servicePrincipalId: z
-            .uuid()
-            .exactOptional()
-            .openapi({ description: 'UUID string that identifies the Azure Service Principal.' }),
-          tenantId: z
-            .uuid()
-            .exactOptional()
-            .openapi({
-              description: 'UUID String that identifies the Azure Active Directory Tenant ID.',
-            }),
-        })
-        .openapi({ required: [] }),
-    )
-    .openapi({
-      description: 'Details that describe the features linked to the Azure Service Principal.',
-      required: ['providerName'],
-    })
-    .openapi('CloudProviderAccessAzureServicePrincipalRequestUpdate')
+    }
+  })
+  .and(
+    z
+      .object({
+        _id: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description: 'Unique 24-hexadecimal digit string that identifies the role.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        atlasAzureAppId: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description:
+              'Azure Active Directory Application ID of Atlas. This field is optional and will be derived from the Azure subscription if not provided.',
+          }),
+        createdDate: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when this Azure Service Principal was created. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        featureUsages: z
+          .array(CloudProviderAccessFeatureUsageSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'List that contains application features associated with this Azure Service Principal.',
+            readOnly: true,
+          }),
+        lastUpdatedDate: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when this Azure Service Principal was last updated. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        servicePrincipalId: z
+          .uuid()
+          .exactOptional()
+          .openapi({ description: 'UUID string that identifies the Azure Service Principal.' }),
+        tenantId: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description: 'UUID String that identifies the Azure Active Directory Tenant ID.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Details that describe the features linked to the Azure Service Principal.',
+    required: ['providerName'],
+  })
+  .openapi('CloudProviderAccessAzureServicePrincipalRequestUpdate')
 
 const CloudProviderAccessFeatureUsageDataLakeFeatureIdSchema = z
   .object({
@@ -28928,22 +30297,28 @@ const CloudProviderAccessGCPServiceAccountRequestSchema = z
   })
   .openapi('CloudProviderAccessGCPServiceAccountRequest')
 
-const CloudProviderAccessGCPServiceAccountRequestUpdateSchema =
-  CloudProviderAccessRoleRequestUpdateSchema.and(
-    z.looseObject({}).openapi({ required: ['providerName'] }),
-  )
-    .superRefine((val, ctx) => {
-      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-        if (!Object.hasOwn(val, 'providerName')) {
-          ctx.addIssue({ code: 'custom' })
-        }
+const CloudProviderAccessGCPServiceAccountRequestUpdateSchema = z
+  .object({
+    providerName: z
+      .enum(['AWS', 'AZURE', 'GCP'])
+      .openapi({
+        description: 'Human-readable label that identifies the cloud provider of the role.',
+      }),
+  })
+  .openapi({ required: ['providerName'] })
+  .and(z.looseObject({}).openapi({ required: ['providerName'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'providerName')) {
+        ctx.addIssue({ code: 'custom' })
       }
-    })
-    .openapi({
-      description: 'Details that describe the features linked to the GCP Service Account.',
-      required: ['providerName'],
-    })
-    .openapi('CloudProviderAccessGCPServiceAccountRequestUpdate')
+    }
+  })
+  .openapi({
+    description: 'Details that describe the features linked to the GCP Service Account.',
+    required: ['providerName'],
+  })
+  .openapi('CloudProviderAccessGCPServiceAccountRequestUpdate')
 
 const CloudProviderAccessObjectStoragePrivateEndpointFeatureUsageSchema =
   CloudProviderAccessFeatureUsageSchema.and(
@@ -29035,6 +30410,37 @@ const CloudProviderAccessRoleRequestSchema = z
     required: ['providerName'],
   })
   .openapi('CloudProviderAccessRoleRequest')
+
+const CloudProviderAccessRoleRequestUpdateSchema = z
+  .xor([
+    CloudProviderAccessAWSIAMRoleRequestUpdateSchema,
+    CloudProviderAccessAzureServicePrincipalRequestUpdateSchema,
+    CloudProviderAccessGCPServiceAccountRequestUpdateSchema,
+  ])
+  .and(
+    z
+      .object({
+        providerName: z
+          .enum(['AWS', 'AZURE', 'GCP'])
+          .openapi({
+            description: 'Human-readable label that identifies the cloud provider of the role.',
+          }),
+      })
+      .openapi({ required: ['providerName'] }),
+  )
+  .openapi({
+    description: 'Cloud provider access role.',
+    discriminator: {
+      propertyName: 'providerName',
+      mapping: {
+        AWS: '#/components/schemas/CloudProviderAccessAWSIAMRoleRequestUpdate',
+        AZURE: '#/components/schemas/CloudProviderAccessAzureServicePrincipalRequestUpdate',
+        GCP: '#/components/schemas/CloudProviderAccessGCPServiceAccountRequestUpdate',
+      },
+    },
+    required: ['providerName'],
+  })
+  .openapi('CloudProviderAccessRoleRequestUpdate')
 
 const CloudProviderAccessRolesSchema = z
   .object({
@@ -29353,7 +30759,7 @@ const FTSMetricSchema = z
       .nullable()
       .openapi({
         description:
-          'Human-readable label that identifies this Atlas Search hardware, status, or index measurement.',
+          'Human-readable label that identifies this MongoDB Search hardware, status, or index measurement.',
         readOnly: true,
       }),
     units: z
@@ -29374,12 +30780,13 @@ const FTSMetricSchema = z
       ])
       .nullable()
       .openapi({
-        description: 'Unit of measurement that applies to this Atlas Search metric.',
+        description: 'Unit of measurement that applies to this MongoDB Search metric.',
         readOnly: true,
       }),
   })
   .openapi({
-    description: 'Measurement of one Atlas Search status when MongoDB Atlas received this request.',
+    description:
+      'Measurement of one MongoDB Search status when MongoDB Atlas received this request.',
     readOnly: true,
     required: ['metricName', 'units'],
   })
@@ -29399,14 +30806,14 @@ const CloudSearchMetricsSchema = z
       .array(FTSMetricSchema)
       .openapi({
         description:
-          'List that contains all host compute, memory, and storage utilization dedicated to Atlas Search when MongoDB Atlas received this request.',
+          'List that contains all host compute, memory, and storage utilization dedicated to MongoDB Search when MongoDB Atlas received this request.',
         readOnly: true,
       }),
     indexMetrics: z
       .array(FTSMetricSchema)
       .openapi({
         description:
-          'List that contains all performance and utilization measurements that Atlas Search index performed by the time MongoDB Atlas received this request.',
+          'List that contains all performance and utilization measurements that MongoDB Search index performed by the time MongoDB Atlas received this request.',
         readOnly: true,
       }),
     links: z
@@ -29435,7 +30842,7 @@ const CloudSearchMetricsSchema = z
       .array(FTSMetricSchema)
       .openapi({
         description:
-          'List that contains all available Atlas Search status metrics when MongoDB Atlas received this request.',
+          'List that contains all available MongoDB Search status metrics when MongoDB Atlas received this request.',
       }),
   })
   .openapi({
@@ -30090,20 +31497,21 @@ const ClusterSearchIndexSchema = z
       .string()
       .openapi({
         description:
-          'Human-readable label that identifies the collection that contains one or more Atlas Search indexes.',
+          'Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.',
       }),
     database: z
       .string()
       .openapi({
         description:
-          'Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+          'Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
       }),
     indexID: z
       .string()
       .regex(/^([a-f0-9]{24})$/)
       .exactOptional()
       .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this Atlas Search index.',
+        description:
+          'Unique 24-hexadecimal digit string that identifies this MongoDB Search index.',
         example: '32b6e34b3d91647abb20e7b8',
         readOnly: true,
       }),
@@ -30131,7 +31539,7 @@ const ClusterSearchIndexSchema = z
       .exactOptional()
       .openapi({
         description:
-          "Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.",
+          "Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.",
         example: { 'include | exclude': ['field1', 'field2'] },
         externalDocs: {
           description: 'Stored Source Fields',
@@ -31971,36 +33379,6 @@ const CursorsTotalTimedOutRawMetricThresholdViewSchema = z
   .openapi({ required: ['metricName'] })
   .openapi('CursorsTotalTimedOutRawMetricThresholdView')
 
-const CustomCriteriaViewSchema = CriteriaViewSchema.and(
-  z.looseObject({}).openapi({ required: ['query'] }),
-)
-  .superRefine((val, ctx) => {
-    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-      if (!Object.hasOwn(val, 'query')) {
-        ctx.addIssue({ code: 'custom' })
-      }
-    }
-  })
-  .and(
-    z
-      .object({
-        query: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description:
-              'MongoDB find query that selects documents to archive. The specified query follows the syntax of the `db.collection.find(query)` command. This query can\'t use the empty document (`{}`) to return all documents. Set this parameter when `"criteria.type" : "CUSTOM"`.',
-          }),
-      })
-      .openapi({ required: [] }),
-  )
-  .openapi({
-    description: 'Custom archival criteria.',
-    required: ['query'],
-    title: 'Archival Criteria',
-  })
-  .openapi('CustomCriteriaView')
-
 const CustomSessionTimeoutsSchema = z
   .object({
     absoluteSessionTimeoutInSeconds: z
@@ -32414,7 +33792,7 @@ const DataExplorerEventSchema = z
   })
   .openapi('DataExplorerEvent')
 
-const DataFederationLimitSchema = z
+const DefaultLimitSchema = z
   .object({
     currentUsage: z
       .preprocess(
@@ -32485,6 +33863,93 @@ const DataFederationLimitSchema = z
       )
       .openapi({ type: 'integer', format: 'int64', description: 'Amount to set the limit to.' }),
   })
+  .openapi({
+    description: 'Details of user managed limits.',
+    required: ['name', 'value'],
+    title: 'Default Limit',
+  })
+  .openapi('DefaultLimit')
+
+const DataFederationLimitSchema = z
+  .xor([DefaultLimitSchema])
+  .and(
+    z
+      .object({
+        currentUsage: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .exactOptional()
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'Amount that indicates the current usage of the limit.',
+            readOnly: true,
+          }),
+        defaultLimit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .exactOptional()
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'Default value of the limit.',
+            readOnly: true,
+          }),
+        maximumLimit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .exactOptional()
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'Maximum value of the limit.',
+            readOnly: true,
+          }),
+        name: z
+          .string()
+          .openapi({
+            description: 'Human-readable label that identifies the user-managed limit to modify.',
+            readOnly: true,
+          }),
+        value: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'Amount to set the limit to.',
+          }),
+      })
+      .openapi({ required: ['name', 'value'] }),
+  )
   .openapi({
     description: 'Details of user managed limits.',
     discriminator: {
@@ -32659,190 +34124,6 @@ const DataLakeTenantSchema: z.ZodType<DataLakeTenantType> = z
   })
   .openapi({ required: [] })
   .openapi('DataLakeTenant')
-
-const DataMetricValueViewSchema = z
-  .object({
-    number: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description:
-          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
-        readOnly: true,
-      }),
-    units: DataMetricUnitsSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'Measurement of the `metricName` recorded at the time of the event.',
-    readOnly: true,
-    title: 'Data Metric Value',
-    required: [],
-  })
-  .openapi('DataMetricValueView')
-
-const DataMetricAlertViewSchema = z
-  .object({
-    acknowledgedUntil: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-      }),
-    acknowledgementComment: z
-      .string()
-      .max(200)
-      .exactOptional()
-      .openapi({
-        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
-        example: 'Expiration on 3/19.  Silencing for 7 days.',
-      }),
-    acknowledgingUsername: z
-      .email()
-      .exactOptional()
-      .openapi({
-        description:
-          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
-        readOnly: true,
-      }),
-    alertConfigId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    clusterName: z
-      .string()
-      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
-        example: 'cluster1',
-        readOnly: true,
-      }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    currentValue: DataMetricValueViewSchema.exactOptional(),
-    eventTypeName: HostMetricEventTypeViewAlertableSchema,
-    groupId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    hostnameAndPort: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
-        example: 'cloud-test.mongodb.com:27017',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    lastNotified: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    links: z
-      .array(LinkSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
-        externalDocs: {
-          description: 'Web Linking Specification (RFC 5988)',
-          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
-        },
-        readOnly: true,
-      }),
-    metricName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
-        example: 'ASSERT_USER',
-        readOnly: true,
-      }),
-    orgId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    replicaSetName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
-        example: 'event-replica-set',
-        readOnly: true,
-      }),
-    resolved: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    severity: z
-      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
-      .exactOptional()
-      .openapi({ description: 'Severity of the event.', readOnly: true }),
-    status: z
-      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
-      .openapi({
-        description:
-          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
-        example: 'OPEN',
-        readOnly: true,
-      }),
-    updated: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-  })
-  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
-  .openapi('DataMetricAlertView')
 
 const HostMetricEventTypeViewSchema = z
   .enum(['INSIDE_METRIC_THRESHOLD', 'OUTSIDE_METRIC_THRESHOLD'])
@@ -33779,6 +35060,13 @@ const DatadogLogIntegrationRequestSchema = z
             description: 'API key for authentication.',
             example: 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6',
           }),
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         region: z
           .enum(['US1', 'US3', 'US5', 'EU', 'AP1', 'AP2', 'US1_FED'])
           .exactOptional()
@@ -33897,37 +35185,6 @@ const DatadogLogIntegrationResponseSchema = z
     title: 'Datadog Log Export Integration Response',
   })
   .openapi('DatadogLogIntegrationResponse')
-
-const DateCriteriaViewSchema = CriteriaViewSchema.and(
-  z
-    .object({
-      dateField: z
-        .string()
-        .exactOptional()
-        .openapi({
-          description:
-            'Indexed database parameter that stores the date that determines when data moves to the online archive. MongoDB Cloud archives the data when the current date exceeds the date in this database parameter plus the number of days specified through the `expireAfterDays` parameter. Set this parameter when you set `"criteria.type" : "DATE"`.',
-        }),
-      dateFormat: z
-        .enum(['ISODATE', 'EPOCH_SECONDS', 'EPOCH_MILLIS', 'EPOCH_NANOSECONDS', 'OBJECT_ID'])
-        .default('ISODATE')
-        .exactOptional()
-        .openapi({
-          description:
-            'Syntax used to write the date after which data moves to the online archive. Date can be expressed as ISO 8601, Epoch timestamps, or Object ID. The Epoch timestamp can be expressed as nanoseconds, milliseconds, or seconds. Set this parameter when `criteria.type` : `DATE`.\nYou must set `criteria.type` : `DATE` if `collectionType`: `TIMESERIES`.',
-        }),
-      expireAfterDays: z
-        .int32()
-        .exactOptional()
-        .openapi({
-          description:
-            'Number of days after the value in the `criteria.dateField` when MongoDB Cloud archives data in the specified cluster. Set this parameter when you set `"criteria.type" : "DATE"`.',
-        }),
-    })
-    .openapi({ required: [] }),
-)
-  .openapi({ description: 'Date-Based archival criteria.', title: 'Archival Criteria' })
-  .openapi('DateCriteriaView')
 
 const DbDataSizeTotalDataMetricThresholdViewSchema = z
   .object({
@@ -34143,6 +35400,17 @@ const DefaultAlertConfigViewForNdsGroupSchema = z
           .and(
             z
               .enum([
+                'SEARCH_COMPUTE_AUTO_SCALE_INITIATED',
+                'SEARCH_COMPUTE_AUTO_SCALE_MAX_TIER_FAIL',
+                'SEARCH_COMPUTE_AUTO_SCALE_HEAP_BLOCKED',
+              ])
+              .openapi({ title: 'Search Auto Scaling Audit Types' }),
+          ),
+        z
+          .looseObject({})
+          .and(
+            z
+              .enum([
                 'USERS_WITHOUT_MULTI_FACTOR_AUTH',
                 'ENCRYPTION_AT_REST_KMS_NETWORK_ACCESS_DENIED',
                 'ENCRYPTION_AT_REST_CONFIG_NO_LONGER_VALID',
@@ -34176,6 +35444,8 @@ const DefaultAlertConfigViewForNdsGroupSchema = z
                 'LOG_STREAMING_EXPORT_FAILED_NONRETRYABLE',
                 'LOG_STREAMING_EXPORT_FAILED_RETRIES_EXHAUSTED',
                 'LOG_STREAMING_REPLAY_FAILED',
+                'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+                'LOG_STREAMING_EVENT_BACKFILL_FAILED',
               ])
               .openapi({ title: 'Atlas Audit Types' }),
           ),
@@ -34513,6 +35783,7 @@ const DefaultEventViewForNdsGroupSchema = z
               .enum([
                 'CPS_RESTORE_REQUESTED_AUDIT',
                 'CPS_RESTORE_AUTH_AUDIT',
+                'CPS_RESTORE_ADMIN_FAILED_AUDIT',
                 'CPS_SNAPSHOT_SCHEDULE_UPDATED_AUDIT',
                 'CPS_SNAPSHOT_FASTER_RESTORES_START_AUDIT',
                 'CPS_SNAPSHOT_FASTER_RESTORES_SUCCESS_AUDIT',
@@ -34551,7 +35822,11 @@ const DefaultEventViewForNdsGroupSchema = z
           .looseObject({})
           .and(
             z
-              .enum(['BUCKET_CREATED_AUDIT', 'BUCKET_DELETED_AUDIT'])
+              .enum([
+                'BUCKET_CREATED_AUDIT',
+                'BUCKET_DELETED_AUDIT',
+                'BUCKET_PRIVATE_NETWORKING_TOGGLED_AUDIT',
+              ])
               .openapi({ title: 'Export Bucket Audit Types' }),
           ),
         z
@@ -34593,6 +35868,8 @@ const DefaultEventViewForNdsGroupSchema = z
                 'PROJECT_OPERATIONS_CONTACT_ALERTS_ENABLED',
                 'PROJECT_OPERATIONS_CONTACT_ALERTS_DISABLED',
                 'GROUP_DEFAULT_ALERTS_SETTINGS_CHANGED',
+                'PROJECT_ALERTS_SNOOZED',
+                'PROJECT_ALERTS_UNSNOOZED',
               ])
               .openapi({ title: 'Group Audit Types' }),
           ),
@@ -34967,6 +36244,18 @@ const DefaultEventViewForNdsGroupSchema = z
                 'SEARCH_AUTO_MIGRATION_FAILED',
               ])
               .openapi({ title: 'Search Auto Migration Event Types' }),
+          ),
+        z
+          .looseObject({})
+          .and(
+            z
+              .enum([
+                'SEARCH_COMPUTE_AUTO_SCALE_INITIATED',
+                'SEARCH_COMPUTE_AUTO_SCALE_COMPLETED',
+                'SEARCH_COMPUTE_AUTO_SCALE_MAX_TIER_FAIL',
+                'SEARCH_COMPUTE_AUTO_SCALE_HEAP_BLOCKED',
+              ])
+              .openapi({ title: 'Search Auto Scaling Audit Types' }),
           ),
       ])
       .openapi({ description: 'Unique identifier of event type.' }),
@@ -35367,84 +36656,6 @@ const DefaultGroupLimitResponseSchema = z
     required: [],
   })
   .openapi('DefaultGroupLimitResponse')
-
-const DefaultLimitSchema = z
-  .object({
-    currentUsage: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Amount that indicates the current usage of the limit.',
-        readOnly: true,
-      }),
-    defaultLimit: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Default value of the limit.',
-        readOnly: true,
-      }),
-    maximumLimit: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Maximum value of the limit.',
-        readOnly: true,
-      }),
-    name: z
-      .string()
-      .openapi({
-        description: 'Human-readable label that identifies the user-managed limit to modify.',
-        readOnly: true,
-      }),
-    value: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({ type: 'integer', format: 'int64', description: 'Amount to set the limit to.' }),
-  })
-  .openapi({
-    description: 'Details of user managed limits.',
-    required: ['name', 'value'],
-    title: 'Default Limit',
-  })
-  .openapi('DefaultLimit')
 
 const DeleteCopiedBackupsSchema = z
   .object({
@@ -36504,131 +37715,136 @@ const DiskBackupShardedClusterSnapshotSchema = z
   .openapi('DiskBackupShardedClusterSnapshot')
 
 const DiskBackupSnapshotSchema = z
-  .object({
-    createdAt: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud took the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        readOnly: true,
-      }),
-    description: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable phrase or sentence that explains the purpose of the snapshot. The resource returns this parameter when `"status": "onDemand"`.',
-        readOnly: true,
-      }),
-    expiresAt: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud deletes the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        readOnly: true,
-      }),
-    frequencyType: z
-      .enum(['hourly', 'daily', 'weekly', 'monthly', 'yearly'])
-      .exactOptional()
-      .openapi({
-        description: 'Human-readable label that identifies how often this snapshot triggers.',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies the snapshot.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    links: z
-      .array(LinkSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
-        externalDocs: {
-          description: 'Web Linking Specification (RFC 5988)',
-          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
-        },
-        readOnly: true,
-      }),
-    masterKeyUUID: z
-      .uuid()
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique string that identifies the Amazon Web Services (AWS) Key Management Service (KMS) Customer Master Key (CMK) used to encrypt the snapshot. The resource returns this value when `"encryptionEnabled" : true`.',
-        readOnly: true,
-      }),
-    mongodVersion: z
-      .string()
-      .regex(/([\d]+\.[\d]+\.[\d]+)/)
-      .exactOptional()
-      .openapi({
-        description: 'Version of the MongoDB host that this snapshot backs up.',
-        readOnly: true,
-      }),
-    policyItems: z
-      .array(
-        z
+  .xor([DiskBackupReplicaSetSchema, DiskBackupShardedClusterSnapshotSchema])
+  .and(
+    z
+      .object({
+        createdAt: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when MongoDB Cloud took the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        description: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable phrase or sentence that explains the purpose of the snapshot. The resource returns this parameter when `"status": "onDemand"`.',
+            readOnly: true,
+          }),
+        expiresAt: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Date and time when MongoDB Cloud deletes the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+            readOnly: true,
+          }),
+        frequencyType: z
+          .enum(['hourly', 'daily', 'weekly', 'monthly', 'yearly'])
+          .exactOptional()
+          .openapi({
+            description: 'Human-readable label that identifies how often this snapshot triggers.',
+            readOnly: true,
+          }),
+        id: z
           .string()
           .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
           .openapi({
-            description: 'Unique 24-hexadecimal digit string that identifies one policy item.',
+            description: 'Unique 24-hexadecimal digit string that identifies the snapshot.',
             example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
           }),
-      )
-      .exactOptional()
-      .openapi({
-        description: 'List that contains unique identifiers for the policy items.',
-        readOnly: true,
-      }),
-    snapshotType: z
-      .enum(['onDemand', 'scheduled', 'fallback'])
-      .exactOptional()
-      .openapi({
-        description: 'Human-readable label that identifies when this snapshot triggers.',
-        readOnly: true,
-      }),
-    status: z
-      .enum(['queued', 'inProgress', 'completed', 'failed'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that indicates the stage of the backup process for this snapshot.',
-        readOnly: true,
-      }),
-    storageSizeBytes: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Number of bytes taken to store the backup at time of snapshot.',
-        readOnly: true,
-      }),
-    type: z
-      .enum(['replicaSet', 'shardedCluster'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that categorizes the cluster as a replica set or sharded cluster.',
-        readOnly: true,
-      }),
-  })
+        links: z
+          .array(LinkSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+            externalDocs: {
+              description: 'Web Linking Specification (RFC 5988)',
+              url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+            },
+            readOnly: true,
+          }),
+        masterKeyUUID: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique string that identifies the Amazon Web Services (AWS) Key Management Service (KMS) Customer Master Key (CMK) used to encrypt the snapshot. The resource returns this value when `"encryptionEnabled" : true`.',
+            readOnly: true,
+          }),
+        mongodVersion: z
+          .string()
+          .regex(/([\d]+\.[\d]+\.[\d]+)/)
+          .exactOptional()
+          .openapi({
+            description: 'Version of the MongoDB host that this snapshot backs up.',
+            readOnly: true,
+          }),
+        policyItems: z
+          .array(
+            z
+              .string()
+              .regex(/^([a-f0-9]{24})$/)
+              .openapi({
+                description: 'Unique 24-hexadecimal digit string that identifies one policy item.',
+                example: '32b6e34b3d91647abb20e7b8',
+              }),
+          )
+          .exactOptional()
+          .openapi({
+            description: 'List that contains unique identifiers for the policy items.',
+            readOnly: true,
+          }),
+        snapshotType: z
+          .enum(['onDemand', 'scheduled', 'fallback'])
+          .exactOptional()
+          .openapi({
+            description: 'Human-readable label that identifies when this snapshot triggers.',
+            readOnly: true,
+          }),
+        status: z
+          .enum(['queued', 'inProgress', 'completed', 'failed'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that indicates the stage of the backup process for this snapshot.',
+            readOnly: true,
+          }),
+        storageSizeBytes: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .exactOptional()
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'Number of bytes taken to store the backup at time of snapshot.',
+            readOnly: true,
+          }),
+        type: z
+          .enum(['replicaSet', 'shardedCluster'])
+          .exactOptional()
+          .openapi({
+            description:
+              'Human-readable label that categorizes the cluster as a replica set or sharded cluster.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
   .openapi({
     discriminator: {
       propertyName: 'type',
@@ -36637,7 +37853,6 @@ const DiskBackupSnapshotSchema = z
         shardedCluster: '#/components/schemas/DiskBackupShardedClusterSnapshot',
       },
     },
-    required: [],
   })
   .openapi('DiskBackupSnapshot')
 
@@ -36750,18 +37965,6 @@ const DiskBackupSnapshotAWSExportBucketResponseSchema = z
     cloudProvider: z
       .enum(['AWS', 'AZURE', 'GCP'])
       .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
-    iamRoleId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description:
-          'Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.',
-        example: '32b6e34b3d91647abb20e7b8',
-        externalDocs: {
-          description: 'Unified AWS Access role ID',
-          url: 'https://www.mongodb.com/docs/atlas/security/set-up-unified-aws-access/',
-        },
-      }),
     links: z
       .array(LinkSchema)
       .exactOptional()
@@ -36774,21 +37977,61 @@ const DiskBackupSnapshotAWSExportBucketResponseSchema = z
         },
         readOnly: true,
       }),
-    region: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'AWS region for the export bucket. This is set by Atlas and is never user-supplied.',
-        example: 'us-east-1',
-        readOnly: true,
-      }),
-    requirePrivateNetworking: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'Indicates whether to use private link. User supplied.' }),
   })
-  .openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'iamRoleId'] })
+  .openapi({ required: ['_id', 'bucketName', 'cloudProvider'] })
+  .and(z.looseObject({}).openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'iamRoleId'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, '_id')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'bucketName')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'cloudProvider')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'iamRoleId')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        iamRoleId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.',
+            example: '32b6e34b3d91647abb20e7b8',
+            externalDocs: {
+              description: 'Unified AWS Access role ID',
+              url: 'https://www.mongodb.com/docs/atlas/security/set-up-unified-aws-access/',
+            },
+          }),
+        region: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'AWS region for the export bucket. This is set by Atlas and is never user-supplied.',
+            example: 'us-east-1',
+            readOnly: true,
+          }),
+        requirePrivateNetworking: z
+          .boolean()
+          .exactOptional()
+          .openapi({ description: 'Indicates whether to use private link. User supplied.' }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Disk backup snapshot Export Bucket.',
+    required: ['_id', 'bucketName', 'cloudProvider', 'iamRoleId'],
+  })
   .openapi('DiskBackupSnapshotAWSExportBucketResponse')
 
 const DiskBackupSnapshotAzureExportBucketRequestSchema =
@@ -36820,6 +38063,13 @@ const DiskBackupSnapshotAzureExportBucketRequestSchema =
               description:
                 'The name of the Azure Storage Container to export to. This can be omitted and computed from the `serviceUrl` if the `serviceUrl` includes a Azure Storage Container name. For example a `serviceUrl` of `https://examplestorageaccount.blob.core.windows.net/exportcontainer` will yield a computed `bucketName` of `exportcontainer`. If the `serviceUrl` does not include a Container name, this field is required.',
               example: 'exportcontainer',
+            }),
+          requirePrivateNetworking: z
+            .boolean()
+            .exactOptional()
+            .openapi({
+              description:
+                'Indicates whether to do exports over PrivateLink as opposed to public IPs. Defaults to False.',
             }),
           roleId: z
             .string()
@@ -36854,7 +38104,7 @@ const DiskBackupSnapshotAzureExportBucketRequestSchema =
     .openapi({ required: ['cloudProvider', 'roleId', 'serviceUrl'] })
     .openapi('DiskBackupSnapshotAzureExportBucketRequest')
 
-const DiskBackupSnapshotExportBucketResponseSchema = z
+const DiskBackupSnapshotAzureExportBucketResponseSchema = z
   .object({
     _id: z
       .string()
@@ -36888,6 +38138,189 @@ const DiskBackupSnapshotExportBucketResponseSchema = z
         readOnly: true,
       }),
   })
+  .openapi({ required: ['_id', 'bucketName', 'cloudProvider'] })
+  .and(
+    z
+      .looseObject({})
+      .openapi({
+        required: ['_id', 'bucketName', 'cloudProvider', 'roleId', 'serviceUrl', 'tenantId'],
+      }),
+  )
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, '_id')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'bucketName')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'cloudProvider')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'roleId')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'serviceUrl')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'tenantId')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        requirePrivateNetworking: z
+          .boolean()
+          .exactOptional()
+          .openapi({ description: 'Indicates whether to use private link.' }),
+        roleId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Role that MongoDB Cloud uses to access the Azure Blob Storage Container.',
+            example: '32b6e34b3d91647abb20e7b8',
+          }),
+        serviceUrl: z
+          .string()
+          .min(33)
+          .max(2048)
+          .exactOptional()
+          .openapi({
+            description:
+              'URL of the Azure Storage Account to export to. Only standard endpoints (with `blob.core.windows.net`) are supported.',
+            example: 'https://examplestorageaccount.blob.core.windows.net/exportcontainer',
+          }),
+        tenantId: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description:
+              'UUID that identifies the Azure Active Directory Tenant ID used during exports.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'roleId', 'serviceUrl', 'tenantId'] })
+  .openapi('DiskBackupSnapshotAzureExportBucketResponse')
+
+const DiskBackupSnapshotGCPExportBucketResponseSchema = z
+  .object({
+    _id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .openapi({
+        description: 'Unique 24-hexadecimal character string that identifies the Export Bucket.',
+        example: '32b6e34b3d91647abb20e7b8',
+      }),
+    bucketName: z
+      .string()
+      .min(3)
+      .max(63)
+      .openapi({
+        description:
+          'The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.',
+        example: 'export-bucket',
+      }),
+    cloudProvider: z
+      .enum(['AWS', 'AZURE', 'GCP'])
+      .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+    links: z
+      .array(LinkSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+        externalDocs: {
+          description: 'Web Linking Specification (RFC 5988)',
+          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+        },
+        readOnly: true,
+      }),
+  })
+  .openapi({ required: ['_id', 'bucketName', 'cloudProvider'] })
+  .and(z.looseObject({}).openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'roleId'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, '_id')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'bucketName')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'cloudProvider')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'roleId')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        roleId: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the GCP Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud Storage Bucket.',
+            example: '32b6e34b3d91647abb20e7b8',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'roleId'] })
+  .openapi('DiskBackupSnapshotGCPExportBucketResponse')
+
+const DiskBackupSnapshotExportBucketResponseSchema = z
+  .xor([
+    DiskBackupSnapshotAWSExportBucketResponseSchema,
+    DiskBackupSnapshotAzureExportBucketResponseSchema,
+    DiskBackupSnapshotGCPExportBucketResponseSchema,
+  ])
+  .and(
+    z
+      .object({
+        _id: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .openapi({
+            description:
+              'Unique 24-hexadecimal character string that identifies the Export Bucket.',
+            example: '32b6e34b3d91647abb20e7b8',
+          }),
+        bucketName: z
+          .string()
+          .min(3)
+          .max(63)
+          .openapi({
+            description:
+              'The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.',
+            example: 'export-bucket',
+          }),
+        cloudProvider: z
+          .enum(['AWS', 'AZURE', 'GCP'])
+          .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+        links: z
+          .array(LinkSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+            externalDocs: {
+              description: 'Web Linking Specification (RFC 5988)',
+              url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+            },
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: ['_id', 'bucketName', 'cloudProvider'] }),
+  )
   .openapi({
     description: 'Disk backup snapshot Export Bucket.',
     discriminator: {
@@ -36901,73 +38334,6 @@ const DiskBackupSnapshotExportBucketResponseSchema = z
     required: ['_id', 'bucketName', 'cloudProvider'],
   })
   .openapi('DiskBackupSnapshotExportBucketResponse')
-
-const DiskBackupSnapshotAzureExportBucketResponseSchema =
-  DiskBackupSnapshotExportBucketResponseSchema.and(
-    z
-      .looseObject({})
-      .openapi({
-        required: ['_id', 'bucketName', 'cloudProvider', 'roleId', 'serviceUrl', 'tenantId'],
-      }),
-  )
-    .superRefine((val, ctx) => {
-      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-        if (!Object.hasOwn(val, '_id')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'bucketName')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'cloudProvider')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'roleId')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'serviceUrl')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'tenantId')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-      }
-    })
-    .and(
-      z
-        .object({
-          roleId: z
-            .string()
-            .regex(/^([a-f0-9]{24})$/)
-            .exactOptional()
-            .openapi({
-              description:
-                'Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Role that MongoDB Cloud uses to access the Azure Blob Storage Container.',
-              example: '32b6e34b3d91647abb20e7b8',
-            }),
-          serviceUrl: z
-            .string()
-            .min(33)
-            .max(2048)
-            .exactOptional()
-            .openapi({
-              description:
-                'URL of the Azure Storage Account to export to. Only standard endpoints (with `blob.core.windows.net`) are supported.',
-              example: 'https://examplestorageaccount.blob.core.windows.net/exportcontainer',
-            }),
-          tenantId: z
-            .uuid()
-            .exactOptional()
-            .openapi({
-              description:
-                'UUID that identifies the Azure Active Directory Tenant ID used during exports.',
-            }),
-        })
-        .openapi({ required: [] }),
-    )
-    .openapi({
-      required: ['_id', 'bucketName', 'cloudProvider', 'roleId', 'serviceUrl', 'tenantId'],
-    })
-    .openapi('DiskBackupSnapshotAzureExportBucketResponse')
 
 const DiskBackupSnapshotGCPExportBucketRequestSchema =
   DiskBackupSnapshotExportBucketRequestSchema.and(
@@ -37013,44 +38379,6 @@ const DiskBackupSnapshotGCPExportBucketRequestSchema =
     )
     .openapi({ required: ['bucketName', 'cloudProvider', 'roleId'] })
     .openapi('DiskBackupSnapshotGCPExportBucketRequest')
-
-const DiskBackupSnapshotGCPExportBucketResponseSchema =
-  DiskBackupSnapshotExportBucketResponseSchema.and(
-    z.looseObject({}).openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'roleId'] }),
-  )
-    .superRefine((val, ctx) => {
-      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-        if (!Object.hasOwn(val, '_id')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'bucketName')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'cloudProvider')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-        if (!Object.hasOwn(val, 'roleId')) {
-          ctx.addIssue({ code: 'custom' })
-        }
-      }
-    })
-    .and(
-      z
-        .object({
-          roleId: z
-            .string()
-            .regex(/^([a-f0-9]{24})$/)
-            .exactOptional()
-            .openapi({
-              description:
-                'Unique 24-hexadecimal digit string that identifies the GCP Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud Storage Bucket.',
-              example: '32b6e34b3d91647abb20e7b8',
-            }),
-        })
-        .openapi({ required: [] }),
-    )
-    .openapi({ required: ['_id', 'bucketName', 'cloudProvider', 'roleId'] })
-    .openapi('DiskBackupSnapshotGCPExportBucketResponse')
 
 const DiskBackupSnapshotRestoreJobSchema = z
   .object({
@@ -37525,6 +38853,170 @@ const DiskBackupSnapshotSchedule20240805Schema = z
   })
   .openapi({ required: ['policies'] })
   .openapi('DiskBackupSnapshotSchedule20240805')
+
+const DiskBackupSnapshotSchedulePreviewSchema = z
+  .object({
+    autoCopySettingsEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether the copy settings are automatically managed by MongoDB Cloud and sync to the cluster topology.',
+      }),
+    autoExportEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether MongoDB Cloud automatically exports Cloud Backup Snapshots to the Export Bucket.',
+      }),
+    clusterId: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the cluster with the Snapshot you want to return.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
+      }),
+    clusterName: z
+      .string()
+      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable label that identifies the cluster with the Snapshot you want to return.',
+        readOnly: true,
+      }),
+    copyPolicyItemsEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether copy settings use `copyPolicyItems` instead of `frequencies`. When true, requests must supply `copyPolicyItems` and responses return `copyPolicyItems` only. When false or omitted, requests must supply `frequencies` and responses return `frequencies` only.',
+      }),
+    copySettings: z
+      .array(DiskBackupCopySetting20240805Schema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List that contains a document for each copy setting item in the desired backup policy.',
+      }),
+    deleteCopiedBackups: z
+      .array(DeleteCopiedBackups20240805Schema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List that contains a document for each deleted copy setting whose backup copies you want to delete.',
+        writeOnly: true,
+      }),
+    deleteCopySnapshots: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether to delete Snapshot copies that MongoDB Cloud took previously when their associated `copyPolicyItems` are removed from a `copySetting`. This option requires `copyPolicyItemsEnabled` to be true.',
+        writeOnly: true,
+      }),
+    deleteSnapshots: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether to delete Snapshots that MongoDB Cloud took previously when deleting the associated backup policy.',
+        writeOnly: true,
+      }),
+    export: AutoExportPolicyViewSchema.exactOptional(),
+    extraRetentionSettings: z
+      .array(ExtraRetentionSettingSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List that contains a document for each extra retention setting item in the desired backup policy.',
+      }),
+    links: z
+      .array(LinkSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
+        externalDocs: {
+          description: 'Web Linking Specification (RFC 5988)',
+          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
+        },
+        readOnly: true,
+      }),
+    nextSnapshot: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date and time when MongoDB Cloud takes the next Snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
+        readOnly: true,
+      }),
+    pitEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Flag that indicates whether continuous cloud backup is enabled.',
+        readOnly: true,
+      }),
+    policies: z
+      .array(AdvancedDiskBackupSnapshotSchedulePolicySchema)
+      .max(1)
+      .openapi({ description: 'Rules set for this backup schedule.' }),
+    policySource: z
+      .enum(['INHERITING_ORG', 'INHERITING_PROJECT', 'OVERRIDE', 'BCP', 'UNLINKED'])
+      .exactOptional()
+      .openapi({ description: 'Source of the cluster backup policy.', readOnly: true }),
+    referenceHourOfDay: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'Hour of day in Coordinated Universal Time (UTC) that represents when MongoDB Cloud takes the Snapshot.',
+      }),
+    referenceMinuteOfHour: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'Minute of the `referenceHourOfDay` that represents when MongoDB Cloud takes the Snapshot.',
+      }),
+    restoreWindowDays: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of previous days that you can restore back to with Continuous Cloud Backup accuracy. You must specify a positive, non-zero integer. This parameter applies to continuous Cloud Backups only.',
+      }),
+    updateCopySnapshots: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether to apply the retention changes for updated copy policy items to Snapshot copies that MongoDB Cloud took previously.',
+        writeOnly: true,
+      }),
+    updateSnapshots: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether to apply the retention changes in the updated backup policy to Snapshots that MongoDB Cloud took previously.',
+        writeOnly: true,
+      }),
+    useOrgAndGroupNamesInExportPrefix: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether to use organization and project names instead of organization and project UUIDs in the path to the metadata files that MongoDB Cloud uploads to your Export Bucket.',
+      }),
+  })
+  .openapi({ required: ['policies'] })
+  .openapi('DiskBackupSnapshotSchedulePreview')
 
 const DiskPartitionQueueDepthDataRawMetricThresholdViewSchema = z
   .object({
@@ -38720,13 +40212,31 @@ const EncryptionKeyAlertConfigViewForNdsGroupSchema = z
   })
   .openapi('EncryptionKeyAlertConfigViewForNdsGroup')
 
-const EndpointServiceSchema = z
+const GCPEndpointServiceSchema = z
   .object({
     cloudProvider: z
       .enum(['AWS', 'AZURE', 'GCP'])
       .openapi({
         description: 'Cloud service provider that serves the requested endpoint service.',
         readOnly: true,
+      }),
+    endpointGroupNames: z
+      .array(
+        z
+          .string()
+          .openapi({
+            description:
+              'One Google Cloud network endpoint group that corresponds to the Private Service Connect endpoint service.',
+          }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'List of Google Cloud network endpoint groups that corresponds to the Private Service Connect endpoint service. If this endpoint service uses PSC port-mapping, this field will only contain a list of one endpoint.',
+        externalDocs: {
+          description: 'Google Cloud Forwarding Rule Concepts',
+          url: 'https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts',
+        },
       }),
     errorMessage: z
       .string()
@@ -38746,12 +40256,39 @@ const EndpointServiceSchema = z
         example: '32b6e34b3d91647abb20e7b8',
         readOnly: true,
       }),
+    portMappingEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Flag that indicates whether this endpoint service uses PSC port-mapping.',
+      }),
     regionName: z
       .string()
       .exactOptional()
       .openapi({
         description: 'Cloud provider region that manages this Private Endpoint Service.',
         readOnly: true,
+      }),
+    serviceAttachmentNames: z
+      .array(
+        z
+          .string()
+          .regex(
+            /https:\/\/([a-z0-9\.]+)+\.[a-z]{2,}(\/[a-z0-9\-]+)+\/projects\/p-[a-z0-9]+\/regions\/[a-z\-0-9]+\/serviceAttachments\/[a-z0-9\-]+/,
+          )
+          .openapi({
+            description:
+              'Uniform Resource Locator (URL) that identifies one endpoint that MongoDB Cloud can use to access one Google Cloud Service across a Google Cloud Virtual Private Connection (VPC) network.',
+          }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'List of Uniform Resource Locators (URLs) that identifies endpoints that MongoDB Cloud can use to access one Google Cloud Service across a Google Cloud Virtual Private Connection (VPC) network. If this endpoint service uses PSC port-mapping, this field will only contain a list of one service attachment.',
+        externalDocs: {
+          description: 'Google Cloud Private Service Connect Service Attachments',
+          url: 'https://cloud.google.com/vpc/docs/private-service-connect#service-attachments',
+        },
       }),
     status: z
       .enum(['INITIATING', 'AVAILABLE', 'WAITING_FOR_USER', 'FAILED', 'DELETING'])
@@ -38762,6 +40299,60 @@ const EndpointServiceSchema = z
         readOnly: true,
       }),
   })
+  .openapi({
+    description: 'Group of Private Endpoint Service settings.',
+    required: ['cloudProvider'],
+    title: 'GCP',
+  })
+  .openapi('GCPEndpointService')
+
+const EndpointServiceSchema = z
+  .xor([AWSPrivateLinkConnectionSchema, AzurePrivateLinkConnectionSchema, GCPEndpointServiceSchema])
+  .and(
+    z
+      .object({
+        cloudProvider: z
+          .enum(['AWS', 'AZURE', 'GCP'])
+          .openapi({
+            description: 'Cloud service provider that serves the requested endpoint service.',
+            readOnly: true,
+          }),
+        errorMessage: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.',
+            readOnly: true,
+          }),
+        id: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        regionName: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description: 'Cloud provider region that manages this Private Endpoint Service.',
+            readOnly: true,
+          }),
+        status: z
+          .enum(['INITIATING', 'AVAILABLE', 'WAITING_FOR_USER', 'FAILED', 'DELETING'])
+          .exactOptional()
+          .openapi({
+            description:
+              'State of the Private Endpoint Service connection when MongoDB Cloud received this request.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: ['cloudProvider'] }),
+  )
   .openapi({
     discriminator: {
       propertyName: 'cloudProvider',
@@ -39331,6 +40922,8 @@ const EventTypeForNdsGroupSchema = z
             'ALERT_CONFIG_ADDED_AUDIT',
             'ALERT_CONFIG_DELETED_AUDIT',
             'ALERT_CONFIG_CHANGED_AUDIT',
+            'ALERT_CONFIG_SNOOZED_AUDIT',
+            'ALERT_CONFIG_UNSNOOZED_AUDIT',
           ])
           .openapi({ title: 'Alert Audit Types' }),
       ),
@@ -39551,6 +41144,7 @@ const EventTypeForNdsGroupSchema = z
           .enum([
             'CPS_RESTORE_REQUESTED_AUDIT',
             'CPS_RESTORE_AUTH_AUDIT',
+            'CPS_RESTORE_ADMIN_FAILED_AUDIT',
             'CPS_SNAPSHOT_SCHEDULE_UPDATED_AUDIT',
             'CPS_SNAPSHOT_FASTER_RESTORES_START_AUDIT',
             'CPS_SNAPSHOT_FASTER_RESTORES_SUCCESS_AUDIT',
@@ -39589,7 +41183,11 @@ const EventTypeForNdsGroupSchema = z
       .looseObject({})
       .and(
         z
-          .enum(['BUCKET_CREATED_AUDIT', 'BUCKET_DELETED_AUDIT'])
+          .enum([
+            'BUCKET_CREATED_AUDIT',
+            'BUCKET_DELETED_AUDIT',
+            'BUCKET_PRIVATE_NETWORKING_TOGGLED_AUDIT',
+          ])
           .openapi({ title: 'Export Bucket Audit Types' }),
       ),
     z
@@ -39653,6 +41251,8 @@ const EventTypeForNdsGroupSchema = z
             'PROJECT_OPERATIONS_CONTACT_ALERTS_ENABLED',
             'PROJECT_OPERATIONS_CONTACT_ALERTS_DISABLED',
             'GROUP_DEFAULT_ALERTS_SETTINGS_CHANGED',
+            'PROJECT_ALERTS_SNOOZED',
+            'PROJECT_ALERTS_UNSNOOZED',
           ])
           .openapi({ title: 'Group Audit Types' }),
       ),
@@ -40001,6 +41601,9 @@ const EventTypeForNdsGroupSchema = z
             'LOG_STREAMING_REPLAY_STARTED',
             'LOG_STREAMING_REPLAY_COMPLETE',
             'LOG_STREAMING_REPLAY_FAILED',
+            'LOG_STREAMING_EVENT_BACKFILL_STARTED',
+            'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+            'LOG_STREAMING_EVENT_BACKFILL_FAILED',
             'OTEL_METRIC_INTEGRATION_ENABLED',
             'OTEL_METRIC_INTEGRATION_CONFIGURATION_UPDATED',
             'OTEL_METRIC_INTEGRATION_DISABLED',
@@ -40033,7 +41636,9 @@ const EventTypeForNdsGroupSchema = z
             'SEARCH_HOST_DISABLE_FTS',
             'SEARCH_HOST_PAUSE_INITIAL_SYNC_ON_INDEX_IDS',
             'SEARCH_AUTOSCALING_ADMIN_OVERRIDES_UPDATED',
+            'SEARCH_AUTOSCALING_EVALUATION_UPDATED',
             'SEARCH_CLUSTER_MONGOT_VERSION_OVERRIDE_UPDATED',
+            'HOST_SEARCH_CONFIG_OVERRIDES_UPDATED',
             'CLUSTER_BLOCK_WRITE',
             'CLUSTER_UNBLOCK_WRITE',
             'KMIP_KEY_ROTATION_SCHEDULED',
@@ -40083,6 +41688,8 @@ const EventTypeForNdsGroupSchema = z
             'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_FAILED_TO_START',
             'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_END_REQUESTED',
             'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_ENDED',
+            'MONGOS_TOPOLOGY_STAGED',
+            'STAGED_MONGOS_TOPOLOGY_REMOVED',
           ])
           .openapi({ title: 'Atlas Audit Types' }),
       ),
@@ -40532,6 +42139,18 @@ const EventTypeForNdsGroupSchema = z
           ])
           .openapi({ title: 'Search Auto Migration Event Types' }),
       ),
+    z
+      .looseObject({})
+      .and(
+        z
+          .enum([
+            'SEARCH_COMPUTE_AUTO_SCALE_INITIATED',
+            'SEARCH_COMPUTE_AUTO_SCALE_COMPLETED',
+            'SEARCH_COMPUTE_AUTO_SCALE_MAX_TIER_FAIL',
+            'SEARCH_COMPUTE_AUTO_SCALE_HEAP_BLOCKED',
+          ])
+          .openapi({ title: 'Search Auto Scaling Audit Types' }),
+      ),
   ])
   .openapi('EventTypeForNdsGroup')
 
@@ -40554,6 +42173,8 @@ const EventTypeForOrgSchema = z
             'ALERT_CONFIG_ADDED_AUDIT',
             'ALERT_CONFIG_DELETED_AUDIT',
             'ALERT_CONFIG_CHANGED_AUDIT',
+            'ALERT_CONFIG_SNOOZED_AUDIT',
+            'ALERT_CONFIG_UNSNOOZED_AUDIT',
           ])
           .openapi({ title: 'Alert Audit Types' }),
       ),
@@ -40681,6 +42302,10 @@ const EventTypeForOrgSchema = z
             'PAYMENT_METHOD_UNFLAGGED',
             'MARKETPLACE_REFUND_ISSUED',
             'PAYMENT_DUE_DATE_EXTENDED',
+            'CREDIT_LINE_ITEMS_DELETED',
+            'CREDIT_APPLIED_RETROACTIVELY',
+            'PAYMENT_CANCELLED',
+            'CREDIT_BACKFILLED',
           ])
           .openapi({ title: 'Billing Event Types' }),
       ),
@@ -40773,6 +42398,9 @@ const EventTypeForOrgSchema = z
             'MAINTENANCE_WAVE_ASSIGNMENT_ADDED',
             'MAINTENANCE_WAVE_ASSIGNMENT_MODIFIED',
             'MAINTENANCE_WAVE_ASSIGNMENT_REMOVED',
+            'LOG_STREAMING_EVENT_BACKFILL_STARTED',
+            'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+            'LOG_STREAMING_EVENT_BACKFILL_FAILED',
           ])
           .openapi({ title: 'Atlas Audit Types' }),
       ),
@@ -42055,6 +43683,9 @@ const NDSAuditTypeViewForNdsGroupSchema = z
     'LOG_STREAMING_REPLAY_STARTED',
     'LOG_STREAMING_REPLAY_COMPLETE',
     'LOG_STREAMING_REPLAY_FAILED',
+    'LOG_STREAMING_EVENT_BACKFILL_STARTED',
+    'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+    'LOG_STREAMING_EVENT_BACKFILL_FAILED',
     'OTEL_METRIC_INTEGRATION_ENABLED',
     'OTEL_METRIC_INTEGRATION_CONFIGURATION_UPDATED',
     'OTEL_METRIC_INTEGRATION_DISABLED',
@@ -42087,7 +43718,9 @@ const NDSAuditTypeViewForNdsGroupSchema = z
     'SEARCH_HOST_DISABLE_FTS',
     'SEARCH_HOST_PAUSE_INITIAL_SYNC_ON_INDEX_IDS',
     'SEARCH_AUTOSCALING_ADMIN_OVERRIDES_UPDATED',
+    'SEARCH_AUTOSCALING_EVALUATION_UPDATED',
     'SEARCH_CLUSTER_MONGOT_VERSION_OVERRIDE_UPDATED',
+    'HOST_SEARCH_CONFIG_OVERRIDES_UPDATED',
     'CLUSTER_BLOCK_WRITE',
     'CLUSTER_UNBLOCK_WRITE',
     'KMIP_KEY_ROTATION_SCHEDULED',
@@ -42137,6 +43770,8 @@ const NDSAuditTypeViewForNdsGroupSchema = z
     'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_FAILED_TO_START',
     'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_END_REQUESTED',
     'CLUSTER_OVERLOAD_PROTECTION_SIMULATION_ENDED',
+    'MONGOS_TOPOLOGY_STAGED',
+    'STAGED_MONGOS_TOPOLOGY_REMOVED',
   ])
   .openapi({
     description: 'Unique identifier of event type.',
@@ -43798,6 +45433,9 @@ const NDSAuditTypeViewForOrgSchema = z
     'MAINTENANCE_WAVE_ASSIGNMENT_ADDED',
     'MAINTENANCE_WAVE_ASSIGNMENT_MODIFIED',
     'MAINTENANCE_WAVE_ASSIGNMENT_REMOVED',
+    'LOG_STREAMING_EVENT_BACKFILL_STARTED',
+    'LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED',
+    'LOG_STREAMING_EVENT_BACKFILL_FAILED',
   ])
   .openapi({
     description: 'Unique identifier of event type.',
@@ -46679,115 +48317,6 @@ const GCPCreateDataProcessRegionViewSchema = CreateDataProcessRegionViewSchema.a
     .openapi({ required: [] }),
 ).openapi('GCPCreateDataProcessRegionView')
 
-const GCPDataProcessRegionViewSchema = DataProcessRegionViewSchema.and(
-  z
-    .object({
-      region: z
-        .enum(['CENTRAL_US', 'WESTERN_EUROPE'])
-        .exactOptional()
-        .openapi({
-          description:
-            'Human-readable label that identifies the geographic location of the region where you store your archived data.',
-          readOnly: true,
-        }),
-    })
-    .openapi({ required: [] }),
-).openapi('GCPDataProcessRegionView')
-
-const GCPEndpointServiceSchema = z
-  .object({
-    cloudProvider: z
-      .enum(['AWS', 'AZURE', 'GCP'])
-      .openapi({
-        description: 'Cloud service provider that serves the requested endpoint service.',
-        readOnly: true,
-      }),
-    endpointGroupNames: z
-      .array(
-        z
-          .string()
-          .openapi({
-            description:
-              'One Google Cloud network endpoint group that corresponds to the Private Service Connect endpoint service.',
-          }),
-      )
-      .exactOptional()
-      .openapi({
-        description:
-          'List of Google Cloud network endpoint groups that corresponds to the Private Service Connect endpoint service. If this endpoint service uses PSC port-mapping, this field will only contain a list of one endpoint.',
-        externalDocs: {
-          description: 'Google Cloud Forwarding Rule Concepts',
-          url: 'https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts',
-        },
-      }),
-    errorMessage: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    portMappingEnabled: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description: 'Flag that indicates whether this endpoint service uses PSC port-mapping.',
-      }),
-    regionName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Cloud provider region that manages this Private Endpoint Service.',
-        readOnly: true,
-      }),
-    serviceAttachmentNames: z
-      .array(
-        z
-          .string()
-          .regex(
-            /https:\/\/([a-z0-9\.]+)+\.[a-z]{2,}(\/[a-z0-9\-]+)+\/projects\/p-[a-z0-9]+\/regions\/[a-z\-0-9]+\/serviceAttachments\/[a-z0-9\-]+/,
-          )
-          .openapi({
-            description:
-              'Uniform Resource Locator (URL) that identifies one endpoint that MongoDB Cloud can use to access one Google Cloud Service across a Google Cloud Virtual Private Connection (VPC) network.',
-          }),
-      )
-      .exactOptional()
-      .openapi({
-        description:
-          'List of Uniform Resource Locators (URLs) that identifies endpoints that MongoDB Cloud can use to access one Google Cloud Service across a Google Cloud Virtual Private Connection (VPC) network. If this endpoint service uses PSC port-mapping, this field will only contain a list of one service attachment.',
-        externalDocs: {
-          description: 'Google Cloud Private Service Connect Service Attachments',
-          url: 'https://cloud.google.com/vpc/docs/private-service-connect#service-attachments',
-        },
-      }),
-    status: z
-      .enum(['INITIATING', 'AVAILABLE', 'WAITING_FOR_USER', 'FAILED', 'DELETING'])
-      .exactOptional()
-      .openapi({
-        description:
-          'State of the Private Endpoint Service connection when MongoDB Cloud received this request.',
-        readOnly: true,
-      }),
-  })
-  .openapi({
-    description: 'Group of Private Endpoint Service settings.',
-    required: ['cloudProvider'],
-    title: 'GCP',
-  })
-  .openapi('GCPEndpointService')
-
 const GcsLogIntegrationRequestSchema = z
   .object({
     logTypes: z
@@ -46853,6 +48382,13 @@ const GcsLogIntegrationRequestSchema = z
           .openapi({
             description: 'Name of the bucket to store log files.',
             example: 'my-gcs-log-bucket',
+          }),
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
           }),
         prefixPath: z
           .string()
@@ -50355,16 +51891,6 @@ const SearchReplicationLagTimeMetricThresholdViewSchema = z
   })
   .openapi({ required: ['metricName'] })
   .openapi('SearchReplicationLagTimeMetricThresholdView')
-
-const NumberMetricUnitsSchema = z
-  .enum(['COUNT', 'THOUSAND', 'MILLION', 'BILLION'])
-  .openapi({
-    description:
-      'Element used to express the quantity. This can be an element of time, storage capacity, and the like.',
-    example: 'COUNT',
-    title: 'Number Metric Units',
-  })
-  .openapi('NumberMetricUnits')
 
 const NumberMetricThresholdViewSchema = z
   .object({
@@ -53902,6 +55428,33 @@ const GroupSettingsSchema = z
         description:
           'Flag that indicates whether to enable the Schema Advisor for the specified project.',
       }),
+    operationsContactAlertsEnabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.',
+      }),
+    operationsContacts: z
+      .array(z.email().max(254))
+      .min(1)
+      .max(100)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.',
+        'x-xgen-array-semantic': 'set',
+      }),
   })
   .openapi({ description: 'Collection of settings that configures the project.', required: [] })
   .openapi('GroupSettings')
@@ -54006,6 +55559,33 @@ const GroupSettingsPreviewSchema = z
       .openapi({
         description:
           'Flag that indicates whether to enable the Schema Advisor for the specified project.',
+      }),
+    operationsContactAlertsEnabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.',
+      }),
+    operationsContacts: z
+      .array(z.email().max(254))
+      .min(1)
+      .max(100)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.',
+        'x-xgen-array-semantic': 'set',
       }),
   })
   .openapi({ required: [] })
@@ -55267,7 +56847,6 @@ const LiveMigrationResponseSchema = z
       .openapi({
         description: 'Unique 24-hexadecimal digit string that identifies the migration job.',
         example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
       }),
     lagTimeSeconds: z
       .preprocess(
@@ -55286,7 +56865,6 @@ const LiveMigrationResponseSchema = z
         format: 'int64',
         description:
           'Replication lag between the source and destination clusters. Atlas returns this setting only during an active migration, before the cutover phase.',
-        readOnly: true,
       }),
     migrationHosts: z
       .array(
@@ -55305,14 +56883,12 @@ const LiveMigrationResponseSchema = z
       .openapi({
         description:
           'List of hosts running MongoDB Agents. These Agents can transfer your MongoDB data between one source and one destination cluster.',
-        readOnly: true,
       }),
     readyForCutover: z
       .boolean()
       .exactOptional()
       .openapi({
         description: 'Flag that indicates the migrated cluster can be cut over to MongoDB Atlas.',
-        readOnly: true,
       }),
     status: z
       .enum(['NEW', 'WORKING', 'FAILED', 'COMPLETE', 'EXPIRED'])
@@ -55321,7 +56897,6 @@ const LiveMigrationResponseSchema = z
       .openapi({
         description:
           'Progress made in migrating one cluster to MongoDB Atlas.\n\n`NEW`: Someone scheduled a local cluster migration to MongoDB Atlas.\n\n`FAILED`: The cluster migration to MongoDB Atlas failed.\n\n`COMPLETE`: The cluster migration to MongoDB Atlas succeeded.\n\n`EXPIRED`: MongoDB Atlas prepares to begin the cut over of the migrating cluster when source and destination clusters have almost synchronized. If `"readyForCutover" : true`, this synchronization starts a timer of 120 hours. You can extend this timer. If the timer expires, MongoDB Atlas returns this status.\n\n`WORKING`: The cluster migration to MongoDB Atlas is performing one of the following tasks:\n\n- Preparing connections to source and destination clusters.\n- Replicating data from source to destination.\n- Verifying MongoDB Atlas connection settings.\n- Stopping replication after the cut over.',
-        readOnly: true,
       }),
   })
   .openapi({ required: [] })
@@ -55392,6 +56967,13 @@ const S3LogIntegrationRequestSchema = z
           .openapi({
             description: 'Name of the bucket to store log files.',
             example: 'my-log-bucket',
+          }),
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
           }),
         iamRoleId: z
           .string()
@@ -55499,6 +57081,13 @@ const OtelLogIntegrationRequestSchema = z
   .and(
     z
       .object({
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         otelEndpoint: z
           .string()
           .exactOptional()
@@ -55585,6 +57174,13 @@ const SplunkLogIntegrationRequestSchema = z
   .and(
     z
       .object({
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         hecToken: z
           .string()
           .exactOptional()
@@ -56476,14 +58072,14 @@ const MeasurementsIndexesSchema = z
       )
       .exactOptional()
       .openapi({
-        description: 'List that contains the Atlas Search index identifiers.',
+        description: 'List that contains the MongoDB Search index identifiers.',
         readOnly: true,
       }),
     indexStatsMeasurements: z
       .array(MetricsMeasurementSchema)
       .exactOptional()
       .openapi({
-        description: 'List that contains the Atlas Search index stats measurements.',
+        description: 'List that contains the MongoDB Search index stats measurements.',
         readOnly: true,
       }),
     links: z
@@ -56554,7 +58150,7 @@ const MeasurementsNonIndexSchema = z
       .array(MetricsMeasurementSchema)
       .exactOptional()
       .openapi({
-        description: 'List that contains the Atlas Search hardware measurements.',
+        description: 'List that contains the MongoDB Search hardware measurements.',
         readOnly: true,
       }),
     links: z
@@ -56593,7 +58189,7 @@ const MeasurementsNonIndexSchema = z
       .array(MetricsMeasurementSchema)
       .exactOptional()
       .openapi({
-        description: 'List that contains the Atlas Search status measurements.',
+        description: 'List that contains the MongoDB Search status measurements.',
         readOnly: true,
       }),
   })
@@ -56735,6 +58331,7 @@ const MetricIntegrationRequestSchema = z
     metricSelection: z
       .array(
         z.enum([
+          'ATLAS_AGENT_ENGINE',
           'ATLAS_STREAM_PROCESSING',
           'MONGODB_METRICS',
           'HARDWARE_METRICS',
@@ -56927,6 +58524,7 @@ const MetricIntegrationResponseSchema = z
     metricSelection: z
       .array(
         z.enum([
+          'ATLAS_AGENT_ENGINE',
           'ATLAS_STREAM_PROCESSING',
           'MONGODB_METRICS',
           'HARDWARE_METRICS',
@@ -57010,6 +58608,7 @@ const MetricIntegrationUpdateRequestSchema = z
     metricSelection: z
       .array(
         z.enum([
+          'ATLAS_AGENT_ENGINE',
           'ATLAS_STREAM_PROCESSING',
           'MONGODB_METRICS',
           'HARDWARE_METRICS',
@@ -57169,14 +58768,120 @@ const MongoDBAccessLogsListSchema = z
   .openapi({ required: [] })
   .openapi('MongoDBAccessLogsList')
 
+const MongosAutoScalingSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({ description: 'Flag that indicates whether autoscaling is enabled for the tier.' }),
+    maxInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Maximum instance size the tier may scale up to (for example, `M80`).',
+      }),
+    minInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Minimum instance size the tier may scale down to (for example, `M40`).',
+      }),
+    scaleInThreshold: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Utilization, from 0 to 1, of CPU and connections below which the tier scales in. Defaults to `0.40`.',
+      }),
+    scaleOutThreshold: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Utilization, from 0 to 1, of CPU or connections above which the tier scales out. Defaults to `0.75`.',
+      }),
+  })
+  .openapi({
+    description: 'Autoscaling configuration for the dedicated mongos tier. Default enabled.',
+    required: [],
+  })
+  .openapi('MongosAutoScaling')
+
+const MongosEffectiveAutoScalingSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({ description: 'Flag that indicates whether autoscaling is enabled for the tier.' }),
+    maxInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Maximum instance size the tier may scale up to (for example, `M80`).',
+      }),
+    minInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Minimum instance size the tier may scale down to (for example, `M40`).',
+      }),
+    scaleInThreshold: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Utilization, from 0 to 1, of CPU and connections below which the tier scales in. Defaults to `0.40`.',
+      }),
+    scaleOutThreshold: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'Utilization, from 0 to 1, of CPU or connections above which the tier scales out. Defaults to `0.75`.',
+      }),
+  })
+  .openapi({
+    description:
+      'Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.',
+    required: [],
+  })
+  .openapi('MongosEffectiveAutoScaling')
+
+const MongosRegionAutoScalingSchema = z
+  .object({
+    maxNodeCount: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of dedicated mongos the tier may scale out to in this region. Defaults to `10`.',
+      }),
+    minNodeCount: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'Minimum number of dedicated mongos the tier may scale in to in this region. Defaults to `2`.',
+      }),
+  })
+  .openapi({
+    description:
+      'Node-count bounds for dedicated mongos autoscaling in this region. Default enabled. To disable autoscaling for a certain region, you can set the `minNodeCount` and `maxNodeCount` to equal `nodeCount`.',
+    required: [],
+  })
+  .openapi('MongosRegionAutoScaling')
+
 const MongosRegionPlacementSchema = z
   .object({
+    autoScaling: MongosRegionAutoScalingSchema.exactOptional(),
     nodeCount: z
       .int32()
       .exactOptional()
       .openapi({ description: 'Number of dedicated mongos to run in this region.' }),
     providerName: z
-      .enum(['AWS', 'AZURE', 'GCP'])
+      .literal('AWS')
       .exactOptional()
       .openapi({ description: 'Cloud provider on which the dedicated mongos run.' }),
     regionName: z
@@ -57189,12 +58894,34 @@ const MongosRegionPlacementSchema = z
 
 const MongosTopologyCreateRequestSchema = z
   .object({
+    autoScaling: MongosAutoScalingSchema.exactOptional(),
     clusterName: z
       .string()
       .exactOptional()
       .openapi({
         description:
           'Human-readable label that identifies the sharded cluster this topology belongs to.',
+      }),
+    effectiveAutoScaling: MongosEffectiveAutoScalingSchema.exactOptional().openapi({
+      description:
+        'Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.',
+      readOnly: true,
+    }),
+    effectiveInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.',
+        readOnly: true,
+      }),
+    effectiveRegionPlacements: z
+      .array(MongosRegionPlacementSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.',
+        readOnly: true,
       }),
     instanceSize: z
       .string()
@@ -57215,12 +58942,34 @@ const MongosTopologyCreateRequestSchema = z
 
 const MongosTopologyResponseSchema = z
   .object({
+    autoScaling: MongosAutoScalingSchema.exactOptional(),
     clusterName: z
       .string()
       .exactOptional()
       .openapi({
         description:
           'Human-readable label that identifies the sharded cluster this topology belongs to.',
+      }),
+    effectiveAutoScaling: MongosEffectiveAutoScalingSchema.exactOptional().openapi({
+      description:
+        'Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.',
+      readOnly: true,
+    }),
+    effectiveInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.',
+        readOnly: true,
+      }),
+    effectiveRegionPlacements: z
+      .array(MongosRegionPlacementSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.',
+        readOnly: true,
       }),
     instanceSize: z
       .string()
@@ -57249,12 +58998,34 @@ const MongosTopologyResponseSchema = z
 
 const MongosTopologyUpdateRequestSchema = z
   .object({
+    autoScaling: MongosAutoScalingSchema.exactOptional(),
     clusterName: z
       .string()
       .exactOptional()
       .openapi({
         description:
           'Human-readable label that identifies the sharded cluster this topology belongs to.',
+      }),
+    effectiveAutoScaling: MongosEffectiveAutoScalingSchema.exactOptional().openapi({
+      description:
+        'Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.',
+      readOnly: true,
+    }),
+    effectiveInstanceSize: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.',
+        readOnly: true,
+      }),
+    effectiveRegionPlacements: z
+      .array(MongosRegionPlacementSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.',
+        readOnly: true,
       }),
     instanceSize: z
       .string()
@@ -57484,190 +59255,6 @@ const NewRelicSchema = z
   })
   .openapi('NewRelic')
 
-const NumberMetricValueViewSchema = z
-  .object({
-    number: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description:
-          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
-        readOnly: true,
-      }),
-    units: NumberMetricUnitsSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'Measurement of the `metricName` recorded at the time of the event.',
-    readOnly: true,
-    title: 'Number Metric Value',
-    required: [],
-  })
-  .openapi('NumberMetricValueView')
-
-const NumberMetricAlertViewSchema = z
-  .object({
-    acknowledgedUntil: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-      }),
-    acknowledgementComment: z
-      .string()
-      .max(200)
-      .exactOptional()
-      .openapi({
-        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
-        example: 'Expiration on 3/19.  Silencing for 7 days.',
-      }),
-    acknowledgingUsername: z
-      .email()
-      .exactOptional()
-      .openapi({
-        description:
-          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
-        readOnly: true,
-      }),
-    alertConfigId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    clusterName: z
-      .string()
-      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
-        example: 'cluster1',
-        readOnly: true,
-      }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    currentValue: NumberMetricValueViewSchema.exactOptional(),
-    eventTypeName: HostMetricEventTypeViewAlertableSchema,
-    groupId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    hostnameAndPort: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
-        example: 'cloud-test.mongodb.com:27017',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    lastNotified: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    links: z
-      .array(LinkSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
-        externalDocs: {
-          description: 'Web Linking Specification (RFC 5988)',
-          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
-        },
-        readOnly: true,
-      }),
-    metricName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
-        example: 'ASSERT_USER',
-        readOnly: true,
-      }),
-    orgId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    replicaSetName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
-        example: 'event-replica-set',
-        readOnly: true,
-      }),
-    resolved: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    severity: z
-      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
-      .exactOptional()
-      .openapi({ description: 'Severity of the event.', readOnly: true }),
-    status: z
-      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
-      .openapi({
-        description:
-          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
-        example: 'OPEN',
-        readOnly: true,
-      }),
-    updated: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-  })
-  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
-  .openapi('NumberMetricAlertView')
-
 const NumberMetricEventViewSchema = z
   .object({
     apiKeyId: z
@@ -57830,112 +59417,127 @@ const NumberMetricEventViewSchema = z
   .openapi({ required: ['created', 'eventTypeName', 'id'] })
   .openapi('NumberMetricEventView')
 
-const ObjectStoragePrivateEndpointRequestSchema = z
+const ObjectStoragePrivateEndpointAWSRequestSchema = z
   .object({
     cloudProvider: z
-      .literal('AWS')
+      .enum(['AWS', 'AZURE'])
       .exactOptional()
       .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
-    regionName: z
-      .xor([
-        z
-          .looseObject({})
-          .and(
-            z
-              .enum([
-                'US_GOV_WEST_1',
-                'US_GOV_EAST_1',
-                'US_EAST_1',
-                'US_EAST_2',
-                'US_WEST_1',
-                'US_WEST_2',
-                'CA_CENTRAL_1',
-                'EU_NORTH_1',
-                'EU_WEST_1',
-                'EU_WEST_2',
-                'EU_WEST_3',
-                'EU_CENTRAL_1',
-                'AP_EAST_1',
-                'AP_NORTHEAST_1',
-                'AP_NORTHEAST_2',
-                'AP_NORTHEAST_3',
-                'AP_SOUTHEAST_1',
-                'AP_SOUTHEAST_2',
-                'AP_SOUTHEAST_3',
-                'AP_SOUTH_1',
-                'SA_EAST_1',
-                'CN_NORTH_1',
-                'CN_NORTHWEST_1',
-                'ME_SOUTH_1',
-                'AF_SOUTH_1',
-                'EU_SOUTH_1',
-                'GLOBAL',
-              ])
-              .openapi({
-                description:
-                  'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
-              }),
-          ),
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          'Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed.',
-      }),
-    vpcRegionName: z
-      .xor([
-        z
-          .looseObject({})
-          .and(
-            z
-              .enum([
-                'US_GOV_WEST_1',
-                'US_GOV_EAST_1',
-                'US_EAST_1',
-                'US_EAST_2',
-                'US_WEST_1',
-                'US_WEST_2',
-                'CA_CENTRAL_1',
-                'EU_NORTH_1',
-                'EU_WEST_1',
-                'EU_WEST_2',
-                'EU_WEST_3',
-                'EU_CENTRAL_1',
-                'AP_EAST_1',
-                'AP_NORTHEAST_1',
-                'AP_NORTHEAST_2',
-                'AP_NORTHEAST_3',
-                'AP_SOUTHEAST_1',
-                'AP_SOUTHEAST_2',
-                'AP_SOUTHEAST_3',
-                'AP_SOUTH_1',
-                'SA_EAST_1',
-                'CN_NORTH_1',
-                'CN_NORTHWEST_1',
-                'ME_SOUTH_1',
-                'AF_SOUTH_1',
-                'EU_SOUTH_1',
-                'GLOBAL',
-              ])
-              .openapi({
-                description:
-                  'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
-              }),
-          ),
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          'Cloud provider region in which the VPC interface endpoint is deployed. Omit to deploy the interface endpoint in the same region as the S3 bucket (same-region endpoint). Set to a region different from `regionName` to create a cross-region endpoint.',
-      }),
   })
   .openapi({ required: [] })
-  .openapi('ObjectStoragePrivateEndpointRequest')
+  .and(z.looseObject({}).openapi({ required: ['regionName'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'regionName')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        regionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_GOV_WEST_1',
+                    'US_GOV_EAST_1',
+                    'US_EAST_1',
+                    'US_EAST_2',
+                    'US_WEST_1',
+                    'US_WEST_2',
+                    'CA_CENTRAL_1',
+                    'EU_NORTH_1',
+                    'EU_WEST_1',
+                    'EU_WEST_2',
+                    'EU_WEST_3',
+                    'EU_CENTRAL_1',
+                    'AP_EAST_1',
+                    'AP_NORTHEAST_1',
+                    'AP_NORTHEAST_2',
+                    'AP_NORTHEAST_3',
+                    'AP_SOUTHEAST_1',
+                    'AP_SOUTHEAST_2',
+                    'AP_SOUTHEAST_3',
+                    'AP_SOUTH_1',
+                    'SA_EAST_1',
+                    'CN_NORTH_1',
+                    'CN_NORTHWEST_1',
+                    'ME_SOUTH_1',
+                    'AF_SOUTH_1',
+                    'EU_SOUTH_1',
+                    'GLOBAL',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed.',
+          }),
+        vpcRegionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_GOV_WEST_1',
+                    'US_GOV_EAST_1',
+                    'US_EAST_1',
+                    'US_EAST_2',
+                    'US_WEST_1',
+                    'US_WEST_2',
+                    'CA_CENTRAL_1',
+                    'EU_NORTH_1',
+                    'EU_WEST_1',
+                    'EU_WEST_2',
+                    'EU_WEST_3',
+                    'EU_CENTRAL_1',
+                    'AP_EAST_1',
+                    'AP_NORTHEAST_1',
+                    'AP_NORTHEAST_2',
+                    'AP_NORTHEAST_3',
+                    'AP_SOUTHEAST_1',
+                    'AP_SOUTHEAST_2',
+                    'AP_SOUTHEAST_3',
+                    'AP_SOUTH_1',
+                    'SA_EAST_1',
+                    'CN_NORTH_1',
+                    'CN_NORTHWEST_1',
+                    'ME_SOUTH_1',
+                    'AF_SOUTH_1',
+                    'EU_SOUTH_1',
+                    'GLOBAL',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'Cloud provider region in which the private endpoint is deployed. Omit to deploy the endpoint in the same region as the S3 bucket (same-region endpoint). Set to a region different from the S3 bucket region to create a cross-region endpoint. The private endpoint serves exports only from clusters in the region it is deployed in; for an S3 bucket in a different region from your clusters, set `vpcRegionName` to a cluster region.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['regionName'] })
+  .openapi('ObjectStoragePrivateEndpointAWSRequest')
 
-const ObjectStoragePrivateEndpointResponseSchema = z
+const ObjectStoragePrivateEndpointAWSResponseSchema = z
   .object({
     cloudProvider: z
-      .literal('AWS')
+      .enum(['AWS', 'AZURE'])
       .exactOptional()
       .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
     errorMessage: z
@@ -57956,55 +59558,276 @@ const ObjectStoragePrivateEndpointResponseSchema = z
         example: '32b6e34b3d91647abb20e7b8',
         readOnly: true,
       }),
-    privateEndpointConnectionName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Connection name of the Private Endpoint.', readOnly: true }),
-    regionName: z
-      .xor([
-        z
-          .looseObject({})
-          .and(
-            z
-              .enum([
-                'US_GOV_WEST_1',
-                'US_GOV_EAST_1',
-                'US_EAST_1',
-                'US_EAST_2',
-                'US_WEST_1',
-                'US_WEST_2',
-                'CA_CENTRAL_1',
-                'EU_NORTH_1',
-                'EU_WEST_1',
-                'EU_WEST_2',
-                'EU_WEST_3',
-                'EU_CENTRAL_1',
-                'AP_EAST_1',
-                'AP_NORTHEAST_1',
-                'AP_NORTHEAST_2',
-                'AP_NORTHEAST_3',
-                'AP_SOUTHEAST_1',
-                'AP_SOUTHEAST_2',
-                'AP_SOUTHEAST_3',
-                'AP_SOUTH_1',
-                'SA_EAST_1',
-                'CN_NORTH_1',
-                'CN_NORTHWEST_1',
-                'ME_SOUTH_1',
-                'AF_SOUTH_1',
-                'EU_SOUTH_1',
-                'GLOBAL',
-              ])
-              .openapi({
-                description:
-                  'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
-              }),
-          ),
+    status: z
+      .enum([
+        'INITIATING',
+        'PENDING_ACCEPTANCE',
+        'ACTIVE',
+        'FAILED',
+        'PENDING_RECREATION',
+        'DELETING',
       ])
+      .exactOptional()
+      .openapi({ description: 'State of the Object Storage private endpoint.', readOnly: true }),
+  })
+  .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        privateEndpointConnectionName: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Connection name of the Private Endpoint.', readOnly: true }),
+        regionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_GOV_WEST_1',
+                    'US_GOV_EAST_1',
+                    'US_EAST_1',
+                    'US_EAST_2',
+                    'US_WEST_1',
+                    'US_WEST_2',
+                    'CA_CENTRAL_1',
+                    'EU_NORTH_1',
+                    'EU_WEST_1',
+                    'EU_WEST_2',
+                    'EU_WEST_3',
+                    'EU_CENTRAL_1',
+                    'AP_EAST_1',
+                    'AP_NORTHEAST_1',
+                    'AP_NORTHEAST_2',
+                    'AP_NORTHEAST_3',
+                    'AP_SOUTHEAST_1',
+                    'AP_SOUTHEAST_2',
+                    'AP_SOUTHEAST_3',
+                    'AP_SOUTH_1',
+                    'SA_EAST_1',
+                    'CN_NORTH_1',
+                    'CN_NORTHWEST_1',
+                    'ME_SOUTH_1',
+                    'AF_SOUTH_1',
+                    'EU_SOUTH_1',
+                    'GLOBAL',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'For AWS, the region of the object storage the private endpoint accesses. For AWS cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the interface endpoint is deployed.',
+          }),
+        vpcRegionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_GOV_WEST_1',
+                    'US_GOV_EAST_1',
+                    'US_EAST_1',
+                    'US_EAST_2',
+                    'US_WEST_1',
+                    'US_WEST_2',
+                    'CA_CENTRAL_1',
+                    'EU_NORTH_1',
+                    'EU_WEST_1',
+                    'EU_WEST_2',
+                    'EU_WEST_3',
+                    'EU_CENTRAL_1',
+                    'AP_EAST_1',
+                    'AP_NORTHEAST_1',
+                    'AP_NORTHEAST_2',
+                    'AP_NORTHEAST_3',
+                    'AP_SOUTHEAST_1',
+                    'AP_SOUTHEAST_2',
+                    'AP_SOUTHEAST_3',
+                    'AP_SOUTH_1',
+                    'SA_EAST_1',
+                    'CN_NORTH_1',
+                    'CN_NORTHWEST_1',
+                    'ME_SOUTH_1',
+                    'AF_SOUTH_1',
+                    'EU_SOUTH_1',
+                    'GLOBAL',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'Region of the VPC that contains the private endpoint. For AWS same-region endpoints, this is the same value as `regionName`.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi('ObjectStoragePrivateEndpointAWSResponse')
+
+const ObjectStoragePrivateEndpointAzureRequestSchema = z
+  .object({
+    cloudProvider: z
+      .enum(['AWS', 'AZURE'])
+      .exactOptional()
+      .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+  })
+  .openapi({ required: [] })
+  .and(z.looseObject({}).openapi({ required: ['roleId', 'serviceUrl'] }))
+  .superRefine((val, ctx) => {
+    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+      if (!Object.hasOwn(val, 'roleId')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+      if (!Object.hasOwn(val, 'serviceUrl')) {
+        ctx.addIssue({ code: 'custom' })
+      }
+    }
+  })
+  .and(
+    z
+      .object({
+        roleId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              "Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Service Principal that MongoDB Cloud uses to access the Azure Storage Account. This is a Cloud Provider Access role ID from your project's Cloud Provider Access configuration (returned by the Cloud Provider Access roles API). Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.",
+          }),
+        serviceUrl: z
+          .string()
+          .min(33)
+          .max(2048)
+          .exactOptional()
+          .openapi({
+            description:
+              'URL of the Azure Storage Account for the private endpoint. For example: `https://examplestorageaccount.blob.core.windows.net/exportcontainer`. Only standard endpoints (with `blob.core.windows.net`) are supported. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.',
+            example: 'https://examplestorageaccount.blob.core.windows.net/exportcontainer',
+          }),
+        storageAccountResourceId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'ARM resource ID of the Azure Storage Account that the private endpoint connects to. Optional: provide it when the Cloud Provider Access service principal is scoped to the storage account, so MongoDB Cloud reads the account directly by resource ID instead of enumerating subscriptions. Must reference the same storage account as `serviceUrl`. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.',
+          }),
+        vpcRegionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_CENTRAL',
+                    'US_EAST',
+                    'US_EAST_2',
+                    'US_NORTH_CENTRAL',
+                    'US_WEST',
+                    'US_SOUTH_CENTRAL',
+                    'EUROPE_NORTH',
+                    'EUROPE_WEST',
+                    'US_WEST_CENTRAL',
+                    'US_WEST_2',
+                    'US_WEST_3',
+                    'CANADA_EAST',
+                    'CANADA_CENTRAL',
+                    'BRAZIL_SOUTH',
+                    'BRAZIL_SOUTHEAST',
+                    'AUSTRALIA_CENTRAL',
+                    'AUSTRALIA_CENTRAL_2',
+                    'AUSTRALIA_EAST',
+                    'AUSTRALIA_SOUTH_EAST',
+                    'GERMANY_WEST_CENTRAL',
+                    'GERMANY_NORTH',
+                    'SWEDEN_CENTRAL',
+                    'SWEDEN_SOUTH',
+                    'SWITZERLAND_NORTH',
+                    'SWITZERLAND_WEST',
+                    'UK_SOUTH',
+                    'UK_WEST',
+                    'NORWAY_EAST',
+                    'NORWAY_WEST',
+                    'INDIA_CENTRAL',
+                    'INDIA_SOUTH',
+                    'INDIA_WEST',
+                    'CHINA_EAST',
+                    'CHINA_NORTH',
+                    'ASIA_EAST',
+                    'JAPAN_EAST',
+                    'JAPAN_WEST',
+                    'ASIA_SOUTH_EAST',
+                    'KOREA_CENTRAL',
+                    'KOREA_SOUTH',
+                    'FRANCE_CENTRAL',
+                    'FRANCE_SOUTH',
+                    'SOUTH_AFRICA_NORTH',
+                    'SOUTH_AFRICA_WEST',
+                    'UAE_CENTRAL',
+                    'UAE_NORTH',
+                    'QATAR_CENTRAL',
+                    'POLAND_CENTRAL',
+                    'ISRAEL_CENTRAL',
+                    'ITALY_NORTH',
+                    'SPAIN_CENTRAL',
+                    'MEXICO_CENTRAL',
+                    'NEW_ZEALAND_NORTH',
+                    'INDONESIA_CENTRAL',
+                    'MALAYSIA_WEST',
+                    'CHILE_CENTRAL',
+                    'US_GOV_VIRGINIA',
+                    'US_GOV_ARIZONA',
+                    'US_GOV_TEXAS',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your Azure-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.\nContact MongoDB to become an early adopter.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              'Cloud provider region in which the private endpoint is deployed. Omit to deploy the endpoint in the same region as the storage account resolved from `serviceUrl` (same-region endpoint). Set to a region different from the storage account region to create a cross-region endpoint. The private endpoint serves exports only from clusters in the region it is deployed in; for a storage account in a different region from your clusters, set `vpcRegionName` to a cluster region.',
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({ required: ['roleId', 'serviceUrl'] })
+  .openapi('ObjectStoragePrivateEndpointAzureRequest')
+
+const ObjectStoragePrivateEndpointAzureResponseSchema = z
+  .object({
+    cloudProvider: z
+      .enum(['AWS', 'AZURE'])
+      .exactOptional()
+      .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+    errorMessage: z
+      .string()
       .exactOptional()
       .openapi({
         description:
-          'Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the VPC interface endpoint is deployed.',
+          'Error message for failures associated with the Object Storage private endpoint.',
+        readOnly: true,
+      }),
+    id: z
+      .string()
+      .regex(/^([a-f0-9]{24})$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.',
+        example: '32b6e34b3d91647abb20e7b8',
+        readOnly: true,
       }),
     status: z
       .enum([
@@ -58017,54 +59840,222 @@ const ObjectStoragePrivateEndpointResponseSchema = z
       ])
       .exactOptional()
       .openapi({ description: 'State of the Object Storage private endpoint.', readOnly: true }),
-    vpcRegionName: z
-      .xor([
-        z
-          .looseObject({})
-          .and(
-            z
-              .enum([
-                'US_GOV_WEST_1',
-                'US_GOV_EAST_1',
-                'US_EAST_1',
-                'US_EAST_2',
-                'US_WEST_1',
-                'US_WEST_2',
-                'CA_CENTRAL_1',
-                'EU_NORTH_1',
-                'EU_WEST_1',
-                'EU_WEST_2',
-                'EU_WEST_3',
-                'EU_CENTRAL_1',
-                'AP_EAST_1',
-                'AP_NORTHEAST_1',
-                'AP_NORTHEAST_2',
-                'AP_NORTHEAST_3',
-                'AP_SOUTHEAST_1',
-                'AP_SOUTHEAST_2',
-                'AP_SOUTHEAST_3',
-                'AP_SOUTH_1',
-                'SA_EAST_1',
-                'CN_NORTH_1',
-                'CN_NORTHWEST_1',
-                'ME_SOUTH_1',
-                'AF_SOUTH_1',
-                'EU_SOUTH_1',
-                'GLOBAL',
-              ])
-              .openapi({
-                description:
-                  'Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.',
-              }),
-          ),
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          'Cloud provider region in which the VPC interface endpoint is deployed. Echoes `regionName` for same-region endpoints.',
-      }),
   })
   .openapi({ required: [] })
+  .and(
+    z
+      .object({
+        privateEndpointConnectionName: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Connection name of the Private Endpoint.', readOnly: true }),
+        privateEndpointResourceId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Cloud provider resource ID of the private endpoint. Returned for Azure private endpoints once the endpoint has been provisioned.',
+            readOnly: true,
+          }),
+        roleId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the Cloud Provider Access role used to provision the private endpoint and re-validate storage account access. Returned for Azure private endpoints only.',
+          }),
+        serviceUrl: z
+          .string()
+          .min(33)
+          .max(2048)
+          .exactOptional()
+          .openapi({
+            description:
+              'URL of the Azure Storage Account for the private endpoint, exactly as supplied at creation. Returned for Azure private endpoints only.',
+            example: 'https://examplestorageaccount.blob.core.windows.net/exportcontainer',
+          }),
+        storageAccountName: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Name of the Azure Storage Account the private endpoint is attached to. Returned for Azure private endpoints only.',
+            readOnly: true,
+          }),
+        storageAccountResourceId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'ARM resource ID of the Azure Storage Account that the private endpoint connects to. Returned for Azure private endpoints only.',
+          }),
+        vpcRegionName: z
+          .xor([
+            z
+              .looseObject({})
+              .and(
+                z
+                  .enum([
+                    'US_CENTRAL',
+                    'US_EAST',
+                    'US_EAST_2',
+                    'US_NORTH_CENTRAL',
+                    'US_WEST',
+                    'US_SOUTH_CENTRAL',
+                    'EUROPE_NORTH',
+                    'EUROPE_WEST',
+                    'US_WEST_CENTRAL',
+                    'US_WEST_2',
+                    'US_WEST_3',
+                    'CANADA_EAST',
+                    'CANADA_CENTRAL',
+                    'BRAZIL_SOUTH',
+                    'BRAZIL_SOUTHEAST',
+                    'AUSTRALIA_CENTRAL',
+                    'AUSTRALIA_CENTRAL_2',
+                    'AUSTRALIA_EAST',
+                    'AUSTRALIA_SOUTH_EAST',
+                    'GERMANY_WEST_CENTRAL',
+                    'GERMANY_NORTH',
+                    'SWEDEN_CENTRAL',
+                    'SWEDEN_SOUTH',
+                    'SWITZERLAND_NORTH',
+                    'SWITZERLAND_WEST',
+                    'UK_SOUTH',
+                    'UK_WEST',
+                    'NORWAY_EAST',
+                    'NORWAY_WEST',
+                    'INDIA_CENTRAL',
+                    'INDIA_SOUTH',
+                    'INDIA_WEST',
+                    'CHINA_EAST',
+                    'CHINA_NORTH',
+                    'ASIA_EAST',
+                    'JAPAN_EAST',
+                    'JAPAN_WEST',
+                    'ASIA_SOUTH_EAST',
+                    'KOREA_CENTRAL',
+                    'KOREA_SOUTH',
+                    'FRANCE_CENTRAL',
+                    'FRANCE_SOUTH',
+                    'SOUTH_AFRICA_NORTH',
+                    'SOUTH_AFRICA_WEST',
+                    'UAE_CENTRAL',
+                    'UAE_NORTH',
+                    'QATAR_CENTRAL',
+                    'POLAND_CENTRAL',
+                    'ISRAEL_CENTRAL',
+                    'ITALY_NORTH',
+                    'SPAIN_CENTRAL',
+                    'MEXICO_CENTRAL',
+                    'NEW_ZEALAND_NORTH',
+                    'INDONESIA_CENTRAL',
+                    'MALAYSIA_WEST',
+                    'CHILE_CENTRAL',
+                    'US_GOV_VIRGINIA',
+                    'US_GOV_ARIZONA',
+                    'US_GOV_TEXAS',
+                  ])
+                  .openapi({
+                    description:
+                      'Physical location where MongoDB Cloud deploys your Azure-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.\nWhen MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.\nTo limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.\nContact MongoDB to become an early adopter.',
+                  }),
+              ),
+          ])
+          .exactOptional()
+          .openapi({
+            description:
+              "Region of the VPC that contains the private endpoint. For Azure endpoints, this is the private endpoint deployment region and the only region field returned; the storage account's own region is not returned.",
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi('ObjectStoragePrivateEndpointAzureResponse')
+
+const ObjectStoragePrivateEndpointRequestSchema = z
+  .xor([
+    ObjectStoragePrivateEndpointAWSRequestSchema,
+    ObjectStoragePrivateEndpointAzureRequestSchema,
+  ])
+  .and(
+    z
+      .object({
+        cloudProvider: z
+          .enum(['AWS', 'AZURE'])
+          .exactOptional()
+          .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Object Storage Private Endpoint Request.',
+    discriminator: {
+      propertyName: 'cloudProvider',
+      mapping: {
+        AWS: '#/components/schemas/ObjectStoragePrivateEndpointAWSRequest',
+        AZURE: '#/components/schemas/ObjectStoragePrivateEndpointAzureRequest',
+      },
+    },
+  })
+  .openapi('ObjectStoragePrivateEndpointRequest')
+
+const ObjectStoragePrivateEndpointResponseSchema = z
+  .xor([
+    ObjectStoragePrivateEndpointAWSResponseSchema,
+    ObjectStoragePrivateEndpointAzureResponseSchema,
+  ])
+  .and(
+    z
+      .object({
+        cloudProvider: z
+          .enum(['AWS', 'AZURE'])
+          .exactOptional()
+          .openapi({ description: 'Human-readable label that identifies the cloud provider.' }),
+        errorMessage: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Error message for failures associated with the Object Storage private endpoint.',
+            readOnly: true,
+          }),
+        id: z
+          .string()
+          .regex(/^([a-f0-9]{24})$/)
+          .exactOptional()
+          .openapi({
+            description:
+              'Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.',
+            example: '32b6e34b3d91647abb20e7b8',
+            readOnly: true,
+          }),
+        status: z
+          .enum([
+            'INITIATING',
+            'PENDING_ACCEPTANCE',
+            'ACTIVE',
+            'FAILED',
+            'PENDING_RECREATION',
+            'DELETING',
+          ])
+          .exactOptional()
+          .openapi({
+            description: 'State of the Object Storage private endpoint.',
+            readOnly: true,
+          }),
+      })
+      .openapi({ required: [] }),
+  )
+  .openapi({
+    description: 'Object Storage Private Endpoint Response.',
+    discriminator: {
+      propertyName: 'cloudProvider',
+      mapping: {
+        AWS: '#/components/schemas/ObjectStoragePrivateEndpointAWSResponse',
+        AZURE: '#/components/schemas/ObjectStoragePrivateEndpointAzureResponse',
+      },
+    },
+  })
   .openapi('ObjectStoragePrivateEndpointResponse')
 
 const OperationErrorSchema = z
@@ -58741,6 +60732,13 @@ const OrgOtelLogIntegrationRequestSchema = z
   .and(
     z
       .object({
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         otelEndpoint: z
           .string()
           .exactOptional()
@@ -59005,6 +61003,13 @@ const OrgOtelLogIntegrationUpdateRequestSchema = z
   .and(
     z
       .object({
+        eventBackfill: EventBackfillRequestSchema.nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              "Requests a one-time backfill of historical events to this integration's sink.",
+            'x-xgen-hidden-env': { envs: 'prod' },
+          }),
         otelEndpoint: z
           .string()
           .exactOptional()
@@ -59914,8 +61919,36 @@ const OrganizationSettingsSchema = z
       .nullable()
       .exactOptional()
       .openapi({
+        deprecated: true,
         description:
-          'String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.',
+          'String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. Changing this field preserves the `operationsContacts` list and the saved alert preference. This field is deprecated. Both contact fields remain supported and can be used together or independently. Migrate to `operationsContacts` for future updates.',
+      }),
+    operationsContactAlertsEnabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag that indicates whether Atlas alerts are enabled for organization operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the organization has no operations contacts and no saved preference.',
+      }),
+    operationsContacts: z
+      .array(z.email().max(254))
+      .min(1)
+      .max(100)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set of email addresses for proactive organization infrastructure notifications. Addresses that differ only in case are distinct. The combined length must not exceed 1,024 characters. Changing this list preserves `operationsContact` and the saved alert preference. An explicit null clears only this list.',
+        'x-xgen-array-semantic': 'set',
       }),
     restrictEmployeeAccess: z
       .boolean()
@@ -63607,7 +65640,10 @@ const PrivateNetworkEndpointIdEntrySchema = z
       .string()
       .regex(/^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)(\.(?!$)|$)){4}|([0-9a-f]{1,4}:){7}[0-9a-f]{1,4}$/)
       .exactOptional()
-      .openapi({ description: 'IP address used to connect to the Azure private endpoint.' }),
+      .openapi({
+        description:
+          'IP address used to connect to the Azure private endpoint. Required for Azure private endpoints.',
+      }),
     endpointId: z
       .string()
       .openapi({
@@ -63638,13 +65674,16 @@ const PrivateNetworkEndpointIdEntrySchema = z
       .exactOptional()
       .openapi({
         description:
-          "Human-readable label to identify the region of customer's VPC endpoint. If defined, you must also specify a value for `customerEndpointDNSName`.",
+          "Human-readable label to identify the region of customer's VPC endpoint. For AWS, if defined, you must also specify a value for `customerEndpointDNSName`. Required for Azure private endpoints.",
         example: 'US_EAST_1',
       }),
     status: z
       .enum(['PENDING', 'OK', 'FAILED', 'DELETING'])
       .exactOptional()
-      .openapi({ description: 'Status of the private endpoint connection request.' }),
+      .openapi({
+        description:
+          'Status of the private endpoint connection request. Azure private endpoints are created in the `PENDING` status, then move to `OK`, or to `FAILED` with an `errorMessage`.',
+      }),
     type: z
       .literal('DATA_LAKE')
       .default('DATA_LAKE')
@@ -66138,34 +68177,39 @@ const PrivateIPModeViewSchema = z
   .openapi('PrivateIPModeView')
 
 const PrivateLinkEndpointSchema = z
-  .object({
-    cloudProvider: z
-      .enum(['AWS', 'AZURE', 'GCP'])
-      .openapi({
-        description: 'Cloud service provider that serves the requested endpoint.',
-        readOnly: true,
-      }),
-    deleteRequested: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          'Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service.',
-        readOnly: true,
-      }),
-    errorMessage: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.',
-        readOnly: true,
-      }),
-    regionName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Region name of the private endpoint.', readOnly: true }),
-  })
+  .xor([AWSInterfaceEndpointSchema, PrivateGCPEndpointGroupSchema, AzurePrivateEndpointSchema])
+  .and(
+    z
+      .object({
+        cloudProvider: z
+          .enum(['AWS', 'AZURE', 'GCP'])
+          .openapi({
+            description: 'Cloud service provider that serves the requested endpoint.',
+            readOnly: true,
+          }),
+        deleteRequested: z
+          .boolean()
+          .exactOptional()
+          .openapi({
+            description:
+              'Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service.',
+            readOnly: true,
+          }),
+        errorMessage: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.',
+            readOnly: true,
+          }),
+        regionName: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Region name of the private endpoint.', readOnly: true }),
+      })
+      .openapi({ required: ['cloudProvider'] }),
+  )
   .openapi({
     discriminator: {
       propertyName: 'cloudProvider',
@@ -66795,190 +68839,6 @@ const QueryStatsSummaryListResponseSchema = z
   .openapi({ required: [] })
   .openapi('QueryStatsSummaryListResponse')
 
-const RawMetricValueViewSchema = z
-  .object({
-    number: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description:
-          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
-        readOnly: true,
-      }),
-    units: RawMetricUnitsSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'Measurement of the `metricName` recorded at the time of the event.',
-    readOnly: true,
-    title: 'Raw Metric Value',
-    required: [],
-  })
-  .openapi('RawMetricValueView')
-
-const RawMetricAlertViewSchema = z
-  .object({
-    acknowledgedUntil: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-      }),
-    acknowledgementComment: z
-      .string()
-      .max(200)
-      .exactOptional()
-      .openapi({
-        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
-        example: 'Expiration on 3/19.  Silencing for 7 days.',
-      }),
-    acknowledgingUsername: z
-      .email()
-      .exactOptional()
-      .openapi({
-        description:
-          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
-        readOnly: true,
-      }),
-    alertConfigId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    clusterName: z
-      .string()
-      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
-        example: 'cluster1',
-        readOnly: true,
-      }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    currentValue: RawMetricValueViewSchema.exactOptional(),
-    eventTypeName: HostMetricEventTypeViewAlertableSchema,
-    groupId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    hostnameAndPort: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
-        example: 'cloud-test.mongodb.com:27017',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    lastNotified: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    links: z
-      .array(LinkSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
-        externalDocs: {
-          description: 'Web Linking Specification (RFC 5988)',
-          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
-        },
-        readOnly: true,
-      }),
-    metricName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
-        example: 'ASSERT_USER',
-        readOnly: true,
-      }),
-    orgId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    replicaSetName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
-        example: 'event-replica-set',
-        readOnly: true,
-      }),
-    resolved: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    severity: z
-      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
-      .exactOptional()
-      .openapi({ description: 'Severity of the event.', readOnly: true }),
-    status: z
-      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
-      .openapi({
-        description:
-          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
-        example: 'OPEN',
-        readOnly: true,
-      }),
-    updated: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-  })
-  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
-  .openapi('RawMetricAlertView')
-
 const RawMetricEventViewSchema = z
   .object({
     apiKeyId: z
@@ -67318,9 +69178,9 @@ const SearchIndexSchema = ClusterSearchIndexSchema.and(
           .exactOptional()
           .openapi({
             description:
-              'Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:\n\n- extracting words\n- removing punctuation\n- removing accents\n- changing to lowercase\n- removing common words\n- reducing words to their root form (stemming)\n- changing words to their base form (lemmatization)\n MongoDB Cloud uses the selected process to build the Atlas Search index.',
+              'Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:\n\n- extracting words\n- removing punctuation\n- removing accents\n- changing to lowercase\n- removing common words\n- reducing words to their root form (stemming)\n- changing words to their base form (lemmatization)\n MongoDB Cloud uses the selected process to build the MongoDB Search index.',
             externalDocs: {
-              description: 'Atlas Search Analyzers',
+              description: 'MongoDB Search Analyzers',
               url: 'https://dochub.mongodb.org/core/analyzers--fts',
             },
           }),
@@ -67331,7 +69191,7 @@ const SearchIndexSchema = ClusterSearchIndexSchema.and(
             description:
               'List of user-defined methods to convert database field text into searchable words.',
             externalDocs: {
-              description: 'Custom Atlas Search Analyzers',
+              description: 'Custom MongoDB Search Analyzers',
               url: 'https://dochub.mongodb.org/core/custom-fts',
             },
           }),
@@ -67409,13 +69269,13 @@ const SearchIndexCreateRequestSchema = z
     collectionName: z
       .string()
       .openapi({
-        description: 'Label that identifies the collection to create an Atlas Search index in.',
+        description: 'Label that identifies the collection to create a MongoDB Search index in.',
       }),
     database: z
       .string()
       .openapi({
         description:
-          'Label that identifies the database that contains the collection to create an Atlas Search index in.',
+          'Label that identifies the database that contains the collection to create a MongoDB Search index in.',
       }),
     name: z
       .string()
@@ -67439,51 +69299,6 @@ const SearchIndexCreateRequestSchema = z
     required: ['collectionName', 'database', 'name'],
   })
   .openapi('SearchIndexCreateRequest')
-
-const VectorSearchIndexDefinitionSchema = z
-  .object({
-    fields: z
-      .array(BasicDBObjectSchema)
-      .openapi({
-        description:
-          'Settings that configure the fields, one per object, to index. You must define at least one "vector" type field. You can optionally define "filter" type fields also.',
-        externalDocs: {
-          description: 'Vector Search Fields',
-          url: 'https://dochub.mongodb.org/core/avs-vector-type',
-        },
-      }),
-    nestedRoot: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Top-level path to the array that contains vector fields. When provided, vector fields under this path are treated as nested.',
-        example: 'sections',
-      }),
-    numPartitions: z
-      .int32()
-      .default(1)
-      .exactOptional()
-      .openapi({ description: 'Number of index partitions. Allowed values are [1, 2, 4].' }),
-    storedSource: z
-      .looseObject({})
-      .exactOptional()
-      .openapi({
-        description:
-          "Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.",
-        example: { 'include | exclude': ['field1', 'field2'] },
-        externalDocs: {
-          description: 'Stored Source Fields',
-          url: 'https://dochub.mongodb.org/core/atlas-search-stored-source',
-        },
-      }),
-  })
-  .openapi({
-    description: 'The vector search index definition set by the user.',
-    required: ['fields'],
-    title: 'Vector Search Index Definition',
-  })
-  .openapi('VectorSearchIndexDefinition')
 
 const SearchIndexUpdateRequestSchema = z
   .object({
@@ -68617,8 +70432,9 @@ const StreamsStartProcessorFailoverSchema = z
       .boolean()
       .exactOptional()
       .openapi({
+        deprecated: true,
         description:
-          'If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output.',
+          'Deprecated: use the top-level `resumeFromCheckpoint` field set to `false` instead. If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output. If `resumeFromCheckpoint` is also set, it takes precedence; `resumeFromCheckpoint: true` together with `clearCheckpoint: true` on a FORCED failover is rejected as a conflict.',
       }),
     dryRun: z
       .boolean()
@@ -68666,7 +70482,7 @@ const StreamsStartStreamProcessorWithSchema = z
       .exactOptional()
       .openapi({
         description:
-          'When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh.',
+          'When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh. If `failover.clearCheckpoint` is also set, this field takes precedence; `true` together with `failover.clearCheckpoint: true` on a FORCED failover is rejected as a conflict.',
       }),
     startAtOperationTime: z.iso
       .datetime({ offset: true })
@@ -68914,219 +70730,6 @@ const TextSearchIndexCreateRequestSchema = SearchIndexCreateRequestSchema.and(
     required: ['collectionName', 'database', 'definition', 'name'],
   })
   .openapi('TextSearchIndexCreateRequest')
-
-const TextSearchIndexResponseSchema: z.ZodType<TextSearchIndexResponseType> =
-  SearchIndexResponseSchema.and(
-    z
-      .object({
-        latestDefinition: TextSearchIndexDefinitionSchema.exactOptional(),
-        statusDetail: z
-          .array(TextSearchHostStatusDetailSchema)
-          .exactOptional()
-          .openapi({ description: 'List of documents detailing index status on each host.' }),
-        synonymMappingStatus: z
-          .enum(['FAILED', 'BUILDING', 'READY'])
-          .exactOptional()
-          .openapi({
-            description:
-              "Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined.",
-          }),
-        synonymMappingStatusDetail: z
-          .array(z.record(z.string(), SynonymMappingStatusDetailSchema))
-          .exactOptional()
-          .openapi({
-            description:
-              "A list of documents describing the status of the index's synonym mappings on each search host. Only appears if the index has synonyms defined.",
-          }),
-      })
-      .openapi({ required: [] }),
-  )
-    .openapi({ title: 'Text Search Index Response' })
-    .openapi('TextSearchIndexResponse')
-
-const TimeMetricValueViewSchema = z
-  .object({
-    number: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description:
-          'Amount of the `metricName` recorded at the time of the event. This value triggered the alert.',
-        readOnly: true,
-      }),
-    units: TimeMetricUnitsSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'Measurement of the `metricName` recorded at the time of the event.',
-    readOnly: true,
-    title: 'Time Metric Value',
-    required: [],
-  })
-  .openapi('TimeMetricValueView')
-
-const TimeMetricAlertViewSchema = z
-  .object({
-    acknowledgedUntil: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time until which this alert has been acknowledged. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if a MongoDB User previously acknowledged this alert.\n\n- To acknowledge this alert forever, set the parameter value to 100 years in the future.\n\n- To unacknowledge a previously acknowledged alert, do not set this parameter value.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-      }),
-    acknowledgementComment: z
-      .string()
-      .max(200)
-      .exactOptional()
-      .openapi({
-        description: 'Comment that a MongoDB Cloud user submitted when acknowledging the alert.',
-        example: 'Expiration on 3/19.  Silencing for 7 days.',
-      }),
-    acknowledgingUsername: z
-      .email()
-      .exactOptional()
-      .openapi({
-        description:
-          'MongoDB Cloud username of the person who acknowledged the alert. The response returns this parameter if a MongoDB Cloud user previously acknowledged this alert.',
-        readOnly: true,
-      }),
-    alertConfigId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the alert configuration that sets this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    clusterName: z
-      .string()
-      .regex(/^[a-zA-Z0-9][a-zA-Z0-9-]*$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Human-readable label that identifies the cluster to which this alert applies. This resource returns this parameter for alerts of events impacting backups, replica sets, or sharded clusters.',
-        example: 'cluster1',
-        readOnly: true,
-      }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when MongoDB Cloud created this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    currentValue: TimeMetricValueViewSchema.exactOptional(),
-    eventTypeName: HostMetricEventTypeViewAlertableSchema,
-    groupId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal digit string that identifies the project that owns this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    hostnameAndPort: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Hostname and port of the host to which this alert applies. The resource returns this parameter for alerts of events impacting hosts or replica sets.',
-        example: 'cloud-test.mongodb.com:27017',
-        readOnly: true,
-      }),
-    id: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .openapi({
-        description: 'Unique 24-hexadecimal digit string that identifies this alert.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    lastNotified: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that any notifications were last sent for this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter if MongoDB Cloud has sent notifications for this alert.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    links: z
-      .array(LinkSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.',
-        externalDocs: {
-          description: 'Web Linking Specification (RFC 5988)',
-          url: 'https://datatracker.ietf.org/doc/html/rfc5988',
-        },
-        readOnly: true,
-      }),
-    metricName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the metric against which Atlas checks the configured `metricThreshold.threshold`.\n\nTo learn more about the available metrics, see <a href="https://www.mongodb.com/docs/atlas/reference/alert-host-metrics/#std-label-measurement-types" target="_blank">Host Metrics</a>.\n\n**NOTE**: If you set `eventTypeName` to `OUTSIDE_SERVERLESS_METRIC_THRESHOLD`, you can specify only metrics available for serverless. To learn more, see <a href="https://dochub.mongodb.org/core/alert-config-serverless-measurements" target="_blank">Serverless Measurements</a>.',
-        example: 'ASSERT_USER',
-        readOnly: true,
-      }),
-    orgId: z
-      .string()
-      .regex(/^([a-f0-9]{24})$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'Unique 24-hexadecimal character string that identifies the organization that owns the project to which this alert applies.',
-        example: '32b6e34b3d91647abb20e7b8',
-        readOnly: true,
-      }),
-    replicaSetName: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Name of the replica set to which this alert applies. The response returns this parameter for alerts of events impacting backups, hosts, or replica sets.',
-        example: 'event-replica-set',
-        readOnly: true,
-      }),
-    resolved: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          'Date and time that this alert changed to `"status" : "CLOSED"`. This parameter expresses its value in the ISO 8601 timestamp format in UTC. The resource returns this parameter once `"status" : "CLOSED"`.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-    severity: z
-      .enum(['INFO', 'WARNING', 'ERROR', 'CRITICAL'])
-      .exactOptional()
-      .openapi({ description: 'Severity of the event.', readOnly: true }),
-    status: z
-      .enum(['CANCELLED', 'CLOSED', 'OPEN', 'TRACKING'])
-      .openapi({
-        description:
-          'State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.',
-        example: 'OPEN',
-        readOnly: true,
-      }),
-    updated: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description:
-          'Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.',
-        externalDocs: { description: 'ISO 8601', url: 'https://en.wikipedia.org/wiki/ISO_8601' },
-        readOnly: true,
-      }),
-  })
-  .openapi({ required: ['alertConfigId', 'created', 'eventTypeName', 'id', 'status', 'updated'] })
-  .openapi('TimeMetricAlertView')
 
 const TimeMetricEventViewSchema = z
   .object({
@@ -69592,58 +71195,6 @@ const VPCPeeringActionChallengeSchema = z
   })
   .openapi('VPCPeeringActionChallenge')
 
-const VectorSearchIndexStatusDetailSchema = z
-  .object({
-    definition: VectorSearchIndexDefinitionSchema.exactOptional(),
-    definitionVersion: SearchIndexDefinitionVersionSchema.exactOptional(),
-    message: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Optional message describing an error.' }),
-    queryable: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description: 'Flag that indicates whether the index generation is queryable on the host.',
-      }),
-    status: z
-      .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
-      }),
-  })
-  .openapi({
-    description: 'Contains status information about a vector search index.',
-    title: 'Vector Search Index Status Detail',
-    required: [],
-  })
-  .openapi('VectorSearchIndexStatusDetail')
-
-const VectorSearchHostStatusDetailSchema = z
-  .object({
-    hostname: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Hostname that corresponds to the status detail.' }),
-    mainIndex: VectorSearchIndexStatusDetailSchema.exactOptional(),
-    queryable: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'Flag that indicates whether the index is queryable on the host.' }),
-    stagedIndex: VectorSearchIndexStatusDetailSchema.exactOptional(),
-    status: z
-      .enum(['DELETING', 'FAILED', 'STALE', 'PENDING', 'BUILDING', 'READY', 'DOES_NOT_EXIST'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Condition of the search index when you made this request.\n\n- `DELETING`: The index is being deleted.\n- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.\n- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.\n- `PENDING`: Atlas has not yet started building the index.\n- `BUILDING`: Atlas is building or re-building the index after an edit.\n- `READY`: The index is ready and can support queries.',
-      }),
-  })
-  .openapi({ title: 'Vector Search Host Status Detail', required: [] })
-  .openapi('VectorSearchHostStatusDetail')
-
 const VectorSearchIndexSchema = ClusterSearchIndexSchema.and(
   z.looseObject({}).openapi({ required: ['collectionName', 'database', 'name'] }),
 )
@@ -69717,20 +71268,6 @@ const VectorSearchIndexCreateRequestSchema = SearchIndexCreateRequestSchema.and(
     required: ['collectionName', 'database', 'definition', 'name'],
   })
   .openapi('VectorSearchIndexCreateRequest')
-
-const VectorSearchIndexResponseSchema = SearchIndexResponseSchema.and(
-  z
-    .object({
-      latestDefinition: VectorSearchIndexDefinitionSchema.exactOptional(),
-      statusDetail: z
-        .array(VectorSearchHostStatusDetailSchema)
-        .exactOptional()
-        .openapi({ description: 'List of documents detailing index status on each host.' }),
-    })
-    .openapi({ required: [] }),
-)
-  .openapi({ title: 'Vector Search Index Response' })
-  .openapi('VectorSearchIndexResponse')
 
 const AcceptedResponse = { description: 'Accepted.' }
 
@@ -73396,13 +74933,13 @@ export const getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsRoute 
   summary:
     'Return Object Storage Private Endpoints for Cloud Backups for One Cloud Provider in One Project',
   description:
-    'Returns the private endpoints of the specified cloud provider for object storage backup operations.',
+    'Returns the private endpoints of the specified cloud provider for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.',
   operationId: 'listGroupBackupPrivateEndpoints',
   request: {
     params: z.object({
       groupId: GroupIdParamsSchema,
       cloudProvider: z
-        .literal('AWS')
+        .enum(['AWS', 'AZURE'])
         .openapi({
           param: {
             description:
@@ -73410,7 +74947,7 @@ export const getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsRoute 
             in: 'path',
             name: 'cloudProvider',
             required: true,
-            schema: { enum: ['AWS'], type: 'string' },
+            schema: { enum: ['AWS', 'AZURE'], type: 'string' },
           },
         }),
     }),
@@ -73450,13 +74987,13 @@ export const postApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsRoute
   summary:
     'Create One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project',
   description:
-    'Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations.',
+    'Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.',
   operationId: 'createGroupBackupPrivateEndpoint',
   request: {
     params: z.object({
       groupId: GroupIdParamsSchema,
       cloudProvider: z
-        .literal('AWS')
+        .enum(['AWS', 'AZURE'])
         .openapi({
           param: {
             description:
@@ -73464,7 +75001,7 @@ export const postApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsRoute
             in: 'path',
             name: 'cloudProvider',
             required: true,
-            schema: { enum: ['AWS'], type: 'string' },
+            schema: { enum: ['AWS', 'AZURE'], type: 'string' },
           },
         }),
     }),
@@ -73511,13 +75048,13 @@ export const getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEndpoi
     summary:
       'Return One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project',
     description:
-      'Returns one private endpoint, identified by its ID, for object storage backup operations.',
+      'Returns one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.',
     operationId: 'getGroupBackupPrivateEndpoint',
     request: {
       params: z.object({
         groupId: GroupIdParamsSchema,
         cloudProvider: z
-          .literal('AWS')
+          .enum(['AWS', 'AZURE'])
           .openapi({
             param: {
               description:
@@ -73525,7 +75062,7 @@ export const getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEndpoi
               in: 'path',
               name: 'cloudProvider',
               required: true,
-              schema: { enum: ['AWS'], type: 'string' },
+              schema: { enum: ['AWS', 'AZURE'], type: 'string' },
             },
           }),
         endpointId: z
@@ -73573,13 +75110,13 @@ export const deleteApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEnd
     summary:
       'Delete One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider from One Project',
     description:
-      'Deletes one private endpoint, identified by its ID, for object storage backup operations.',
+      'Deletes one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.',
     operationId: 'deleteGroupBackupPrivateEndpoint',
     request: {
       params: z.object({
         groupId: GroupIdParamsSchema,
         cloudProvider: z
-          .literal('AWS')
+          .enum(['AWS', 'AZURE'])
           .openapi({
             param: {
               description:
@@ -73587,7 +75124,7 @@ export const deleteApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEnd
               in: 'path',
               name: 'cloudProvider',
               required: true,
-              schema: { enum: ['AWS'], type: 'string' },
+              schema: { enum: ['AWS', 'AZURE'], type: 'string' },
             },
           }),
         endpointId: z
@@ -73770,6 +75307,7 @@ export const postApiAtlasV2GroupsGroupIdBackupExportBucketsRoute = createRoute({
                 bucketName: 'examplecontainer',
                 cloudProvider: 'AZURE',
                 links: [{ href: 'https://cloud.mongodb.com/api/atlas', rel: 'self' }],
+                requirePrivateNetworking: true,
                 roleId: '668c5f0ed436263134491592',
                 serviceUrl: 'https://examplestorageaccount.blob.core.windows.net/examplecontainer',
                 tenantId: '4297fc77-1592-4de8-a6d5-a8c32401df87',
@@ -73876,6 +75414,7 @@ export const getApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdRoute = 
                 bucketName: 'examplecontainer',
                 cloudProvider: 'AZURE',
                 links: [{ href: 'https://cloud.mongodb.com/api/atlas', rel: 'self' }],
+                requirePrivateNetworking: true,
                 roleId: '668c5f0ed436263134491592',
                 serviceUrl: 'https://examplestorageaccount.blob.core.windows.net/examplecontainer',
                 tenantId: '4297fc77-1592-4de8-a6d5-a8c32401df87',
@@ -73962,7 +75501,7 @@ export const patchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdRoute 
   tags: ['Cloud Backups'],
   summary: 'Update One Export Bucket Private Networking Settings',
   description:
-    'Updates the private networking settings for one snapshot export bucket in the specified project.',
+    'Updates the private networking settings for one snapshot export bucket in the specified project. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.',
   operationId: 'updateGroupBackupExportBucket',
   request: {
     query: z.object({ envelope: EnvelopeParamsSchema, pretty: PrettyParamsSchema }),
@@ -74002,7 +75541,34 @@ export const patchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdRoute 
       description: 'OK',
       content: {
         'application/vnd.atlas.2024-05-30+json': {
-          schema: DiskBackupSnapshotAWSExportBucketResponseSchema,
+          schema: DiskBackupSnapshotExportBucketResponseSchema,
+          examples: {
+            AWS: {
+              description: 'AWS',
+              value: {
+                _id: '32b6e34b3d91647abb20e7b8',
+                bucketName: 'export-bucket',
+                cloudProvider: 'AWS',
+                iamRoleId: '668c5f0ed436263134491592',
+                links: [{ href: 'https://cloud.mongodb.com/api/atlas', rel: 'self' }],
+                region: 'us-east-1',
+                requirePrivateNetworking: true,
+              },
+            },
+            Azure: {
+              description: 'Azure',
+              value: {
+                _id: '32b6e34b3d91647abb20e7b8',
+                bucketName: 'examplecontainer',
+                cloudProvider: 'AZURE',
+                links: [{ href: 'https://cloud.mongodb.com/api/atlas', rel: 'self' }],
+                requirePrivateNetworking: true,
+                roleId: '668c5f0ed436263134491592',
+                serviceUrl: 'https://examplestorageaccount.blob.core.windows.net/examplecontainer',
+                tenantId: '4297fc77-1592-4de8-a6d5-a8c32401df87',
+              },
+            },
+          },
         },
       },
       headers: z.object({
@@ -74011,6 +75577,36 @@ export const patchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdRoute 
       }),
     },
     400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: InternalServerErrorResponse,
+  },
+})
+
+export const getApiAtlasV2GroupsGroupIdBackupScheduleRoute = createRoute({
+  method: 'get',
+  path: '/api/atlas/v2/groups/{groupId}/backup/schedule',
+  tags: ['Cloud Backups'],
+  summary: 'Return the Project Backup Policy',
+  description: 'Returns the cascading backup policy configured for the specified project.',
+  operationId: 'listGroupBackupSchedule',
+  request: {
+    query: z.object({ envelope: EnvelopeParamsSchema, pretty: PrettyParamsSchema }),
+    params: z.object({ groupId: GroupIdParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/vnd.atlas.preview+json': { schema: AtlasGroupBackupPolicyPreviewSchema },
+      },
+      headers: z.object({
+        'RateLimit-Limit': HeaderRateLimitLimitHeaderSchema,
+        'RateLimit-Remaining': HeaderRateLimitRemainingHeaderSchema,
+      }),
+    },
     401: UnauthorizedResponse,
     403: ForbiddenResponse,
     404: NotFoundResponse,
@@ -76148,6 +77744,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameBackupScheduleRoute = 
         'application/vnd.atlas.2024-08-05+json': {
           schema: DiskBackupSnapshotSchedule20240805Schema,
         },
+        'application/vnd.atlas.preview+json': { schema: DiskBackupSnapshotSchedulePreviewSchema },
       },
       headers: z.object({
         'RateLimit-Limit': HeaderRateLimitLimitHeaderSchema,
@@ -77539,6 +79136,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobs
       409: ConflictResponse,
       429: TooManyRequestsResponse,
       500: InternalServerErrorResponse,
+      503: ServiceUnavailableResponse,
     },
   },
 )
@@ -77881,11 +79479,11 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesRoute = cre
   method: 'post',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes',
   tags: ['Atlas Search'],
-  summary: 'Create One Atlas Search Index',
+  summary: 'Create One MongoDB Search Index',
   description:
-    'Creates one Atlas Search index on the specified collection. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use Atlas Search.',
+    'Creates one MongoDB Search index on the specified collection. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use MongoDB Search.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'createGroupClusterFtsIndex',
@@ -77899,7 +79497,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesRoute = cre
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection on which to create an Atlas Search index.',
+              'Name of the cluster that contains the collection on which to create a MongoDB Search index.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -77908,7 +79506,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesRoute = cre
         }),
     }),
     body: {
-      description: 'Creates one Atlas Search index on the specified collection.',
+      description: 'Creates one MongoDB Search index on the specified collection.',
       content: { 'application/vnd.atlas.2023-01-01+json': { schema: ClusterSearchIndexSchema } },
       required: true,
     },
@@ -77938,11 +79536,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseName
     method: 'get',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{databaseName}/{collectionName}',
     tags: ['Atlas Search'],
-    summary: 'Return All Atlas Search Indexes for One Collection',
+    summary: 'Return All MongoDB Search Indexes for One Collection',
     description:
-      'Returns all Atlas Search indexes on the specified collection. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.',
+      'Returns all MongoDB Search indexes on the specified collection. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'listGroupClusterFtsIndex',
@@ -77956,7 +79554,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseName
           .openapi({
             param: {
               description:
-                'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+                'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'clusterName',
               required: true,
@@ -77967,7 +79565,8 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseName
           .string()
           .openapi({
             param: {
-              description: 'Name of the collection that contains one or more Atlas Search indexes.',
+              description:
+                'Name of the collection that contains one or more MongoDB Search indexes.',
               in: 'path',
               name: 'collectionName',
               required: true,
@@ -77979,7 +79578,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseName
           .openapi({
             param: {
               description:
-                'Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+                'Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'databaseName',
               required: true,
@@ -77997,7 +79596,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseName
               .array(ClusterSearchIndexSchema)
               .openapi({
                 description:
-                  'List of Atlas Search indexes that MongoDB Cloud returns for this request.',
+                  'List of MongoDB Search indexes that MongoDB Cloud returns for this request.',
               }),
           },
         },
@@ -78019,11 +79618,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRoute
   method: 'get',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId}',
   tags: ['Atlas Search'],
-  summary: 'Return One Atlas Search Index',
+  summary: 'Return One MongoDB Search Index',
   description:
-    'Returns one Atlas Search index in the specified project. You identify this index using its unique ID. Atlas Search index contains the indexed fields and the analyzers used to create the index.',
+    'Returns one MongoDB Search index in the specified project. You identify this index using its unique ID. MongoDB Search index contains the indexed fields and the analyzers used to create the index.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'getGroupClusterFtsIndex',
@@ -78037,7 +79636,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRoute
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+              'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -78081,10 +79680,10 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRo
   method: 'delete',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId}',
   tags: ['Atlas Search'],
-  summary: 'Remove One Atlas Search Index',
-  description: 'Removes one Atlas Search index that you identified with its unique ID.',
+  summary: 'Remove One MongoDB Search Index',
+  description: 'Removes one MongoDB Search index that you identified with its unique ID.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'deleteGroupClusterFtsIndex',
@@ -78111,7 +79710,7 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRo
         .openapi({
           param: {
             description:
-              'Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.',
+              'Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.',
             in: 'path',
             name: 'indexId',
             required: true,
@@ -78142,11 +79741,11 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRou
   method: 'patch',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId}',
   tags: ['Atlas Search'],
-  summary: 'Update One Atlas Search Index',
+  summary: 'Update One MongoDB Search Index',
   description:
-    'Updates one Atlas Search index that you identified with its unique ID. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
+    'Updates one MongoDB Search index that you identified with its unique ID. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'updateGroupClusterFtsIndex',
@@ -78160,7 +79759,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRou
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection whose Atlas Search index to update.',
+              'Name of the cluster that contains the collection whose MongoDB Search index to update.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -78173,7 +79772,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRou
         .openapi({
           param: {
             description:
-              'Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.',
+              'Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.',
             in: 'path',
             name: 'indexId',
             required: true,
@@ -78182,7 +79781,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdRou
         }),
     }),
     body: {
-      description: 'Details to update on the Atlas Search index.',
+      description: 'Details to update on the MongoDB Search index.',
       content: { 'application/vnd.atlas.2023-01-01+json': { schema: ClusterSearchIndexSchema } },
       required: true,
     },
@@ -79651,6 +81250,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvisorDrop
       404: NotFoundResponse,
       429: TooManyRequestsResponse,
       500: InternalServerErrorResponse,
+      503: ServiceUnavailableResponse,
     },
   })
 
@@ -81369,6 +82969,9 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentRoute 
         'application/vnd.atlas.2023-01-01+json': { schema: ApiSearchDeploymentResponseViewSchema },
         'application/vnd.atlas.2024-05-30+json': { schema: ApiSearchDeploymentResponseViewSchema },
         'application/vnd.atlas.2025-03-12+json': { schema: ApiSearchDeploymentResponseViewSchema },
+        'application/vnd.atlas.2026-12-09+json': {
+          schema: ApiSearchDeployment20261209ResponseViewSchema,
+        },
         'application/vnd.atlas.preview+json': {
           schema: ApiSearchDeploymentPreviewResponseViewSchema,
         },
@@ -81416,6 +83019,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentRoute
       content: {
         'application/vnd.atlas.2023-01-01+json': { schema: ApiSearchDeploymentRequestViewSchema },
         'application/vnd.atlas.2024-05-30+json': { schema: ApiSearchDeploymentRequestViewSchema },
+        'application/vnd.atlas.2026-12-09+json': { schema: ApiSearchDeploymentRequestViewSchema },
         'application/vnd.atlas.preview+json': { schema: ApiSearchDeploymentRequestViewSchema },
       },
       required: true,
@@ -81436,6 +83040,9 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentRoute
       description: 'Created',
       content: {
         'application/vnd.atlas.2024-05-30+json': { schema: ApiSearchDeploymentResponseViewSchema },
+        'application/vnd.atlas.2026-12-09+json': {
+          schema: ApiSearchDeployment20261209ResponseViewSchema,
+        },
         'application/vnd.atlas.preview+json': {
           schema: ApiSearchDeploymentPreviewResponseViewSchema,
         },
@@ -81534,6 +83141,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentRout
       content: {
         'application/vnd.atlas.2023-01-01+json': { schema: ApiSearchDeploymentRequestViewSchema },
         'application/vnd.atlas.2024-05-30+json': { schema: ApiSearchDeploymentRequestViewSchema },
+        'application/vnd.atlas.2026-12-09+json': { schema: ApiSearchDeploymentRequestViewSchema },
         'application/vnd.atlas.preview+json': { schema: ApiSearchDeploymentRequestViewSchema },
       },
       required: true,
@@ -81545,6 +83153,9 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentRout
       content: {
         'application/vnd.atlas.2023-01-01+json': { schema: ApiSearchDeploymentResponseViewSchema },
         'application/vnd.atlas.2024-05-30+json': { schema: ApiSearchDeploymentResponseViewSchema },
+        'application/vnd.atlas.2026-12-09+json': {
+          schema: ApiSearchDeployment20261209ResponseViewSchema,
+        },
         'application/vnd.atlas.preview+json': {
           schema: ApiSearchDeploymentPreviewResponseViewSchema,
         },
@@ -81568,11 +83179,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = c
   method: 'get',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes',
   tags: ['Atlas Search'],
-  summary: 'Return All Atlas Search Indexes for One Cluster',
+  summary: 'Return All MongoDB Search Indexes for One Cluster',
   description:
-    'Returns all Atlas Search indexes on the specified cluster. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.',
+    'Returns all MongoDB Search indexes on the specified cluster. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'listGroupClusterSearchIndexes',
@@ -81586,7 +83197,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = c
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+              'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -81604,7 +83215,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = c
             .array(SearchIndexResponseSchema)
             .openapi({
               description:
-                'List of Atlas Search indexes that MongoDB Cloud returns for this request.',
+                'List of MongoDB Search indexes that MongoDB Cloud returns for this request.',
             }),
         },
       },
@@ -81627,11 +83238,11 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = 
   method: 'post',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes',
   tags: ['Atlas Search'],
-  summary: 'Create One Atlas Search Index',
+  summary: 'Create One MongoDB Search Index',
   description:
-    'Creates one Atlas Search index on the specified collection. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use Atlas Search.',
+    'Creates one MongoDB Search index on the specified collection. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use MongoDB Search.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'createGroupClusterSearchIndex',
@@ -81645,7 +83256,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = 
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection on which to create an Atlas Search index.',
+              'Name of the cluster that contains the collection on which to create a MongoDB Search index.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -81654,7 +83265,7 @@ export const postApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesRoute = 
         }),
     }),
     body: {
-      description: 'Creates one Atlas Search index on the specified collection.',
+      description: 'Creates one MongoDB Search index on the specified collection.',
       content: {
         'application/vnd.atlas.2024-05-30+json': { schema: SearchIndexCreateRequestSchema },
       },
@@ -81685,11 +83296,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
     method: 'get',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}',
     tags: ['Atlas Search'],
-    summary: 'Return All Atlas Search Indexes for One Collection',
+    summary: 'Return All MongoDB Search Indexes for One Collection',
     description:
-      'Returns all Atlas Search indexes on the specified collection. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.',
+      'Returns all MongoDB Search indexes on the specified collection. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'listGroupClusterSearchIndex',
@@ -81703,7 +83314,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .openapi({
             param: {
               description:
-                'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+                'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'clusterName',
               required: true,
@@ -81714,7 +83325,8 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .string()
           .openapi({
             param: {
-              description: 'Name of the collection that contains one or more Atlas Search indexes.',
+              description:
+                'Name of the collection that contains one or more MongoDB Search indexes.',
               in: 'path',
               name: 'collectionName',
               required: true,
@@ -81726,7 +83338,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .openapi({
             param: {
               description:
-                'Label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+                'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'databaseName',
               required: true,
@@ -81744,7 +83356,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
               .array(SearchIndexResponseSchema)
               .openapi({
                 description:
-                  'List of Atlas Search indexes that MongoDB Cloud returns for this request.',
+                  'List of MongoDB Search indexes that MongoDB Cloud returns for this request.',
               }),
           },
         },
@@ -81768,11 +83380,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
     method: 'get',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}',
     tags: ['Atlas Search'],
-    summary: 'Return One Atlas Search Index by Name',
+    summary: 'Return One MongoDB Search Index by Name',
     description:
-      'Returns one Atlas Search index in the specified project. You identify this index using its database, collection and name. Atlas Search index contains the indexed fields and the analyzers used to create the index.',
+      'Returns one MongoDB Search index in the specified project. You identify this index using its database, collection and name. MongoDB Search index contains the indexed fields and the analyzers used to create the index.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'getGroupClusterSearchIndexByName',
@@ -81786,7 +83398,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .openapi({
             param: {
               description:
-                'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+                'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'clusterName',
               required: true,
@@ -81797,7 +83409,8 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .string()
           .openapi({
             param: {
-              description: 'Name of the collection that contains one or more Atlas Search indexes.',
+              description:
+                'Name of the collection that contains one or more MongoDB Search indexes.',
               in: 'path',
               name: 'collectionName',
               required: true,
@@ -81809,7 +83422,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .openapi({
             param: {
               description:
-                'Label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+                'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'databaseName',
               required: true,
@@ -81820,7 +83433,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseN
           .string()
           .openapi({
             param: {
-              description: 'Name of the Atlas Search index to return.',
+              description: 'Name of the MongoDB Search index to return.',
               in: 'path',
               name: 'indexName',
               required: true,
@@ -81852,11 +83465,11 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDataba
     method: 'delete',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}',
     tags: ['Atlas Search'],
-    summary: 'Remove One Atlas Search Index by Name',
+    summary: 'Remove One MongoDB Search Index by Name',
     description:
-      'Removes one Atlas Search index that you identified with its database, collection, and name. This deletion is eventually consistent.',
+      'Removes one MongoDB Search index that you identified with its database, collection, and name. This deletion is eventually consistent.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'deleteGroupClusterSearchIndexByName',
@@ -81881,7 +83494,8 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDataba
           .string()
           .openapi({
             param: {
-              description: 'Name of the collection that contains one or more Atlas Search indexes.',
+              description:
+                'Name of the collection that contains one or more MongoDB Search indexes.',
               in: 'path',
               name: 'collectionName',
               required: true,
@@ -81893,7 +83507,7 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDataba
           .openapi({
             param: {
               description:
-                'Label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+                'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'databaseName',
               required: true,
@@ -81904,7 +83518,7 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDataba
           .string()
           .openapi({
             param: {
-              description: 'Name of the Atlas Search index to delete.',
+              description: 'Name of the MongoDB Search index to delete.',
               in: 'path',
               name: 'indexName',
               required: true,
@@ -81935,11 +83549,11 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
     method: 'patch',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}',
     tags: ['Atlas Search'],
-    summary: 'Update One Atlas Search Index by Name',
+    summary: 'Update One MongoDB Search Index by Name',
     description:
-      'Updates one Atlas Search index that you identified with its database, collection name, and index name. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
+      'Updates one MongoDB Search index that you identified with its database, collection name, and index name. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'updateGroupClusterSearchIndexByName',
@@ -81953,7 +83567,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
           .openapi({
             param: {
               description:
-                'Name of the cluster that contains the collection whose Atlas Search index you want to update.',
+                'Name of the cluster that contains the collection whose MongoDB Search index you want to update.',
               in: 'path',
               name: 'clusterName',
               required: true,
@@ -81964,7 +83578,8 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
           .string()
           .openapi({
             param: {
-              description: 'Name of the collection that contains one or more Atlas Search indexes.',
+              description:
+                'Name of the collection that contains one or more MongoDB Search indexes.',
               in: 'path',
               name: 'collectionName',
               required: true,
@@ -81976,7 +83591,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
           .openapi({
             param: {
               description:
-                'Label that identifies the database that contains the collection with one or more Atlas Search indexes.',
+                'Label that identifies the database that contains the collection with one or more MongoDB Search indexes.',
               in: 'path',
               name: 'databaseName',
               required: true,
@@ -81987,7 +83602,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
           .string()
           .openapi({
             param: {
-              description: 'Name of the Atlas Search index to update.',
+              description: 'Name of the MongoDB Search index to update.',
               in: 'path',
               name: 'indexName',
               required: true,
@@ -81996,7 +83611,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabas
           }),
       }),
       body: {
-        description: 'Details to update the Atlas Search index with.',
+        description: 'Details to update the MongoDB Search index with.',
         content: {
           'application/vnd.atlas.2024-05-30+json': { schema: SearchIndexUpdateRequestSchema },
         },
@@ -82026,11 +83641,11 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexIdRo
   method: 'get',
   path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}',
   tags: ['Atlas Search'],
-  summary: 'Return One Atlas Search Index by ID',
+  summary: 'Return One MongoDB Search Index by ID',
   description:
-    'Returns one Atlas Search index in the specified project. You identify this index using its unique ID. Atlas Search index contains the indexed fields and the analyzers used to create the index.',
+    'Returns one MongoDB Search index in the specified project. You identify this index using its unique ID. MongoDB Search index contains the indexed fields and the analyzers used to create the index.',
   externalDocs: {
-    description: 'Atlas Search Indexes',
+    description: 'MongoDB Search Indexes',
     url: 'https://dochub.mongodb.org/core/index-definitions-fts',
   },
   operationId: 'getGroupClusterSearchIndex',
@@ -82044,7 +83659,7 @@ export const getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexIdRo
         .openapi({
           param: {
             description:
-              'Name of the cluster that contains the collection with one or more Atlas Search indexes.',
+              'Name of the cluster that contains the collection with one or more MongoDB Search indexes.',
             in: 'path',
             name: 'clusterName',
             required: true,
@@ -82090,11 +83705,11 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexI
     method: 'delete',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}',
     tags: ['Atlas Search'],
-    summary: 'Remove One Atlas Search Index by ID',
+    summary: 'Remove One MongoDB Search Index by ID',
     description:
-      'Removes one Atlas Search index that you identified with its unique ID. This deletion is eventually consistent.',
+      'Removes one MongoDB Search index that you identified with its unique ID. This deletion is eventually consistent.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'deleteGroupClusterSearchIndex',
@@ -82121,7 +83736,7 @@ export const deleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexI
           .openapi({
             param: {
               description:
-                'Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.',
+                'Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.',
               in: 'path',
               name: 'indexId',
               required: true,
@@ -82152,11 +83767,11 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexId
     method: 'patch',
     path: '/api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}',
     tags: ['Atlas Search'],
-    summary: 'Update One Atlas Search Index by ID',
+    summary: 'Update One MongoDB Search Index by ID',
     description:
-      'Updates one Atlas Search index that you identified with its unique ID. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
+      'Updates one MongoDB Search index that you identified with its unique ID. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.',
     externalDocs: {
-      description: 'Atlas Search Indexes',
+      description: 'MongoDB Search Indexes',
       url: 'https://dochub.mongodb.org/core/index-definitions-fts',
     },
     operationId: 'updateGroupClusterSearchIndex',
@@ -82170,7 +83785,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexId
           .openapi({
             param: {
               description:
-                'Name of the cluster that contains the collection whose Atlas Search index you want to update.',
+                'Name of the cluster that contains the collection whose MongoDB Search index you want to update.',
               in: 'path',
               name: 'clusterName',
               required: true,
@@ -82183,7 +83798,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexId
           .openapi({
             param: {
               description:
-                'Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.',
+                'Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.',
               in: 'path',
               name: 'indexId',
               required: true,
@@ -82192,7 +83807,7 @@ export const patchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexId
           }),
       }),
       body: {
-        description: 'Details to update on the Atlas Search index.',
+        description: 'Details to update on the MongoDB Search index.',
         content: {
           'application/vnd.atlas.2024-05-30+json': { schema: SearchIndexUpdateRequestSchema },
         },
@@ -85215,7 +86830,7 @@ export const postApiAtlasV2GroupsGroupIdDatabaseUsersRoute = createRoute({
   tags: ['Database Users'],
   summary: 'Create One Database User in One Project',
   description:
-    'Creates one database user in the specified project. This MongoDB Cloud supports a default limit of 100 and a maximum of 900 database users per project. If you require more than 900 database users on a project, contact Support.',
+    'Creates one database user in the specified project. This MongoDB Cloud supports a default limit of 500 and a maximum of 900 database users per project. If you require more than 900 database users on a project, contact Support.',
   externalDocs: {
     description: 'Contact MongoDB Support',
     url: 'https://cloud.mongodb.com/support',
@@ -87039,9 +88654,9 @@ export const getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsRoute = createRou
   method: 'get',
   path: '/api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics',
   tags: ['Monitoring and Logs'],
-  summary: 'Return All Atlas Search Metric Types for One Process',
+  summary: 'Return All MongoDB Search Metric Types for One Process',
   description:
-    'Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.',
+    'Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.',
   operationId: 'listGroupHostFtsMetrics',
   request: {
     params: z.object({ processId: ProcessIdParamsSchema, groupId: GroupIdParamsSchema }),
@@ -87070,9 +88685,9 @@ export const getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesDatabaseNa
     method: 'get',
     path: '/api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements',
     tags: ['Monitoring and Logs'],
-    summary: 'Return Atlas Search Metrics for One Index in One Namespace',
+    summary: 'Return MongoDB Search Metrics for One Index in One Namespace',
     description:
-      'Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.',
+      'Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.',
     operationId: 'getGroupHostFtsMetricIndexMeasurements',
     request: {
       params: z.object({
@@ -87178,9 +88793,9 @@ export const getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesDatabaseNa
     method: 'get',
     path: '/api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements',
     tags: ['Monitoring and Logs'],
-    summary: 'Return All Atlas Search Index Metrics for One Namespace',
+    summary: 'Return All MongoDB Search Index Metrics for One Namespace',
     description:
-      'Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.',
+      'Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.',
     operationId: 'listGroupHostFtsMetricIndexMeasurements',
     request: {
       params: z.object({
@@ -87284,9 +88899,9 @@ export const getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsMeasurementsRoute
   method: 'get',
   path: '/api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements',
   tags: ['Monitoring and Logs'],
-  summary: 'Return Atlas Search Hardware and Status Metrics',
+  summary: 'Return MongoDB Search Hardware and Status Metrics',
   description:
-    'Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.',
+    'Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.',
   operationId: 'listGroupHostFtsMetricMeasurements',
   request: {
     params: z.object({ processId: ProcessIdParamsSchema, groupId: GroupIdParamsSchema }),
@@ -88075,7 +89690,7 @@ export const getApiAtlasV2GroupsGroupIdLimitsLimitNameRoute = createRoute({
         .openapi({
           param: {
             description:
-              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 100 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
+              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 500 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
             in: 'path',
             name: 'limitName',
             required: true,
@@ -88151,7 +89766,7 @@ export const deleteApiAtlasV2GroupsGroupIdLimitsLimitNameRoute = createRoute({
         .openapi({
           param: {
             description:
-              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 100 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
+              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 500 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
             in: 'path',
             name: 'limitName',
             required: true,
@@ -88226,7 +89841,7 @@ export const patchApiAtlasV2GroupsGroupIdLimitsLimitNameRoute = createRoute({
         .openapi({
           param: {
             description:
-              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 100 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
+              "Human-readable label that identifies this project limit.\n\n| Limit Name | Description | Default | API Override Limit |\n| --- | --- | --- | --- |\n| `atlas.project.deployment.clusters` | Limit on the number of clusters in this project | 25 | 100 |\n| `atlas.project.deployment.nodesPerPrivateLinkRegion` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. | 50 | 90 |\n| `atlas.project.security.databaseAccess.customRoles` | Limit on the number of custom roles in this project | 100 | 1400 |\n| `atlas.project.security.databaseAccess.users` | Limit on the number of database users in this project | 500 | 900 |\n| `atlas.project.security.networkAccess.crossRegionEntries` | Limit on the number of cross-region network access entries in this project | 40 | 220 |\n| `atlas.project.security.networkAccess.entries` | Limit on the number of network access entries in this project | 200 | 20 |\n| `dataFederation.bytesProcessed.query` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |\n| `dataFederation.bytesProcessed.daily` | Limit on the number of bytes processed across all Data Federation tenants for the current day | N/A | N/A |\n| `dataFederation.bytesProcessed.weekly` | Limit on the number of bytes processed across all Data Federation tenants for the current week | N/A | N/A |\n| `dataFederation.bytesProcessed.monthly` | Limit on the number of bytes processed across all Data Federation tenants for the current month | N/A | N/A |\n| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` | Number of Private Service Connections per Region Group | 50 | 100|\n| `atlas.project.deployment.privateServiceConnectionsSubnetMask` | Subnet mask for GCP PSC Networks. Has lower limit of 20. | 27 | 27|\n",
             in: 'path',
             name: 'limitName',
             required: true,
@@ -91228,7 +92843,7 @@ export const postApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsRoute =
   summary:
     'Create One Federated Database Instance and Online Archive Private Endpoint for One Project',
   description:
-    "Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Each region has an associated service name for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.",
+    "Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Atlas Data Federation supports AWS and Azure private endpoints. Each region has an associated AWS endpoint service or Azure private link service for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.",
   externalDocs: {
     description: 'Atlas Data Federation Regions and Service Names',
     url: 'https://www.mongodb.com/docs/atlas/data-federation/tutorial/config-private-endpoint/',
@@ -98907,6 +100522,36 @@ export const getApiAtlasV2OrgsOrgIdAssociatedInvoicesRoute = createRoute({
       }),
     },
     400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: InternalServerErrorResponse,
+  },
+})
+
+export const getApiAtlasV2OrgsOrgIdBackupScheduleRoute = createRoute({
+  method: 'get',
+  path: '/api/atlas/v2/orgs/{orgId}/backup/schedule',
+  tags: ['Cloud Backups'],
+  summary: 'Return the Organization Backup Policy',
+  description: 'Returns the cascading backup policy configured for the specified organization.',
+  operationId: 'listOrgBackupSchedule',
+  request: {
+    query: z.object({ envelope: EnvelopeParamsSchema, pretty: PrettyParamsSchema }),
+    params: z.object({ orgId: OrgIdParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/vnd.atlas.preview+json': { schema: AtlasOrgBackupPolicyPreviewSchema },
+      },
+      headers: z.object({
+        'RateLimit-Limit': HeaderRateLimitLimitHeaderSchema,
+        'RateLimit-Remaining': HeaderRateLimitRemainingHeaderSchema,
+      }),
+    },
     401: UnauthorizedResponse,
     403: ForbiddenResponse,
     404: NotFoundResponse,

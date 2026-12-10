@@ -795,6 +795,17 @@ export async function patchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucke
   )
 }
 
+export async function getApiAtlasV2GroupsGroupIdBackupSchedule(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(args, options),
+  )
+}
+
 export async function getApiAtlasV2GroupsGroupIdBackupCompliancePolicy(
   args: InferRequestType<
     (typeof client.api.atlas.v2.groups)[':groupId']['backupCompliancePolicy']['$get']
@@ -5623,6 +5634,13 @@ export async function getApiAtlasV2OrgsOrgIdAssociatedInvoices(
   return await parseResponse(
     client.api.atlas.v2.orgs[':orgId'].associatedInvoices.$get(args, options),
   )
+}
+
+export async function getApiAtlasV2OrgsOrgIdBackupSchedule(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(args, options))
 }
 
 export async function postApiAtlasV2OrgsOrgIdBillingCostExplorerUsage(

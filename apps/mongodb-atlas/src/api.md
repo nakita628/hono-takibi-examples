@@ -18,7 +18,7 @@ ACCESS_TOKEN=$(curl -fsS --request POST https://cloud.mongodb.com/api/oauth/toke
   --data "grant_type=client_credentials" | jq -r '.access_token')
 
 curl --header "Authorization: Bearer ${ACCESS_TOKEN}" \
-  --header "Accept: application/vnd.atlas.2025-03-12+json" \
+  --header "Accept: application/vnd.atlas.2026-12-09+json" \
   -X GET "https://cloud.mongodb.com/api/atlas/v2/orgs?pretty=true"
 ```
 
@@ -4572,9 +4572,9 @@ ServiceAccounts, DigestAuth
 
 <h1 id="mongodb-atlas-administration-api-atlas-search">Atlas Search</h1>
 
-Returns, adds, edits, and removes Atlas Search indexes for the specified cluster. Also returns and updates user-defined analyzers for the specified cluster.
+Returns, adds, edits, and removes MongoDB Search indexes for the specified cluster. Also returns and updates user-defined analyzers for the specified cluster.
 
-## Create One Atlas Search Index
+## Create One MongoDB Search Index
 
 <a id="opIdcreateGroupClusterFtsIndex"></a>
 
@@ -4607,9 +4607,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 This operation is deprecated
 </aside>
 
-Creates one Atlas Search index on the specified collection. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use Atlas Search.
+Creates one MongoDB Search index on the specified collection. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use MongoDB Search.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
 > Body parameter
 
@@ -4629,20 +4629,20 @@ Creates one Atlas Search index on the specified collection. Atlas Search indexes
 }
 ```
 
-<h3 id="create-one-atlas-search-index-parameters">Parameters</h3>
+<h3 id="create-one-mongodb-search-index-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection on which to create an Atlas Search index.|
-|body|body|[ClusterSearchIndex](#schemaclustersearchindex)|true|Creates one Atlas Search index on the specified collection.|
-|» collectionName|body|string|true|Human-readable label that identifies the collection that contains one or more Atlas Search indexes.|
-|» database|body|string|true|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection on which to create a MongoDB Search index.|
+|body|body|[ClusterSearchIndex](#schemaclustersearchindex)|true|Creates one MongoDB Search index on the specified collection.|
+|» collectionName|body|string|true|Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.|
+|» database|body|string|true|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
 |» name|body|string|true|Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |» numPartitions|body|integer(int32)|false|Number of index partitions. Allowed values are [1, 2, 4].|
-|» storedSource|body|object|false|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
+|» storedSource|body|object|false|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
 |» type|body|string|false|Type of the index. Default type is search.|
 
 #### Enumerated Values
@@ -4751,7 +4751,7 @@ Creates one Atlas Search index on the specified collection. Atlas Search indexes
 }
 ```
 
-<h3 id="create-one-atlas-search-index-responses">Responses</h3>
+<h3 id="create-one-mongodb-search-index-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -4779,7 +4779,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return All Atlas Search Indexes for One Collection
+## Return All MongoDB Search Indexes for One Collection
 
 <a id="opIdlistGroupClusterFtsIndex"></a>
 
@@ -4797,20 +4797,20 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 This operation is deprecated
 </aside>
 
-Returns all Atlas Search indexes on the specified collection. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.
+Returns all MongoDB Search indexes on the specified collection. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-parameters">Parameters</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
-|collectionName|path|string|true|Name of the collection that contains one or more Atlas Search indexes.|
-|databaseName|path|string|true|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
+|collectionName|path|string|true|Name of the collection that contains one or more MongoDB Search indexes.|
+|databaseName|path|string|true|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
 
 > Example responses
 
@@ -4891,7 +4891,7 @@ Returns all Atlas Search indexes on the specified collection. Atlas Search index
 }
 ```
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-responses">Responses</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -4902,7 +4902,7 @@ Returns all Atlas Search indexes on the specified collection. Atlas Search index
 |429|Too Many Requests|Too Many Requests.|[ApiError](#schemaapierror)|
 |500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-responseschema">Response Schema</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -4925,7 +4925,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return One Atlas Search Index
+## Return One MongoDB Search Index
 
 <a id="opIdgetGroupClusterFtsIndex"></a>
 
@@ -4943,18 +4943,18 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 This operation is deprecated
 </aside>
 
-Returns one Atlas Search index in the specified project. You identify this index using its unique ID. Atlas Search index contains the indexed fields and the analyzers used to create the index.
+Returns one MongoDB Search index in the specified project. You identify this index using its unique ID. MongoDB Search index contains the indexed fields and the analyzers used to create the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-one-atlas-search-index-parameters">Parameters</h3>
+<h3 id="return-one-mongodb-search-index-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
 |indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Application Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Application Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Application Search indexes.|
 
 > Example responses
@@ -5034,7 +5034,7 @@ Returns one Atlas Search index in the specified project. You identify this index
 }
 ```
 
-<h3 id="return-one-atlas-search-index-responses">Responses</h3>
+<h3 id="return-one-mongodb-search-index-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -5060,7 +5060,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Remove One Atlas Search Index
+## Remove One MongoDB Search Index
 
 <a id="opIddeleteGroupClusterFtsIndex"></a>
 
@@ -5079,11 +5079,11 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 This operation is deprecated
 </aside>
 
-Removes one Atlas Search index that you identified with its unique ID.
+Removes one MongoDB Search index that you identified with its unique ID.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="remove-one-atlas-search-index-parameters">Parameters</h3>
+<h3 id="remove-one-mongodb-search-index-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -5091,7 +5091,7 @@ Removes one Atlas Search index that you identified with its unique ID.
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |clusterName|path|string|true|Name of the cluster that contains the database and collection with one or more Application Search indexes.|
-|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.|
+|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.|
 
 > Example responses
 
@@ -5161,7 +5161,7 @@ Removes one Atlas Search index that you identified with its unique ID.
 }
 ```
 
-<h3 id="remove-one-atlas-search-index-responses">Responses</h3>
+<h3 id="remove-one-mongodb-search-index-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -5188,7 +5188,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Update One Atlas Search Index
+## Update One MongoDB Search Index
 
 <a id="opIdupdateGroupClusterFtsIndex"></a>
 
@@ -5221,9 +5221,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 This operation is deprecated
 </aside>
 
-Updates one Atlas Search index that you identified with its unique ID. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
+Updates one MongoDB Search index that you identified with its unique ID. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
 > Body parameter
 
@@ -5243,21 +5243,21 @@ Updates one Atlas Search index that you identified with its unique ID. Atlas Sea
 }
 ```
 
-<h3 id="update-one-atlas-search-index-parameters">Parameters</h3>
+<h3 id="update-one-mongodb-search-index-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection whose Atlas Search index to update.|
-|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.|
-|body|body|[ClusterSearchIndex](#schemaclustersearchindex)|true|Details to update on the Atlas Search index.|
-|» collectionName|body|string|true|Human-readable label that identifies the collection that contains one or more Atlas Search indexes.|
-|» database|body|string|true|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection whose MongoDB Search index to update.|
+|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.|
+|body|body|[ClusterSearchIndex](#schemaclustersearchindex)|true|Details to update on the MongoDB Search index.|
+|» collectionName|body|string|true|Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.|
+|» database|body|string|true|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
 |» name|body|string|true|Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |» numPartitions|body|integer(int32)|false|Number of index partitions. Allowed values are [1, 2, 4].|
-|» storedSource|body|object|false|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
+|» storedSource|body|object|false|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
 |» type|body|string|false|Type of the index. Default type is search.|
 
 #### Enumerated Values
@@ -5366,7 +5366,7 @@ Updates one Atlas Search index that you identified with its unique ID. Atlas Sea
 }
 ```
 
-<h3 id="update-one-atlas-search-index-responses">Responses</h3>
+<h3 id="update-one-mongodb-search-index-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -5433,15 +5433,6 @@ Returns the Search Nodes for the specified cluster.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -5646,15 +5637,6 @@ Creates Search Nodes for the specified cluster.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -5689,15 +5671,6 @@ Creates Search Nodes for the specified cluster.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -6053,15 +6026,6 @@ Updates the Search Nodes for the specified cluster.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -6189,7 +6153,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return All Atlas Search Indexes for One Cluster
+## Return All MongoDB Search Indexes for One Cluster
 
 <a id="opIdlistGroupClusterSearchIndexes"></a>
 
@@ -6203,18 +6167,18 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes`
 
-Returns all Atlas Search indexes on the specified cluster. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.
+Returns all MongoDB Search indexes on the specified cluster. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-all-atlas-search-indexes-for-one-cluster-parameters">Parameters</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-cluster-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
 
 > Example responses
 
@@ -6225,6 +6189,7 @@ Returns all Atlas Search indexes on the specified cluster. Atlas Search indexes 
   {
     "collectionName": "string",
     "database": "string",
+    "effectiveNumPartitions": 0,
     "indexID": "32b6e34b3d91647abb20e7b8",
     "latestDefinition": {
       "numPartitions": 1,
@@ -6367,7 +6332,7 @@ Returns all Atlas Search indexes on the specified cluster. Atlas Search indexes 
 }
 ```
 
-<h3 id="return-all-atlas-search-indexes-for-one-cluster-responses">Responses</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-cluster-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -6380,7 +6345,7 @@ Returns all Atlas Search indexes on the specified cluster. Atlas Search indexes 
 |500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
 |503|Service Unavailable|Service Unavailable.|[ApiError](#schemaapierror)|
 
-<h3 id="return-all-atlas-search-indexes-for-one-cluster-responseschema">Response Schema</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-cluster-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -6403,7 +6368,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Create One Atlas Search Index
+## Create One MongoDB Search Index
 
 <a id="opIdcreateGroupClusterSearchIndex"></a>
 
@@ -6425,9 +6390,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `POST /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes`
 
-Creates one Atlas Search index on the specified collection. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use Atlas Search.
+Creates one MongoDB Search index on the specified collection. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index. Only clusters running MongoDB v4.2 or later can use MongoDB Search.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
 > Body parameter
 
@@ -6440,17 +6405,17 @@ Creates one Atlas Search index on the specified collection. Atlas Search indexes
 }
 ```
 
-<h3 id="create-one-atlas-search-index-1-parameters">Parameters</h3>
+<h3 id="create-one-mongodb-search-index-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection on which to create an Atlas Search index.|
-|body|body|[SearchIndexCreateRequest](#schemasearchindexcreaterequest)|true|Creates one Atlas Search index on the specified collection.|
-|» collectionName|body|string|true|Label that identifies the collection to create an Atlas Search index in.|
-|» database|body|string|true|Label that identifies the database that contains the collection to create an Atlas Search index in.|
+|clusterName|path|string|true|Name of the cluster that contains the collection on which to create a MongoDB Search index.|
+|body|body|[SearchIndexCreateRequest](#schemasearchindexcreaterequest)|true|Creates one MongoDB Search index on the specified collection.|
+|» collectionName|body|string|true|Label that identifies the collection to create a MongoDB Search index in.|
+|» database|body|string|true|Label that identifies the database that contains the collection to create a MongoDB Search index in.|
 |» name|body|string|true|Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |» type|body|string|false|Type of the index. The default type is search.|
 
@@ -6469,6 +6434,7 @@ Creates one Atlas Search index on the specified collection. Atlas Search indexes
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
@@ -6610,7 +6576,7 @@ Creates one Atlas Search index on the specified collection. Atlas Search indexes
 }
 ```
 
-<h3 id="create-one-atlas-search-index-1-responses">Responses</h3>
+<h3 id="create-one-mongodb-search-index-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -6638,7 +6604,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return All Atlas Search Indexes for One Collection
+## Return All MongoDB Search Indexes for One Collection
 
 <a id="opIdlistGroupClusterSearchIndex"></a>
 
@@ -6652,20 +6618,20 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}`
 
-Returns all Atlas Search indexes on the specified collection. Atlas Search indexes contain the indexed fields and the analyzers used to create the indexes.
+Returns all MongoDB Search indexes on the specified collection. MongoDB Search indexes contain the indexed fields and the analyzers used to create the indexes.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-1-parameters">Parameters</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
-|collectionName|path|string|true|Name of the collection that contains one or more Atlas Search indexes.|
-|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
+|collectionName|path|string|true|Name of the collection that contains one or more MongoDB Search indexes.|
+|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
 
 > Example responses
 
@@ -6676,6 +6642,7 @@ Returns all Atlas Search indexes on the specified collection. Atlas Search index
   {
     "collectionName": "string",
     "database": "string",
+    "effectiveNumPartitions": 0,
     "indexID": "32b6e34b3d91647abb20e7b8",
     "latestDefinition": {
       "numPartitions": 1,
@@ -6818,7 +6785,7 @@ Returns all Atlas Search indexes on the specified collection. Atlas Search index
 }
 ```
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-1-responses">Responses</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -6831,7 +6798,7 @@ Returns all Atlas Search indexes on the specified collection. Atlas Search index
 |500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
 |503|Service Unavailable|Service Unavailable.|[ApiError](#schemaapierror)|
 
-<h3 id="return-all-atlas-search-indexes-for-one-collection-1-responseschema">Response Schema</h3>
+<h3 id="return-all-mongodb-search-indexes-for-one-collection-1-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -6854,7 +6821,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return One Atlas Search Index by Name
+## Return One MongoDB Search Index by Name
 
 <a id="opIdgetGroupClusterSearchIndexByName"></a>
 
@@ -6868,21 +6835,21 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}`
 
-Returns one Atlas Search index in the specified project. You identify this index using its database, collection and name. Atlas Search index contains the indexed fields and the analyzers used to create the index.
+Returns one MongoDB Search index in the specified project. You identify this index using its database, collection and name. MongoDB Search index contains the indexed fields and the analyzers used to create the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-one-atlas-search-index-by-name-parameters">Parameters</h3>
+<h3 id="return-one-mongodb-search-index-by-name-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
-|collectionName|path|string|true|Name of the collection that contains one or more Atlas Search indexes.|
-|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexName|path|string|true|Name of the Atlas Search index to return.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
+|collectionName|path|string|true|Name of the collection that contains one or more MongoDB Search indexes.|
+|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexName|path|string|true|Name of the MongoDB Search index to return.|
 
 > Example responses
 
@@ -6892,6 +6859,7 @@ Returns one Atlas Search index in the specified project. You identify this index
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
@@ -7022,7 +6990,7 @@ Returns one Atlas Search index in the specified project. You identify this index
 }
 ```
 
-<h3 id="return-one-atlas-search-index-by-name-responses">Responses</h3>
+<h3 id="return-one-mongodb-search-index-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -7049,7 +7017,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Remove One Atlas Search Index by Name
+## Remove One MongoDB Search Index by Name
 
 <a id="opIddeleteGroupClusterSearchIndexByName"></a>
 
@@ -7064,11 +7032,11 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `DELETE /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}`
 
-Removes one Atlas Search index that you identified with its database, collection, and name. This deletion is eventually consistent.
+Removes one MongoDB Search index that you identified with its database, collection, and name. This deletion is eventually consistent.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="remove-one-atlas-search-index-by-name-parameters">Parameters</h3>
+<h3 id="remove-one-mongodb-search-index-by-name-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -7076,9 +7044,9 @@ Removes one Atlas Search index that you identified with its database, collection
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |clusterName|path|string|true|Name of the cluster that contains the database and collection with one or more Application Search indexes.|
-|collectionName|path|string|true|Name of the collection that contains one or more Atlas Search indexes.|
-|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexName|path|string|true|Name of the Atlas Search index to delete.|
+|collectionName|path|string|true|Name of the collection that contains one or more MongoDB Search indexes.|
+|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexName|path|string|true|Name of the MongoDB Search index to delete.|
 
 > Example responses
 
@@ -7148,7 +7116,7 @@ Removes one Atlas Search index that you identified with its database, collection
 }
 ```
 
-<h3 id="remove-one-atlas-search-index-by-name-responses">Responses</h3>
+<h3 id="remove-one-mongodb-search-index-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -7175,7 +7143,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Update One Atlas Search Index by Name
+## Update One MongoDB Search Index by Name
 
 <a id="opIdupdateGroupClusterSearchIndexByName"></a>
 
@@ -7261,9 +7229,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `PATCH /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName}`
 
-Updates one Atlas Search index that you identified with its database, collection name, and index name. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
+Updates one MongoDB Search index that you identified with its database, collection name, and index name. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
 > Body parameter
 
@@ -7340,18 +7308,18 @@ Updates one Atlas Search index that you identified with its database, collection
 }
 ```
 
-<h3 id="update-one-atlas-search-index-by-name-parameters">Parameters</h3>
+<h3 id="update-one-mongodb-search-index-by-name-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection whose Atlas Search index you want to update.|
-|collectionName|path|string|true|Name of the collection that contains one or more Atlas Search indexes.|
-|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexName|path|string|true|Name of the Atlas Search index to update.|
-|body|body|[SearchIndexUpdateRequest](#schemasearchindexupdaterequest)|true|Details to update the Atlas Search index with.|
+|clusterName|path|string|true|Name of the cluster that contains the collection whose MongoDB Search index you want to update.|
+|collectionName|path|string|true|Name of the collection that contains one or more MongoDB Search indexes.|
+|databaseName|path|string|true|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexName|path|string|true|Name of the MongoDB Search index to update.|
+|body|body|[SearchIndexUpdateRequest](#schemasearchindexupdaterequest)|true|Details to update the MongoDB Search index with.|
 |» definition|body|object|true|The index definition to update the search index to.|
 |» » *oneOf*|body|[TextSearchIndexDefinition](#schematextsearchindexdefinition)|false|The text search index definition set by the user.|
 |» » *oneOf*|body|[VectorSearchIndexDefinition](#schemavectorsearchindexdefinition)|false|The vector search index definition set by the user.|
@@ -7364,6 +7332,7 @@ Updates one Atlas Search index that you identified with its database, collection
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
@@ -7505,7 +7474,7 @@ Updates one Atlas Search index that you identified with its database, collection
 }
 ```
 
-<h3 id="update-one-atlas-search-index-by-name-responses">Responses</h3>
+<h3 id="update-one-mongodb-search-index-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -7533,7 +7502,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return One Atlas Search Index by ID
+## Return One MongoDB Search Index by ID
 
 <a id="opIdgetGroupClusterSearchIndex"></a>
 
@@ -7547,18 +7516,18 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `GET /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}`
 
-Returns one Atlas Search index in the specified project. You identify this index using its unique ID. Atlas Search index contains the indexed fields and the analyzers used to create the index.
+Returns one MongoDB Search index in the specified project. You identify this index using its unique ID. MongoDB Search index contains the indexed fields and the analyzers used to create the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="return-one-atlas-search-index-by-id-parameters">Parameters</h3>
+<h3 id="return-one-mongodb-search-index-by-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection with one or more Atlas Search indexes.|
+|clusterName|path|string|true|Name of the cluster that contains the collection with one or more MongoDB Search indexes.|
 |indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Application Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Application Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Application Search indexes.|
 
 > Example responses
@@ -7569,6 +7538,7 @@ Returns one Atlas Search index in the specified project. You identify this index
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
@@ -7710,7 +7680,7 @@ Returns one Atlas Search index in the specified project. You identify this index
 }
 ```
 
-<h3 id="return-one-atlas-search-index-by-id-responses">Responses</h3>
+<h3 id="return-one-mongodb-search-index-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -7738,7 +7708,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Remove One Atlas Search Index by ID
+## Remove One MongoDB Search Index by ID
 
 <a id="opIddeleteGroupClusterSearchIndex"></a>
 
@@ -7753,11 +7723,11 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `DELETE /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}`
 
-Removes one Atlas Search index that you identified with its unique ID. This deletion is eventually consistent.
+Removes one MongoDB Search index that you identified with its unique ID. This deletion is eventually consistent.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
-<h3 id="remove-one-atlas-search-index-by-id-parameters">Parameters</h3>
+<h3 id="remove-one-mongodb-search-index-by-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -7765,7 +7735,7 @@ Removes one Atlas Search index that you identified with its unique ID. This dele
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |clusterName|path|string|true|Name of the cluster that contains the database and collection with one or more Application Search indexes.|
-|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.|
+|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.|
 
 > Example responses
 
@@ -7835,7 +7805,7 @@ Removes one Atlas Search index that you identified with its unique ID. This dele
 }
 ```
 
-<h3 id="remove-one-atlas-search-index-by-id-responses">Responses</h3>
+<h3 id="remove-one-mongodb-search-index-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -7862,7 +7832,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Update One Atlas Search Index by ID
+## Update One MongoDB Search Index by ID
 
 <a id="opIdupdateGroupClusterSearchIndex"></a>
 
@@ -7948,9 +7918,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/clus
 
 `PATCH /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId}`
 
-Updates one Atlas Search index that you identified with its unique ID. Atlas Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
+Updates one MongoDB Search index that you identified with its unique ID. MongoDB Search indexes define the fields on which to create the index and the analyzers to use when creating the index.
 
-<a href="https://dochub.mongodb.org/core/index-definitions-fts">Atlas Search Indexes</a>
+<a href="https://dochub.mongodb.org/core/index-definitions-fts">MongoDB Search Indexes</a>
 
 > Body parameter
 
@@ -8027,16 +7997,16 @@ Updates one Atlas Search index that you identified with its unique ID. Atlas Sea
 }
 ```
 
-<h3 id="update-one-atlas-search-index-by-id-parameters">Parameters</h3>
+<h3 id="update-one-mongodb-search-index-by-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
-|clusterName|path|string|true|Name of the cluster that contains the collection whose Atlas Search index you want to update.|
-|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.|
-|body|body|[SearchIndexUpdateRequest](#schemasearchindexupdaterequest)|true|Details to update on the Atlas Search index.|
+|clusterName|path|string|true|Name of the cluster that contains the collection whose MongoDB Search index you want to update.|
+|indexId|path|string|true|Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.|
+|body|body|[SearchIndexUpdateRequest](#schemasearchindexupdaterequest)|true|Details to update on the MongoDB Search index.|
 |» definition|body|object|true|The index definition to update the search index to.|
 |» » *oneOf*|body|[TextSearchIndexDefinition](#schematextsearchindexdefinition)|false|The text search index definition set by the user.|
 |» » *oneOf*|body|[VectorSearchIndexDefinition](#schemavectorsearchindexdefinition)|false|The vector search index definition set by the user.|
@@ -8049,6 +8019,7 @@ Updates one Atlas Search index that you identified with its unique ID. Atlas Sea
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
@@ -8190,7 +8161,7 @@ Updates one Atlas Search index that you identified with its unique ID. Atlas Sea
 }
 ```
 
-<h3 id="update-one-atlas-search-index-by-id-responses">Responses</h3>
+<h3 id="update-one-mongodb-search-index-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -8758,7 +8729,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/back
 
 `GET /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints`
 
-Returns the private endpoints of the specified cloud provider for object storage backup operations.
+Returns the private endpoints of the specified cloud provider for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 <h3 id="return-object-storage-private-endpoints-for-cloud-backups-for-one-cloud-provider-in-one-project-parameters">Parameters</h3>
 
@@ -8777,6 +8748,7 @@ Returns the private endpoints of the specified cloud provider for object storage
 |Parameter|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
 
 > Example responses
 
@@ -8795,10 +8767,7 @@ Returns the private endpoints of the specified cloud provider for object storage
       "cloudProvider": "AWS",
       "errorMessage": "string",
       "id": "32b6e34b3d91647abb20e7b8",
-      "privateEndpointConnectionName": "string",
-      "regionName": "US_GOV_WEST_1",
-      "status": "INITIATING",
-      "vpcRegionName": "US_GOV_WEST_1"
+      "status": "INITIATING"
     }
   ],
   "totalCount": 0
@@ -8899,23 +8868,19 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/back
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
-    "cloudProvider": "AWS",
-    "regionName": "US_GOV_WEST_1",
-    "vpcRegionName": "US_GOV_WEST_1"
+    "cloudProvider": "AWS"
   }'
 ```
 
 `POST /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints`
 
-Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations.
+Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 > Body parameter
 
 ```json
 {
-  "cloudProvider": "AWS",
-  "regionName": "US_GOV_WEST_1",
-  "vpcRegionName": "US_GOV_WEST_1"
+  "cloudProvider": "AWS"
 }
 ```
 
@@ -8929,71 +8894,17 @@ Creates a private endpoint in the specified region for secure, private connectiv
 |cloudProvider|path|string|true|Human-readable label that identifies the cloud provider for the private endpoint to create.|
 |body|body|[ObjectStoragePrivateEndpointRequest](#schemaobjectstorageprivateendpointrequest)|true|Creates a private endpoint in the specified region for object storage backup operations.|
 |» cloudProvider|body|string|false|Human-readable label that identifies the cloud provider.|
-|» regionName|body|object|false|Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed.|
-|» » *oneOf*|body|string|false|Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.<br>When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.<br>To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.|
-|» vpcRegionName|body|object|false|Cloud provider region in which the VPC interface endpoint is deployed. Omit to deploy the interface endpoint in the same region as the S3 bucket (same-region endpoint). Set to a region different from `regionName` to create a cross-region endpoint.|
-|» » *oneOf*|body|string|false|Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases.<br>When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block.<br>To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts.|
+|» *oneOf*|body|[ObjectStoragePrivateEndpointAWSRequest](#schemaobjectstorageprivateendpointawsrequest)|false|none|
+|» *oneOf*|body|[ObjectStoragePrivateEndpointAzureRequest](#schemaobjectstorageprivateendpointazurerequest)|false|none|
 
 #### Enumerated Values
 
 |Parameter|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
 |» cloudProvider|AWS|
-|» » *oneOf*|US_GOV_WEST_1|
-|» » *oneOf*|US_GOV_EAST_1|
-|» » *oneOf*|US_EAST_1|
-|» » *oneOf*|US_EAST_2|
-|» » *oneOf*|US_WEST_1|
-|» » *oneOf*|US_WEST_2|
-|» » *oneOf*|CA_CENTRAL_1|
-|» » *oneOf*|EU_NORTH_1|
-|» » *oneOf*|EU_WEST_1|
-|» » *oneOf*|EU_WEST_2|
-|» » *oneOf*|EU_WEST_3|
-|» » *oneOf*|EU_CENTRAL_1|
-|» » *oneOf*|AP_EAST_1|
-|» » *oneOf*|AP_NORTHEAST_1|
-|» » *oneOf*|AP_NORTHEAST_2|
-|» » *oneOf*|AP_NORTHEAST_3|
-|» » *oneOf*|AP_SOUTHEAST_1|
-|» » *oneOf*|AP_SOUTHEAST_2|
-|» » *oneOf*|AP_SOUTHEAST_3|
-|» » *oneOf*|AP_SOUTH_1|
-|» » *oneOf*|SA_EAST_1|
-|» » *oneOf*|CN_NORTH_1|
-|» » *oneOf*|CN_NORTHWEST_1|
-|» » *oneOf*|ME_SOUTH_1|
-|» » *oneOf*|AF_SOUTH_1|
-|» » *oneOf*|EU_SOUTH_1|
-|» » *oneOf*|GLOBAL|
-|» » *oneOf*|US_GOV_WEST_1|
-|» » *oneOf*|US_GOV_EAST_1|
-|» » *oneOf*|US_EAST_1|
-|» » *oneOf*|US_EAST_2|
-|» » *oneOf*|US_WEST_1|
-|» » *oneOf*|US_WEST_2|
-|» » *oneOf*|CA_CENTRAL_1|
-|» » *oneOf*|EU_NORTH_1|
-|» » *oneOf*|EU_WEST_1|
-|» » *oneOf*|EU_WEST_2|
-|» » *oneOf*|EU_WEST_3|
-|» » *oneOf*|EU_CENTRAL_1|
-|» » *oneOf*|AP_EAST_1|
-|» » *oneOf*|AP_NORTHEAST_1|
-|» » *oneOf*|AP_NORTHEAST_2|
-|» » *oneOf*|AP_NORTHEAST_3|
-|» » *oneOf*|AP_SOUTHEAST_1|
-|» » *oneOf*|AP_SOUTHEAST_2|
-|» » *oneOf*|AP_SOUTHEAST_3|
-|» » *oneOf*|AP_SOUTH_1|
-|» » *oneOf*|SA_EAST_1|
-|» » *oneOf*|CN_NORTH_1|
-|» » *oneOf*|CN_NORTHWEST_1|
-|» » *oneOf*|ME_SOUTH_1|
-|» » *oneOf*|AF_SOUTH_1|
-|» » *oneOf*|EU_SOUTH_1|
-|» » *oneOf*|GLOBAL|
+|» cloudProvider|AZURE|
 
 > Example responses
 
@@ -9004,10 +8915,7 @@ Creates a private endpoint in the specified region for secure, private connectiv
   "cloudProvider": "AWS",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
-  "privateEndpointConnectionName": "string",
-  "regionName": "US_GOV_WEST_1",
-  "status": "INITIATING",
-  "vpcRegionName": "US_GOV_WEST_1"
+  "status": "INITIATING"
 }
 ```
 
@@ -9130,7 +9038,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/back
 
 `GET /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}`
 
-Returns one private endpoint, identified by its ID, for object storage backup operations.
+Returns one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 <h3 id="return-one-object-storage-private-endpoint-for-cloud-backups-for-one-cloud-provider-in-one-project-parameters">Parameters</h3>
 
@@ -9147,6 +9055,7 @@ Returns one private endpoint, identified by its ID, for object storage backup op
 |Parameter|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
 
 > Example responses
 
@@ -9157,10 +9066,7 @@ Returns one private endpoint, identified by its ID, for object storage backup op
   "cloudProvider": "AWS",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
-  "privateEndpointConnectionName": "string",
-  "regionName": "US_GOV_WEST_1",
-  "status": "INITIATING",
-  "vpcRegionName": "US_GOV_WEST_1"
+  "status": "INITIATING"
 }
 ```
 
@@ -9260,7 +9166,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/back
 
 `DELETE /api/atlas/v2/groups/{groupId}/backup/{cloudProvider}/privateEndpoints/{endpointId}`
 
-Deletes one private endpoint, identified by its ID, for object storage backup operations.
+Deletes one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 <h3 id="delete-one-object-storage-private-endpoint-for-cloud-backups-for-one-cloud-provider-from-one-project-parameters">Parameters</h3>
 
@@ -9277,6 +9183,7 @@ Deletes one private endpoint, identified by its ID, for object storage backup op
 |Parameter|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
 
 > Example responses
 
@@ -9402,16 +9309,7 @@ Returns all Export Buckets associated with the specified Project.
   ],
   "results": [
     {
-      "_id": "32b6e34b3d91647abb20e7b8",
-      "bucketName": "export-bucket",
-      "cloudProvider": "AWS",
       "iamRoleId": "32b6e34b3d91647abb20e7b8",
-      "links": [
-        {
-          "href": "https://cloud.mongodb.com/api/atlas",
-          "rel": "self"
-        }
-      ],
       "region": "us-east-1",
       "requirePrivateNetworking": true
     }
@@ -9936,7 +9834,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/back
 
 `PATCH /api/atlas/v2/groups/{groupId}/backup/exportBuckets/{exportBucketId}`
 
-Updates the private networking settings for one snapshot export bucket in the specified project.
+Updates the private networking settings for one snapshot export bucket in the specified project. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 > Body parameter
 
@@ -9966,7 +9864,7 @@ Updates the private networking settings for one snapshot export bucket in the sp
   "_id": "32b6e34b3d91647abb20e7b8",
   "bucketName": "export-bucket",
   "cloudProvider": "AWS",
-  "iamRoleId": "32b6e34b3d91647abb20e7b8",
+  "iamRoleId": "668c5f0ed436263134491592",
   "links": [
     {
       "href": "https://cloud.mongodb.com/api/atlas",
@@ -10048,8 +9946,141 @@ Updates the private networking settings for one snapshot export bucket in the sp
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|OK|[DiskBackupSnapshotAWSExportBucketResponse](#schemadiskbackupsnapshotawsexportbucketresponse)|
+|200|OK|OK|[DiskBackupSnapshotExportBucketResponse](#schemadiskbackupsnapshotexportbucketresponse)|
 |400|Bad Request|Bad Request.|[ApiError](#schemaapierror)|
+|401|Unauthorized|Unauthorized.|[ApiError](#schemaapierror)|
+|403|Forbidden|Forbidden.|[ApiError](#schemaapierror)|
+|404|Not Found|Not Found.|[ApiError](#schemaapierror)|
+|429|Too Many Requests|Too Many Requests.|[ApiError](#schemaapierror)|
+|500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|RateLimit-Limit|integer||The maximum number of requests that a user can make within a specific time window.|
+|200|RateLimit-Remaining|integer||The number of requests remaining in the current rate limit window before the limit is reached.|
+|429|RateLimit-Limit|integer||The maximum number of requests that a user can make within a specific time window.|
+|429|RateLimit-Remaining|integer||The number of requests remaining in the current rate limit window before the limit is reached.|
+|429|Retry-After|integer||The minimum time you should wait, in seconds, before retrying the API request. This header might be returned for 429 or 503 error responses.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+ServiceAccounts, DigestAuth
+</aside>
+
+## Return the Project Backup Policy
+
+<a id="opIdlistGroupBackupSchedule"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/backup/schedule \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/atlas/v2/groups/{groupId}/backup/schedule`
+
+Returns the cascading backup policy configured for the specified project.
+
+<h3 id="return-the-project-backup-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
+|pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
+|groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "groupId": "32b6e34b3d91647abb20e7b8",
+  "pitEnabled": true,
+  "policies": [
+    {
+      "id": "32b6e34b3d91647abb20e7b8",
+      "policyItems": [
+        {
+          "frequencyInterval": 1,
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8",
+          "retentionUnit": "days",
+          "retentionValue": 0
+        }
+      ]
+    }
+  ],
+  "policySource": "INHERITING_ORG",
+  "referenceTimeInMins": 0,
+  "restoreWindowDays": 0
+}
+```
+
+> 401 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 401,
+  "errorCode": "NOT_ORG_GROUP_CREATOR",
+  "reason": "Unauthorized"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 403,
+  "errorCode": "CANNOT_CHANGE_GROUP_NAME",
+  "reason": "Forbidden"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint) Cannot find resource AWS",
+  "error": 404,
+  "errorCode": "RESOURCE_NOT_FOUND",
+  "reason": "Not Found"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 429,
+  "errorCode": "RATE_LIMITED",
+  "reason": "Too Many Requests"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 500,
+  "errorCode": "UNEXPECTED_ERROR",
+  "reason": "Internal Server Error"
+}
+```
+
+<h3 id="return-the-project-backup-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[AtlasGroupBackupPolicyPreview](#schemaatlasgroupbackuppolicypreview)|
 |401|Unauthorized|Unauthorized.|[ApiError](#schemaapierror)|
 |403|Forbidden|Forbidden.|[ApiError](#schemaapierror)|
 |404|Not Found|Not Found.|[ApiError](#schemaapierror)|
@@ -12661,6 +12692,10 @@ Takes one on-demand snapshot for the specified cluster. Atlas takes on-demand sn
 
 ```json
 {
+  "cloudProvider": "AWS",
+  "copyRegions": [
+    "string"
+  ],
   "createdAt": "1970-01-01T00:00:00Z",
   "description": "string",
   "expiresAt": "1970-01-01T00:00:00Z",
@@ -12677,6 +12712,7 @@ Takes one on-demand snapshot for the specified cluster. Atlas takes on-demand sn
   "policyItems": [
     "32b6e34b3d91647abb20e7b8"
   ],
+  "replicaSetName": "string",
   "snapshotType": "onDemand",
   "status": "queued",
   "storageSizeBytes": 0,
@@ -14607,6 +14643,17 @@ Creates one collection-level restore job for one cluster from the specified proj
 }
 ```
 
+> 503 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 503,
+  "errorCode": "SERVICE_UNAVAILABLE",
+  "reason": "Service Unavailable"
+}
+```
+
 <h3 id="create-one-collection-restore-job-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -14619,6 +14666,7 @@ Creates one collection-level restore job for one cluster from the specified proj
 |409|Conflict|Conflict.|[ApiError](#schemaapierror)|
 |429|Too Many Requests|Too Many Requests.|[ApiError](#schemaapierror)|
 |500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
+|503|Service Unavailable|Service Unavailable.|[ApiError](#schemaapierror)|
 
 ### Response Headers
 
@@ -15085,6 +15133,138 @@ Returns one collection-level restore state for one collection restore job from t
 |---|---|---|---|
 |200|OK|OK|[ApiAtlasCollectionRestoreCollectionStateResponse](#schemaapiatlascollectionrestorecollectionstateresponse)|
 |400|Bad Request|Bad Request.|[ApiError](#schemaapierror)|
+|401|Unauthorized|Unauthorized.|[ApiError](#schemaapierror)|
+|403|Forbidden|Forbidden.|[ApiError](#schemaapierror)|
+|404|Not Found|Not Found.|[ApiError](#schemaapierror)|
+|429|Too Many Requests|Too Many Requests.|[ApiError](#schemaapierror)|
+|500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|RateLimit-Limit|integer||The maximum number of requests that a user can make within a specific time window.|
+|200|RateLimit-Remaining|integer||The number of requests remaining in the current rate limit window before the limit is reached.|
+|429|RateLimit-Limit|integer||The maximum number of requests that a user can make within a specific time window.|
+|429|RateLimit-Remaining|integer||The number of requests remaining in the current rate limit window before the limit is reached.|
+|429|Retry-After|integer||The minimum time you should wait, in seconds, before retrying the API request. This header might be returned for 429 or 503 error responses.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+ServiceAccounts, DigestAuth
+</aside>
+
+## Return the Organization Backup Policy
+
+<a id="opIdlistOrgBackupSchedule"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.mongodb.com/api/atlas/v2/orgs/4888442a3354817a7320eb61/backup/schedule \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/atlas/v2/orgs/{orgId}/backup/schedule`
+
+Returns the cascading backup policy configured for the specified organization.
+
+<h3 id="return-the-organization-backup-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
+|pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
+|orgId|path|string|true|Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "orgId": "32b6e34b3d91647abb20e7b8",
+  "pitEnabled": true,
+  "policies": [
+    {
+      "id": "32b6e34b3d91647abb20e7b8",
+      "policyItems": [
+        {
+          "frequencyInterval": 1,
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8",
+          "retentionUnit": "days",
+          "retentionValue": 0
+        }
+      ]
+    }
+  ],
+  "referenceTimeInMins": 0,
+  "restoreWindowDays": 0
+}
+```
+
+> 401 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 401,
+  "errorCode": "NOT_ORG_GROUP_CREATOR",
+  "reason": "Unauthorized"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 403,
+  "errorCode": "CANNOT_CHANGE_GROUP_NAME",
+  "reason": "Forbidden"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint) Cannot find resource AWS",
+  "error": 404,
+  "errorCode": "RESOURCE_NOT_FOUND",
+  "reason": "Not Found"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 429,
+  "errorCode": "RATE_LIMITED",
+  "reason": "Too Many Requests"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 500,
+  "errorCode": "UNEXPECTED_ERROR",
+  "reason": "Internal Server Error"
+}
+```
+
+<h3 id="return-the-organization-backup-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[AtlasOrgBackupPolicyPreview](#schemaatlasorgbackuppolicypreview)|
 |401|Unauthorized|Unauthorized.|[ApiError](#schemaapierror)|
 |403|Forbidden|Forbidden.|[ApiError](#schemaapierror)|
 |404|Not Found|Not Found.|[ApiError](#schemaapierror)|
@@ -16960,6 +17140,9 @@ Grants access to the specified project for the specified access role. This API e
 |roleId|path|string|true|Unique 24-hexadecimal digit string that identifies the role. Amazon Web Services (AWS) IAM roles and Google Service Accounts return this value as `roleId`. Azure Service Principals return it as `_id`.|
 |body|body|[CloudProviderAccessRoleRequestUpdate](#schemacloudprovideraccessrolerequestupdate)|true|Grants access to the specified project for the specified access role.|
 |» providerName|body|string|true|Human-readable label that identifies the cloud provider of the role.|
+|» *oneOf*|body|[CloudProviderAccessAWSIAMRoleRequestUpdate](#schemacloudprovideraccessawsiamrolerequestupdate)|false|Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.|
+|» *oneOf*|body|[CloudProviderAccessAzureServicePrincipalRequestUpdate](#schemacloudprovideraccessazureserviceprincipalrequestupdate)|false|Details that describe the features linked to the Azure Service Principal.|
+|» *oneOf*|body|[CloudProviderAccessGCPServiceAccountRequestUpdate](#schemacloudprovideraccessgcpserviceaccountrequestupdate)|false|Details that describe the features linked to the GCP Service Account.|
 
 #### Enumerated Values
 
@@ -24283,10 +24466,40 @@ Returns the dedicated mongos topologies in the specified project, including topo
   ],
   "results": [
     {
+      "autoScaling": {
+        "enabled": true,
+        "maxInstanceSize": "string",
+        "minInstanceSize": "string",
+        "scaleInThreshold": 0,
+        "scaleOutThreshold": 0
+      },
       "clusterName": "string",
+      "effectiveAutoScaling": {
+        "enabled": true,
+        "maxInstanceSize": "string",
+        "minInstanceSize": "string",
+        "scaleInThreshold": 0,
+        "scaleOutThreshold": 0
+      },
+      "effectiveInstanceSize": "string",
+      "effectiveRegionPlacements": [
+        {
+          "autoScaling": {
+            "maxNodeCount": 0,
+            "minNodeCount": 0
+          },
+          "nodeCount": 0,
+          "providerName": "AWS",
+          "regionName": "string"
+        }
+      ],
       "instanceSize": "string",
       "regionPlacements": [
         {
+          "autoScaling": {
+            "maxNodeCount": 0,
+            "minNodeCount": 0
+          },
           "nodeCount": 0,
           "providerName": "AWS",
           "regionName": "string"
@@ -24393,10 +24606,21 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/mong
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "autoScaling": {
+      "enabled": true,
+      "maxInstanceSize": "string",
+      "minInstanceSize": "string",
+      "scaleInThreshold": 0,
+      "scaleOutThreshold": 0
+    },
     "clusterName": "string",
     "instanceSize": "string",
     "regionPlacements": [
       {
+        "autoScaling": {
+          "maxNodeCount": 0,
+          "minNodeCount": 0
+        },
         "nodeCount": 0,
         "providerName": "AWS",
         "regionName": "string"
@@ -24413,10 +24637,21 @@ Attaches a dedicated mongos topology to an existing sharded cluster, triggering 
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -24433,6 +24668,7 @@ Attaches a dedicated mongos topology to an existing sharded cluster, triggering 
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |body|body|[MongosTopologyCreateRequest](#schemamongostopologycreaterequest)|true|Dedicated mongos topology to attach.|
+|» autoScaling|body|[MongosAutoScaling](#schemamongosautoscaling)|false|Autoscaling configuration for the dedicated mongos tier. Default enabled.|
 |» clusterName|body|string|false|Human-readable label that identifies the sharded cluster this topology belongs to.|
 |» instanceSize|body|string|false|Instance size of the dedicated mongos hosts (for example, `M30`).|
 |» regionPlacements|body|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|Per-region placement of the dedicated mongos hosts.|
@@ -24443,10 +24679,40 @@ Attaches a dedicated mongos topology to an existing sharded cluster, triggering 
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -24593,10 +24859,40 @@ Returns the dedicated mongos topology for the specified cluster, or a topology s
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -24821,10 +25117,21 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/mong
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "autoScaling": {
+      "enabled": true,
+      "maxInstanceSize": "string",
+      "minInstanceSize": "string",
+      "scaleInThreshold": 0,
+      "scaleOutThreshold": 0
+    },
     "clusterName": "string",
     "instanceSize": "string",
     "regionPlacements": [
       {
+        "autoScaling": {
+          "maxNodeCount": 0,
+          "minNodeCount": 0
+        },
         "nodeCount": 0,
         "providerName": "AWS",
         "regionName": "string"
@@ -24841,10 +25148,21 @@ Updates the dedicated mongos tier (instance size or region placements) for the s
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -24862,6 +25180,7 @@ Updates the dedicated mongos tier (instance size or region placements) for the s
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |clusterName|path|string|true|Human-readable label that identifies the sharded cluster this topology belongs to.|
 |body|body|[MongosTopologyUpdateRequest](#schemamongostopologyupdaterequest)|true|Dedicated mongos tier fields to update.|
+|» autoScaling|body|[MongosAutoScaling](#schemamongosautoscaling)|false|Autoscaling configuration for the dedicated mongos tier. Default enabled.|
 |» clusterName|body|string|false|Human-readable label that identifies the sharded cluster this topology belongs to.|
 |» instanceSize|body|string|false|Instance size of the dedicated mongos hosts (for example, `M30`).|
 |» regionPlacements|body|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|Per-region placement of the dedicated mongos hosts.|
@@ -24872,10 +25191,40 @@ Updates the dedicated mongos tier (instance size or region placements) for the s
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -29564,7 +29913,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/priv
 
 `POST /api/atlas/v2/groups/{groupId}/privateNetworkSettings/endpointIds`
 
-Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Each region has an associated service name for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
+Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Atlas Data Federation supports AWS and Azure private endpoints. Each region has an associated AWS endpoint service or Azure private link service for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
 
 <a href="https://www.mongodb.com/docs/atlas/data-federation/tutorial/config-private-endpoint/">Atlas Data Federation Regions and Service Names</a>
 
@@ -29596,12 +29945,12 @@ Adds one private endpoint for Federated Database Instances and Online Archives t
 |» azureLinkId|body|string|false|Link ID that identifies the Azure private endpoint connection.|
 |» comment|body|string|false|Human-readable string to associate with this private endpoint.|
 |» customerEndpointDNSName|body|string|false|Human-readable label to identify customer's VPC endpoint DNS name. If defined, you must also specify a value for `region`.|
-|» customerEndpointIPAddress|body|string|false|IP address used to connect to the Azure private endpoint.|
+|» customerEndpointIPAddress|body|string|false|IP address used to connect to the Azure private endpoint. Required for Azure private endpoints.|
 |» endpointId|body|string|true|Unique string that identifies the private endpoint. For AWS, this is a 22-character alphanumeric string in the format `vpce-<17 hex characters>`. For Azure, this is the full resource ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{endpointName}`.|
 |» errorMessage|body|string|false|Error message describing a failure approving the private endpoint request.|
 |» provider|body|string|false|Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure.|
-|» region|body|string|false|Human-readable label to identify the region of customer's VPC endpoint. If defined, you must also specify a value for `customerEndpointDNSName`.|
-|» status|body|string|false|Status of the private endpoint connection request.|
+|» region|body|string|false|Human-readable label to identify the region of customer's VPC endpoint. For AWS, if defined, you must also specify a value for `customerEndpointDNSName`. Required for Azure private endpoints.|
+|» status|body|string|false|Status of the private endpoint connection request. Azure private endpoints are created in the `PENDING` status, then move to `OK`, or to `FAILED` with an `errorMessage`.|
 |» type|body|string|false|Human-readable label that identifies the resource type associated with this private endpoint.|
 
 #### Enumerated Values
@@ -30188,7 +30537,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/data
 
 `POST /api/atlas/v2/groups/{groupId}/databaseUsers`
 
-Creates one database user in the specified project. This MongoDB Cloud supports a default limit of 100 and a maximum of 900 database users per project. If you require more than 900 database users on a project, contact Support.
+Creates one database user in the specified project. This MongoDB Cloud supports a default limit of 500 and a maximum of 900 database users per project. If you require more than 900 database users on a project, contact Support.
 
 <a href="https://cloud.mongodb.com/support">Contact MongoDB Support</a>
 
@@ -45177,7 +45526,7 @@ Returns all metric integration configurations for the project. Optionally filter
       "integrationType": "OTEL",
       "metricIntegrationId": "507f1f77bcf86cd799439011",
       "metricSelection": [
-        "ATLAS_STREAM_PROCESSING"
+        "ATLAS_AGENT_ENGINE"
       ],
       "oauth": {
         "clientAuthMethod": "CLIENT_SECRET",
@@ -45321,7 +45670,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/metr
     ],
     "integrationType": "OTEL",
     "metricSelection": [
-      "ATLAS_STREAM_PROCESSING"
+      "ATLAS_AGENT_ENGINE"
     ],
     "oauth": {
       "clientAuthMethod": "CLIENT_SECRET",
@@ -45358,7 +45707,7 @@ Creates a new metric integration configuration identified by a unique ID.
   ],
   "integrationType": "OTEL",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -45402,6 +45751,7 @@ Creates a new metric integration configuration identified by a unique ID.
 |» authType|HEADER|
 |» authType|OAUTH2|
 |» integrationType|OTEL|
+|» metricSelection|ATLAS_AGENT_ENGINE|
 |» metricSelection|ATLAS_STREAM_PROCESSING|
 |» metricSelection|MONGODB_METRICS|
 |» metricSelection|HARDWARE_METRICS|
@@ -45432,7 +45782,7 @@ Creates a new metric integration configuration identified by a unique ID.
   "integrationType": "OTEL",
   "metricIntegrationId": "507f1f77bcf86cd799439011",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -45592,7 +45942,7 @@ Returns the configuration for one metric integration identified by its unique ID
   "integrationType": "OTEL",
   "metricIntegrationId": "507f1f77bcf86cd799439011",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -45733,7 +46083,7 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/metr
     ],
     "integrationType": "OTEL",
     "metricSelection": [
-      "ATLAS_STREAM_PROCESSING"
+      "ATLAS_AGENT_ENGINE"
     ],
     "oauth": {
       "clientAuthMethod": "CLIENT_SECRET",
@@ -45770,7 +46120,7 @@ Updates the configuration for one metric integration identified by its unique ID
   ],
   "integrationType": "OTEL",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -45815,6 +46165,7 @@ Updates the configuration for one metric integration identified by its unique ID
 |» authType|HEADER|
 |» authType|OAUTH2|
 |» integrationType|OTEL|
+|» metricSelection|ATLAS_AGENT_ENGINE|
 |» metricSelection|ATLAS_STREAM_PROCESSING|
 |» metricSelection|MONGODB_METRICS|
 |» metricSelection|HARDWARE_METRICS|
@@ -45845,7 +46196,7 @@ Updates the configuration for one metric integration identified by its unique ID
   "integrationType": "OTEL",
   "metricIntegrationId": "507f1f77bcf86cd799439011",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -49441,7 +49792,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return All Atlas Search Metric Types for One Process
+## Return All MongoDB Search Metric Types for One Process
 
 <a id="opIdlistGroupHostFtsMetrics"></a>
 
@@ -49455,9 +49806,9 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/host
 
 `GET /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics`
 
-Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
-<h3 id="return-all-atlas-search-metric-types-for-one-process-parameters">Parameters</h3>
+<h3 id="return-all-mongodb-search-metric-types-for-one-process-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -49566,7 +49917,7 @@ Returns all Atlas Search metric types available for one process in the specified
 }
 ```
 
-<h3 id="return-all-atlas-search-metric-types-for-one-process-responses">Responses</h3>
+<h3 id="return-all-mongodb-search-metric-types-for-one-process-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -49593,7 +49944,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return Atlas Search Metrics for One Index in One Namespace
+## Return MongoDB Search Metrics for One Index in One Namespace
 
 <a id="opIdgetGroupHostFtsMetricIndexMeasurements"></a>
 
@@ -49607,9 +49958,9 @@ curl 'https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/hos
 
 `GET /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements`
 
-Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
-<h3 id="return-atlas-search-metrics-for-one-index-in-one-namespace-parameters">Parameters</h3>
+<h3 id="return-mongodb-search-metrics-for-one-index-in-one-namespace-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -49743,7 +50094,7 @@ Returns the Atlas Search metrics data series within the provided time range for 
 }
 ```
 
-<h3 id="return-atlas-search-metrics-for-one-index-in-one-namespace-responses">Responses</h3>
+<h3 id="return-mongodb-search-metrics-for-one-index-in-one-namespace-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -49770,7 +50121,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return All Atlas Search Index Metrics for One Namespace
+## Return All MongoDB Search Index Metrics for One Namespace
 
 <a id="opIdlistGroupHostFtsMetricIndexMeasurements"></a>
 
@@ -49784,9 +50135,9 @@ curl 'https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/hos
 
 `GET /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements`
 
-Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.
+Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
 
-<h3 id="return-all-atlas-search-index-metrics-for-one-namespace-parameters">Parameters</h3>
+<h3 id="return-all-mongodb-search-index-metrics-for-one-namespace-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -49919,7 +50270,7 @@ Returns the Atlas Search index metrics within the specified time range for one n
 }
 ```
 
-<h3 id="return-all-atlas-search-index-metrics-for-one-namespace-responses">Responses</h3>
+<h3 id="return-all-mongodb-search-index-metrics-for-one-namespace-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -49946,7 +50297,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 ServiceAccounts, DigestAuth
 </aside>
 
-## Return Atlas Search Hardware and Status Metrics
+## Return MongoDB Search Hardware and Status Metrics
 
 <a id="opIdlistGroupHostFtsMetricMeasurements"></a>
 
@@ -49960,9 +50311,9 @@ curl 'https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/hos
 
 `GET /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements`
 
-Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
-<h3 id="return-atlas-search-hardware-and-status-metrics-parameters">Parameters</h3>
+<h3 id="return-mongodb-search-hardware-and-status-metrics-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -50101,7 +50452,7 @@ Returns the Atlas Search hardware and status data series within the provided tim
 }
 ```
 
-<h3 id="return-atlas-search-hardware-and-status-metrics-responses">Responses</h3>
+<h3 id="return-mongodb-search-hardware-and-status-metrics-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -57421,6 +57772,10 @@ Returns details about the specified organization's settings.
   "maxServiceAccountSecretValidityInHours": 8,
   "multiFactorAuthRequired": true,
   "operationsContact": "string",
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ],
   "restrictEmployeeAccess": true,
   "securityContact": "string",
   "streamsCrossGroupEnabled": true
@@ -57530,6 +57885,10 @@ curl https://cloud.mongodb.com/api/atlas/v2/orgs/4888442a3354817a7320eb61/settin
     "maxServiceAccountSecretValidityInHours": 8,
     "multiFactorAuthRequired": true,
     "operationsContact": "string",
+    "operationsContactAlertsEnabled": false,
+    "operationsContacts": [
+      "user@example.com"
+    ],
     "restrictEmployeeAccess": true,
     "securityContact": "string",
     "streamsCrossGroupEnabled": true
@@ -57553,6 +57912,10 @@ Updates the organization's settings.
   "maxServiceAccountSecretValidityInHours": 8,
   "multiFactorAuthRequired": true,
   "operationsContact": "string",
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ],
   "restrictEmployeeAccess": true,
   "securityContact": "string",
   "streamsCrossGroupEnabled": true
@@ -57572,7 +57935,9 @@ Updates the organization's settings.
 |» genAIFeaturesEnabled|body|boolean|false|Flag that indicates whether this organization has access to generative AI features. This setting only applies to Atlas Commercial and is enabled by default. Once this setting is turned on, Project Owners may be able to enable or disable individual AI features at the project level.|
 |» maxServiceAccountSecretValidityInHours|body|integer(int32)|false|Number that represents the maximum period before expiry in hours for new Atlas Admin API Service Account secrets within the specified organization.|
 |» multiFactorAuthRequired|body|boolean|false|Flag that indicates whether to require users to set up Multi-Factor Authentication (MFA) before accessing the specified organization. To learn more, see: https://www.mongodb.com/docs/atlas/security-multi-factor-authentication/.|
-|» operationsContact|body|string \| null|false|String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.|
+|» operationsContact|body|string \| null|false|**Deprecated.** String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. Changing this field preserves the `operationsContacts` list and the saved alert preference. This field is deprecated. Both contact fields remain supported and can be used together or independently. Migrate to `operationsContacts` for future updates.|
+|» operationsContactAlertsEnabled|body|boolean|false|Flag that indicates whether Atlas alerts are enabled for organization operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the organization has no operations contacts and no saved preference.|
+|» operationsContacts|body|[string(email)]|false|Set of email addresses for proactive organization infrastructure notifications. Addresses that differ only in case are distinct. The combined length must not exceed 1,024 characters. Changing this list preserves `operationsContact` and the saved alert preference. An explicit null clears only this list.|
 |» restrictEmployeeAccess|body|boolean|false|Flag that indicates whether to block MongoDB Support from accessing Atlas infrastructure and cluster logs for any deployment in the specified organization without explicit permission. Once this setting is turned on, you can grant MongoDB Support a 24-hour bypass access to the Atlas deployment to resolve support issues. To learn more, see: https://www.mongodb.com/docs/atlas/security-restrict-support-access/.|
 |» securityContact|body|string|false|String that specifies a single email address for the specified organization to receive security-related notifications. Specifying a security contact does not grant them authorization or access to Atlas for security decisions or approvals. An empty string is valid and clears the existing security contact (if any). Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.|
 |» streamsCrossGroupEnabled|body|boolean|false|Flag that indicates whether a group's Atlas Stream Processing workspaces in this organization can create connections to other group's clusters in the same organization.|
@@ -57592,6 +57957,10 @@ Updates the organization's settings.
   "maxServiceAccountSecretValidityInHours": 8,
   "multiFactorAuthRequired": true,
   "operationsContact": "string",
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ],
   "restrictEmployeeAccess": true,
   "securityContact": "string",
   "streamsCrossGroupEnabled": true
@@ -58603,6 +58972,17 @@ Returns the indexes that the Performance Advisor suggests to drop. The Performan
 }
 ```
 
+> 503 Response
+
+```json
+{
+  "detail": "(This is just an example, the exception may not be related to this endpoint)",
+  "error": 503,
+  "errorCode": "SERVICE_UNAVAILABLE",
+  "reason": "Service Unavailable"
+}
+```
+
 <h3 id="return-all-suggested-indexes-to-drop-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -58614,6 +58994,7 @@ Returns the indexes that the Performance Advisor suggests to drop. The Performan
 |404|Not Found|Not Found.|[ApiError](#schemaapierror)|
 |429|Too Many Requests|Too Many Requests.|[ApiError](#schemaapierror)|
 |500|Internal Server Error|Internal Server Error.|[ApiError](#schemaapierror)|
+|503|Service Unavailable|Service Unavailable.|[ApiError](#schemaapierror)|
 
 ### Response Headers
 
@@ -60028,10 +60409,17 @@ Returns the name, interfaces, and state of all private endpoint services for the
 [
   {
     "cloudProvider": "AWS",
+    "endpointServiceName": "string",
     "errorMessage": "string",
     "id": "32b6e34b3d91647abb20e7b8",
+    "interfaceEndpoints": [
+      "32b6e34b3d91647abb20e7b8"
+    ],
     "regionName": "string",
-    "status": "INITIATING"
+    "status": "INITIATING",
+    "supportedRemoteRegions": [
+      "string"
+    ]
   }
 ]
 ```
@@ -60178,10 +60566,17 @@ Returns the name, interfaces, and state of the specified private endpoint servic
 ```json
 {
   "cloudProvider": "AWS",
+  "endpointServiceName": "string",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
+  "interfaceEndpoints": [
+    "32b6e34b3d91647abb20e7b8"
+  ],
   "regionName": "string",
-  "status": "INITIATING"
+  "status": "INITIATING",
+  "supportedRemoteRegions": [
+    "string"
+  ]
 }
 ```
 
@@ -60470,8 +60865,10 @@ Creates one private endpoint for the specified cloud service provider. This clou
 ```json
 {
   "cloudProvider": "AWS",
+  "connectionStatus": "PENDING_ACCEPTANCE",
   "deleteRequested": true,
   "errorMessage": "string",
+  "interfaceEndpointId": "string",
   "regionName": "string"
 }
 ```
@@ -60635,8 +61032,10 @@ Returns the connection state of the specified private endpoint. The private endp
 ```json
 {
   "cloudProvider": "AWS",
+  "connectionStatus": "PENDING_ACCEPTANCE",
   "deleteRequested": true,
   "errorMessage": "string",
+  "interfaceEndpointId": "string",
   "regionName": "string"
 }
 ```
@@ -60934,10 +61333,17 @@ Creates one private endpoint service for the specified cloud service provider. T
 ```json
 {
   "cloudProvider": "AWS",
+  "endpointServiceName": "string",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
+  "interfaceEndpoints": [
+    "32b6e34b3d91647abb20e7b8"
+  ],
   "regionName": "string",
-  "status": "INITIATING"
+  "status": "INITIATING",
+  "supportedRemoteRegions": [
+    "string"
+  ]
 }
 ```
 
@@ -61094,10 +61500,17 @@ Updates the specified private endpoint service for the project. The cloud servic
 ```json
 {
   "cloudProvider": "AWS",
+  "endpointServiceName": "string",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
+  "interfaceEndpoints": [
+    "32b6e34b3d91647abb20e7b8"
+  ],
   "regionName": "string",
-  "status": "INITIATING"
+  "status": "INITIATING",
+  "supportedRemoteRegions": [
+    "string"
+  ]
 }
 ```
 
@@ -66376,7 +66789,7 @@ Returns the specified limit for the specified project.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 100 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
+|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 500 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
@@ -66539,7 +66952,7 @@ Removes the specified project limit. Depending on the limit, Atlas either resets
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 100 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
+|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 500 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
@@ -66704,12 +67117,13 @@ Sets the specified project limit.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 100 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
+|limitName|path|string|true|Human-readable label that identifies this project limit.<br><br>\| Limit Name \| Description \| Default \| API Override Limit \|<br>\| --- \| --- \| --- \| --- \|<br>\| `atlas.project.deployment.clusters` \| Limit on the number of clusters in this project \| 25 \| 100 \|<br>\| `atlas.project.deployment.nodesPerPrivateLinkRegion` \| Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, `currentUsage` doesn't grow with the number of `mongos` — the load balancer is counted as a single addressable target regardless of how many `mongos` sit behind it. \| 50 \| 90 \|<br>\| `atlas.project.security.databaseAccess.customRoles` \| Limit on the number of custom roles in this project \| 100 \| 1400 \|<br>\| `atlas.project.security.databaseAccess.users` \| Limit on the number of database users in this project \| 500 \| 900 \|<br>\| `atlas.project.security.networkAccess.crossRegionEntries` \| Limit on the number of cross-region network access entries in this project \| 40 \| 220 \|<br>\| `atlas.project.security.networkAccess.entries` \| Limit on the number of network access entries in this project \| 200 \| 20 \|<br>\| `dataFederation.bytesProcessed.query` \| Limit on the number of bytes processed during a single Data Federation query \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.daily` \| Limit on the number of bytes processed across all Data Federation tenants for the current day \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.weekly` \| Limit on the number of bytes processed across all Data Federation tenants for the current week \| N/A \| N/A \|<br>\| `dataFederation.bytesProcessed.monthly` \| Limit on the number of bytes processed across all Data Federation tenants for the current month \| N/A \| N/A \|<br>\| `atlas.project.deployment.privateServiceConnectionsPerRegionGroup` \| Number of Private Service Connections per Region Group \| 50 \| 100\|<br>\| `atlas.project.deployment.privateServiceConnectionsSubnetMask` \| Subnet mask for GCP PSC Networks. Has lower limit of 20. \| 27 \| 27\|<br>|
 |envelope|query|boolean|false|Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.|
 |groupId|path|string|true|Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.<br><br>**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.|
 |pretty|query|boolean|false|Flag that indicates whether the response body should be in the prettyprint format.|
 |body|body|[DataFederationLimit](#schemadatafederationlimit)|true|Limit to update.|
 |» value|body|integer(int64)|true|Amount to set the limit to.|
+|» *oneOf*|body|[DefaultLimit](#schemadefaultlimit)|false|Details of user managed limits.|
 
 #### Enumerated Values
 
@@ -67063,7 +67477,11 @@ Returns details about the specified project's settings.
   "isNativeRerankingEnabled": true,
   "isPerformanceAdvisorEnabled": true,
   "isRealtimePerformancePanelEnabled": true,
-  "isSchemaAdvisorEnabled": true
+  "isSchemaAdvisorEnabled": true,
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ]
 }
 ```
 
@@ -67172,7 +67590,11 @@ curl https://cloud.mongodb.com/api/atlas/v2/groups/32b6e34b3d91647abb20e7b8/sett
     "isNativeRerankingEnabled": true,
     "isPerformanceAdvisorEnabled": true,
     "isRealtimePerformancePanelEnabled": true,
-    "isSchemaAdvisorEnabled": true
+    "isSchemaAdvisorEnabled": true,
+    "operationsContactAlertsEnabled": false,
+    "operationsContacts": [
+      "user@example.com"
+    ]
   }'
 ```
 
@@ -67195,7 +67617,11 @@ Updates the settings of the specified project. You can update any of the options
   "isNativeRerankingEnabled": true,
   "isPerformanceAdvisorEnabled": true,
   "isRealtimePerformancePanelEnabled": true,
-  "isSchemaAdvisorEnabled": true
+  "isSchemaAdvisorEnabled": true,
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ]
 }
 ```
 
@@ -67219,6 +67645,8 @@ Updates the settings of the specified project. You can update any of the options
 |» isPerformanceAdvisorEnabled|body|boolean|false|Flag that indicates whether to enable the Performance Advisor and Profiler for the specified project.|
 |» isRealtimePerformancePanelEnabled|body|boolean|false|Flag that indicates whether to enable the Real Time Performance Panel for the specified project.|
 |» isSchemaAdvisorEnabled|body|boolean|false|Flag that indicates whether to enable the Schema Advisor for the specified project.|
+|» operationsContactAlertsEnabled|body|boolean|false|Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.|
+|» operationsContacts|body|[string(email)]|false|Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.|
 
 > Example responses
 
@@ -67237,7 +67665,11 @@ Updates the settings of the specified project. You can update any of the options
   "isNativeRerankingEnabled": true,
   "isPerformanceAdvisorEnabled": true,
   "isRealtimePerformancePanelEnabled": true,
-  "isSchemaAdvisorEnabled": true
+  "isSchemaAdvisorEnabled": true,
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ]
 }
 ```
 
@@ -86500,7 +86932,7 @@ Start a Stream Processor within the specified stream workspace.
 |body|body|[StreamsStartStreamProcessorWith](#schemastreamsstartstreamprocessorwith)|false|Options for starting a stream processor.|
 |» autoscaling|body|[StreamsAutoscaling](#schemastreamsautoscaling)|false|Autoscaling configuration for a stream processor.|
 |» failover|body|[StreamsStartProcessorFailover](#schemastreamsstartprocessorfailover)|false|Failover options for starting a stream processor.|
-|» resumeFromCheckpoint|body|boolean|false|When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh.|
+|» resumeFromCheckpoint|body|boolean|false|When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh. If `failover.clearCheckpoint` is also set, this field takes precedence; `true` together with `failover.clearCheckpoint: true` on a FORCED failover is rejected as a conflict.|
 |» startAtOperationTime|body|string(date-time)|false|The operation time after which the change stream source should begin reporting. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
 |» tier|body|string|false|Baseline processing tier requested by the user.|
 
@@ -93972,6 +94404,9 @@ Collection of settings that configures how a cluster might scale its cluster tie
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |cloudProvider|string|false|read-only|Human-readable label that identifies the Cloud service provider where you store your archived data.|
+|*oneOf*|[AWSDataProcessRegionView](#schemaawsdataprocessregionview)|false|none|none|
+|*oneOf*|[AzureDataProcessRegionView](#schemaazuredataprocessregionview)|false|none|none|
+|*oneOf*|[GCPDataProcessRegionView](#schemagcpdataprocessregionview)|false|none|none|
 |region|string|false|read-only|Human-readable label that identifies the geographic location of the region where you store your archived data.|
 
 #### Enumerated Values
@@ -95474,6 +95909,8 @@ Alert configuration audit indicates any activities around alert settings.
 |eventTypeName|ALERT_CONFIG_ADDED_AUDIT|
 |eventTypeName|ALERT_CONFIG_DELETED_AUDIT|
 |eventTypeName|ALERT_CONFIG_CHANGED_AUDIT|
+|eventTypeName|ALERT_CONFIG_SNOOZED_AUDIT|
+|eventTypeName|ALERT_CONFIG_UNSNOOZED_AUDIT|
 
 <h2 id="tocS_AlertConfigAuditTypeView">AlertConfigAuditTypeView</h2>
 <!-- backwards compatibility -->
@@ -96194,7 +96631,7 @@ Atlas Data Federation AWS Regions.
 }
 ```
 
-Settings that describe one Atlas Search custom analyzer.
+Settings that describe one MongoDB Search custom analyzer.
 
 ### Properties
 
@@ -96203,7 +96640,7 @@ Settings that describe one Atlas Search custom analyzer.
 |charFilters|[object]|false|none|Filters that examine text one character at a time and perform filtering operations.|
 |name|string|true|none|Human-readable name that identifies the custom analyzer. Names must be unique within an index, and must not start with any of the following strings:<br>- `lucene.`<br>- `builtin.`<br>- `mongodb.`|
 |tokenFilters|[[tokenFilterasciiFolding](#schematokenfilterasciifolding) \| [tokenFilterdaitchMokotoffSoundex](#schematokenfilterdaitchmokotoffsoundex) \| [tokenFilteredgeGram](#schematokenfilteredgegram) \| [TokenFilterEnglishPossessive](#schematokenfilterenglishpossessive) \| [TokenFilterFlattenGraph](#schematokenfilterflattengraph) \| [tokenFiltericuFolding](#schematokenfiltericufolding) \| [tokenFiltericuNormalizer](#schematokenfiltericunormalizer) \| [TokenFilterkStemming](#schematokenfilterkstemming) \| [tokenFilterlength](#schematokenfilterlength) \| [tokenFilterlowercase](#schematokenfilterlowercase) \| [tokenFilternGram](#schematokenfilterngram) \| [TokenFilterPorterStemming](#schematokenfilterporterstemming) \| [tokenFilterregex](#schematokenfilterregex) \| [tokenFilterreverse](#schematokenfilterreverse) \| [tokenFiltershingle](#schematokenfiltershingle) \| [tokenFiltersnowballStemming](#schematokenfiltersnowballstemming) \| [TokenFilterSpanishPluralStemming](#schematokenfilterspanishpluralstemming) \| [TokenFilterStempel](#schematokenfilterstempel) \| [tokenFilterstopword](#schematokenfilterstopword) \| [tokenFiltertrim](#schematokenfiltertrim) \| [TokenFilterWordDelimiterGraph](#schematokenfilterworddelimitergraph)]|false|none|Filter that performs operations such as:<br><br>- Stemming, which reduces related words, such as "talking", "talked", and "talks" to their root word "talk".<br><br>- Redaction, the removal of sensitive information from public documents.|
-|tokenizer|object|true|none|Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.|
+|tokenizer|object|true|none|Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.|
 
 <h2 id="tocS_ApiAtlasFTSMappingsViewManual">ApiAtlasFTSMappingsViewManual</h2>
 <!-- backwards compatibility -->
@@ -96229,7 +96666,7 @@ Index specifications for the collection's fields.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |dynamic|boolean|false|none|Flag that indicates whether the index uses dynamic or static mappings. Required if `mappings.fields` is omitted.|
-|fields|object|false|none|One or more field specifications for the Atlas Search index. Required if `mappings.dynamic` is omitted or set to `false`.|
+|fields|object|false|none|One or more field specifications for the MongoDB Search index. Required if `mappings.dynamic` is omitted or set to `false`.|
 
 <h2 id="tocS_ApiAtlasInvalidPolicyErrorDetailView">ApiAtlasInvalidPolicyErrorDetailView</h2>
 <!-- backwards compatibility -->
@@ -96567,16 +97004,16 @@ Index specifications for the collection's fields.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|createdByUser|[ApiAtlasUserMetadataView](#schemaapiatlasusermetadataview)|false|read-only|The user that last updated the atlas resource policy.|
-|createdDate|string(date-time)|false|read-only|Date and time in UTC when the atlas resource policy was created.|
-|description|string|false|read-only|Description of the atlas resource policy.|
-|id|string|false|read-only|Unique 24-hexadecimal character string that identifies the atlas resource policy.|
-|lastUpdatedByUser|[ApiAtlasUserMetadataView](#schemaapiatlasusermetadataview)|false|read-only|The user that last updated the atlas resource policy.|
-|lastUpdatedDate|string(date-time)|false|read-only|Date and time in UTC when the atlas resource policy was last updated.|
-|name|string|false|read-only|Human-readable label that describes the atlas resource policy.|
-|orgId|string|false|read-only|Unique 24-hexadecimal character string that identifies the organization the atlas resource policy belongs to.|
-|policies|[[ApiAtlasPolicyView](#schemaapiatlaspolicyview)]|false|read-only|List of policies that make up the atlas resource policy.|
-|version|string|false|read-only|A string that identifies the version of the atlas resource policy.|
+|createdByUser|[ApiAtlasUserMetadataView](#schemaapiatlasusermetadataview)|false|none|The user that last updated the atlas resource policy.|
+|createdDate|string(date-time)|false|none|Date and time in UTC when the atlas resource policy was created.|
+|description|string|false|none|Description of the atlas resource policy.|
+|id|string|false|none|Unique 24-hexadecimal character string that identifies the atlas resource policy.|
+|lastUpdatedByUser|[ApiAtlasUserMetadataView](#schemaapiatlasusermetadataview)|false|none|The user that last updated the atlas resource policy.|
+|lastUpdatedDate|string(date-time)|false|none|Date and time in UTC when the atlas resource policy was last updated.|
+|name|string|false|none|Human-readable label that describes the atlas resource policy.|
+|orgId|string|false|none|Unique 24-hexadecimal character string that identifies the organization the atlas resource policy belongs to.|
+|policies|[[ApiAtlasPolicyView](#schemaapiatlaspolicyview)]|false|none|List of policies that make up the atlas resource policy.|
+|version|string|false|none|A string that identifies the version of the atlas resource policy.|
 
 <h2 id="tocS_ApiAtlasRestoreCollectionNamespaceView">ApiAtlasRestoreCollectionNamespaceView</h2>
 <!-- backwards compatibility -->
@@ -97280,6 +97717,69 @@ Settings that control Search Node tier scaling based on load.
 |minInstanceTier|S135|
 |minInstanceTier|S140|
 
+<h2 id="tocS_ApiSearchDeployment20261209ResponseView">ApiSearchDeployment20261209ResponseView</h2>
+<!-- backwards compatibility -->
+<a id="schemaapisearchdeployment20261209responseview"></a>
+<a id="schema_ApiSearchDeployment20261209ResponseView"></a>
+<a id="tocSapisearchdeployment20261209responseview"></a>
+<a id="tocsapisearchdeployment20261209responseview"></a>
+
+```json
+{
+  "autoScaling": {
+    "compute": {
+      "enabled": false,
+      "maxInstanceTier": "S10",
+      "minInstanceTier": "S10",
+      "scaleDownEnabled": false
+    }
+  },
+  "effectiveSpecs": [
+    {
+      "cloudProvider": "AWS",
+      "instanceSize": "S10_HIGHCPU",
+      "nodeCount": 2,
+      "regionName": "US_EAST_1",
+      "shardId": "string"
+    }
+  ],
+  "encryptionAtRestProvider": "NONE",
+  "groupId": "32b6e34b3d91647abb20e7b8",
+  "id": "32b6e34b3d91647abb20e7b8",
+  "specs": [
+    {
+      "instanceSize": "S10_HIGHCPU",
+      "nodeCount": 2
+    }
+  ],
+  "stateName": "IDLE"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|autoScaling|object|false|read-only|Autoscaling settings configured for this Search deployment.|
+|effectiveSpecs|[[ApiSearchDeploymentEffectiveSpecView](#schemaapisearchdeploymenteffectivespecview)]|false|read-only|List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when `shardId` is present, one shard in one region.|
+|encryptionAtRestProvider|string \| null|false|read-only|Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.|
+|groupId|string|false|read-only|Unique 24-hexadecimal character string that identifies the project.|
+|id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the search deployment.|
+|specs|[[ApiSearchDeploymentSpecView](#schemaapisearchdeploymentspecview)]|false|read-only|Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.|
+|stateName|string|false|read-only|Human-readable label that indicates the current operating condition of this search deployment.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|encryptionAtRestProvider|NONE|
+|encryptionAtRestProvider|AWS|
+|encryptionAtRestProvider|AZURE|
+|encryptionAtRestProvider|GCP|
+|stateName|IDLE|
+|stateName|PAUSED|
+|stateName|UPDATING|
+
 <h2 id="tocS_ApiSearchDeploymentEffectiveSpecView">ApiSearchDeploymentEffectiveSpecView</h2>
 <!-- backwards compatibility -->
 <a id="schemaapisearchdeploymenteffectivespecview"></a>
@@ -97359,15 +97859,6 @@ Settings that control Search Node tier scaling based on load.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -97395,12 +97886,11 @@ Settings that control Search Node tier scaling based on load.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |autoScaling|object|false|read-only|Autoscaling settings configured for this Search deployment.|
-|baselineSpecs|[[ApiSearchDeploymentEffectiveSpecView](#schemaapisearchdeploymenteffectivespecview)]|false|read-only|List of starting settings for the Search Nodes in each cluster region.|
 |effectiveSpecs|[[ApiSearchDeploymentEffectiveSpecView](#schemaapisearchdeploymenteffectivespecview)]|false|read-only|List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when `shardId` is present, one shard in one region.|
 |encryptionAtRestProvider|string \| null|false|read-only|Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.|
 |groupId|string|false|read-only|Unique 24-hexadecimal character string that identifies the project.|
 |id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the search deployment.|
-|specs|[[ApiSearchDeploymentSpecView](#schemaapisearchdeploymentspecview)]|false|read-only|**Deprecated.** Deprecated: `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.|
+|specs|[[ApiSearchDeploymentSpecView](#schemaapisearchdeploymentspecview)]|false|read-only|Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.|
 |stateName|string|false|read-only|Human-readable label that indicates the current operating condition of this search deployment.|
 
 #### Enumerated Values
@@ -97529,15 +98019,6 @@ Settings that control Search Node tier scaling based on load.
       "scaleDownEnabled": false
     }
   },
-  "baselineSpecs": [
-    {
-      "cloudProvider": "AWS",
-      "instanceSize": "S10_HIGHCPU",
-      "nodeCount": 2,
-      "regionName": "US_EAST_1",
-      "shardId": "string"
-    }
-  ],
   "effectiveSpecs": [
     {
       "cloudProvider": "AWS",
@@ -97565,12 +98046,11 @@ Settings that control Search Node tier scaling based on load.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |autoScaling|object|false|read-only|Autoscaling settings configured for this Search deployment.|
-|baselineSpecs|[[ApiSearchDeploymentEffectiveSpecView](#schemaapisearchdeploymenteffectivespecview)]|false|read-only|List of starting settings for the Search Nodes in each cluster region.|
 |effectiveSpecs|[[ApiSearchDeploymentEffectiveSpecView](#schemaapisearchdeploymenteffectivespecview)]|false|read-only|List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when `shardId` is present, one shard in one region.|
 |encryptionAtRestProvider|string \| null|false|read-only|Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.|
 |groupId|string|false|read-only|Unique 24-hexadecimal character string that identifies the project.|
 |id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the search deployment.|
-|specs|[[ApiSearchDeploymentSpecView](#schemaapisearchdeploymentspecview)]|false|read-only|**Deprecated.** Deprecated: `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.|
+|specs|[[ApiSearchDeploymentSpecView](#schemaapisearchdeploymentspecview)]|false|read-only|Resolved baseline settings for the Search Nodes in each cluster region. Autoscaling changes are reflected in `effectiveSpecs`.|
 |stateName|string|false|read-only|Human-readable label that indicates the current operating condition of this search deployment.|
 
 #### Enumerated Values
@@ -98740,6 +99220,96 @@ Atlas Data Federation Azure Regions.
 
 Atlas Data Federation GCP Regions.
 
+<h2 id="tocS_AtlasGroupBackupPolicyPreview">AtlasGroupBackupPolicyPreview</h2>
+<!-- backwards compatibility -->
+<a id="schemaatlasgroupbackuppolicypreview"></a>
+<a id="schema_AtlasGroupBackupPolicyPreview"></a>
+<a id="tocSatlasgroupbackuppolicypreview"></a>
+<a id="tocsatlasgroupbackuppolicypreview"></a>
+
+```json
+{
+  "groupId": "32b6e34b3d91647abb20e7b8",
+  "pitEnabled": true,
+  "policies": [
+    {
+      "id": "32b6e34b3d91647abb20e7b8",
+      "policyItems": [
+        {
+          "frequencyInterval": 1,
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8",
+          "retentionUnit": "days",
+          "retentionValue": 0
+        }
+      ]
+    }
+  ],
+  "policySource": "INHERITING_ORG",
+  "referenceTimeInMins": 0,
+  "restoreWindowDays": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|groupId|string|false|read-only|Unique identifier of the project.|
+|pitEnabled|boolean|false|read-only|Flag that indicates whether continuous cloud backup is enabled.|
+|policies|[[AdvancedDiskBackupSnapshotSchedulePolicy](#schemaadvanceddiskbackupsnapshotschedulepolicy)]|false|read-only|Rules that make up the backup policy.|
+|policySource|string|false|read-only|Source of the project backup policy.|
+|referenceTimeInMins|integer(int32)|false|read-only|Reference time for scheduled snapshots, in minutes after midnight UTC.|
+|restoreWindowDays|integer(int32)|false|read-only|Number of days that continuous cloud backups are retained.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|policySource|INHERITING_ORG|
+|policySource|OVERRIDE|
+|policySource|UNLINKED|
+
+<h2 id="tocS_AtlasOrgBackupPolicyPreview">AtlasOrgBackupPolicyPreview</h2>
+<!-- backwards compatibility -->
+<a id="schemaatlasorgbackuppolicypreview"></a>
+<a id="schema_AtlasOrgBackupPolicyPreview"></a>
+<a id="tocSatlasorgbackuppolicypreview"></a>
+<a id="tocsatlasorgbackuppolicypreview"></a>
+
+```json
+{
+  "orgId": "32b6e34b3d91647abb20e7b8",
+  "pitEnabled": true,
+  "policies": [
+    {
+      "id": "32b6e34b3d91647abb20e7b8",
+      "policyItems": [
+        {
+          "frequencyInterval": 1,
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8",
+          "retentionUnit": "days",
+          "retentionValue": 0
+        }
+      ]
+    }
+  ],
+  "referenceTimeInMins": 0,
+  "restoreWindowDays": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|orgId|string|false|read-only|Unique identifier of the organization.|
+|pitEnabled|boolean|false|read-only|Flag that indicates whether continuous cloud backup is enabled.|
+|policies|[[AdvancedDiskBackupSnapshotSchedulePolicy](#schemaadvanceddiskbackupsnapshotschedulepolicy)]|false|read-only|Rules that make up the backup policy.|
+|referenceTimeInMins|integer(int32)|false|read-only|Reference time for scheduled snapshots, in minutes after midnight UTC.|
+|restoreWindowDays|integer(int32)|false|read-only|Number of days that continuous cloud backups are retained.|
+
 <h2 id="tocS_AtlasOrganization">AtlasOrganization</h2>
 <!-- backwards compatibility -->
 <a id="schemaatlasorganization"></a>
@@ -98969,7 +99539,7 @@ Atlas resource policy audits indicate organization level changes to resource pol
 |charFilters|[[BasicDBObject](#schemabasicdbobject)]|false|none|Filters that examine text one character at a time and perform filtering operations.|
 |name|string|true|none|Name that identifies the custom analyzer. Names must be unique within an index, and must not start with any of the following strings:<br>- `lucene.`<br>- `builtin.`<br>- `mongodb.`|
 |tokenFilters|[[BasicDBObject](#schemabasicdbobject)]|false|none|Filter that performs operations such as:<br><br>- Stemming, which reduces related words, such as "talking", "talked", and "talks" to their root word "talk".<br><br>- Redaction, which is the removal of sensitive information from public documents.|
-|tokenizer|object|true|none|Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.|
+|tokenizer|object|true|none|Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.|
 
 <h2 id="tocS_AtlasTenantClusterUpgradeRequest20240805">AtlasTenantClusterUpgradeRequest20240805</h2>
 <!-- backwards compatibility -->
@@ -100283,6 +100853,9 @@ Azure-specific configuration for the connection.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |cloudProvider|string|false|read-only|Human-readable label that identifies the Cloud service provider where you store your archived data.|
+|*oneOf*|[AWSDataProcessRegionView](#schemaawsdataprocessregionview)|false|none|none|
+|*oneOf*|[AzureDataProcessRegionView](#schemaazuredataprocessregionview)|false|none|none|
+|*oneOf*|[GCPDataProcessRegionView](#schemagcpdataprocessregionview)|false|none|none|
 |region|string|false|read-only|Human-readable label that identifies the geographic location of the region where you store your archived data.|
 
 #### Enumerated Values
@@ -100507,6 +101080,9 @@ Azure Key Vault Encryption At Rest Private Endpoint.
     "MONGOS"
   ],
   "type": "AZURE_LOG_EXPORT",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "prefixPath": "logs/mongodb/",
   "roleId": "507f1f77bcf86cd799439011",
   "storageAccountName": "mylogstorageaccount",
@@ -100528,6 +101104,7 @@ Request schema for creating or updating an Azure Blob Storage log export integra
 |*oneOf*|[OtelLogIntegrationRequest](#schemaotellogintegrationrequest)|false|none|Request schema for creating or updating an OpenTelemetry log export integration.|
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |prefixPath|string|true|none|Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type.|
 |roleId|string|true|none|Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role.|
 |storageAccountName|string|true|none|Storage account name where logs will be stored.|
@@ -102228,6 +102805,10 @@ Billing event identifies different activities related to billing, payment or fin
 |eventTypeName|PAYMENT_METHOD_UNFLAGGED|
 |eventTypeName|MARKETPLACE_REFUND_ISSUED|
 |eventTypeName|PAYMENT_DUE_DATE_EXTENDED|
+|eventTypeName|CREDIT_LINE_ITEMS_DELETED|
+|eventTypeName|CREDIT_APPLIED_RETROACTIVELY|
+|eventTypeName|PAYMENT_CANCELLED|
+|eventTypeName|CREDIT_BACKFILLED|
 
 <h2 id="tocS_BillingInvoice">BillingInvoice</h2>
 <!-- backwards compatibility -->
@@ -103445,6 +104026,9 @@ Details that describe the features linked to the Amazon Web Services (AWS) Ident
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |providerName|string|true|none|Human-readable label that identifies the cloud provider of the role.|
+|*oneOf*|[CloudProviderAccessAWSIAMRoleRequestUpdate](#schemacloudprovideraccessawsiamrolerequestupdate)|false|none|Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.|
+|*oneOf*|[CloudProviderAccessAzureServicePrincipalRequestUpdate](#schemacloudprovideraccessazureserviceprincipalrequestupdate)|false|none|Details that describe the features linked to the Azure Service Principal.|
+|*oneOf*|[CloudProviderAccessGCPServiceAccountRequestUpdate](#schemacloudprovideraccessgcpserviceaccountrequestupdate)|false|none|Details that describe the features linked to the GCP Service Account.|
 |atlasAWSAccountArn|string|false|read-only|Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role.|
 |atlasAssumedRoleExternalId|string(uuid)|false|read-only|Unique external ID that MongoDB Cloud uses when it assumes the IAM role in your Amazon Web Services (AWS) account.|
 |authorizedDate|string(date-time)|false|read-only|Date and time when someone authorized this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
@@ -103627,6 +104211,9 @@ Details that describe the features linked to the Azure Service Principal.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |providerName|string|true|none|Human-readable label that identifies the cloud provider of the role.|
+|*oneOf*|[CloudProviderAccessAWSIAMRoleRequestUpdate](#schemacloudprovideraccessawsiamrolerequestupdate)|false|none|Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.|
+|*oneOf*|[CloudProviderAccessAzureServicePrincipalRequestUpdate](#schemacloudprovideraccessazureserviceprincipalrequestupdate)|false|none|Details that describe the features linked to the Azure Service Principal.|
+|*oneOf*|[CloudProviderAccessGCPServiceAccountRequestUpdate](#schemacloudprovideraccessgcpserviceaccountrequestupdate)|false|none|Details that describe the features linked to the GCP Service Account.|
 |_id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the role.|
 |atlasAzureAppId|string(uuid)|false|none|Azure Active Directory Application ID of Atlas. This field is optional and will be derived from the Azure subscription if not provided.|
 |createdDate|string(date-time)|false|read-only|Date and time when this Azure Service Principal was created. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
@@ -104011,6 +104598,9 @@ Details that describe the features linked to the GCP Service Account.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |providerName|string|true|none|Human-readable label that identifies the cloud provider of the role.|
+|*oneOf*|[CloudProviderAccessAWSIAMRoleRequestUpdate](#schemacloudprovideraccessawsiamrolerequestupdate)|false|none|Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.|
+|*oneOf*|[CloudProviderAccessAzureServicePrincipalRequestUpdate](#schemacloudprovideraccessazureserviceprincipalrequestupdate)|false|none|Details that describe the features linked to the Azure Service Principal.|
+|*oneOf*|[CloudProviderAccessGCPServiceAccountRequestUpdate](#schemacloudprovideraccessgcpserviceaccountrequestupdate)|false|none|Details that describe the features linked to the GCP Service Account.|
 
 #### Enumerated Values
 
@@ -104188,6 +104778,17 @@ Cloud provider access role.
 
 ```json
 {
+  "atlasAWSAccountArn": "arn:aws:iam::772401394250:role/my-test-aws-role",
+  "atlasAssumedRoleExternalId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "authorizedDate": "1970-01-01T00:00:00Z",
+  "createdDate": "1970-01-01T00:00:00Z",
+  "featureUsages": [
+    {
+      "featureType": "ATLAS_DATA_LAKE"
+    }
+  ],
+  "iamAssumedRoleArn": "arn:aws:iam::123456789012:root",
+  "roleId": "32b6e34b3d91647abb20e7b8",
   "providerName": "AWS"
 }
 ```
@@ -104199,6 +104800,9 @@ Cloud provider access role.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |providerName|string|true|none|Human-readable label that identifies the cloud provider of the role.|
+|*oneOf*|[CloudProviderAccessAWSIAMRoleRequestUpdate](#schemacloudprovideraccessawsiamrolerequestupdate)|false|none|Details that describe the features linked to the Amazon Web Services (AWS) Identity and Access Management (IAM) role.|
+|*oneOf*|[CloudProviderAccessAzureServicePrincipalRequestUpdate](#schemacloudprovideraccessazureserviceprincipalrequestupdate)|false|none|Details that describe the features linked to the Azure Service Principal.|
+|*oneOf*|[CloudProviderAccessGCPServiceAccountRequestUpdate](#schemacloudprovideraccessgcpserviceaccountrequestupdate)|false|none|Details that describe the features linked to the GCP Service Account.|
 
 #### Enumerated Values
 
@@ -104675,11 +105279,11 @@ Cloud service provider on which MongoDB Cloud provisions the hosts.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |groupId|string|true|read-only|Unique 24-hexadecimal digit string that identifies the project.|
-|hardwareMetrics|[[FTSMetric](#schemaftsmetric)]|true|read-only|List that contains all host compute, memory, and storage utilization dedicated to Atlas Search when MongoDB Atlas received this request.|
-|indexMetrics|[[FTSMetric](#schemaftsmetric)]|true|read-only|List that contains all performance and utilization measurements that Atlas Search index performed by the time MongoDB Atlas received this request.|
+|hardwareMetrics|[[FTSMetric](#schemaftsmetric)]|true|read-only|List that contains all host compute, memory, and storage utilization dedicated to MongoDB Search when MongoDB Atlas received this request.|
+|indexMetrics|[[FTSMetric](#schemaftsmetric)]|true|read-only|List that contains all performance and utilization measurements that MongoDB Search index performed by the time MongoDB Atlas received this request.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
 |processId|string|true|read-only|Hostname and port that identifies the process.|
-|statusMetrics|[[FTSMetric](#schemaftsmetric)]|true|none|List that contains all available Atlas Search status metrics when MongoDB Atlas received this request.|
+|statusMetrics|[[FTSMetric](#schemaftsmetric)]|true|none|List that contains all available MongoDB Search status metrics when MongoDB Atlas received this request.|
 
 <h2 id="tocS_ClusterAlertConfigViewForNdsGroup">ClusterAlertConfigViewForNdsGroup</h2>
 <!-- backwards compatibility -->
@@ -105195,10 +105799,10 @@ Collection of Uniform Resource Locators that point to the MongoDB database.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|awsPrivateLink|object|false|read-only|**Deprecated.** Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.|
-|awsPrivateLinkSrv|object|false|read-only|**Deprecated.** Deprecated: Use the Private Endpoint Connection Strings resource instead. Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.|
+|awsPrivateLink|object|false|read-only|Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to MongoDB Cloud through the interface endpoint that the key names.|
+|awsPrivateLinkSrv|object|false|read-only|Private endpoint-aware connection strings that use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink. Each key identifies an Amazon Web Services (AWS) interface endpoint. Each value identifies the related `mongodb://` connection string that you use to connect to Atlas through the interface endpoint that the key names. If the cluster uses an optimized connection string, `awsPrivateLinkSrv` contains the optimized connection string. If the cluster has the non-optimized (legacy) connection string, `awsPrivateLinkSrv` contains the non-optimized connection string even if an optimized connection string is also present.|
 |private|string|false|read-only|Network peering connection strings for each interface Virtual Private Cloud (VPC) endpoint that you configured to connect to this cluster. This connection string uses the `mongodb+srv://` protocol. The resource returns this parameter once someone creates a network peering connection to this cluster. This protocol tells the application to look up the host seed list in the Domain Name System (DNS). This list synchronizes with the nodes in a cluster. If the connection string uses this Uniform Resource Identifier (URI) format, you don't need to append the seed list or change the URI if the nodes change. Use this URI format if your driver supports it. If it doesn't, use `connectionStrings.private`. For Amazon Web Services (AWS) clusters, this resource returns this parameter only if you enable custom DNS.|
-|privateEndpoint|[[ClusterDescriptionConnectionStringsPrivateEndpoint](#schemaclusterdescriptionconnectionstringsprivateendpoint)]|false|read-only|**Deprecated.** Deprecated: Use the Private Endpoint Connection Strings resource instead. List of private endpoint-aware connection strings that you can use to connect to this cluster through a private endpoint. This parameter returns only if you deployed a private endpoint to all regions to which you deployed this clusters' nodes.|
+|privateEndpoint|[[ClusterDescriptionConnectionStringsPrivateEndpoint](#schemaclusterdescriptionconnectionstringsprivateendpoint)]|false|read-only|List of private endpoint-aware connection strings that you can use to connect to this cluster through a private endpoint. This parameter returns only if you deployed a private endpoint to all regions to which you deployed this clusters' nodes.|
 |privateSrv|string|false|read-only|Network peering connection strings for each interface Virtual Private Cloud (VPC) endpoint that you configured to connect to this cluster. This connection string uses the `mongodb+srv://` protocol. The resource returns this parameter when someone creates a network peering connection to this cluster. This protocol tells the application to look up the host seed list in the Domain Name System (DNS). This list synchronizes with the nodes in a cluster. If the connection string uses this Uniform Resource Identifier (URI) format, you don't need to append the seed list or change the Uniform Resource Identifier (URI) if the nodes change. Use this Uniform Resource Identifier (URI) format if your driver supports it. If it doesn't, use `connectionStrings.private`. For Amazon Web Services (AWS) clusters, this parameter returns only if you [enable custom DNS](https://docs.atlas.mongodb.com/reference/api/aws-custom-dns-update/).|
 |standard|string|false|read-only|Public connection string that you can use to connect to this cluster. This connection string uses the `mongodb://` protocol.|
 |standardSrv|string|false|read-only|Public connection string that you can use to connect to this cluster. This connection string uses the `mongodb+srv://` protocol.|
@@ -106098,13 +106702,13 @@ Group of cloud provider settings that configure the provisioned MongoDB hosts.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |name|string|true|none|Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
 |status|string|false|read-only|Condition of the search index when you made this request.<br><br>- `IN_PROGRESS`: Atlas is building or re-building the index after an edit.<br>- `STEADY`: You can use this search index.<br>- `FAILED`: Atlas could not build the index.<br>- `MIGRATING`: Atlas is upgrading the underlying cluster tier and migrating indexes.<br>- `PAUSED`: The cluster is paused.|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
 |type|string|false|none|Type of the index. Default type is search.|
 
 #### Enumerated Values
@@ -107681,6 +108285,9 @@ Group of Private Endpoint settings.
 
 ```json
 {
+  "dateField": "string",
+  "dateFormat": "ISODATE",
+  "expireAfterDays": 0,
   "type": "DATE"
 }
 ```
@@ -107696,6 +108303,8 @@ Use the `criteria.type` field to choose how MongoDB Cloud selects data to archiv
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|false|none|Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.<br>`DATE` selects documents to archive based on a date.<br>`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn't support `CUSTOM` when `"collectionType": "TIMESERIES"`.|
+|*oneOf*|[DateCriteriaView](#schemadatecriteriaview)|false|none|Date-Based archival criteria.|
+|*oneOf*|[CustomCriteriaView](#schemacustomcriteriaview)|false|none|Custom archival criteria.|
 
 #### Enumerated Values
 
@@ -107833,6 +108442,8 @@ Custom archival criteria.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|false|none|Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.<br>`DATE` selects documents to archive based on a date.<br>`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn't support `CUSTOM` when `"collectionType": "TIMESERIES"`.|
+|*oneOf*|[DateCriteriaView](#schemadatecriteriaview)|false|none|Date-Based archival criteria.|
+|*oneOf*|[CustomCriteriaView](#schemacustomcriteriaview)|false|none|Custom archival criteria.|
 |query|string|true|none|MongoDB find query that selects documents to archive. The specified query follows the syntax of the `db.collection.find(query)` command. This query can't use the empty document (`{}`) to return all documents. Set this parameter when `"criteria.type" : "CUSTOM"`.|
 
 #### Enumerated Values
@@ -108312,6 +108923,7 @@ Details of user managed limits.
 |maximumLimit|integer(int64)|false|read-only|Maximum value of the limit.|
 |name|string|true|read-only|Human-readable label that identifies the user-managed limit to modify.|
 |value|integer(int64)|true|none|Amount to set the limit to.|
+|*oneOf*|[DefaultLimit](#schemadefaultlimit)|false|none|Details of user managed limits.|
 
 <h2 id="tocS_DataFederationTenantQueryLimit">DataFederationTenantQueryLimit</h2>
 <!-- backwards compatibility -->
@@ -109810,6 +110422,7 @@ Measurement of the `metricName` recorded at the time of the event.
 
 ```json
 {
+  "region": "US_EAST_1",
   "cloudProvider": "AWS"
 }
 ```
@@ -109821,6 +110434,9 @@ Settings to configure the region where you wish to store your archived data.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |cloudProvider|string|false|read-only|Human-readable label that identifies the Cloud service provider where you store your archived data.|
+|*oneOf*|[AWSDataProcessRegionView](#schemaawsdataprocessregionview)|false|none|none|
+|*oneOf*|[AzureDataProcessRegionView](#schemaazuredataprocessregionview)|false|none|none|
+|*oneOf*|[GCPDataProcessRegionView](#schemagcpdataprocessregionview)|false|none|none|
 
 #### Enumerated Values
 
@@ -110306,6 +110922,9 @@ Details to integrate one Datadog account with one MongoDB Cloud project.
   ],
   "type": "DATADOG_LOG_EXPORT",
   "apiKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "region": "US1"
 }
 ```
@@ -110325,6 +110944,7 @@ Request schema for creating or updating a Datadog log export integration.
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
 |apiKey|string(password)|true|none|API key for authentication.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |region|string|true|none|Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
 
@@ -110484,6 +111104,8 @@ Date-Based archival criteria.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|false|none|Means by which MongoDB Cloud selects data to archive. Data can be chosen using the age of the data or a MongoDB query.<br>`DATE` selects documents to archive based on a date.<br>`CUSTOM` selects documents to archive based on a custom JSON query. MongoDB Cloud doesn't support `CUSTOM` when `"collectionType": "TIMESERIES"`.|
+|*oneOf*|[DateCriteriaView](#schemadatecriteriaview)|false|none|Date-Based archival criteria.|
+|*oneOf*|[CustomCriteriaView](#schemacustomcriteriaview)|false|none|Custom archival criteria.|
 |dateField|string|false|none|Indexed database parameter that stores the date that determines when data moves to the online archive. MongoDB Cloud archives the data when the current date exceeds the date in this database parameter plus the number of days specified through the `expireAfterDays` parameter. Set this parameter when you set `"criteria.type" : "DATE"`.|
 |dateFormat|string|false|none|Syntax used to write the date after which data moves to the online archive. Date can be expressed as ISO 8601, Epoch timestamps, or Object ID. The Epoch timestamp can be expressed as nanoseconds, milliseconds, or seconds. Set this parameter when `criteria.type` : `DATE`.<br>You must set `criteria.type` : `DATE` if `collectionType`: `TIMESERIES`.|
 |expireAfterDays|integer(int32)|false|none|Number of days after the value in the `criteria.dateField` when MongoDB Cloud archives data in the specified cluster. Set this parameter when you set `"criteria.type" : "DATE"`.|
@@ -111897,6 +112519,10 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
 
 ```json
 {
+  "cloudProvider": "AWS",
+  "copyRegions": [
+    "string"
+  ],
   "createdAt": "1970-01-01T00:00:00Z",
   "description": "string",
   "expiresAt": "1970-01-01T00:00:00Z",
@@ -111913,6 +112539,7 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
   "policyItems": [
     "32b6e34b3d91647abb20e7b8"
   ],
+  "replicaSetName": "string",
   "snapshotType": "onDemand",
   "status": "queued",
   "storageSizeBytes": 0,
@@ -111937,6 +112564,8 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
 |status|string|false|read-only|Human-readable label that indicates the stage of the backup process for this snapshot.|
 |storageSizeBytes|integer(int64)|false|read-only|Number of bytes taken to store the backup at time of snapshot.|
 |type|string|false|read-only|Human-readable label that categorizes the cluster as a replica set or sharded cluster.|
+|*oneOf*|[DiskBackupReplicaSet](#schemadiskbackupreplicaset)|false|none|Details of the replica set snapshot that MongoDB Cloud created.|
+|*oneOf*|[DiskBackupShardedClusterSnapshot](#schemadiskbackupshardedclustersnapshot)|false|none|Details of the sharded cluster snapshot that MongoDB Cloud created.|
 
 #### Enumerated Values
 
@@ -112009,17 +112638,19 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
   "_id": "32b6e34b3d91647abb20e7b8",
   "bucketName": "export-bucket",
   "cloudProvider": "AWS",
-  "iamRoleId": "32b6e34b3d91647abb20e7b8",
   "links": [
     {
       "href": "https://cloud.mongodb.com/api/atlas",
       "rel": "self"
     }
   ],
+  "iamRoleId": "32b6e34b3d91647abb20e7b8",
   "region": "us-east-1",
   "requirePrivateNetworking": true
 }
 ```
+
+Disk backup snapshot Export Bucket.
 
 ### Properties
 
@@ -112028,8 +112659,11 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
 |_id|string|true|none|Unique 24-hexadecimal character string that identifies the Export Bucket.|
 |bucketName|string|true|none|The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.|
 |cloudProvider|string|true|none|Human-readable label that identifies the cloud provider.|
-|iamRoleId|string|true|none|Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
+|*oneOf*|[DiskBackupSnapshotAWSExportBucketResponse](#schemadiskbackupsnapshotawsexportbucketresponse)|false|none|Disk backup snapshot Export Bucket.|
+|*oneOf*|[DiskBackupSnapshotAzureExportBucketResponse](#schemadiskbackupsnapshotazureexportbucketresponse)|false|none|none|
+|*oneOf*|[DiskBackupSnapshotGCPExportBucketResponse](#schemadiskbackupsnapshotgcpexportbucketresponse)|false|none|none|
+|iamRoleId|string|true|none|Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.|
 |region|string|false|read-only|AWS region for the export bucket. This is set by Atlas and is never user-supplied.|
 |requirePrivateNetworking|boolean|false|none|Indicates whether to use private link. User supplied.|
 
@@ -112058,6 +112692,7 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
     }
   ],
   "bucketName": "exportcontainer",
+  "requirePrivateNetworking": true,
   "roleId": "32b6e34b3d91647abb20e7b8",
   "serviceUrl": "https://examplestorageaccount.blob.core.windows.net/exportcontainer",
   "tenantId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
@@ -112071,6 +112706,7 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
 |cloudProvider|string|true|none|Human-readable label that identifies the cloud provider.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
 |bucketName|string|false|none|The name of the Azure Storage Container to export to. This can be omitted and computed from the `serviceUrl` if the `serviceUrl` includes a Azure Storage Container name. For example a `serviceUrl` of `https://examplestorageaccount.blob.core.windows.net/exportcontainer` will yield a computed `bucketName` of `exportcontainer`. If the `serviceUrl` does not include a Container name, this field is required.|
+|requirePrivateNetworking|boolean|false|none|Indicates whether to do exports over PrivateLink as opposed to public IPs. Defaults to False.|
 |roleId|string|true|none|Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Role that MongoDB Cloud uses to access the Azure Blob Storage Container.|
 |serviceUrl|string|true|none|URL of the Azure Storage Account to export to. For example: `https://examplestorageaccount.blob.core.windows.net/exportcontainer`. Only standard endpoints (with `blob.core.windows.net`) are supported.|
 |tenantId|string(uuid)|false|none|**Deprecated.** Deprecated: The `tenantId` of the Cloud Provider Access role (from `roleId`) is used instead. UUID that identifies the Azure Active Directory Tenant ID.|
@@ -112101,6 +112737,7 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
       "rel": "self"
     }
   ],
+  "requirePrivateNetworking": true,
   "roleId": "32b6e34b3d91647abb20e7b8",
   "serviceUrl": "https://examplestorageaccount.blob.core.windows.net/exportcontainer",
   "tenantId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
@@ -112115,6 +112752,10 @@ Details of the sharded cluster snapshot that MongoDB Cloud created.
 |bucketName|string|true|none|The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.|
 |cloudProvider|string|true|none|Human-readable label that identifies the cloud provider.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
+|*oneOf*|[DiskBackupSnapshotAWSExportBucketResponse](#schemadiskbackupsnapshotawsexportbucketresponse)|false|none|Disk backup snapshot Export Bucket.|
+|*oneOf*|[DiskBackupSnapshotAzureExportBucketResponse](#schemadiskbackupsnapshotazureexportbucketresponse)|false|none|none|
+|*oneOf*|[DiskBackupSnapshotGCPExportBucketResponse](#schemadiskbackupsnapshotgcpexportbucketresponse)|false|none|none|
+|requirePrivateNetworking|boolean|false|none|Indicates whether to use private link.|
 |roleId|string|true|none|Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Role that MongoDB Cloud uses to access the Azure Blob Storage Container.|
 |serviceUrl|string|true|none|URL of the Azure Storage Account to export to. Only standard endpoints (with `blob.core.windows.net`) are supported.|
 |tenantId|string(uuid)|true|none|UUID that identifies the Azure Active Directory Tenant ID used during exports.|
@@ -112172,6 +112813,9 @@ Disk backup snapshot Export Bucket Request.
 
 ```json
 {
+  "iamRoleId": "32b6e34b3d91647abb20e7b8",
+  "region": "us-east-1",
+  "requirePrivateNetworking": true,
   "_id": "32b6e34b3d91647abb20e7b8",
   "bucketName": "export-bucket",
   "cloudProvider": "AWS",
@@ -112194,6 +112838,9 @@ Disk backup snapshot Export Bucket.
 |bucketName|string|true|none|The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.|
 |cloudProvider|string|true|none|Human-readable label that identifies the cloud provider.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
+|*oneOf*|[DiskBackupSnapshotAWSExportBucketResponse](#schemadiskbackupsnapshotawsexportbucketresponse)|false|none|Disk backup snapshot Export Bucket.|
+|*oneOf*|[DiskBackupSnapshotAzureExportBucketResponse](#schemadiskbackupsnapshotazureexportbucketresponse)|false|none|none|
+|*oneOf*|[DiskBackupSnapshotGCPExportBucketResponse](#schemadiskbackupsnapshotgcpexportbucketresponse)|false|none|none|
 
 #### Enumerated Values
 
@@ -112271,6 +112918,9 @@ Disk backup snapshot Export Bucket.
 |bucketName|string|true|none|The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.|
 |cloudProvider|string|true|none|Human-readable label that identifies the cloud provider.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
+|*oneOf*|[DiskBackupSnapshotAWSExportBucketResponse](#schemadiskbackupsnapshotawsexportbucketresponse)|false|none|Disk backup snapshot Export Bucket.|
+|*oneOf*|[DiskBackupSnapshotAzureExportBucketResponse](#schemadiskbackupsnapshotazureexportbucketresponse)|false|none|none|
+|*oneOf*|[DiskBackupSnapshotGCPExportBucketResponse](#schemadiskbackupsnapshotgcpexportbucketresponse)|false|none|none|
 |roleId|string|true|none|Unique 24-hexadecimal digit string that identifies the GCP Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud Storage Bucket.|
 
 #### Enumerated Values
@@ -112580,6 +113230,126 @@ Disk backup snapshot Export Bucket.
 |updateCopySnapshots|boolean|false|write-only|Flag that indicates whether to apply the retention changes for updated copy policy items to Snapshot copies that MongoDB Cloud took previously.|
 |updateSnapshots|boolean|false|write-only|Flag that indicates whether to apply the retention changes in the updated backup policy to Snapshots that MongoDB Cloud took previously.|
 |useOrgAndGroupNamesInExportPrefix|boolean|false|none|Flag that indicates whether to use organization and project names instead of organization and project UUIDs in the path to the metadata files that MongoDB Cloud uploads to your Export Bucket.|
+
+<h2 id="tocS_DiskBackupSnapshotSchedulePreview">DiskBackupSnapshotSchedulePreview</h2>
+<!-- backwards compatibility -->
+<a id="schemadiskbackupsnapshotschedulepreview"></a>
+<a id="schema_DiskBackupSnapshotSchedulePreview"></a>
+<a id="tocSdiskbackupsnapshotschedulepreview"></a>
+<a id="tocsdiskbackupsnapshotschedulepreview"></a>
+
+```json
+{
+  "autoCopySettingsEnabled": true,
+  "autoExportEnabled": true,
+  "clusterId": "32b6e34b3d91647abb20e7b8",
+  "clusterName": "string",
+  "copyPolicyItemsEnabled": true,
+  "copySettings": [
+    {
+      "cloudProvider": "AWS",
+      "copyPolicyItems": [
+        {
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8"
+        }
+      ],
+      "frequencies": [
+        "HOURLY"
+      ],
+      "lastNumberOfSnapshots": 1,
+      "regionName": "string",
+      "shouldCopyOplogs": true,
+      "zoneId": "32b6e34b3d91647abb20e7b8"
+    }
+  ],
+  "deleteCopiedBackups": [
+    {
+      "cloudProvider": "AWS",
+      "regionName": "string",
+      "zoneId": "32b6e34b3d91647abb20e7b8"
+    }
+  ],
+  "deleteCopySnapshots": true,
+  "deleteSnapshots": true,
+  "export": {
+    "exportBucketId": "32b6e34b3d91647abb20e7b8",
+    "frequencyType": "monthly"
+  },
+  "extraRetentionSettings": [
+    {
+      "frequencyType": "HOURLY",
+      "retentionDays": 0
+    }
+  ],
+  "links": [
+    {
+      "href": "https://cloud.mongodb.com/api/atlas",
+      "rel": "self"
+    }
+  ],
+  "nextSnapshot": "1970-01-01T00:00:00Z",
+  "pitEnabled": true,
+  "policies": [
+    {
+      "id": "32b6e34b3d91647abb20e7b8",
+      "policyItems": [
+        {
+          "frequencyInterval": 1,
+          "frequencyType": "daily",
+          "id": "32b6e34b3d91647abb20e7b8",
+          "retentionUnit": "days",
+          "retentionValue": 0
+        }
+      ]
+    }
+  ],
+  "policySource": "INHERITING_ORG",
+  "referenceHourOfDay": 0,
+  "referenceMinuteOfHour": 0,
+  "restoreWindowDays": 0,
+  "updateCopySnapshots": true,
+  "updateSnapshots": true,
+  "useOrgAndGroupNamesInExportPrefix": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|autoCopySettingsEnabled|boolean|false|none|Flag that indicates whether the copy settings are automatically managed by MongoDB Cloud and sync to the cluster topology.|
+|autoExportEnabled|boolean|false|none|Flag that indicates whether MongoDB Cloud automatically exports Cloud Backup Snapshots to the Export Bucket.|
+|clusterId|string|false|read-only|Unique 24-hexadecimal digit string that identifies the cluster with the Snapshot you want to return.|
+|clusterName|string|false|read-only|Human-readable label that identifies the cluster with the Snapshot you want to return.|
+|copyPolicyItemsEnabled|boolean|false|none|Flag that indicates whether copy settings use `copyPolicyItems` instead of `frequencies`. When true, requests must supply `copyPolicyItems` and responses return `copyPolicyItems` only. When false or omitted, requests must supply `frequencies` and responses return `frequencies` only.|
+|copySettings|[[DiskBackupCopySetting20240805](#schemadiskbackupcopysetting20240805)]|false|none|List that contains a document for each copy setting item in the desired backup policy.|
+|deleteCopiedBackups|[[DeleteCopiedBackups20240805](#schemadeletecopiedbackups20240805)]|false|write-only|List that contains a document for each deleted copy setting whose backup copies you want to delete.|
+|deleteCopySnapshots|boolean|false|write-only|Flag that indicates whether to delete Snapshot copies that MongoDB Cloud took previously when their associated `copyPolicyItems` are removed from a `copySetting`. This option requires `copyPolicyItemsEnabled` to be true.|
+|deleteSnapshots|boolean|false|write-only|Flag that indicates whether to delete Snapshots that MongoDB Cloud took previously when deleting the associated backup policy.|
+|export|[AutoExportPolicyView](#schemaautoexportpolicyview)|false|none|Policy for automatically exporting Cloud Backup Snapshots.|
+|extraRetentionSettings|[[ExtraRetentionSetting](#schemaextraretentionsetting)]|false|none|List that contains a document for each extra retention setting item in the desired backup policy.|
+|links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
+|nextSnapshot|string(date-time)|false|read-only|Date and time when MongoDB Cloud takes the next Snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
+|pitEnabled|boolean|false|read-only|Flag that indicates whether continuous cloud backup is enabled.|
+|policies|[[AdvancedDiskBackupSnapshotSchedulePolicy](#schemaadvanceddiskbackupsnapshotschedulepolicy)]|true|none|Rules set for this backup schedule.|
+|policySource|string|false|read-only|Source of the cluster backup policy.|
+|referenceHourOfDay|integer(int32)|false|none|Hour of day in Coordinated Universal Time (UTC) that represents when MongoDB Cloud takes the Snapshot.|
+|referenceMinuteOfHour|integer(int32)|false|none|Minute of the `referenceHourOfDay` that represents when MongoDB Cloud takes the Snapshot.|
+|restoreWindowDays|integer(int32)|false|none|Number of previous days that you can restore back to with Continuous Cloud Backup accuracy. You must specify a positive, non-zero integer. This parameter applies to continuous Cloud Backups only.|
+|updateCopySnapshots|boolean|false|write-only|Flag that indicates whether to apply the retention changes for updated copy policy items to Snapshot copies that MongoDB Cloud took previously.|
+|updateSnapshots|boolean|false|write-only|Flag that indicates whether to apply the retention changes in the updated backup policy to Snapshots that MongoDB Cloud took previously.|
+|useOrgAndGroupNamesInExportPrefix|boolean|false|none|Flag that indicates whether to use organization and project names instead of organization and project UUIDs in the path to the metadata files that MongoDB Cloud uploads to your Export Bucket.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|policySource|INHERITING_ORG|
+|policySource|INHERITING_PROJECT|
+|policySource|OVERRIDE|
+|policySource|BCP|
+|policySource|UNLINKED|
 
 <h2 id="tocS_DiskBackupTimeBasedCopyPolicyItem">DiskBackupTimeBasedCopyPolicyItem</h2>
 <!-- backwards compatibility -->
@@ -113960,10 +114730,17 @@ Event type that triggers an alert.
 ```json
 {
   "cloudProvider": "AWS",
+  "endpointServiceName": "string",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
+  "interfaceEndpoints": [
+    "32b6e34b3d91647abb20e7b8"
+  ],
   "regionName": "string",
-  "status": "INITIATING"
+  "status": "INITIATING",
+  "supportedRemoteRegions": [
+    "string"
+  ]
 }
 ```
 
@@ -113976,6 +114753,9 @@ Event type that triggers an alert.
 |id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.|
 |regionName|string|false|read-only|Cloud provider region that manages this Private Endpoint Service.|
 |status|string|false|read-only|State of the Private Endpoint Service connection when MongoDB Cloud received this request.|
+|*oneOf*|[AWSPrivateLinkConnection](#schemaawsprivatelinkconnection)|false|none|Group of Private Endpoint Service settings.|
+|*oneOf*|[AzurePrivateLinkConnection](#schemaazureprivatelinkconnection)|false|none|Group of Private Endpoint Service settings.|
+|*oneOf*|[GCPEndpointService](#schemagcpendpointservice)|false|none|Group of Private Endpoint Service settings.|
 
 #### Enumerated Values
 
@@ -114296,6 +115076,27 @@ Current status and details of an ephemeral Atlas cluster.
 |status|ACTIVE|
 |status|PAUSED|
 
+<h2 id="tocS_EventBackfillRequest">EventBackfillRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaeventbackfillrequest"></a>
+<a id="schema_EventBackfillRequest"></a>
+<a id="tocSeventbackfillrequest"></a>
+<a id="tocseventbackfillrequest"></a>
+
+```json
+{
+  "earliestCreatedDate": "1970-01-01T00:00:00Z"
+}
+```
+
+Request to backfill historical events to an external log sink.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|earliestCreatedDate|string(date-time) \| null|false|none|Earliest event created date to include in the backfill, in ISO 8601 UTC format. When omitted, the entire available history is backfilled.|
+
 <h2 id="tocS_EventSeverity">EventSeverity</h2>
 <!-- backwards compatibility -->
 <a id="schemaeventseverity"></a>
@@ -114416,6 +115217,7 @@ A singular type of event.
 |*oneOf*|string|false|none|none|
 |*oneOf*|string|false|none|none|
 |*oneOf*|string|false|none|none|
+|*oneOf*|string|false|none|none|
 
 #### Enumerated Values
 
@@ -114428,6 +115230,8 @@ A singular type of event.
 |*oneOf*|ALERT_CONFIG_ADDED_AUDIT|
 |*oneOf*|ALERT_CONFIG_DELETED_AUDIT|
 |*oneOf*|ALERT_CONFIG_CHANGED_AUDIT|
+|*oneOf*|ALERT_CONFIG_SNOOZED_AUDIT|
+|*oneOf*|ALERT_CONFIG_UNSNOOZED_AUDIT|
 |*oneOf*|API_KEY_CREATED|
 |*oneOf*|API_KEY_DELETED|
 |*oneOf*|API_KEY_ACCESS_LIST_ENTRY_ADDED|
@@ -114541,6 +115345,7 @@ A singular type of event.
 |*oneOf*|CPS_DATA_PROTECTION_APPROVED_FOR_DISABLEMENT|
 |*oneOf*|CPS_RESTORE_REQUESTED_AUDIT|
 |*oneOf*|CPS_RESTORE_AUTH_AUDIT|
+|*oneOf*|CPS_RESTORE_ADMIN_FAILED_AUDIT|
 |*oneOf*|CPS_SNAPSHOT_SCHEDULE_UPDATED_AUDIT|
 |*oneOf*|CPS_SNAPSHOT_FASTER_RESTORES_START_AUDIT|
 |*oneOf*|CPS_SNAPSHOT_FASTER_RESTORES_SUCCESS_AUDIT|
@@ -114566,6 +115371,7 @@ A singular type of event.
 |*oneOf*|GCP_ENCRYPTION_KEY_INVALID|
 |*oneOf*|BUCKET_CREATED_AUDIT|
 |*oneOf*|BUCKET_DELETED_AUDIT|
+|*oneOf*|BUCKET_PRIVATE_NETWORKING_TOGGLED_AUDIT|
 |*oneOf*|FTS_INDEX_DELETION_FAILED|
 |*oneOf*|FTS_INDEX_BUILD_COMPLETE|
 |*oneOf*|FTS_INDEX_BUILD_FAILED|
@@ -114606,6 +115412,8 @@ A singular type of event.
 |*oneOf*|PROJECT_OPERATIONS_CONTACT_ALERTS_ENABLED|
 |*oneOf*|PROJECT_OPERATIONS_CONTACT_ALERTS_DISABLED|
 |*oneOf*|GROUP_DEFAULT_ALERTS_SETTINGS_CHANGED|
+|*oneOf*|PROJECT_ALERTS_SNOOZED|
+|*oneOf*|PROJECT_ALERTS_UNSNOOZED|
 |*oneOf*|PAID_IN_FULL|
 |*oneOf*|DELINQUENT|
 |*oneOf*|ALL_USERS_HAVE_MULTI_FACTOR_AUTH|
@@ -114909,6 +115717,9 @@ A singular type of event.
 |*oneOf*|LOG_STREAMING_REPLAY_STARTED|
 |*oneOf*|LOG_STREAMING_REPLAY_COMPLETE|
 |*oneOf*|LOG_STREAMING_REPLAY_FAILED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_STARTED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_FAILED|
 |*oneOf*|OTEL_METRIC_INTEGRATION_ENABLED|
 |*oneOf*|OTEL_METRIC_INTEGRATION_CONFIGURATION_UPDATED|
 |*oneOf*|OTEL_METRIC_INTEGRATION_DISABLED|
@@ -114941,7 +115752,9 @@ A singular type of event.
 |*oneOf*|SEARCH_HOST_DISABLE_FTS|
 |*oneOf*|SEARCH_HOST_PAUSE_INITIAL_SYNC_ON_INDEX_IDS|
 |*oneOf*|SEARCH_AUTOSCALING_ADMIN_OVERRIDES_UPDATED|
+|*oneOf*|SEARCH_AUTOSCALING_EVALUATION_UPDATED|
 |*oneOf*|SEARCH_CLUSTER_MONGOT_VERSION_OVERRIDE_UPDATED|
+|*oneOf*|HOST_SEARCH_CONFIG_OVERRIDES_UPDATED|
 |*oneOf*|CLUSTER_BLOCK_WRITE|
 |*oneOf*|CLUSTER_UNBLOCK_WRITE|
 |*oneOf*|KMIP_KEY_ROTATION_SCHEDULED|
@@ -114991,6 +115804,8 @@ A singular type of event.
 |*oneOf*|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_FAILED_TO_START|
 |*oneOf*|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_END_REQUESTED|
 |*oneOf*|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_ENDED|
+|*oneOf*|MONGOS_TOPOLOGY_STAGED|
+|*oneOf*|STAGED_MONGOS_TOPOLOGY_REMOVED|
 |*oneOf*|DB_CHECK_UPDATED|
 |*oneOf*|CLUSTER_SAMPLED_FOR_DB_CHECK|
 |*oneOf*|DB_CHECK_SCHEDULED_FOR_CLUSTER|
@@ -115186,6 +116001,10 @@ A singular type of event.
 |*oneOf*|SEARCH_AUTO_MIGRATION_ADVISORY|
 |*oneOf*|SEARCH_AUTO_MIGRATION_STARTED|
 |*oneOf*|SEARCH_AUTO_MIGRATION_FAILED|
+|*oneOf*|SEARCH_COMPUTE_AUTO_SCALE_INITIATED|
+|*oneOf*|SEARCH_COMPUTE_AUTO_SCALE_COMPLETED|
+|*oneOf*|SEARCH_COMPUTE_AUTO_SCALE_MAX_TIER_FAIL|
+|*oneOf*|SEARCH_COMPUTE_AUTO_SCALE_HEAP_BLOCKED|
 
 <h2 id="tocS_EventTypeForOrg">EventTypeForOrg</h2>
 <!-- backwards compatibility -->
@@ -115232,6 +116051,8 @@ A singular type of event.
 |*oneOf*|ALERT_CONFIG_ADDED_AUDIT|
 |*oneOf*|ALERT_CONFIG_DELETED_AUDIT|
 |*oneOf*|ALERT_CONFIG_CHANGED_AUDIT|
+|*oneOf*|ALERT_CONFIG_SNOOZED_AUDIT|
+|*oneOf*|ALERT_CONFIG_UNSNOOZED_AUDIT|
 |*oneOf*|API_KEY_CREATED|
 |*oneOf*|API_KEY_DELETED|
 |*oneOf*|API_KEY_ACCESS_LIST_ENTRY_ADDED|
@@ -115335,6 +116156,10 @@ A singular type of event.
 |*oneOf*|PAYMENT_METHOD_UNFLAGGED|
 |*oneOf*|MARKETPLACE_REFUND_ISSUED|
 |*oneOf*|PAYMENT_DUE_DATE_EXTENDED|
+|*oneOf*|CREDIT_LINE_ITEMS_DELETED|
+|*oneOf*|CREDIT_APPLIED_RETROACTIVELY|
+|*oneOf*|PAYMENT_CANCELLED|
+|*oneOf*|CREDIT_BACKFILLED|
 |*oneOf*|FEDERATION_SETTINGS_CREATED|
 |*oneOf*|FEDERATION_SETTINGS_DELETED|
 |*oneOf*|FEDERATION_SETTINGS_UPDATED|
@@ -115395,6 +116220,9 @@ A singular type of event.
 |*oneOf*|MAINTENANCE_WAVE_ASSIGNMENT_ADDED|
 |*oneOf*|MAINTENANCE_WAVE_ASSIGNMENT_MODIFIED|
 |*oneOf*|MAINTENANCE_WAVE_ASSIGNMENT_REMOVED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_STARTED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED|
+|*oneOf*|LOG_STREAMING_EVENT_BACKFILL_FAILED|
 |*oneOf*|ORG_CREATED|
 |*oneOf*|CUSTOM_SESSION_TIMEOUT_MODIFIED|
 |*oneOf*|SECURITY_CONTACT_MODIFIED|
@@ -115886,14 +116714,14 @@ FTS index audit indicates any activities about search index.
 }
 ```
 
-Measurement of one Atlas Search status when MongoDB Atlas received this request.
+Measurement of one MongoDB Search status when MongoDB Atlas received this request.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|metricName|string \| null|true|read-only|Human-readable label that identifies this Atlas Search hardware, status, or index measurement.|
-|units|string \| null|true|read-only|Unit of measurement that applies to this Atlas Search metric.|
+|metricName|string \| null|true|read-only|Human-readable label that identifies this MongoDB Search hardware, status, or index measurement.|
+|units|string \| null|true|read-only|Unit of measurement that applies to this MongoDB Search metric.|
 
 #### Enumerated Values
 
@@ -118768,6 +119596,9 @@ Collection of settings that configures how a cluster might scale its cluster tie
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |cloudProvider|string|false|read-only|Human-readable label that identifies the Cloud service provider where you store your archived data.|
+|*oneOf*|[AWSDataProcessRegionView](#schemaawsdataprocessregionview)|false|none|none|
+|*oneOf*|[AzureDataProcessRegionView](#schemaazuredataprocessregionview)|false|none|none|
+|*oneOf*|[GCPDataProcessRegionView](#schemagcpdataprocessregionview)|false|none|none|
 |region|string|false|read-only|Human-readable label that identifies the geographic location of the region where you store your archived data.|
 
 #### Enumerated Values
@@ -119384,6 +120215,9 @@ IP addresses for a specific gateway, organized by direction and cloud provider.
   ],
   "type": "GCS_LOG_EXPORT",
   "bucketName": "my-gcs-log-bucket",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "prefixPath": "mongodb-logs/",
   "roleId": "507f1f77bcf86cd799439011"
 }
@@ -119404,6 +120238,7 @@ Request schema for creating or updating a Google Cloud Storage log export integr
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
 |bucketName|string|true|none|Name of the bucket to store log files.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |prefixPath|string|true|none|Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type.|
 |roleId|string|true|none|Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
@@ -120862,7 +121697,11 @@ List of IP addresses in a project categorized by services.
   "isNativeRerankingEnabled": true,
   "isPerformanceAdvisorEnabled": true,
   "isRealtimePerformancePanelEnabled": true,
-  "isSchemaAdvisorEnabled": true
+  "isSchemaAdvisorEnabled": true,
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ]
 }
 ```
 
@@ -120884,6 +121723,8 @@ Collection of settings that configures the project.
 |isPerformanceAdvisorEnabled|boolean|false|none|Flag that indicates whether to enable the Performance Advisor and Profiler for the specified project.|
 |isRealtimePerformancePanelEnabled|boolean|false|none|Flag that indicates whether to enable the Real Time Performance Panel for the specified project.|
 |isSchemaAdvisorEnabled|boolean|false|none|Flag that indicates whether to enable the Schema Advisor for the specified project.|
+|operationsContactAlertsEnabled|boolean|false|none|Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.|
+|operationsContacts|[string(email)]|false|none|Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.|
 
 <h2 id="tocS_GroupSettingsPreview">GroupSettingsPreview</h2>
 <!-- backwards compatibility -->
@@ -120907,7 +121748,11 @@ Collection of settings that configures the project.
   "isPerformanceAdvisorEnabled": true,
   "isQueryInsightsGenAiFeaturesEnabled": true,
   "isRealtimePerformancePanelEnabled": true,
-  "isSchemaAdvisorEnabled": true
+  "isSchemaAdvisorEnabled": true,
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ]
 }
 ```
 
@@ -120929,6 +121774,8 @@ Collection of settings that configures the project.
 |isQueryInsightsGenAiFeaturesEnabled|boolean|false|none|Flag that indicates whether to enable AI features in Query Insights for the specified project.|
 |isRealtimePerformancePanelEnabled|boolean|false|none|Flag that indicates whether to enable the Real Time Performance Panel for the specified project.|
 |isSchemaAdvisorEnabled|boolean|false|none|Flag that indicates whether to enable the Schema Advisor for the specified project.|
+|operationsContactAlertsEnabled|boolean|false|none|Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.|
+|operationsContacts|[string(email)]|false|none|Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.|
 
 <h2 id="tocS_GroupUpdate">GroupUpdate</h2>
 <!-- backwards compatibility -->
@@ -121604,6 +122451,10 @@ Host Metric Alert notifies about changes of measurements or metrics for mongod h
 |severity|string|false|read-only|Severity of the event.|
 |status|string|true|read-only|State of this alert at the time you requested its details. TRACKING indicates the alert condition exists but has not persisted for the minimum notification delay. OPEN indicates the alert condition currently exists. CLOSED indicates the alert condition has been resolved.|
 |updated|string(date-time)|true|read-only|Date and time when someone last updated this alert. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
+|*oneOf*|[RawMetricAlertView](#schemarawmetricalertview)|false|none|none|
+|*oneOf*|[TimeMetricAlertView](#schematimemetricalertview)|false|none|none|
+|*oneOf*|[DataMetricAlertView](#schemadatametricalertview)|false|none|none|
+|*oneOf*|[NumberMetricAlertView](#schemanumbermetricalertview)|false|none|none|
 
 #### Enumerated Values
 
@@ -123855,11 +124706,11 @@ A Limit that triggers an alert when less than a time period.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|_id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the migration job.|
-|lagTimeSeconds|integer(int64) \| null|false|read-only|Replication lag between the source and destination clusters. Atlas returns this setting only during an active migration, before the cutover phase.|
-|migrationHosts|[string]|false|read-only|List of hosts running MongoDB Agents. These Agents can transfer your MongoDB data between one source and one destination cluster.|
-|readyForCutover|boolean|false|read-only|Flag that indicates the migrated cluster can be cut over to MongoDB Atlas.|
-|status|string \| null|false|read-only|Progress made in migrating one cluster to MongoDB Atlas.<br><br>`NEW`: Someone scheduled a local cluster migration to MongoDB Atlas.<br><br>`FAILED`: The cluster migration to MongoDB Atlas failed.<br><br>`COMPLETE`: The cluster migration to MongoDB Atlas succeeded.<br><br>`EXPIRED`: MongoDB Atlas prepares to begin the cut over of the migrating cluster when source and destination clusters have almost synchronized. If `"readyForCutover" : true`, this synchronization starts a timer of 120 hours. You can extend this timer. If the timer expires, MongoDB Atlas returns this status.<br><br>`WORKING`: The cluster migration to MongoDB Atlas is performing one of the following tasks:<br><br>- Preparing connections to source and destination clusters.<br>- Replicating data from source to destination.<br>- Verifying MongoDB Atlas connection settings.<br>- Stopping replication after the cut over.|
+|_id|string|false|none|Unique 24-hexadecimal digit string that identifies the migration job.|
+|lagTimeSeconds|integer(int64) \| null|false|none|Replication lag between the source and destination clusters. Atlas returns this setting only during an active migration, before the cutover phase.|
+|migrationHosts|[string]|false|none|List of hosts running MongoDB Agents. These Agents can transfer your MongoDB data between one source and one destination cluster.|
+|readyForCutover|boolean|false|none|Flag that indicates the migrated cluster can be cut over to MongoDB Atlas.|
+|status|string \| null|false|none|Progress made in migrating one cluster to MongoDB Atlas.<br><br>`NEW`: Someone scheduled a local cluster migration to MongoDB Atlas.<br><br>`FAILED`: The cluster migration to MongoDB Atlas failed.<br><br>`COMPLETE`: The cluster migration to MongoDB Atlas succeeded.<br><br>`EXPIRED`: MongoDB Atlas prepares to begin the cut over of the migrating cluster when source and destination clusters have almost synchronized. If `"readyForCutover" : true`, this synchronization starts a timer of 120 hours. You can extend this timer. If the timer expires, MongoDB Atlas returns this status.<br><br>`WORKING`: The cluster migration to MongoDB Atlas is performing one of the following tasks:<br><br>- Preparing connections to source and destination clusters.<br>- Replicating data from source to destination.<br>- Verifying MongoDB Atlas connection settings.<br>- Stopping replication after the cut over.|
 
 #### Enumerated Values
 
@@ -123881,6 +124732,9 @@ A Limit that triggers an alert when less than a time period.
 ```json
 {
   "bucketName": "my-log-bucket",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "iamRoleId": "507f1f77bcf86cd799439011",
   "kmsKey": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
   "prefixPath": "mongo-logs/",
@@ -125419,8 +126273,8 @@ Value to match or exceed using the specified `matchers.operator`.
 |end|string(date-time)|false|read-only|Date and time that specifies when to stop retrieving measurements. If you set **end**, you must set **start**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
 |granularity|string|false|read-only|Duration that specifies the interval between measurement data points. The parameter expresses its value in ISO 8601 timestamp format in UTC. If you set this parameter, you must set either **period** or **start** and **end**.|
 |groupId|string|false|read-only|Unique 24-hexadecimal digit string that identifies the project. The project contains MongoDB processes that you want to return. The MongoDB process can be either the `mongod` or `mongos`.|
-|indexIds|[string \| null]|false|read-only|List that contains the Atlas Search index identifiers.|
-|indexStatsMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the Atlas Search index stats measurements.|
+|indexIds|[string \| null]|false|read-only|List that contains the MongoDB Search index identifiers.|
+|indexStatsMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the MongoDB Search index stats measurements.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
 |processId|string|false|read-only|Combination of hostname and Internet Assigned Numbers Authority (IANA) port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (`mongod` or `mongos`). The port must be the IANA port on which the MongoDB process listens for requests.|
 |start|string(date-time)|false|read-only|Date and time that specifies when to start retrieving measurements. If you set **start**, you must set **end**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
@@ -125488,11 +126342,11 @@ Value to match or exceed using the specified `matchers.operator`.
 |end|string(date-time)|false|read-only|Date and time that specifies when to stop retrieving measurements. If you set **end**, you must set **start**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
 |granularity|string|false|read-only|Duration that specifies the interval between measurement data points. The parameter expresses its value in ISO 8601 timestamp format in UTC. If you set this parameter, you must set either **period** or **start** and **end**.|
 |groupId|string|false|read-only|Unique 24-hexadecimal digit string that identifies the project. The project contains MongoDB processes that you want to return. The MongoDB process can be either the `mongod` or `mongos`.|
-|hardwareMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the Atlas Search hardware measurements.|
+|hardwareMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the MongoDB Search hardware measurements.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
 |processId|string|false|read-only|Combination of hostname and Internet Assigned Numbers Authority (IANA) port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (`mongod` or `mongos`). The port must be the IANA port on which the MongoDB process listens for requests.|
 |start|string(date-time)|false|read-only|Date and time that specifies when to start retrieving measurements. If you set **start**, you must set **end**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
-|statusMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the Atlas Search status measurements.|
+|statusMeasurements|[[MetricsMeasurement](#schemametricsmeasurement)]|false|read-only|List that contains the MongoDB Search status measurements.|
 
 #### Enumerated Values
 
@@ -125730,7 +126584,7 @@ Value of, and metadata provided for, one data point generated at a particular mo
   ],
   "integrationType": "OTEL",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -125772,6 +126626,7 @@ Request schema for creating a metric integration.
 |authType|HEADER|
 |authType|OAUTH2|
 |integrationType|OTEL|
+|metricSelection|ATLAS_AGENT_ENGINE|
 |metricSelection|ATLAS_STREAM_PROCESSING|
 |metricSelection|MONGODB_METRICS|
 |metricSelection|HARDWARE_METRICS|
@@ -125805,7 +126660,7 @@ Request schema for creating a metric integration.
   "integrationType": "OTEL",
   "metricIntegrationId": "507f1f77bcf86cd799439011",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -125854,6 +126709,7 @@ Response schema for metric integration operations.
 |authType|HEADER|
 |authType|OAUTH2|
 |integrationType|OTEL|
+|metricSelection|ATLAS_AGENT_ENGINE|
 |metricSelection|ATLAS_STREAM_PROCESSING|
 |metricSelection|MONGODB_METRICS|
 |metricSelection|HARDWARE_METRICS|
@@ -125886,7 +126742,7 @@ Response schema for metric integration operations.
   ],
   "integrationType": "OTEL",
   "metricSelection": [
-    "ATLAS_STREAM_PROCESSING"
+    "ATLAS_AGENT_ENGINE"
   ],
   "oauth": {
     "clientAuthMethod": "CLIENT_SECRET",
@@ -125928,6 +126784,7 @@ Request schema for updating a metric integration. Omitted OAuth fields keep thei
 |authType|HEADER|
 |authType|OAUTH2|
 |integrationType|OTEL|
+|metricSelection|ATLAS_AGENT_ENGINE|
 |metricSelection|ATLAS_STREAM_PROCESSING|
 |metricSelection|MONGODB_METRICS|
 |metricSelection|HARDWARE_METRICS|
@@ -126162,6 +127019,87 @@ Authentication attempt, one per object, made against the cluster.
 |---|---|---|---|---|
 |accessLogs|[[MongoDBAccessLogs](#schemamongodbaccesslogs)]|false|read-only|Authentication attempt, one per object, made against the cluster.|
 
+<h2 id="tocS_MongosAutoScaling">MongosAutoScaling</h2>
+<!-- backwards compatibility -->
+<a id="schemamongosautoscaling"></a>
+<a id="schema_MongosAutoScaling"></a>
+<a id="tocSmongosautoscaling"></a>
+<a id="tocsmongosautoscaling"></a>
+
+```json
+{
+  "enabled": true,
+  "maxInstanceSize": "string",
+  "minInstanceSize": "string",
+  "scaleInThreshold": 0,
+  "scaleOutThreshold": 0
+}
+```
+
+Autoscaling configuration for the dedicated mongos tier. Default enabled.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|false|none|Flag that indicates whether autoscaling is enabled for the tier.|
+|maxInstanceSize|string|false|none|Maximum instance size the tier may scale up to (for example, `M80`).|
+|minInstanceSize|string|false|none|Minimum instance size the tier may scale down to (for example, `M40`).|
+|scaleInThreshold|number(double)|false|none|Utilization, from 0 to 1, of CPU and connections below which the tier scales in. Defaults to `0.40`.|
+|scaleOutThreshold|number(double)|false|none|Utilization, from 0 to 1, of CPU or connections above which the tier scales out. Defaults to `0.75`.|
+
+<h2 id="tocS_MongosEffectiveAutoScaling">MongosEffectiveAutoScaling</h2>
+<!-- backwards compatibility -->
+<a id="schemamongoseffectiveautoscaling"></a>
+<a id="schema_MongosEffectiveAutoScaling"></a>
+<a id="tocSmongoseffectiveautoscaling"></a>
+<a id="tocsmongoseffectiveautoscaling"></a>
+
+```json
+{
+  "enabled": true,
+  "maxInstanceSize": "string",
+  "minInstanceSize": "string",
+  "scaleInThreshold": 0,
+  "scaleOutThreshold": 0
+}
+```
+
+Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|false|none|Flag that indicates whether autoscaling is enabled for the tier.|
+|maxInstanceSize|string|false|none|Maximum instance size the tier may scale up to (for example, `M80`).|
+|minInstanceSize|string|false|none|Minimum instance size the tier may scale down to (for example, `M40`).|
+|scaleInThreshold|number(double)|false|none|Utilization, from 0 to 1, of CPU and connections below which the tier scales in. Defaults to `0.40`.|
+|scaleOutThreshold|number(double)|false|none|Utilization, from 0 to 1, of CPU or connections above which the tier scales out. Defaults to `0.75`.|
+
+<h2 id="tocS_MongosRegionAutoScaling">MongosRegionAutoScaling</h2>
+<!-- backwards compatibility -->
+<a id="schemamongosregionautoscaling"></a>
+<a id="schema_MongosRegionAutoScaling"></a>
+<a id="tocSmongosregionautoscaling"></a>
+<a id="tocsmongosregionautoscaling"></a>
+
+```json
+{
+  "maxNodeCount": 0,
+  "minNodeCount": 0
+}
+```
+
+Node-count bounds for dedicated mongos autoscaling in this region. Default enabled. To disable autoscaling for a certain region, you can set the `minNodeCount` and `maxNodeCount` to equal `nodeCount`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|maxNodeCount|integer(int32)|false|none|Maximum number of dedicated mongos the tier may scale out to in this region. Defaults to `10`.|
+|minNodeCount|integer(int32)|false|none|Minimum number of dedicated mongos the tier may scale in to in this region. Defaults to `2`.|
+
 <h2 id="tocS_MongosRegionPlacement">MongosRegionPlacement</h2>
 <!-- backwards compatibility -->
 <a id="schemamongosregionplacement"></a>
@@ -126171,6 +127109,10 @@ Authentication attempt, one per object, made against the cluster.
 
 ```json
 {
+  "autoScaling": {
+    "maxNodeCount": 0,
+    "minNodeCount": 0
+  },
   "nodeCount": 0,
   "providerName": "AWS",
   "regionName": "string"
@@ -126183,6 +127125,7 @@ Dedicated mongos placement in one region.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|autoScaling|[MongosRegionAutoScaling](#schemamongosregionautoscaling)|false|none|Node-count bounds for dedicated mongos autoscaling in this region. Default enabled. To disable autoscaling for a certain region, you can set the `minNodeCount` and `maxNodeCount` to equal `nodeCount`.|
 |nodeCount|integer(int32)|false|none|Number of dedicated mongos to run in this region.|
 |providerName|string|false|none|Cloud provider on which the dedicated mongos run.|
 |regionName|string|false|none|Region in which the dedicated mongos run.|
@@ -126192,8 +127135,6 @@ Dedicated mongos placement in one region.
 |Property|Value|
 |---|---|
 |providerName|AWS|
-|providerName|AZURE|
-|providerName|GCP|
 
 <h2 id="tocS_MongosTopologyCreateRequest">MongosTopologyCreateRequest</h2>
 <!-- backwards compatibility -->
@@ -126204,10 +127145,40 @@ Dedicated mongos placement in one region.
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -126222,7 +127193,11 @@ Dedicated mongos topology to attach to a sharded cluster.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|autoScaling|[MongosAutoScaling](#schemamongosautoscaling)|false|none|Autoscaling configuration for the dedicated mongos tier. Default enabled.|
 |clusterName|string|false|none|Human-readable label that identifies the sharded cluster this topology belongs to.|
+|effectiveAutoScaling|object|false|read-only|Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.|
+|effectiveInstanceSize|string|false|read-only|Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.|
+|effectiveRegionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|read-only|Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.|
 |instanceSize|string|false|none|Instance size of the dedicated mongos hosts (for example, `M30`).|
 |regionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|none|Per-region placement of the dedicated mongos hosts.|
 
@@ -126235,10 +127210,40 @@ Dedicated mongos topology to attach to a sharded cluster.
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -126254,7 +127259,11 @@ Configuration of the dedicated mongos routers for a sharded cluster, identified 
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|autoScaling|[MongosAutoScaling](#schemamongosautoscaling)|false|none|Autoscaling configuration for the dedicated mongos tier. Default enabled.|
 |clusterName|string|false|none|Human-readable label that identifies the sharded cluster this topology belongs to.|
+|effectiveAutoScaling|object|false|read-only|Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.|
+|effectiveInstanceSize|string|false|read-only|Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.|
+|effectiveRegionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|read-only|Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.|
 |instanceSize|string|false|none|Instance size of the dedicated mongos hosts (for example, `M30`).|
 |regionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|none|Per-region placement of the dedicated mongos hosts.|
 |status|string|false|read-only|Lifecycle status of the dedicated mongos topology resource.|
@@ -126277,10 +127286,40 @@ Configuration of the dedicated mongos routers for a sharded cluster, identified 
 
 ```json
 {
+  "autoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
   "clusterName": "string",
+  "effectiveAutoScaling": {
+    "enabled": true,
+    "maxInstanceSize": "string",
+    "minInstanceSize": "string",
+    "scaleInThreshold": 0,
+    "scaleOutThreshold": 0
+  },
+  "effectiveInstanceSize": "string",
+  "effectiveRegionPlacements": [
+    {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
+      "nodeCount": 0,
+      "providerName": "AWS",
+      "regionName": "string"
+    }
+  ],
   "instanceSize": "string",
   "regionPlacements": [
     {
+      "autoScaling": {
+        "maxNodeCount": 0,
+        "minNodeCount": 0
+      },
       "nodeCount": 0,
       "providerName": "AWS",
       "regionName": "string"
@@ -126295,7 +127334,11 @@ Dedicated mongos tier to apply to a sharded cluster.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|autoScaling|[MongosAutoScaling](#schemamongosautoscaling)|false|none|Autoscaling configuration for the dedicated mongos tier. Default enabled.|
 |clusterName|string|false|none|Human-readable label that identifies the sharded cluster this topology belongs to.|
+|effectiveAutoScaling|object|false|read-only|Autoscaling configuration in effect for the dedicated mongos tier. Resolves the defaults omitted from `autoScaling`.|
+|effectiveInstanceSize|string|false|read-only|Instance size the dedicated mongos hosts are running at. Can differ from `instanceSize` when autoscaling is enabled.|
+|effectiveRegionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|read-only|Per-region placement of the dedicated mongos hosts in effect. Resolves the defaults omitted from `regionPlacements`.|
 |instanceSize|string|false|none|Instance size of the dedicated mongos hosts (for example, `M30`).|
 |regionPlacements|[[MongosRegionPlacement](#schemamongosregionplacement)]|false|none|Per-region placement of the dedicated mongos hosts.|
 
@@ -127014,6 +128057,9 @@ Audit saving information about Atlas cloud provider and other Atlas related deta
 |eventTypeName|LOG_STREAMING_REPLAY_STARTED|
 |eventTypeName|LOG_STREAMING_REPLAY_COMPLETE|
 |eventTypeName|LOG_STREAMING_REPLAY_FAILED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_STARTED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_FAILED|
 |eventTypeName|OTEL_METRIC_INTEGRATION_ENABLED|
 |eventTypeName|OTEL_METRIC_INTEGRATION_CONFIGURATION_UPDATED|
 |eventTypeName|OTEL_METRIC_INTEGRATION_DISABLED|
@@ -127046,7 +128092,9 @@ Audit saving information about Atlas cloud provider and other Atlas related deta
 |eventTypeName|SEARCH_HOST_DISABLE_FTS|
 |eventTypeName|SEARCH_HOST_PAUSE_INITIAL_SYNC_ON_INDEX_IDS|
 |eventTypeName|SEARCH_AUTOSCALING_ADMIN_OVERRIDES_UPDATED|
+|eventTypeName|SEARCH_AUTOSCALING_EVALUATION_UPDATED|
 |eventTypeName|SEARCH_CLUSTER_MONGOT_VERSION_OVERRIDE_UPDATED|
+|eventTypeName|HOST_SEARCH_CONFIG_OVERRIDES_UPDATED|
 |eventTypeName|CLUSTER_BLOCK_WRITE|
 |eventTypeName|CLUSTER_UNBLOCK_WRITE|
 |eventTypeName|KMIP_KEY_ROTATION_SCHEDULED|
@@ -127096,6 +128144,8 @@ Audit saving information about Atlas cloud provider and other Atlas related deta
 |eventTypeName|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_FAILED_TO_START|
 |eventTypeName|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_END_REQUESTED|
 |eventTypeName|CLUSTER_OVERLOAD_PROTECTION_SIMULATION_ENDED|
+|eventTypeName|MONGOS_TOPOLOGY_STAGED|
+|eventTypeName|STAGED_MONGOS_TOPOLOGY_REMOVED|
 
 <h2 id="tocS_NDSAuditViewForOrg">NDSAuditViewForOrg</h2>
 <!-- backwards compatibility -->
@@ -127180,6 +128230,9 @@ Audit saving information about Atlas cloud provider and other Atlas related deta
 |eventTypeName|MAINTENANCE_WAVE_ASSIGNMENT_ADDED|
 |eventTypeName|MAINTENANCE_WAVE_ASSIGNMENT_MODIFIED|
 |eventTypeName|MAINTENANCE_WAVE_ASSIGNMENT_REMOVED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_STARTED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_SUCCEEDED|
+|eventTypeName|LOG_STREAMING_EVENT_BACKFILL_FAILED|
 
 <h2 id="tocS_NDSAutoScalingAuditTypeViewAlertable">NDSAutoScalingAuditTypeViewAlertable</h2>
 <!-- backwards compatibility -->
@@ -128578,12 +129631,12 @@ Read-only metadata for the Atlas-managed signing key used by `PRIVATE_KEY_JWT`. 
 |jwksUri|string|false|read-only|Public JWKS URL serving this integration's signing keys. Fixed for the lifetime of the integration.|
 |kid|string|false|read-only|Key ID stamped on client assertions, the `SHA-1` thumbprint of the key certificate in uppercase hexadecimal. Changes when Atlas rotates the key.|
 
-<h2 id="tocS_ObjectStoragePrivateEndpointRequest">ObjectStoragePrivateEndpointRequest</h2>
+<h2 id="tocS_ObjectStoragePrivateEndpointAWSRequest">ObjectStoragePrivateEndpointAWSRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaobjectstorageprivateendpointrequest"></a>
-<a id="schema_ObjectStoragePrivateEndpointRequest"></a>
-<a id="tocSobjectstorageprivateendpointrequest"></a>
-<a id="tocsobjectstorageprivateendpointrequest"></a>
+<a id="schemaobjectstorageprivateendpointawsrequest"></a>
+<a id="schema_ObjectStoragePrivateEndpointAWSRequest"></a>
+<a id="tocSobjectstorageprivateendpointawsrequest"></a>
+<a id="tocsobjectstorageprivateendpointawsrequest"></a>
 
 ```json
 {
@@ -128598,30 +129651,33 @@ Read-only metadata for the Atlas-managed signing key used by `PRIVATE_KEY_JWT`. 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
-|regionName|object|false|none|Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed.|
-|vpcRegionName|object|false|none|Cloud provider region in which the VPC interface endpoint is deployed. Omit to deploy the interface endpoint in the same region as the S3 bucket (same-region endpoint). Set to a region different from `regionName` to create a cross-region endpoint.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSRequest](#schemaobjectstorageprivateendpointawsrequest)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureRequest](#schemaobjectstorageprivateendpointazurerequest)|false|none|none|
+|regionName|object|true|none|Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed.|
+|vpcRegionName|object|false|none|Cloud provider region in which the private endpoint is deployed. Omit to deploy the endpoint in the same region as the S3 bucket (same-region endpoint). Set to a region different from the S3 bucket region to create a cross-region endpoint. The private endpoint serves exports only from clusters in the region it is deployed in; for an S3 bucket in a different region from your clusters, set `vpcRegionName` to a cluster region.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
 
-<h2 id="tocS_ObjectStoragePrivateEndpointResponse">ObjectStoragePrivateEndpointResponse</h2>
+<h2 id="tocS_ObjectStoragePrivateEndpointAWSResponse">ObjectStoragePrivateEndpointAWSResponse</h2>
 <!-- backwards compatibility -->
-<a id="schemaobjectstorageprivateendpointresponse"></a>
-<a id="schema_ObjectStoragePrivateEndpointResponse"></a>
-<a id="tocSobjectstorageprivateendpointresponse"></a>
-<a id="tocsobjectstorageprivateendpointresponse"></a>
+<a id="schemaobjectstorageprivateendpointawsresponse"></a>
+<a id="schema_ObjectStoragePrivateEndpointAWSResponse"></a>
+<a id="tocSobjectstorageprivateendpointawsresponse"></a>
+<a id="tocsobjectstorageprivateendpointawsresponse"></a>
 
 ```json
 {
   "cloudProvider": "AWS",
   "errorMessage": "string",
   "id": "32b6e34b3d91647abb20e7b8",
+  "status": "INITIATING",
   "privateEndpointConnectionName": "string",
   "regionName": "US_GOV_WEST_1",
-  "status": "INITIATING",
   "vpcRegionName": "US_GOV_WEST_1"
 }
 ```
@@ -128633,16 +129689,186 @@ Read-only metadata for the Atlas-managed signing key used by `PRIVATE_KEY_JWT`. 
 |cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
 |errorMessage|string|false|read-only|Error message for failures associated with the Object Storage private endpoint.|
 |id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.|
-|privateEndpointConnectionName|string|false|read-only|Connection name of the Private Endpoint.|
-|regionName|object|false|none|Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the VPC interface endpoint is deployed.|
 |status|string|false|read-only|State of the Object Storage private endpoint.|
-|vpcRegionName|object|false|none|Cloud provider region in which the VPC interface endpoint is deployed. Echoes `regionName` for same-region endpoints.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSResponse](#schemaobjectstorageprivateendpointawsresponse)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureResponse](#schemaobjectstorageprivateendpointazureresponse)|false|none|none|
+|privateEndpointConnectionName|string|false|read-only|Connection name of the Private Endpoint.|
+|regionName|object|false|none|For AWS, the region of the object storage the private endpoint accesses. For AWS cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the interface endpoint is deployed.|
+|vpcRegionName|object|false|none|Region of the VPC that contains the private endpoint. For AWS same-region endpoints, this is the same value as `regionName`.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |cloudProvider|AWS|
+|cloudProvider|AZURE|
+|status|INITIATING|
+|status|PENDING_ACCEPTANCE|
+|status|ACTIVE|
+|status|FAILED|
+|status|PENDING_RECREATION|
+|status|DELETING|
+
+<h2 id="tocS_ObjectStoragePrivateEndpointAzureRequest">ObjectStoragePrivateEndpointAzureRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaobjectstorageprivateendpointazurerequest"></a>
+<a id="schema_ObjectStoragePrivateEndpointAzureRequest"></a>
+<a id="tocSobjectstorageprivateendpointazurerequest"></a>
+<a id="tocsobjectstorageprivateendpointazurerequest"></a>
+
+```json
+{
+  "cloudProvider": "AWS",
+  "roleId": "string",
+  "serviceUrl": "https://examplestorageaccount.blob.core.windows.net/exportcontainer",
+  "storageAccountResourceId": "string",
+  "vpcRegionName": "US_CENTRAL"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSRequest](#schemaobjectstorageprivateendpointawsrequest)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureRequest](#schemaobjectstorageprivateendpointazurerequest)|false|none|none|
+|roleId|string|true|none|Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Service Principal that MongoDB Cloud uses to access the Azure Storage Account. This is a Cloud Provider Access role ID from your project's Cloud Provider Access configuration (returned by the Cloud Provider Access roles API). Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.|
+|serviceUrl|string|true|none|URL of the Azure Storage Account for the private endpoint. For example: `https://examplestorageaccount.blob.core.windows.net/exportcontainer`. Only standard endpoints (with `blob.core.windows.net`) are supported. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.|
+|storageAccountResourceId|string|false|none|ARM resource ID of the Azure Storage Account that the private endpoint connects to. Optional: provide it when the Cloud Provider Access service principal is scoped to the storage account, so MongoDB Cloud reads the account directly by resource ID instead of enumerating subscriptions. Must reference the same storage account as `serviceUrl`. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter.|
+|vpcRegionName|object|false|none|Cloud provider region in which the private endpoint is deployed. Omit to deploy the endpoint in the same region as the storage account resolved from `serviceUrl` (same-region endpoint). Set to a region different from the storage account region to create a cross-region endpoint. The private endpoint serves exports only from clusters in the region it is deployed in; for a storage account in a different region from your clusters, set `vpcRegionName` to a cluster region.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cloudProvider|AWS|
+|cloudProvider|AZURE|
+
+<h2 id="tocS_ObjectStoragePrivateEndpointAzureResponse">ObjectStoragePrivateEndpointAzureResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaobjectstorageprivateendpointazureresponse"></a>
+<a id="schema_ObjectStoragePrivateEndpointAzureResponse"></a>
+<a id="tocSobjectstorageprivateendpointazureresponse"></a>
+<a id="tocsobjectstorageprivateendpointazureresponse"></a>
+
+```json
+{
+  "cloudProvider": "AWS",
+  "errorMessage": "string",
+  "id": "32b6e34b3d91647abb20e7b8",
+  "status": "INITIATING",
+  "privateEndpointConnectionName": "string",
+  "privateEndpointResourceId": "string",
+  "roleId": "string",
+  "serviceUrl": "https://examplestorageaccount.blob.core.windows.net/exportcontainer",
+  "storageAccountName": "string",
+  "storageAccountResourceId": "string",
+  "vpcRegionName": "US_CENTRAL"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
+|errorMessage|string|false|read-only|Error message for failures associated with the Object Storage private endpoint.|
+|id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.|
+|status|string|false|read-only|State of the Object Storage private endpoint.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSResponse](#schemaobjectstorageprivateendpointawsresponse)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureResponse](#schemaobjectstorageprivateendpointazureresponse)|false|none|none|
+|privateEndpointConnectionName|string|false|read-only|Connection name of the Private Endpoint.|
+|privateEndpointResourceId|string|false|read-only|Cloud provider resource ID of the private endpoint. Returned for Azure private endpoints once the endpoint has been provisioned.|
+|roleId|string|false|none|Unique 24-hexadecimal digit string that identifies the Cloud Provider Access role used to provision the private endpoint and re-validate storage account access. Returned for Azure private endpoints only.|
+|serviceUrl|string|false|none|URL of the Azure Storage Account for the private endpoint, exactly as supplied at creation. Returned for Azure private endpoints only.|
+|storageAccountName|string|false|read-only|Name of the Azure Storage Account the private endpoint is attached to. Returned for Azure private endpoints only.|
+|storageAccountResourceId|string|false|none|ARM resource ID of the Azure Storage Account that the private endpoint connects to. Returned for Azure private endpoints only.|
+|vpcRegionName|object|false|none|Region of the VPC that contains the private endpoint. For Azure endpoints, this is the private endpoint deployment region and the only region field returned; the storage account's own region is not returned.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cloudProvider|AWS|
+|cloudProvider|AZURE|
+|status|INITIATING|
+|status|PENDING_ACCEPTANCE|
+|status|ACTIVE|
+|status|FAILED|
+|status|PENDING_RECREATION|
+|status|DELETING|
+
+<h2 id="tocS_ObjectStoragePrivateEndpointRequest">ObjectStoragePrivateEndpointRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaobjectstorageprivateendpointrequest"></a>
+<a id="schema_ObjectStoragePrivateEndpointRequest"></a>
+<a id="tocSobjectstorageprivateendpointrequest"></a>
+<a id="tocsobjectstorageprivateendpointrequest"></a>
+
+```json
+{
+  "regionName": "US_GOV_WEST_1",
+  "vpcRegionName": "US_GOV_WEST_1",
+  "cloudProvider": "AWS"
+}
+```
+
+Object Storage Private Endpoint Request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSRequest](#schemaobjectstorageprivateendpointawsrequest)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureRequest](#schemaobjectstorageprivateendpointazurerequest)|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cloudProvider|AWS|
+|cloudProvider|AZURE|
+
+<h2 id="tocS_ObjectStoragePrivateEndpointResponse">ObjectStoragePrivateEndpointResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaobjectstorageprivateendpointresponse"></a>
+<a id="schema_ObjectStoragePrivateEndpointResponse"></a>
+<a id="tocSobjectstorageprivateendpointresponse"></a>
+<a id="tocsobjectstorageprivateendpointresponse"></a>
+
+```json
+{
+  "privateEndpointConnectionName": "string",
+  "regionName": "US_GOV_WEST_1",
+  "vpcRegionName": "US_GOV_WEST_1",
+  "cloudProvider": "AWS",
+  "errorMessage": "string",
+  "id": "32b6e34b3d91647abb20e7b8",
+  "status": "INITIATING"
+}
+```
+
+Object Storage Private Endpoint Response.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cloudProvider|string|false|none|Human-readable label that identifies the cloud provider.|
+|errorMessage|string|false|read-only|Error message for failures associated with the Object Storage private endpoint.|
+|id|string|false|read-only|Unique 24-hexadecimal digit string that identifies the Private Endpoint Service.|
+|status|string|false|read-only|State of the Object Storage private endpoint.|
+|*oneOf*|[ObjectStoragePrivateEndpointAWSResponse](#schemaobjectstorageprivateendpointawsresponse)|false|none|none|
+|*oneOf*|[ObjectStoragePrivateEndpointAzureResponse](#schemaobjectstorageprivateendpointazureresponse)|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cloudProvider|AWS|
+|cloudProvider|AZURE|
 |status|INITIATING|
 |status|PENDING_ACCEPTANCE|
 |status|ACTIVE|
@@ -130114,6 +131340,9 @@ HTTP header with name and value.
 
 ```json
 {
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "otelEndpoint": "https://otel-collector.example.com:4318/v1/logs",
   "otelSuppliedHeaders": [
     {
@@ -130196,6 +131425,9 @@ Response schema for organization-level log integration operations.
 
 ```json
 {
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "otelEndpoint": "https://otel-collector.example.com:4318/v1/logs",
   "otelSuppliedHeaders": [
     {
@@ -130385,6 +131617,9 @@ Organization notification configuration for MongoDB Cloud to send information wh
     "EVENTS"
   ],
   "type": "OTEL_LOG_EXPORT",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "otelEndpoint": "https://otel-collector.example.com:4318/v1/logs",
   "otelSuppliedHeaders": [
     {
@@ -130404,6 +131639,7 @@ Request schema for creating an organization-level OpenTelemetry log integration.
 |logTypes|[string]|true|none|Array of log types exported by this integration.|
 |type|string|true|none|Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created.|
 |*oneOf*|[OrgOtelLogIntegrationRequest](#schemaorgotellogintegrationrequest)|false|none|Request schema for creating an organization-level OpenTelemetry log integration.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |otelEndpoint|string|true|none|OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters.|
 |otelSuppliedHeaders|[[OrgLogIntegrationHeader](#schemaorglogintegrationheader)]|true|none|HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
@@ -130475,6 +131711,9 @@ Details to integrate OpenTelemetry event export with one Atlas organization.
     "EVENTS"
   ],
   "type": "OTEL_LOG_EXPORT",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "otelEndpoint": "https://otel-collector.example.com:4318/v1/logs",
   "otelSuppliedHeaders": [
     {
@@ -130494,6 +131733,7 @@ Request schema for updating an organization-level OpenTelemetry log integration.
 |logTypes|[string]|true|none|Array of log types exported by this integration.|
 |type|string|true|none|Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created.|
 |*oneOf*|[OrgOtelLogIntegrationUpdateRequest](#schemaorgotellogintegrationupdaterequest)|false|none|Request schema for updating an organization-level OpenTelemetry log integration.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |otelEndpoint|string|true|none|OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters.|
 |otelSuppliedHeaders|[[OrgLogIntegrationHeader](#schemaorglogintegrationheader)]|true|none|HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
@@ -131238,6 +132478,10 @@ Maintenance configuration settings for an organization.
   "maxServiceAccountSecretValidityInHours": 8,
   "multiFactorAuthRequired": true,
   "operationsContact": "string",
+  "operationsContactAlertsEnabled": false,
+  "operationsContacts": [
+    "user@example.com"
+  ],
   "restrictEmployeeAccess": true,
   "securityContact": "string",
   "streamsCrossGroupEnabled": true
@@ -131255,7 +132499,9 @@ Collection of settings that configures the organization.
 |genAIFeaturesEnabled|boolean|false|none|Flag that indicates whether this organization has access to generative AI features. This setting only applies to Atlas Commercial and is enabled by default. Once this setting is turned on, Project Owners may be able to enable or disable individual AI features at the project level.|
 |maxServiceAccountSecretValidityInHours|integer(int32)|false|none|Number that represents the maximum period before expiry in hours for new Atlas Admin API Service Account secrets within the specified organization.|
 |multiFactorAuthRequired|boolean|false|none|Flag that indicates whether to require users to set up Multi-Factor Authentication (MFA) before accessing the specified organization. To learn more, see: https://www.mongodb.com/docs/atlas/security-multi-factor-authentication/.|
-|operationsContact|string \| null|false|none|String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.|
+|operationsContact|string \| null|false|none|**Deprecated.** String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. Changing this field preserves the `operationsContacts` list and the saved alert preference. This field is deprecated. Both contact fields remain supported and can be used together or independently. Migrate to `operationsContacts` for future updates.|
+|operationsContactAlertsEnabled|boolean|false|none|Flag that indicates whether Atlas alerts are enabled for organization operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the organization has no operations contacts and no saved preference.|
+|operationsContacts|[string(email)]|false|none|Set of email addresses for proactive organization infrastructure notifications. Addresses that differ only in case are distinct. The combined length must not exceed 1,024 characters. Changing this list preserves `operationsContact` and the saved alert preference. An explicit null clears only this list.|
 |restrictEmployeeAccess|boolean|false|none|Flag that indicates whether to block MongoDB Support from accessing Atlas infrastructure and cluster logs for any deployment in the specified organization without explicit permission. Once this setting is turned on, you can grant MongoDB Support a 24-hour bypass access to the Atlas deployment to resolve support issues. To learn more, see: https://www.mongodb.com/docs/atlas/security-restrict-support-access/.|
 |securityContact|string|false|none|String that specifies a single email address for the specified organization to receive security-related notifications. Specifying a security contact does not grant them authorization or access to Atlas for security decisions or approvals. An empty string is valid and clears the existing security contact (if any). Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.|
 |streamsCrossGroupEnabled|boolean|false|none|Flag that indicates whether a group's Atlas Stream Processing workspaces in this organization can create connections to other group's clusters in the same organization.|
@@ -131274,6 +132520,9 @@ Collection of settings that configures the organization.
     "MONGOS"
   ],
   "type": "OTEL_LOG_EXPORT",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "otelEndpoint": "https://otel-collector.example.com:4318/v1/logs",
   "otelSuppliedHeaders": [
     {
@@ -131298,6 +132547,7 @@ Request schema for creating or updating an OpenTelemetry log export integration.
 |*oneOf*|[OtelLogIntegrationRequest](#schemaotellogintegrationrequest)|false|none|Request schema for creating or updating an OpenTelemetry log export integration.|
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |otelEndpoint|string|true|none|OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters.|
 |otelSuppliedHeaders|[[Header](#schemaheader)]|true|none|HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
@@ -132447,10 +133697,7 @@ List of MongoDB Database users granted access to databases in the specified proj
       "cloudProvider": "AWS",
       "errorMessage": "string",
       "id": "32b6e34b3d91647abb20e7b8",
-      "privateEndpointConnectionName": "string",
-      "regionName": "US_GOV_WEST_1",
-      "status": "INITIATING",
-      "vpcRegionName": "US_GOV_WEST_1"
+      "status": "INITIATING"
     }
   ],
   "totalCount": 0
@@ -133482,16 +134729,7 @@ List response for AI Model rate limits at the organization and project level.
   ],
   "results": [
     {
-      "_id": "32b6e34b3d91647abb20e7b8",
-      "bucketName": "export-bucket",
-      "cloudProvider": "AWS",
       "iamRoleId": "32b6e34b3d91647abb20e7b8",
-      "links": [
-        {
-          "href": "https://cloud.mongodb.com/api/atlas",
-          "rel": "self"
-        }
-      ],
       "region": "us-east-1",
       "requirePrivateNetworking": true
     }
@@ -134920,7 +136158,7 @@ A list of Project Service Accounts.
       "integrationType": "OTEL",
       "metricIntegrationId": "507f1f77bcf86cd799439011",
       "metricSelection": [
-        "ATLAS_STREAM_PROCESSING"
+        "ATLAS_AGENT_ENGINE"
       ],
       "oauth": {
         "clientAuthMethod": "CLIENT_SECRET",
@@ -134972,10 +136210,40 @@ A list of Project Service Accounts.
   ],
   "results": [
     {
+      "autoScaling": {
+        "enabled": true,
+        "maxInstanceSize": "string",
+        "minInstanceSize": "string",
+        "scaleInThreshold": 0,
+        "scaleOutThreshold": 0
+      },
       "clusterName": "string",
+      "effectiveAutoScaling": {
+        "enabled": true,
+        "maxInstanceSize": "string",
+        "minInstanceSize": "string",
+        "scaleInThreshold": 0,
+        "scaleOutThreshold": 0
+      },
+      "effectiveInstanceSize": "string",
+      "effectiveRegionPlacements": [
+        {
+          "autoScaling": {
+            "maxNodeCount": 0,
+            "minNodeCount": 0
+          },
+          "nodeCount": 0,
+          "providerName": "AWS",
+          "regionName": "string"
+        }
+      ],
       "instanceSize": "string",
       "regionPlacements": [
         {
+          "autoScaling": {
+            "maxNodeCount": 0,
+            "minNodeCount": 0
+          },
           "nodeCount": 0,
           "providerName": "AWS",
           "regionName": "string"
@@ -137165,8 +138433,10 @@ Group of Private Endpoint settings.
 ```json
 {
   "cloudProvider": "AWS",
+  "connectionStatus": "PENDING_ACCEPTANCE",
   "deleteRequested": true,
   "errorMessage": "string",
+  "interfaceEndpointId": "string",
   "regionName": "string"
 }
 ```
@@ -137179,6 +138449,9 @@ Group of Private Endpoint settings.
 |deleteRequested|boolean|false|read-only|Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service.|
 |errorMessage|string|false|read-only|Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.|
 |regionName|string|false|read-only|Region name of the private endpoint.|
+|*oneOf*|[AWSInterfaceEndpoint](#schemaawsinterfaceendpoint)|false|none|Group of Private Endpoint settings.|
+|*oneOf*|[PrivateGCPEndpointGroup](#schemaprivategcpendpointgroup)|false|none|Group of Private Endpoint settings.|
+|*oneOf*|[AzurePrivateEndpoint](#schemaazureprivateendpoint)|false|none|Group of Private Endpoint settings.|
 
 #### Enumerated Values
 
@@ -137217,12 +138490,12 @@ Group of Private Endpoint settings.
 |azureLinkId|string|false|none|Link ID that identifies the Azure private endpoint connection.|
 |comment|string|false|none|Human-readable string to associate with this private endpoint.|
 |customerEndpointDNSName|string|false|none|Human-readable label to identify customer's VPC endpoint DNS name. If defined, you must also specify a value for `region`.|
-|customerEndpointIPAddress|string|false|none|IP address used to connect to the Azure private endpoint.|
+|customerEndpointIPAddress|string|false|none|IP address used to connect to the Azure private endpoint. Required for Azure private endpoints.|
 |endpointId|string|true|none|Unique string that identifies the private endpoint. For AWS, this is a 22-character alphanumeric string in the format `vpce-<17 hex characters>`. For Azure, this is the full resource ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{endpointName}`.|
 |errorMessage|string|false|none|Error message describing a failure approving the private endpoint request.|
 |provider|string|false|none|Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure.|
-|region|string|false|none|Human-readable label to identify the region of customer's VPC endpoint. If defined, you must also specify a value for `customerEndpointDNSName`.|
-|status|string|false|none|Status of the private endpoint connection request.|
+|region|string|false|none|Human-readable label to identify the region of customer's VPC endpoint. For AWS, if defined, you must also specify a value for `customerEndpointDNSName`. Required for Azure private endpoints.|
+|status|string|false|none|Status of the private endpoint connection request. Azure private endpoints are created in the `PENDING` status, then move to `OK`, or to `FAILED` with an `errorMessage`.|
 |type|string|false|none|Human-readable label that identifies the resource type associated with this private endpoint.|
 
 #### Enumerated Values
@@ -139351,6 +140624,9 @@ Key and value pair that map one restore file to one hashed checksum. This parame
   ],
   "type": "S3_LOG_EXPORT",
   "bucketName": "my-log-bucket",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "iamRoleId": "507f1f77bcf86cd799439011",
   "kmsKey": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
   "prefixPath": "mongo-logs/",
@@ -139373,6 +140649,7 @@ Request schema for creating or updating an S3 log export integration.
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
 |bucketName|string|true|none|Name of the bucket to store log files.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |iamRoleId|string|true|none|Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket.|
 |kmsKey|string \| null|false|none|AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings.|
 |prefixPath|string|true|none|Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type.|
@@ -140072,15 +141349,15 @@ Indicates activities on decoupled search nodes.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |name|string|true|none|Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
 |status|string|false|read-only|Condition of the search index when you made this request.<br><br>- `IN_PROGRESS`: Atlas is building or re-building the index after an edit.<br>- `STEADY`: You can use this search index.<br>- `FAILED`: Atlas could not build the index.<br>- `MIGRATING`: Atlas is upgrading the underlying cluster tier and migrating indexes.<br>- `PAUSED`: The cluster is paused.|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
 |type|string|false|none|Type of the index. Default type is search.|
-|analyzer|string|false|none|Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:<br><br>- extracting words<br>- removing punctuation<br>- removing accents<br>- changing to lowercase<br>- removing common words<br>- reducing words to their root form (stemming)<br>- changing words to their base form (lemmatization)<br> MongoDB Cloud uses the selected process to build the Atlas Search index.|
+|analyzer|string|false|none|Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:<br><br>- extracting words<br>- removing punctuation<br>- removing accents<br>- changing to lowercase<br>- removing common words<br>- reducing words to their root form (stemming)<br>- changing words to their base form (lemmatization)<br> MongoDB Cloud uses the selected process to build the MongoDB Search index.|
 |analyzers|[[ApiAtlasFTSAnalyzersViewManual](#schemaapiatlasftsanalyzersviewmanual)]|false|none|List of user-defined methods to convert database field text into searchable words.|
 |mappings|[ApiAtlasFTSMappingsViewManual](#schemaapiatlasftsmappingsviewmanual)|false|none|Index specifications for the collection's fields.|
 |searchAnalyzer|string|false|none|Method applied to identify words when searching this index.|
@@ -140211,8 +141488,8 @@ Indicates activities on decoupled search nodes.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Label that identifies the collection to create an Atlas Search index in.|
-|database|string|true|none|Label that identifies the database that contains the collection to create an Atlas Search index in.|
+|collectionName|string|true|none|Label that identifies the collection to create a MongoDB Search index in.|
+|database|string|true|none|Label that identifies the database that contains the collection to create a MongoDB Search index in.|
 |name|string|true|none|Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |type|string|false|none|Type of the index. The default type is search.|
 
@@ -140249,7 +141526,7 @@ The search index definition set by the user.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
 
 <h2 id="tocS_SearchIndexDefinitionVersion">SearchIndexDefinitionVersion</h2>
 <!-- backwards compatibility -->
@@ -140283,9 +141560,6 @@ Object which includes the version number of the index definition and the time th
 
 ```json
 {
-  "collectionName": "string",
-  "database": "string",
-  "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "numPartitions": 1,
     "storedSource": {
@@ -140295,13 +141569,6 @@ Object which includes the version number of the index definition and the time th
       ]
     }
   },
-  "latestDefinitionVersion": {
-    "createdAt": "1970-01-01T00:00:00Z",
-    "version": 0
-  },
-  "name": "string",
-  "queryable": true,
-  "status": "DELETING",
   "statusDetail": [
     {
       "hostname": "string",
@@ -140345,6 +141612,32 @@ Object which includes the version number of the index definition and the time th
       "status": "DELETING"
     }
   ],
+  "synonymMappingStatus": "FAILED",
+  "synonymMappingStatusDetail": [
+    {
+      "property1": {
+        "message": "string",
+        "queryable": true,
+        "status": "FAILED"
+      },
+      "property2": {
+        "message": "string",
+        "queryable": true,
+        "status": "FAILED"
+      }
+    }
+  ],
+  "collectionName": "string",
+  "database": "string",
+  "effectiveNumPartitions": 0,
+  "indexID": "32b6e34b3d91647abb20e7b8",
+  "latestDefinitionVersion": {
+    "createdAt": "1970-01-01T00:00:00Z",
+    "version": 0
+  },
+  "name": "string",
+  "queryable": true,
+  "status": "DELETING",
   "type": "search"
 }
 ```
@@ -140353,9 +141646,10 @@ Object which includes the version number of the index definition and the time th
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|false|none|Label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|false|none|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|false|none|Label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|false|none|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|effectiveNumPartitions|integer(int32)|true|read-only|Number of partitions the index is configured to use.|
+|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |latestDefinition|[SearchIndexDefinition](#schemasearchindexdefinition)|false|none|The search index definition set by the user.|
 |latestDefinitionVersion|[SearchIndexDefinitionVersion](#schemasearchindexdefinitionversion)|false|none|Object which includes the version number of the index definition and the time that the index definition was created.|
 |name|string|false|none|Label that identifies this index. Within each namespace, the names of all indexes must be unique.|
@@ -140363,6 +141657,8 @@ Object which includes the version number of the index definition and the time th
 |status|string|false|none|Condition of the search index when you made this request.<br><br>- `DELETING`: The index is being deleted.<br>- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.<br>- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.<br>- `PENDING`: Atlas has not yet started building the index.<br>- `BUILDING`: Atlas is building or re-building the index after an edit.<br>- `READY`: The index is ready and can support queries.|
 |statusDetail|[[SearchHostStatusDetail](#schemasearchhoststatusdetail)]|false|none|List of documents detailing index status on each host.|
 |type|string|false|none|Type of the index. The default type is search.|
+|*oneOf*|[TextSearchIndexResponse](#schematextsearchindexresponse)|false|none|none|
+|*oneOf*|[VectorSearchIndexResponse](#schemavectorsearchindexresponse)|false|none|none|
 
 #### Enumerated Values
 
@@ -140587,7 +141883,7 @@ Index specifications for the collection's fields.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |dynamic|object|false|none|Indicates whether the index uses static, default dynamic, or configurable dynamic mappings. Set to `true` to enable dynamic mapping with default type set or define object to specify the name of the configured type sets for dynamic mapping. If you specify configurable dynamic mappings, you must define the referred type sets in the `typeSets` field. Set to `false` to use only static mappings through `mappings.fields`.|
-|fields|object|false|none|One or more field specifications for the Atlas Search index. Required if `mappings.dynamic` is omitted or set to `false`.|
+|fields|object|false|none|One or more field specifications for the MongoDB Search index. Required if `mappings.dynamic` is omitted or set to `false`.|
 
 <h2 id="tocS_SearchMaxFieldsIndexedRawMetricThresholdView">SearchMaxFieldsIndexedRawMetricThresholdView</h2>
 <!-- backwards compatibility -->
@@ -141176,7 +142472,7 @@ Synonyms used for this full text index.
 }
 ```
 
-Type sets for an Atlas Search index definition.
+Type sets for a MongoDB Search index definition.
 
 ### Properties
 
@@ -143901,6 +145197,9 @@ Document that describes the source of the migration.
     "MONGOS"
   ],
   "type": "SPLUNK_LOG_EXPORT",
+  "eventBackfill": {
+    "earliestCreatedDate": "1970-01-01T00:00:00Z"
+  },
   "hecToken": "12345678-1234-1234-1234-123456789012",
   "hecUrl": "https://http-inputs-acme.splunkcloud.com:8088/services/collector/event"
 }
@@ -143920,6 +145219,7 @@ Request schema for creating or updating a Splunk log export integration.
 |*oneOf*|[OtelLogIntegrationRequest](#schemaotellogintegrationrequest)|false|none|Request schema for creating or updating an OpenTelemetry log export integration.|
 |*oneOf*|[SplunkLogIntegrationRequest](#schemasplunklogintegrationrequest)|false|none|Request schema for creating or updating a Splunk log export integration.|
 |*oneOf*|[AzureLogIntegrationRequest](#schemaazurelogintegrationrequest)|false|none|Request schema for creating or updating an Azure Blob Storage log export integration.|
+|eventBackfill|object \| null|false|none|Requests a one-time backfill of historical events to this integration's sink.|
 |hecToken|string(password)|true|none|HTTP Event Collector (HEC) token for authentication.|
 |hecUrl|string|true|none|HTTP Event Collector (HEC) endpoint URL.|
 |type|string|true|none|Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.|
@@ -147399,7 +148699,7 @@ Failover options for starting a stream processor.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|clearCheckpoint|boolean|false|none|If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output.|
+|clearCheckpoint|boolean|false|none|**Deprecated.** Deprecated: use the top-level `resumeFromCheckpoint` field set to `false` instead. If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output. If `resumeFromCheckpoint` is also set, it takes precedence; `resumeFromCheckpoint: true` together with `clearCheckpoint: true` on a FORCED failover is rejected as a conflict.|
 |dryRun|boolean|false|none|If true, simulates the operation without making any changes.|
 |mode|string|false|none|Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds.|
 |region|string|true|none|Cloud provider region where the stream processor should be started in failover mode. The region must be a valid region for the stream processor's cloud provider and must be included in the tenant's configured failover regions, or it may be the tenant's default (primary) region.|
@@ -147458,7 +148758,7 @@ A request to start a stream processor.
 |autoscaling|[StreamsAutoscaling](#schemastreamsautoscaling)|false|none|Autoscaling configuration for a stream processor.|
 |failover|[StreamsStartProcessorFailover](#schemastreamsstartprocessorfailover)|false|none|Failover options for starting a stream processor.|
 |links|[[Link](#schemalink)]|false|read-only|List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.|
-|resumeFromCheckpoint|boolean|false|none|When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh.|
+|resumeFromCheckpoint|boolean|false|none|When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh. If `failover.clearCheckpoint` is also set, this field takes precedence; `true` together with `failover.clearCheckpoint: true` on a FORCED failover is rejected as a conflict.|
 |startAtOperationTime|string(date-time)|false|none|The operation time after which the change stream source should begin reporting. This parameter expresses its value in the ISO 8601 timestamp format in UTC.|
 |tier|string|false|none|Baseline processing tier requested by the user.|
 
@@ -149031,8 +150331,8 @@ Text Search Index Create Request.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Label that identifies the collection to create an Atlas Search index in.|
-|database|string|true|none|Label that identifies the database that contains the collection to create an Atlas Search index in.|
+|collectionName|string|true|none|Label that identifies the collection to create a MongoDB Search index in.|
+|database|string|true|none|Label that identifies the database that contains the collection to create a MongoDB Search index in.|
 |name|string|true|none|Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |type|string|false|none|Type of the index. The default type is search.|
 |definition|[TextSearchIndexDefinition](#schematextsearchindexdefinition)|true|none|The text search index definition set by the user.|
@@ -149128,13 +150428,13 @@ The text search index definition set by the user.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|analyzer|string|false|none|Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves making the following changes to the text in fields:<br><br>- extracting words<br>- removing punctuation<br>- removing accents<br>- changing to lowercase<br>- removing common words<br>- reducing words to their root form (stemming)<br>- changing words to their base form (lemmatization)<br> MongoDB Cloud uses the process you select to build the Atlas Search index.|
+|analyzer|string|false|none|Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves making the following changes to the text in fields:<br><br>- extracting words<br>- removing punctuation<br>- removing accents<br>- changing to lowercase<br>- removing common words<br>- reducing words to their root form (stemming)<br>- changing words to their base form (lemmatization)<br> MongoDB Cloud uses the process you select to build the MongoDB Search index.|
 |analyzers|[[AtlasSearchAnalyzer](#schemaatlassearchanalyzer)]|false|none|List of user-defined methods to convert database field text into searchable words.|
 |mappings|[SearchMappings](#schemasearchmappings)|true|none|Index specifications for the collection's fields.|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
 |searchAnalyzer|string|false|none|Method applied to identify words when searching this index.|
 |sort|object|false|none|Sort definition for the index. When defined, the index will be pre-sorted on the specified fields, which improves query sort performance for those fields. Supports two formats: simple format with field name and direction, or complex format with additional options. The `order` field is required (1=ascending, -1=descending).The `noData` field is optional and controls how missing values are sorted(default: "lowest").|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
 |synonyms|[[SearchSynonymMappingDefinition](#schemasearchsynonymmappingdefinition)]|false|none|Rule sets that map words to their synonyms in this index.|
 |typeSets|[[SearchTypeSets](#schemasearchtypesets)]|false|none|Type sets for the index.|
 
@@ -149246,6 +150546,7 @@ The text search index definition set by the user.
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "analyzer": "lucene.standard",
@@ -149536,9 +150837,10 @@ The text search index definition set by the user.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|false|none|Label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|false|none|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|false|none|Label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|false|none|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|effectiveNumPartitions|integer(int32)|true|read-only|Number of partitions the index is configured to use.|
+|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |latestDefinition|[SearchIndexDefinition](#schemasearchindexdefinition)|false|none|The search index definition set by the user.|
 |latestDefinitionVersion|[SearchIndexDefinitionVersion](#schemasearchindexdefinitionversion)|false|none|Object which includes the version number of the index definition and the time that the index definition was created.|
 |name|string|false|none|Label that identifies this index. Within each namespace, the names of all indexes must be unique.|
@@ -149546,6 +150848,8 @@ The text search index definition set by the user.
 |status|string|false|none|Condition of the search index when you made this request.<br><br>- `DELETING`: The index is being deleted.<br>- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.<br>- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.<br>- `PENDING`: Atlas has not yet started building the index.<br>- `BUILDING`: Atlas is building or re-building the index after an edit.<br>- `READY`: The index is ready and can support queries.|
 |statusDetail|[[SearchHostStatusDetail](#schemasearchhoststatusdetail)]|false|none|List of documents detailing index status on each host.|
 |type|string|false|none|Type of the index. The default type is search.|
+|*oneOf*|[TextSearchIndexResponse](#schematextsearchindexresponse)|false|none|none|
+|*oneOf*|[VectorSearchIndexResponse](#schemavectorsearchindexresponse)|false|none|none|
 |latestDefinition|[TextSearchIndexDefinition](#schematextsearchindexdefinition)|false|none|The text search index definition set by the user.|
 |statusDetail|[[TextSearchHostStatusDetail](#schematextsearchhoststatusdetail)]|false|none|List of documents detailing index status on each host.|
 |synonymMappingStatus|string|false|none|Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined.|
@@ -151232,13 +152536,13 @@ Represents a VPC Peering connection on AWS.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|true|none|Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|true|none|Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|indexID|string|false|read-only|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |name|string|true|none|Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
 |status|string|false|read-only|Condition of the search index when you made this request.<br><br>- `IN_PROGRESS`: Atlas is building or re-building the index after an edit.<br>- `STEADY`: You can use this search index.<br>- `FAILED`: Atlas could not build the index.<br>- `MIGRATING`: Atlas is upgrading the underlying cluster tier and migrating indexes.<br>- `PAUSED`: The cluster is paused.|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.|
 |type|string|false|none|Type of the index. Default type is search.|
 |fields|[[BasicDBObject](#schemabasicdbobject)]|false|none|Settings that configure the fields, one per object, to index. You must define at least one "vector" type field. You can optionally define "filter" type fields also.|
 |nestedRoot|string|false|none|Top-level path to the array that contains vector fields. When provided, vector fields under this path are treated as nested.|
@@ -151294,8 +152598,8 @@ Vector Search Index Create Request.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|true|none|Label that identifies the collection to create an Atlas Search index in.|
-|database|string|true|none|Label that identifies the database that contains the collection to create an Atlas Search index in.|
+|collectionName|string|true|none|Label that identifies the collection to create a MongoDB Search index in.|
+|database|string|true|none|Label that identifies the database that contains the collection to create a MongoDB Search index in.|
 |name|string|true|none|Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.|
 |type|string|false|none|Type of the index. The default type is search.|
 |definition|[VectorSearchIndexDefinition](#schemavectorsearchindexdefinition)|true|none|The vector search index definition set by the user.|
@@ -151342,7 +152646,7 @@ The vector search index definition set by the user.
 |fields|[[BasicDBObject](#schemabasicdbobject)]|true|none|Settings that configure the fields, one per object, to index. You must define at least one "vector" type field. You can optionally define "filter" type fields also.|
 |nestedRoot|string|false|none|Top-level path to the array that contains vector fields. When provided, vector fields under this path are treated as nested.|
 |numPartitions|integer(int32)|false|none|Number of index partitions. Allowed values are [1, 2, 4].|
-|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
+|storedSource|object|false|none|Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see Stored Source Fields.|
 
 <h2 id="tocS_VectorSearchIndexResponse">VectorSearchIndexResponse</h2>
 <!-- backwards compatibility -->
@@ -151355,6 +152659,7 @@ The vector search index definition set by the user.
 {
   "collectionName": "string",
   "database": "string",
+  "effectiveNumPartitions": 0,
   "indexID": "32b6e34b3d91647abb20e7b8",
   "latestDefinition": {
     "fields": [
@@ -151444,9 +152749,10 @@ The vector search index definition set by the user.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|collectionName|string|false|none|Label that identifies the collection that contains one or more Atlas Search indexes.|
-|database|string|false|none|Label that identifies the database that contains the collection with one or more Atlas Search indexes.|
-|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this Atlas Search index.|
+|collectionName|string|false|none|Label that identifies the collection that contains one or more MongoDB Search indexes.|
+|database|string|false|none|Label that identifies the database that contains the collection with one or more MongoDB Search indexes.|
+|effectiveNumPartitions|integer(int32)|true|read-only|Number of partitions the index is configured to use.|
+|indexID|string|false|none|Unique 24-hexadecimal digit string that identifies this MongoDB Search index.|
 |latestDefinition|[SearchIndexDefinition](#schemasearchindexdefinition)|false|none|The search index definition set by the user.|
 |latestDefinitionVersion|[SearchIndexDefinitionVersion](#schemasearchindexdefinitionversion)|false|none|Object which includes the version number of the index definition and the time that the index definition was created.|
 |name|string|false|none|Label that identifies this index. Within each namespace, the names of all indexes must be unique.|
@@ -151454,6 +152760,8 @@ The vector search index definition set by the user.
 |status|string|false|none|Condition of the search index when you made this request.<br><br>- `DELETING`: The index is being deleted.<br>- `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition.<br>- `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data.<br>- `PENDING`: Atlas has not yet started building the index.<br>- `BUILDING`: Atlas is building or re-building the index after an edit.<br>- `READY`: The index is ready and can support queries.|
 |statusDetail|[[SearchHostStatusDetail](#schemasearchhoststatusdetail)]|false|none|List of documents detailing index status on each host.|
 |type|string|false|none|Type of the index. The default type is search.|
+|*oneOf*|[TextSearchIndexResponse](#schematextsearchindexresponse)|false|none|none|
+|*oneOf*|[VectorSearchIndexResponse](#schemavectorsearchindexresponse)|false|none|none|
 |latestDefinition|[VectorSearchIndexDefinition](#schemavectorsearchindexdefinition)|false|none|The vector search index definition set by the user.|
 |statusDetail|[[VectorSearchHostStatusDetail](#schemavectorsearchhoststatusdetail)]|false|none|List of documents detailing index status on each host.|
 
@@ -152006,7 +153314,7 @@ Filter that creates tokens for words that sound the same based on the Daitch-Mok
 **NOTE**: Don't use the `daitchMokotoffSoundex` token filter in:
 
 -Synonym or autocomplete mapping definitions
-- Operators where **fuzzy** is enabled. Atlas Search supports the **fuzzy** option only for the **autocomplete**, **term**, and **text** operators.
+- Operators where **fuzzy** is enabled. MongoDB Search supports the **fuzzy** option only for the **autocomplete**, **term**, and **text** operators.
 
 ### Properties
 
@@ -152439,8 +153747,8 @@ Tokenizer that splits input from the left side, or "edge", of a text input into 
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|maxGram|integer|true|none|Characters to include in the longest token that Atlas Search creates.|
-|minGram|integer|true|none|Characters to include in the shortest token that Atlas Search creates.|
+|maxGram|integer|true|none|Characters to include in the longest token that MongoDB Search creates.|
+|minGram|integer|true|none|Characters to include in the shortest token that MongoDB Search creates.|
 |type|string|true|none|Human-readable label that identifies this tokenizer type.|
 
 #### Enumerated Values
@@ -152497,8 +153805,8 @@ Tokenizer that splits input into text chunks, or "n-grams", of into given sizes.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|maxGram|integer|true|none|Characters to include in the longest token that Atlas Search creates.|
-|minGram|integer|true|none|Characters to include in the shortest token that Atlas Search creates.|
+|maxGram|integer|true|none|Characters to include in the longest token that MongoDB Search creates.|
+|minGram|integer|true|none|Characters to include in the shortest token that MongoDB Search creates.|
 |type|string|true|none|Human-readable label that identifies this tokenizer type.|
 
 #### Enumerated Values

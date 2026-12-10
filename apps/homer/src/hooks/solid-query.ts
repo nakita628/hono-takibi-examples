@@ -2158,6 +2158,63 @@ export function createPostMappings<TError = DefaultError, TOnMutateResult = unkn
   }, queryClient)
 }
 
+export function getPostMappingsResetMutationKey() {
+  return ['mappings', '/mappings/reset', 'POST'] as const
+}
+
+export function getPostMappingsResetMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.mappings.reset.$post>>>>
+    >,
+    TError,
+    void,
+    TOnMutateResult
+  >({
+    mutationKey: getPostMappingsResetMutationKey(),
+    async mutationFn() {
+      return parseResponse(client.mappings.reset.$post(undefined, options))
+    },
+  })
+}
+
+export function createPostMappingsReset<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.mappings.reset.$post>>>
+            >
+          >,
+          TError,
+          void,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostMappingsResetMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getMappingsMappingIdQueryKey(
   args: InferRequestType<(typeof client.mappings)[':mappingId']['$get']>,
 ) {

@@ -286,6 +286,7 @@ Returns any website content matching the given search criteria for a given HubSp
 |language|en-au|
 |language|en-bb|
 |language|en-be|
+|language|en-bg|
 |language|en-bi|
 |language|en-bm|
 |language|en-bs|
@@ -1254,6 +1255,7 @@ null
 |language|en-au|
 |language|en-bb|
 |language|en-be|
+|language|en-bg|
 |language|en-bi|
 |language|en-bm|
 |language|en-bs|

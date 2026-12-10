@@ -2675,11 +2675,44 @@ Returns an array of all configured backends.
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "http_after_response_rule_list": [
@@ -2708,6 +2741,7 @@ Returns an array of all configured backends.
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -2734,6 +2768,7 @@ Returns an array of all configured backends.
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -2773,6 +2808,9 @@ Returns an array of all configured backends.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -2837,6 +2875,7 @@ Returns an array of all configured backends.
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -2859,6 +2898,7 @@ Returns an array of all configured backends.
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -2950,11 +2990,44 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "http_after_response_rule_list": [
@@ -2983,6 +3056,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -3009,6 +3083,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -3048,6 +3123,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -3112,6 +3190,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -3134,6 +3213,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends \
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -3189,11 +3269,44 @@ Adds a new backend to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -3222,6 +3335,7 @@ Adds a new backend to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -3248,6 +3362,7 @@ Adds a new backend to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -3287,6 +3402,9 @@ Adds a new backend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -3351,6 +3469,7 @@ Adds a new backend to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -3373,6 +3492,7 @@ Adds a new backend to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -3410,11 +3530,13 @@ Adds a new backend to the configuration file.
 |» adv_check|body|string|false|none|
 |» allbackups|body|string|false|none|
 |» balance|body|[balance](#schemabalance)|false|none|
+|» be_unpublished|body|boolean|false|Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run|
 |» check_timeout|body|integer \| null|false|none|
 |» checkcache|body|string|false|none|
 |» compression|body|[compression](#schemacompression)|false|none|
 |» connect_timeout|body|integer \| null|false|none|
 |» cookie|body|[cookie](#schemacookie)|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_server|body|[default_server](#schemadefault_server)|false|none|
 |» description|body|string|false|none|
 |» disabled|body|boolean|false|none|
@@ -3504,7 +3626,10 @@ Adds a new backend to the configuration file.
 |» use_fcgi_app|body|string|false|none|
 |» use_small_buffers|body|[use_small_buffers](#schemause_small_buffers)|false|Enables support for small buffers for the given categories.|
 |» acl_list|body|[acls](#schemaacls)|false|HAProxy ACL lines array (corresponds to acl directives)|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
 |» filter_list|body|[filters](#schemafilters)|false|HAProxy filters array (corresponds to filter directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_check_list|body|[http_checks](#schemahttp_checks)|false|none|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -3640,11 +3765,44 @@ Adds a new backend to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -3673,6 +3831,7 @@ Adds a new backend to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -3699,6 +3858,7 @@ Adds a new backend to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -3738,6 +3898,9 @@ Adds a new backend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -3802,6 +3965,7 @@ Adds a new backend to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -3824,6 +3988,7 @@ Adds a new backend to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -3875,11 +4040,44 @@ Adds a new backend to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -3908,6 +4106,7 @@ Adds a new backend to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -3934,6 +4133,7 @@ Adds a new backend to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -3973,6 +4173,9 @@ Adds a new backend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -4037,6 +4240,7 @@ Adds a new backend to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -4059,6 +4263,7 @@ Adds a new backend to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -4193,11 +4398,44 @@ Returns one backend configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -4226,6 +4464,7 @@ Returns one backend configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -4252,6 +4491,7 @@ Returns one backend configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -4291,6 +4531,9 @@ Returns one backend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -4355,6 +4598,7 @@ Returns one backend configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -4377,6 +4621,7 @@ Returns one backend configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -4480,11 +4725,44 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "http_after_response_rule_list": [
@@ -4513,6 +4791,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -4539,6 +4818,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -4578,6 +4858,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -4642,6 +4925,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -4664,6 +4948,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string \
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -4719,11 +5004,44 @@ Replaces a backend configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -4752,6 +5070,7 @@ Replaces a backend configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -4778,6 +5097,7 @@ Replaces a backend configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -4817,6 +5137,9 @@ Replaces a backend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -4881,6 +5204,7 @@ Replaces a backend configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -4903,6 +5227,7 @@ Replaces a backend configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -4941,11 +5266,13 @@ Replaces a backend configuration by its name.
 |» adv_check|body|string|false|none|
 |» allbackups|body|string|false|none|
 |» balance|body|[balance](#schemabalance)|false|none|
+|» be_unpublished|body|boolean|false|Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run|
 |» check_timeout|body|integer \| null|false|none|
 |» checkcache|body|string|false|none|
 |» compression|body|[compression](#schemacompression)|false|none|
 |» connect_timeout|body|integer \| null|false|none|
 |» cookie|body|[cookie](#schemacookie)|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_server|body|[default_server](#schemadefault_server)|false|none|
 |» description|body|string|false|none|
 |» disabled|body|boolean|false|none|
@@ -5035,7 +5362,10 @@ Replaces a backend configuration by its name.
 |» use_fcgi_app|body|string|false|none|
 |» use_small_buffers|body|[use_small_buffers](#schemause_small_buffers)|false|Enables support for small buffers for the given categories.|
 |» acl_list|body|[acls](#schemaacls)|false|HAProxy ACL lines array (corresponds to acl directives)|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
 |» filter_list|body|[filters](#schemafilters)|false|HAProxy filters array (corresponds to filter directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_check_list|body|[http_checks](#schemahttp_checks)|false|none|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -5171,11 +5501,44 @@ Replaces a backend configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -5204,6 +5567,7 @@ Replaces a backend configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -5230,6 +5594,7 @@ Replaces a backend configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -5269,6 +5634,9 @@ Replaces a backend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -5333,6 +5701,7 @@ Replaces a backend configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -5355,6 +5724,7 @@ Replaces a backend configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -5406,11 +5776,44 @@ Replaces a backend configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -5439,6 +5842,7 @@ Replaces a backend configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -5465,6 +5869,7 @@ Replaces a backend configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -5504,6 +5909,9 @@ Replaces a backend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -5568,6 +5976,7 @@ Replaces a backend configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -5590,6 +5999,7 @@ Replaces a backend configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -8339,6 +8749,6102 @@ To perform this operation, you must be authenticated by means of one of the foll
 basic_auth
 </aside>
 
+<h1 id="haproxy-data-plane-api-filterconfig">FilterConfig</h1>
+
+## Return an array of all Filter Configs
+
+<a id="opIdgetAllFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_configs`
+
+Returns all Filter Configs that are configured in specified Backend.
+
+<h3 id="return-an-array-of-all-filter-configs-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-configs-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_configs](#schemafilter_configs)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config list
+
+<a id="opIdreplaceAllFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_configs`
+
+Replaces a whole list of Filter Configs with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+<h3 id="replace-a-filter-config-list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_configs](#schemafilter_configs)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Config lines replaced|[filter_configs](#schemafilter_configs)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_configs](#schemafilter_configs)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Config
+
+<a id="opIdgetFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}`
+
+Returns one Filter Config configuration by it's index in the specified Backend.
+
+<h3 id="return-one-filter-config-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-config-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_config](#schemafilter_config)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config
+
+<a id="opIdreplaceFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}`
+
+Replaces a Filter Config configuration by it's index in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="replace-a-filter-config-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Config replaced|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Config
+
+<a id="opIdcreateFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`POST /services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}`
+
+Adds a new Filter Config of the specified class in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="add-a-new-filter-config-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-config-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Config created|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Config
+
+<a id="opIddeleteFilterConfigBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_configs/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}`
+
+Deletes a Filter Config configuration by it's index from the specified Backend.
+
+<h3 id="delete-a-filter-config-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-config-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Config deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Configs
+
+<a id="opIdgetAllFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_configs`
+
+Returns all Filter Configs that are configured in specified Defaults.
+
+<h3 id="return-an-array-of-all-filter-configs-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-configs-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_configs](#schemafilter_configs)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config list
+
+<a id="opIdreplaceAllFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_configs`
+
+Replaces a whole list of Filter Configs with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+<h3 id="replace-a-filter-config-list-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_configs](#schemafilter_configs)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-list-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Config lines replaced|[filter_configs](#schemafilter_configs)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_configs](#schemafilter_configs)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Config
+
+<a id="opIdgetFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}`
+
+Returns one Filter Config configuration by it's index in the specified Defaults.
+
+<h3 id="return-one-filter-config-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-config-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_config](#schemafilter_config)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config
+
+<a id="opIdreplaceFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}`
+
+Replaces a Filter Config configuration by it's index in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="replace-a-filter-config-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Config replaced|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Config
+
+<a id="opIdcreateFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`POST /services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}`
+
+Adds a new Filter Config of the specified class in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="add-a-new-filter-config-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-config-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Config created|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Config
+
+<a id="opIddeleteFilterConfigDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_configs/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}`
+
+Deletes a Filter Config configuration by it's index from the specified Defaults.
+
+<h3 id="delete-a-filter-config-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-config-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Config deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Configs
+
+<a id="opIdgetAllFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_configs`
+
+Returns all Filter Configs that are configured in specified Frontend.
+
+<h3 id="return-an-array-of-all-filter-configs-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-configs-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_configs](#schemafilter_configs)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config list
+
+<a id="opIdreplaceAllFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_configs`
+
+Replaces a whole list of Filter Configs with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+<h3 id="replace-a-filter-config-list-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_configs](#schemafilter_configs)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-list-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Config lines replaced|[filter_configs](#schemafilter_configs)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_configs](#schemafilter_configs)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Config
+
+<a id="opIdgetFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}`
+
+Returns one Filter Config configuration by it's index in the specified Frontend.
+
+<h3 id="return-one-filter-config-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-config-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_config](#schemafilter_config)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Config
+
+<a id="opIdreplaceFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}`
+
+Replaces a Filter Config configuration by it's index in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="replace-a-filter-config-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-config-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Config replaced|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Config
+
+<a id="opIdcreateFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }'
+```
+
+`POST /services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}`
+
+Adds a new Filter Config of the specified class in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+<h3 id="add-a-new-filter-config-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_config](#schemafilter_config)|true|none|
+|» class|body|string|true|none|
+|» default_limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» default_period|body|integer|false|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|» enabled|body|boolean|false|none|
+|» id|body|string|false|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|» key|body|string|false|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|» limit|body|integer|false|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» lua_args|body|[string]|false|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» min_size|body|integer|false|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|» spoe_config|body|string|false|none|
+|» spoe_engine|body|string|false|none|
+|» table|body|string|false|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|» trace_hexdump|body|boolean|false|none|
+|» trace_max_fwd|body|integer \| null|false|none|
+|» trace_quiet|body|boolean|false|none|
+|» trace_rnd_forwarding|body|boolean|false|none|
+|» trace_rnd_parsing|body|boolean|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» class|trace|
+|» class|http-comp-req|
+|» class|http-comp-res|
+|» class|decomp-req|
+|» class|decomp-res|
+|» class|spoe|
+|» class|cache-store|
+|» class|fcgi|
+|» class|bwlim-in|
+|» class|bwlim-out|
+|» class|lua|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 202 Response
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-config-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Config created|[filter_config](#schemafilter_config)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_config](#schemafilter_config)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Config
+
+<a id="opIddeleteFilterConfigFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_configs/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}`
+
+Deletes a Filter Config configuration by it's index from the specified Frontend.
+
+<h3 id="delete-a-filter-config-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Config Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-config-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Config deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+<h1 id="haproxy-data-plane-api-filterrule">FilterRule</h1>
+
+## Return an array of all Filter Rules
+
+<a id="opIdgetAllFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_rules`
+
+Returns all Filter Rules that are configured in specified Backend.
+
+<h3 id="return-an-array-of-all-filter-rules-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-rules-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rules](#schemafilter_rules)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule list
+
+<a id="opIdreplaceAllFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_rules`
+
+Replaces a whole list of Filter Rules with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+<h3 id="replace-a-filter-rule-list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rules](#schemafilter_rules)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Rule lines replaced|[filter_rules](#schemafilter_rules)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rules](#schemafilter_rules)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Rule
+
+<a id="opIdgetFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}`
+
+Returns one Filter Rule configuration by it's index in the specified Backend.
+
+<h3 id="return-one-filter-rule-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-rule-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rule](#schemafilter_rule)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule
+
+<a id="opIdreplaceFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}`
+
+Replaces a Filter Rule configuration by it's index in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="replace-a-filter-rule-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Rule replaced|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Rule
+
+<a id="opIdcreateFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`POST /services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}`
+
+Adds a new Filter Rule in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="add-a-new-filter-rule-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-rule-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Rule created|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Rule
+
+<a id="opIddeleteFilterRuleBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_rules/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}`
+
+Deletes a Filter Rule configuration by it's index from the specified Backend.
+
+<h3 id="delete-a-filter-rule-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-rule-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Rule deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Rules
+
+<a id="opIdgetAllFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_rules`
+
+Returns all Filter Rules that are configured in specified Defaults.
+
+<h3 id="return-an-array-of-all-filter-rules-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-rules-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rules](#schemafilter_rules)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule list
+
+<a id="opIdreplaceAllFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_rules`
+
+Replaces a whole list of Filter Rules with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+<h3 id="replace-a-filter-rule-list-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rules](#schemafilter_rules)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-list-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Rule lines replaced|[filter_rules](#schemafilter_rules)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rules](#schemafilter_rules)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Rule
+
+<a id="opIdgetFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}`
+
+Returns one Filter Rule configuration by it's index in the specified Defaults.
+
+<h3 id="return-one-filter-rule-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-rule-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rule](#schemafilter_rule)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule
+
+<a id="opIdreplaceFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}`
+
+Replaces a Filter Rule configuration by it's index in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="replace-a-filter-rule-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Rule replaced|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Rule
+
+<a id="opIdcreateFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`POST /services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}`
+
+Adds a new Filter Rule in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="add-a-new-filter-rule-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-rule-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Rule created|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Rule
+
+<a id="opIddeleteFilterRuleDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_rules/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}`
+
+Deletes a Filter Rule configuration by it's index from the specified Defaults.
+
+<h3 id="delete-a-filter-rule-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-rule-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Rule deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Rules
+
+<a id="opIdgetAllFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_rules`
+
+Returns all Filter Rules that are configured in specified Frontend.
+
+<h3 id="return-an-array-of-all-filter-rules-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-rules-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rules](#schemafilter_rules)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule list
+
+<a id="opIdreplaceAllFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_rules`
+
+Replaces a whole list of Filter Rules with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+<h3 id="replace-a-filter-rule-list-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rules](#schemafilter_rules)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-list-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Rule lines replaced|[filter_rules](#schemafilter_rules)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rules](#schemafilter_rules)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Rule
+
+<a id="opIdgetFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}`
+
+Returns one Filter Rule configuration by it's index in the specified Frontend.
+
+<h3 id="return-one-filter-rule-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-rule-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_rule](#schemafilter_rule)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Rule
+
+<a id="opIdreplaceFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}`
+
+Replaces a Filter Rule configuration by it's index in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="replace-a-filter-rule-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-rule-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Rule replaced|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Rule
+
+<a id="opIdcreateFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }'
+```
+
+`POST /services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}`
+
+Adds a new Filter Rule in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+<h3 id="add-a-new-filter-rule-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_rule](#schemafilter_rule)|true|none|
+|» filters|body|[[filter_selector](#schemafilter_selector)]|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» type|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|enable|
+|» type|disable|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-rule-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Rule created|[filter_rule](#schemafilter_rule)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_rule](#schemafilter_rule)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Rule
+
+<a id="opIddeleteFilterRuleFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_rules/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}`
+
+Deletes a Filter Rule configuration by it's index from the specified Frontend.
+
+<h3 id="delete-a-filter-rule-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Rule Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-rule-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Rule deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+<h1 id="haproxy-data-plane-api-filtersequence">FilterSequence</h1>
+
+## Return an array of all Filter Sequences
+
+<a id="opIdgetAllFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_sequences`
+
+Returns all Filter Sequences that are configured in specified Backend.
+
+<h3 id="return-an-array-of-all-filter-sequences-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-sequences-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequences](#schemafilter_sequences)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence list
+
+<a id="opIdreplaceAllFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_sequences`
+
+Replaces a whole list of Filter Sequences with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+<h3 id="replace-a-filter-sequence-list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequences](#schemafilter_sequences)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Sequence lines replaced|[filter_sequences](#schemafilter_sequences)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequences](#schemafilter_sequences)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Sequence
+
+<a id="opIdgetFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}`
+
+Returns one Filter Sequence configuration by it's index in the specified Backend.
+
+<h3 id="return-one-filter-sequence-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-sequence-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequence](#schemafilter_sequence)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence
+
+<a id="opIdreplaceFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`PUT /services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}`
+
+Replaces a Filter Sequence configuration by it's index in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="replace-a-filter-sequence-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Sequence replaced|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Sequence
+
+<a id="opIdcreateFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`POST /services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}`
+
+Adds a new Filter Sequence in the specified Backend.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Sequence created|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Sequence
+
+<a id="opIddeleteFilterSequenceBackend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/filter_sequences/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}`
+
+Deletes a Filter Sequence configuration by it's index from the specified Backend.
+
+<h3 id="delete-a-filter-sequence-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-sequence-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Sequence deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Sequences
+
+<a id="opIdgetAllFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_sequences`
+
+Returns all Filter Sequences that are configured in specified Defaults.
+
+<h3 id="return-an-array-of-all-filter-sequences-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-sequences-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequences](#schemafilter_sequences)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence list
+
+<a id="opIdreplaceAllFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_sequences`
+
+Replaces a whole list of Filter Sequences with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+<h3 id="replace-a-filter-sequence-list-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequences](#schemafilter_sequences)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-list-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Sequence lines replaced|[filter_sequences](#schemafilter_sequences)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequences](#schemafilter_sequences)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Sequence
+
+<a id="opIdgetFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}`
+
+Returns one Filter Sequence configuration by it's index in the specified Defaults.
+
+<h3 id="return-one-filter-sequence-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-sequence-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequence](#schemafilter_sequence)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence
+
+<a id="opIdreplaceFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`PUT /services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}`
+
+Replaces a Filter Sequence configuration by it's index in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="replace-a-filter-sequence-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Sequence replaced|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Sequence
+
+<a id="opIdcreateFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`POST /services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}`
+
+Adds a new Filter Sequence in the specified Defaults.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Sequence created|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Sequence
+
+<a id="opIddeleteFilterSequenceDefaults"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/filter_sequences/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}`
+
+Deletes a Filter Sequence configuration by it's index from the specified Defaults.
+
+<h3 id="delete-a-filter-sequence-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-sequence-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Sequence deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Filter Sequences
+
+<a id="opIdgetAllFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_sequences`
+
+Returns all Filter Sequences that are configured in specified Frontend.
+
+<h3 id="return-an-array-of-all-filter-sequences-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-filter-sequences-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequences](#schemafilter_sequences)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence list
+
+<a id="opIdreplaceAllFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_sequences`
+
+Replaces a whole list of Filter Sequences with the list given in parameter
+
+> Body parameter
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+<h3 id="replace-a-filter-sequence-list-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequences](#schemafilter_sequences)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-list-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Filter Sequence lines replaced|[filter_sequences](#schemafilter_sequences)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequences](#schemafilter_sequences)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Filter Sequence
+
+<a id="opIdgetFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}`
+
+Returns one Filter Sequence configuration by it's index in the specified Frontend.
+
+<h3 id="return-one-filter-sequence-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-filter-sequence-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[filter_sequence](#schemafilter_sequence)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Filter Sequence
+
+<a id="opIdreplaceFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`PUT /services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}`
+
+Replaces a Filter Sequence configuration by it's index in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="replace-a-filter-sequence-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-filter-sequence-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Filter Sequence replaced|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Filter Sequence
+
+<a id="opIdcreateFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }'
+```
+
+`POST /services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}`
+
+Adds a new Filter Sequence in the specified Frontend.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[filter_sequence](#schemafilter_sequence)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» rules|body|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|
+|» side|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» side|global|
+|» side|request|
+|» side|response|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-filter-sequence-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Filter Sequence created|[filter_sequence](#schemafilter_sequence)|
+|202|Accepted|Configuration change accepted and reload requested|[filter_sequence](#schemafilter_sequence)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Filter Sequence
+
+<a id="opIddeleteFilterSequenceFrontend"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/filter_sequences/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}`
+
+Deletes a Filter Sequence configuration by it's index from the specified Frontend.
+
+<h3 id="delete-a-filter-sequence-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Filter Sequence Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-filter-sequence-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Filter Sequence deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
 <h1 id="haproxy-data-plane-api-filter">Filter</h1>
 
 ## Return an array of all Filters
@@ -8665,6 +15171,7 @@ Replaces a Filter configuration by its index in the specified Backend.
 |» trace_hexdump|body|boolean|false|none|
 |» trace_max_fwd|body|integer \| null|false|none|
 |» trace_name|body|string|false|none|
+|» trace_quiet|body|boolean|false|none|
 |» trace_rnd_forwarding|body|boolean|false|none|
 |» trace_rnd_parsing|body|boolean|false|none|
 |» type|body|string|true|none|
@@ -8679,6 +15186,8 @@ Replaces a Filter configuration by its index in the specified Backend.
 |» type|compression|
 |» type|comp-req|
 |» type|comp-res|
+|» type|decomp-req|
+|» type|decomp-res|
 |» type|fcgi-app|
 |» type|spoe|
 |» type|trace|
@@ -8824,6 +15333,7 @@ Adds a new Filter of the specified type in the specified Backend.
 |» trace_hexdump|body|boolean|false|none|
 |» trace_max_fwd|body|integer \| null|false|none|
 |» trace_name|body|string|false|none|
+|» trace_quiet|body|boolean|false|none|
 |» trace_rnd_forwarding|body|boolean|false|none|
 |» trace_rnd_parsing|body|boolean|false|none|
 |» type|body|string|true|none|
@@ -8838,6 +15348,8 @@ Adds a new Filter of the specified type in the specified Backend.
 |» type|compression|
 |» type|comp-req|
 |» type|comp-res|
+|» type|decomp-req|
+|» type|decomp-res|
 |» type|fcgi-app|
 |» type|spoe|
 |» type|trace|
@@ -9319,6 +15831,7 @@ Replaces a Filter configuration by its index in the specified Frontend.
 |» trace_hexdump|body|boolean|false|none|
 |» trace_max_fwd|body|integer \| null|false|none|
 |» trace_name|body|string|false|none|
+|» trace_quiet|body|boolean|false|none|
 |» trace_rnd_forwarding|body|boolean|false|none|
 |» trace_rnd_parsing|body|boolean|false|none|
 |» type|body|string|true|none|
@@ -9333,6 +15846,8 @@ Replaces a Filter configuration by its index in the specified Frontend.
 |» type|compression|
 |» type|comp-req|
 |» type|comp-res|
+|» type|decomp-req|
+|» type|decomp-res|
 |» type|fcgi-app|
 |» type|spoe|
 |» type|trace|
@@ -9478,6 +15993,7 @@ Adds a new Filter of the specified type in the specified Frontend.
 |» trace_hexdump|body|boolean|false|none|
 |» trace_max_fwd|body|integer \| null|false|none|
 |» trace_name|body|string|false|none|
+|» trace_quiet|body|boolean|false|none|
 |» trace_rnd_forwarding|body|boolean|false|none|
 |» trace_rnd_parsing|body|boolean|false|none|
 |» type|body|string|true|none|
@@ -9492,6 +16008,8 @@ Adds a new Filter of the specified type in the specified Frontend.
 |» type|compression|
 |» type|comp-req|
 |» type|comp-res|
+|» type|decomp-req|
+|» type|decomp-res|
 |» type|fcgi-app|
 |» type|spoe|
 |» type|trace|
@@ -9988,6 +16506,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -10005,6 +16524,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -10049,6 +16569,10 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -10195,6 +16719,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Backe
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -10212,6 +16737,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Backe
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -10256,6 +16782,10 @@ Adds a new HTTP After Response Rule of the specified type in the specified Backe
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -10750,6 +17280,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -10767,6 +17298,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -10811,6 +17343,10 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -10957,6 +17493,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Defau
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -10974,6 +17511,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Defau
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -11018,6 +17556,10 @@ Adds a new HTTP After Response Rule of the specified type in the specified Defau
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -11512,6 +18054,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -11529,6 +18072,7 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -11573,6 +18117,10 @@ Replaces a HTTP After Response Rule configuration by its index in the specified 
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -11719,6 +18267,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Front
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» map_file|body|string|false|none|
 |» map_keyfmt|body|string|false|none|
 |» map_valuefmt|body|string|false|none|
@@ -11736,6 +18285,7 @@ Adds a new HTTP After Response Rule of the specified type in the specified Front
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -11780,6 +18330,10 @@ Adds a new HTTP After Response Rule of the specified type in the specified Front
 |» type|strict-mode|
 |» type|unset-var|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -11984,6 +18538,7 @@ Returns all HTTP Checks that are configured in specified Backend.
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12010,6 +18565,7 @@ Returns all HTTP Checks that are configured in specified Backend.
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -12075,6 +18631,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -12101,6 +18658,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -12131,6 +18689,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12157,6 +18716,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -12195,6 +18755,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12221,6 +18782,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -12247,6 +18809,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12273,6 +18836,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -12368,6 +18932,7 @@ Returns one HTTP Check configuration by its index in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -12394,6 +18959,7 @@ Returns one HTTP Check configuration by its index in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -12470,6 +19036,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12496,6 +19063,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -12524,6 +19092,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -12550,6 +19119,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -12575,6 +19145,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -12599,6 +19170,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -12642,6 +19214,10 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -12664,6 +19240,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -12690,6 +19267,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -12714,6 +19292,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -12740,6 +19319,7 @@ Replaces a HTTP Check configuration by its index in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -12830,6 +19410,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -12856,6 +19437,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/htt
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -12884,6 +19466,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -12910,6 +19493,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -12935,6 +19519,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -12959,6 +19544,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -13002,6 +19588,10 @@ Adds a new HTTP Check of the specified type in the specified Backend.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -13024,6 +19614,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -13050,6 +19641,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -13074,6 +19666,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -13100,6 +19693,7 @@ Adds a new HTTP Check of the specified type in the specified Backend.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -13280,6 +19874,7 @@ Returns all HTTP Checks that are configured in specified Defaults.
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -13306,6 +19901,7 @@ Returns all HTTP Checks that are configured in specified Defaults.
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -13371,6 +19967,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -13397,6 +19994,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -13427,6 +20025,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -13453,6 +20052,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -13491,6 +20091,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -13517,6 +20118,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -13543,6 +20145,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -13569,6 +20172,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -13664,6 +20268,7 @@ Returns one HTTP Check configuration by its index in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -13690,6 +20295,7 @@ Returns one HTTP Check configuration by its index in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -13766,6 +20372,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -13792,6 +20399,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -13820,6 +20428,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -13846,6 +20455,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -13871,6 +20481,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -13895,6 +20506,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -13938,6 +20550,10 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -13960,6 +20576,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -13986,6 +20603,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -14010,6 +20628,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -14036,6 +20655,7 @@ Replaces a HTTP Check configuration by its index in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -14126,6 +20746,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -14152,6 +20773,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/htt
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -14180,6 +20802,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -14206,6 +20829,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -14231,6 +20855,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -14255,6 +20880,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -14298,6 +20924,10 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -14320,6 +20950,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -14346,6 +20977,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -14370,6 +21002,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -14396,6 +21029,7 @@ Adds a new HTTP Check of the specified type in the specified Defaults.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -14576,6 +21210,7 @@ Returns all HTTP Checks that are configured in specified Healthcheck.
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -14602,6 +21237,7 @@ Returns all HTTP Checks that are configured in specified Healthcheck.
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -14667,6 +21303,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -14693,6 +21330,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -14723,6 +21361,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -14749,6 +21388,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -14787,6 +21427,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -14813,6 +21454,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -14839,6 +21481,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -14865,6 +21508,7 @@ Replaces a whole list of HTTP Checks with the list given in parameter for the sp
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -14960,6 +21604,7 @@ Returns one HTTP Check configuration by its index in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -14986,6 +21631,7 @@ Returns one HTTP Check configuration by its index in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15062,6 +21708,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -15088,6 +21735,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -15116,6 +21764,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15142,6 +21791,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15167,6 +21817,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -15191,6 +21842,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -15234,6 +21886,10 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -15256,6 +21912,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15282,6 +21939,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15306,6 +21964,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15332,6 +21991,7 @@ Replaces a HTTP Check configuration by its index in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15422,6 +22082,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -15448,6 +22109,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }'
@@ -15476,6 +22138,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15502,6 +22165,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15527,6 +22191,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
 |» exclamation_mark|body|boolean|false|none|
 |» headers|body|[[return_header](#schemareturn_header)]|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -15551,6 +22216,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» version|body|string|false|none|
 |» via_socks4|body|boolean|false|none|
 
@@ -15594,6 +22260,10 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
 |» type|set-var|
 |» type|set-var-fmt|
 |» type|unset-var|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -15616,6 +22286,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15642,6 +22313,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -15666,6 +22338,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -15692,6 +22365,7 @@ Adds a new HTTP Check of the specified type in the specified Healthcheck.
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -18159,6 +24833,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Backend
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -18169,9 +24844,12 @@ Replaces a HTTP Request Rule configuration by its index in the specified Backend
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -18208,6 +24886,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Backend
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -18328,6 +25007,11 @@ Replaces a HTTP Request Rule configuration by its index in the specified Backend
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -18487,6 +25171,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Backend.
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -18497,9 +25182,12 @@ Adds a new HTTP Request Rule of the specified type in the specified Backend.
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -18536,6 +25224,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -18656,6 +25345,11 @@ Adds a new HTTP Request Rule of the specified type in the specified Backend.
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -19169,6 +25863,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Default
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -19179,9 +25874,12 @@ Replaces a HTTP Request Rule configuration by its index in the specified Default
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -19218,6 +25916,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Default
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -19338,6 +26037,11 @@ Replaces a HTTP Request Rule configuration by its index in the specified Default
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -19497,6 +26201,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Defaults.
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -19507,9 +26212,12 @@ Adds a new HTTP Request Rule of the specified type in the specified Defaults.
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -19546,6 +26254,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -19666,6 +26375,11 @@ Adds a new HTTP Request Rule of the specified type in the specified Defaults.
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -20179,6 +26893,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Fronten
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -20189,9 +26904,12 @@ Replaces a HTTP Request Rule configuration by its index in the specified Fronten
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -20228,6 +26946,7 @@ Replaces a HTTP Request Rule configuration by its index in the specified Fronten
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -20348,6 +27067,11 @@ Replaces a HTTP Request Rule configuration by its index in the specified Fronten
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -20507,6 +27231,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Frontend.
 |» hint_name|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -20517,9 +27242,12 @@ Adds a new HTTP Request Rule of the specified type in the specified Frontend.
 |» » **additionalProperties**|body|object|false|none|
 |» method_fmt|body|string|false|none|
 |» nice_value|body|integer|false|none|
+|» no_early_hints|body|boolean|false|none|
 |» normalizer|body|string|false|none|
 |» normalizer_full|body|boolean|false|none|
 |» normalizer_strict|body|boolean|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» path_fmt|body|string|false|none|
 |» path_match|body|string|false|none|
 |» protocol|body|string|false|none|
@@ -20556,6 +27284,7 @@ Adds a new HTTP Request Rule of the specified type in the specified Frontend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -20676,6 +27405,11 @@ Adds a new HTTP Request Rule of the specified type in the specified Frontend.
 |» type|set-bandwidth-limit|
 |» type|set-retries|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» type|do-ocsp-request|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -21187,6 +27921,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Backen
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -21226,6 +27961,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Backen
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -21311,6 +28047,10 @@ Replaces a HTTP Response Rule configuration by its index in the specified Backen
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -21466,6 +28206,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Backend.
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -21505,6 +28246,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -21590,6 +28332,10 @@ Adds a new HTTP Response Rule of the specified type in the specified Backend.
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -22099,6 +28845,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Defaul
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -22138,6 +28885,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Defaul
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -22223,6 +28971,10 @@ Replaces a HTTP Response Rule configuration by its index in the specified Defaul
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -22378,6 +29130,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Defaults.
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -22417,6 +29170,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -22502,6 +29256,10 @@ Adds a new HTTP Response Rule of the specified type in the specified Defaults.
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -23011,6 +29769,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Fronte
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -23050,6 +29809,7 @@ Replaces a HTTP Response Rule configuration by its index in the specified Fronte
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -23135,6 +29895,10 @@ Replaces a HTTP Response Rule configuration by its index in the specified Fronte
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -23290,6 +30054,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Frontend.
 |» hdr_prefix|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
 |» map_file|body|string|false|none|
@@ -23329,6 +30094,7 @@ Adds a new HTTP Response Rule of the specified type in the specified Frontend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» wait_at_least|body|integer \| null|false|none|
 |» wait_time|body|integer \| null|false|none|
 
@@ -23414,6 +30180,10 @@ Adds a new HTTP Response Rule of the specified type in the specified Frontend.
 |» type|wait-for-body|
 |» type|set-bandwidth-limit|
 |» type|do-log|
+|» type|set-vars-from-map|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -23611,6 +30381,9 @@ Returns all Log Targets that are configured in specified Backend.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -23674,6 +30447,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/log
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -23702,6 +30478,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -23738,6 +30517,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -23762,6 +30544,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -23855,6 +30640,9 @@ Returns one Log Target configuration by its index in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -23929,6 +30717,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/log
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -23955,6 +30746,9 @@ Replaces a Log Target configuration by its index in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -23983,6 +30777,7 @@ Replaces a Log Target configuration by its index in the specified Backend.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -24056,6 +30851,9 @@ Replaces a Log Target configuration by its index in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24078,6 +30876,9 @@ Replaces a Log Target configuration by its index in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24166,6 +30967,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/log
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24192,6 +30996,9 @@ Adds a new Log Target of the specified type in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24220,6 +31027,7 @@ Adds a new Log Target of the specified type in the specified Backend.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -24293,6 +31101,9 @@ Adds a new Log Target of the specified type in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24315,6 +31126,9 @@ Adds a new Log Target of the specified type in the specified Backend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24493,6 +31307,9 @@ Returns all Log Targets that are configured in specified Defaults.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24556,6 +31373,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/log
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -24584,6 +31404,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24620,6 +31443,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24644,6 +31470,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24737,6 +31566,9 @@ Returns one Log Target configuration by its index in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24811,6 +31643,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/log
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -24837,6 +31672,9 @@ Replaces a Log Target configuration by its index in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24865,6 +31703,7 @@ Replaces a Log Target configuration by its index in the specified Defaults.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -24938,6 +31777,9 @@ Replaces a Log Target configuration by its index in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -24960,6 +31802,9 @@ Replaces a Log Target configuration by its index in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25048,6 +31893,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/log
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25074,6 +31922,9 @@ Adds a new Log Target of the specified type in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25102,6 +31953,7 @@ Adds a new Log Target of the specified type in the specified Defaults.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -25175,6 +32027,9 @@ Adds a new Log Target of the specified type in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25197,6 +32052,9 @@ Adds a new Log Target of the specified type in the specified Defaults.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25375,6 +32233,9 @@ Returns all Log Targets that are configured in specified Frontend.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25438,6 +32299,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/lo
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -25466,6 +32330,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25502,6 +32369,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25526,6 +32396,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25619,6 +32492,9 @@ Returns one Log Target configuration by its index in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25693,6 +32569,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/lo
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25719,6 +32598,9 @@ Replaces a Log Target configuration by its index in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25747,6 +32629,7 @@ Replaces a Log Target configuration by its index in the specified Frontend.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -25820,6 +32703,9 @@ Replaces a Log Target configuration by its index in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25842,6 +32728,9 @@ Replaces a Log Target configuration by its index in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25930,6 +32819,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/lo
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -25956,6 +32848,9 @@ Adds a new Log Target of the specified type in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -25984,6 +32879,7 @@ Adds a new Log Target of the specified type in the specified Frontend.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -26057,6 +32953,9 @@ Adds a new Log Target of the specified type in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26079,6 +32978,9 @@ Adds a new Log Target of the specified type in the specified Frontend.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26256,6 +33158,9 @@ Returns all Log Targets that are configured in the global section.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26319,6 +33224,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global/log_targets 
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -26347,6 +33255,9 @@ Replaces a whole list of global Log Targets with the list given in parameter.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26382,6 +33293,9 @@ Replaces a whole list of global Log Targets with the list given in parameter.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26406,6 +33320,9 @@ Replaces a whole list of global Log Targets with the list given in parameter.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26498,6 +33415,9 @@ Returns one global Log Target configuration by its index.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26572,6 +33492,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global/log_targets/
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26598,6 +33521,9 @@ Replaces a global Log Target configuration by its index.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26625,6 +33551,7 @@ Replaces a global Log Target configuration by its index.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -26698,6 +33625,9 @@ Replaces a global Log Target configuration by its index.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26720,6 +33650,9 @@ Replaces a global Log Target configuration by its index.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26808,6 +33741,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global/log_targets/
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -26834,6 +33770,9 @@ Adds a new global Log Target.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26861,6 +33800,7 @@ Adds a new global Log Target.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -26934,6 +33874,9 @@ Adds a new global Log Target.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -26956,6 +33899,9 @@ Adds a new global Log Target.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27133,6 +34079,9 @@ Returns all Log Targets that are configured in specified LogForward.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27196,6 +34145,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -27224,6 +34176,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27260,6 +34215,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27284,6 +34242,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27377,6 +34338,9 @@ Returns one Log Target configuration by its index in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27451,6 +34415,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27477,6 +34444,9 @@ Replaces a Log Target configuration by its index in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27505,6 +34475,7 @@ Replaces a Log Target configuration by its index in the specified LogForward.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -27578,6 +34549,9 @@ Replaces a Log Target configuration by its index in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27600,6 +34574,9 @@ Replaces a Log Target configuration by its index in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27688,6 +34665,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -27714,6 +34694,9 @@ Adds a new Log Target of the specified type in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27742,6 +34725,7 @@ Adds a new Log Target of the specified type in the specified LogForward.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -27815,6 +34799,9 @@ Adds a new Log Target of the specified type in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27837,6 +34824,9 @@ Adds a new Log Target of the specified type in the specified LogForward.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -27981,19 +34971,19 @@ basic_auth
 
 ## Return an array of all Log Targets
 
-<a id="opIdgetAllLogTargetPeer"></a>
+<a id="opIdgetAllLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
-`GET /services/haproxy/configuration/peers/{parent_name}/log_targets`
+`GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets`
 
-Returns all Log Targets that are configured in specified Peer.
+Returns all Log Targets that are configured in specified LoggersSection.
 
 <h3 id="return-an-array-of-all-log-targets-4-parameters">Parameters</h3>
 
@@ -28015,6 +35005,9 @@ Returns all Log Targets that are configured in specified Peer.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28060,12 +35053,12 @@ basic_auth
 
 ## Replace a Log Target list
 
-<a id="opIdreplaceAllLogTargetPeer"></a>
+<a id="opIdreplaceAllLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -28078,6 +35071,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -28091,9 +35087,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
   ]'
 ```
 
-`PUT /services/haproxy/configuration/peers/{parent_name}/log_targets`
+`PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets`
 
-Replaces a whole list of Log Targets with the list given in parameter for the specified Peer.
+Replaces a whole list of Log Targets with the list given in parameter for the specified LoggersSection.
 
 > Body parameter
 
@@ -28106,6 +35102,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28142,6 +35141,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28166,6 +35168,9 @@ Replaces a whole list of Log Targets with the list given in parameter for the sp
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28225,19 +35230,19 @@ basic_auth
 
 ## Return one Log Target
 
-<a id="opIdgetLogTargetPeer"></a>
+<a id="opIdgetLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets/0 \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
-`GET /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+`GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}`
 
-Returns one Log Target configuration by its index in the specified Peer.
+Returns one Log Target configuration by its index in the specified LoggersSection.
 
 <h3 id="return-one-log-target-4-parameters">Parameters</h3>
 
@@ -28259,6 +35264,9 @@ Returns one Log Target configuration by its index in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28316,12 +35324,12 @@ basic_auth
 
 ## Replace a Log Target
 
-<a id="opIdreplaceLogTargetPeer"></a>
+<a id="opIdreplaceLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets/0 \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -28333,6 +35341,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28345,9 +35356,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
   }'
 ```
 
-`PUT /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+`PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}`
 
-Replaces a Log Target configuration by its index in the specified Peer.
+Replaces a Log Target configuration by its index in the specified LoggersSection.
 
 > Body parameter
 
@@ -28359,6 +35370,9 @@ Replaces a Log Target configuration by its index in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28387,6 +35401,7 @@ Replaces a Log Target configuration by its index in the specified Peer.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -28460,6 +35475,9 @@ Replaces a Log Target configuration by its index in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28482,6 +35500,9 @@ Replaces a Log Target configuration by its index in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28553,12 +35574,12 @@ basic_auth
 
 ## Add a new Log Target
 
-<a id="opIdcreateLogTargetPeer"></a>
+<a id="opIdcreateLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets/0 \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -28570,6 +35591,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -28582,9 +35606,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_ta
   }'
 ```
 
-`POST /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+`POST /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}`
 
-Adds a new Log Target of the specified type in the specified Peer.
+Adds a new Log Target of the specified type in the specified LoggersSection.
 
 > Body parameter
 
@@ -28596,6 +35620,9 @@ Adds a new Log Target of the specified type in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28624,6 +35651,7 @@ Adds a new Log Target of the specified type in the specified Peer.
 |» global|body|boolean|false|none|
 |» length|body|integer|false|none|
 |» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» minlevel|body|string|false|none|
@@ -28697,6 +35725,9 @@ Adds a new Log Target of the specified type in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28719,6 +35750,9 @@ Adds a new Log Target of the specified type in the specified Peer.
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -28790,20 +35824,20 @@ basic_auth
 
 ## Delete a Log Target
 
-<a id="opIddeleteLogTargetPeer"></a>
+<a id="opIddeleteLogTargetLoggersSection"></a>
 
 > Code samples
 
 ```bash
-curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string/log_targets/0 \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
-`DELETE /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+`DELETE /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}`
 
-Deletes a Log Target configuration by its index from the specified Peer.
+Deletes a Log Target configuration by its index from the specified LoggersSection.
 
 <h3 id="delete-a-log-target-4-parameters">Parameters</h3>
 
@@ -28840,6 +35874,932 @@ Deletes a Log Target configuration by its index from the specified Peer.
 ```
 
 <h3 id="delete-a-log-target-4-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Log Target deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an array of all Log Targets
+
+<a id="opIdgetAllLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/peers/{parent_name}/log_targets`
+
+Returns all Log Targets that are configured in specified Peer.
+
+<h3 id="return-an-array-of-all-log-targets-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-all-log-targets-5-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[log_targets](#schemalog_targets)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Log Target list
+
+<a id="opIdreplaceAllLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '[
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]'
+```
+
+`PUT /services/haproxy/configuration/peers/{parent_name}/log_targets`
+
+Replaces a whole list of Log Targets with the list given in parameter for the specified Peer.
+
+> Body parameter
+
+```json
+[
+  {
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }
+]
+```
+
+<h3 id="replace-a-log-target-list-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[log_targets](#schemalog_targets)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }
+]
+```
+
+> 202 Response
+
+```json
+[
+  {
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }
+]
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-log-target-list-5-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|All Log Targets replaced|[log_targets](#schemalog_targets)|
+|202|Accepted|Configuration change accepted and reload requested|[log_targets](#schemalog_targets)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return one Log Target
+
+<a id="opIdgetLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+
+Returns one Log Target configuration by its index in the specified Peer.
+
+<h3 id="return-one-log-target-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Log Target Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-one-log-target-5-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[log_target](#schemalog_target)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a Log Target
+
+<a id="opIdreplaceLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }'
+```
+
+`PUT /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+
+Replaces a Log Target configuration by its index in the specified Peer.
+
+> Body parameter
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+<h3 id="replace-a-log-target-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Log Target Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[log_target](#schemalog_target)|true|none|
+|» address|body|string|false|none|
+|» facility|body|string|false|none|
+|» format|body|string|false|none|
+|» global|body|boolean|false|none|
+|» length|body|integer|false|none|
+|» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» minlevel|body|string|false|none|
+|» nolog|body|boolean|false|none|
+|» profile|body|string|false|none|
+|» sample_range|body|string|false|none|
+|» sample_size|body|integer|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» facility|kern|
+|» facility|user|
+|» facility|mail|
+|» facility|daemon|
+|» facility|auth|
+|» facility|syslog|
+|» facility|lpr|
+|» facility|news|
+|» facility|uucp|
+|» facility|cron|
+|» facility|auth2|
+|» facility|ftp|
+|» facility|ntp|
+|» facility|audit|
+|» facility|alert|
+|» facility|cron2|
+|» facility|local0|
+|» facility|local1|
+|» facility|local2|
+|» facility|local3|
+|» facility|local4|
+|» facility|local5|
+|» facility|local6|
+|» facility|local7|
+|» format|local|
+|» format|rfc3164|
+|» format|rfc5424|
+|» format|priority|
+|» format|short|
+|» format|timed|
+|» format|iso|
+|» format|raw|
+|» level|emerg|
+|» level|alert|
+|» level|crit|
+|» level|err|
+|» level|warning|
+|» level|notice|
+|» level|info|
+|» level|debug|
+|» minlevel|emerg|
+|» minlevel|alert|
+|» minlevel|crit|
+|» minlevel|err|
+|» minlevel|warning|
+|» minlevel|notice|
+|» minlevel|info|
+|» minlevel|debug|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+> 202 Response
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-log-target-5-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Log Target replaced|[log_target](#schemalog_target)|
+|202|Accepted|Configuration change accepted and reload requested|[log_target](#schemalog_target)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new Log Target
+
+<a id="opIdcreateLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "address": "string",
+    "facility": "kern",
+    "format": "local",
+    "global": true,
+    "length": 0,
+    "level": "emerg",
+    "loggers": [
+      "string"
+    ],
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "minlevel": "emerg",
+    "nolog": true,
+    "profile": "string",
+    "sample_range": "string",
+    "sample_size": 0
+  }'
+```
+
+`POST /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+
+Adds a new Log Target of the specified type in the specified Peer.
+
+> Body parameter
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+<h3 id="add-a-new-log-target-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Log Target Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[log_target](#schemalog_target)|true|none|
+|» address|body|string|false|none|
+|» facility|body|string|false|none|
+|» format|body|string|false|none|
+|» global|body|boolean|false|none|
+|» length|body|integer|false|none|
+|» level|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» minlevel|body|string|false|none|
+|» nolog|body|boolean|false|none|
+|» profile|body|string|false|none|
+|» sample_range|body|string|false|none|
+|» sample_size|body|integer|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» facility|kern|
+|» facility|user|
+|» facility|mail|
+|» facility|daemon|
+|» facility|auth|
+|» facility|syslog|
+|» facility|lpr|
+|» facility|news|
+|» facility|uucp|
+|» facility|cron|
+|» facility|auth2|
+|» facility|ftp|
+|» facility|ntp|
+|» facility|audit|
+|» facility|alert|
+|» facility|cron2|
+|» facility|local0|
+|» facility|local1|
+|» facility|local2|
+|» facility|local3|
+|» facility|local4|
+|» facility|local5|
+|» facility|local6|
+|» facility|local7|
+|» format|local|
+|» format|rfc3164|
+|» format|rfc5424|
+|» format|priority|
+|» format|short|
+|» format|timed|
+|» format|iso|
+|» format|raw|
+|» level|emerg|
+|» level|alert|
+|» level|crit|
+|» level|err|
+|» level|warning|
+|» level|notice|
+|» level|info|
+|» level|debug|
+|» minlevel|emerg|
+|» minlevel|alert|
+|» minlevel|crit|
+|» minlevel|err|
+|» minlevel|warning|
+|» minlevel|notice|
+|» minlevel|info|
+|» minlevel|debug|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+> 202 Response
+
+```json
+{
+  "address": "string",
+  "facility": "kern",
+  "format": "local",
+  "global": true,
+  "length": 0,
+  "level": "emerg",
+  "loggers": [
+    "string"
+  ],
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "minlevel": "emerg",
+  "nolog": true,
+  "profile": "string",
+  "sample_range": "string",
+  "sample_size": 0
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-log-target-5-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Log Target created|[log_target](#schemalog_target)|
+|202|Accepted|Configuration change accepted and reload requested|[log_target](#schemalog_target)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a Log Target
+
+<a id="opIddeleteLogTargetPeer"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/log_targets/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/peers/{parent_name}/log_targets/{index}`
+
+Deletes a Log Target configuration by its index from the specified Peer.
+
+<h3 id="delete-a-log-target-5-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|integer|true|Log Target Index|
+|parent_name|path|string|true|Parent name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-log-target-5-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -29621,6 +37581,8 @@ Adds a new server template in the specified backend.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -29645,6 +37607,7 @@ Adds a new server template in the specified backend.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -29764,6 +37727,8 @@ Adds a new server template in the specified backend.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -30070,6 +38035,8 @@ Replaces a server template configuration by its prefix in the specified backend.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -30094,6 +38061,7 @@ Replaces a server template configuration by its prefix in the specified backend.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -30213,6 +38181,8 @@ Replaces a server template configuration by its prefix in the specified backend.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -30578,6 +38548,8 @@ Adds a new server in the specified Backend.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -30602,6 +38574,7 @@ Adds a new server in the specified Backend.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -30720,6 +38693,8 @@ Adds a new server in the specified Backend.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -31021,6 +38996,8 @@ Replaces a server configuration by its name in the specified Backend.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -31045,6 +39022,7 @@ Replaces a server configuration by its name in the specified Backend.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -31163,6 +39141,8 @@ Replaces a server configuration by its name in the specified Backend.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -31524,6 +39504,8 @@ Adds a new server in the specified Peer.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -31548,6 +39530,7 @@ Adds a new server in the specified Peer.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -31666,6 +39649,8 @@ Adds a new server in the specified Peer.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -31967,6 +39952,8 @@ Replaces a server configuration by its name in the specified Peer.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -31991,6 +39978,7 @@ Replaces a server configuration by its name in the specified Peer.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -32109,6 +40097,8 @@ Replaces a server configuration by its name in the specified Peer.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -32470,6 +40460,8 @@ Adds a new server in the specified Ring.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -32494,6 +40486,7 @@ Adds a new server in the specified Ring.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -32612,6 +40605,8 @@ Adds a new server in the specified Ring.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -32913,6 +40908,8 @@ Replaces a server configuration by its name in the specified Ring.
 |» hash_key|body|string|false|none|
 |» health_check_address|body|string|false|none|
 |» health_check_port|body|integer \| null|false|none|
+|» healthcheck|body|string|false|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |» idle_ping|body|integer \| null|false|none|
 |» init-addr|body|string \| null|false|none|
 |» init-state|body|string|false|none|
@@ -32937,6 +40934,7 @@ Replaces a server configuration by its name in the specified Ring.
 |» on-error|body|string|false|none|
 |» on-marked-down|body|string|false|none|
 |» on-marked-up|body|string|false|none|
+|» pha|body|string|false|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |» pool_conn_name|body|string|false|none|
 |» pool_low_conn|body|integer \| null|false|none|
 |» pool_max_conn|body|integer \| null|false|none|
@@ -33055,6 +41053,8 @@ Replaces a server configuration by its name in the specified Ring.
 |» on-error|mark-down|
 |» on-marked-down|shutdown-sessions|
 |» on-marked-up|shutdown-backup-sessions|
+|» pha|enabled|
+|» pha|disabled|
 |» proxy-v2-options|authority|
 |» proxy-v2-options|cert-cn|
 |» proxy-v2-options|cert-key|
@@ -34768,6 +42768,7 @@ Returns all TCP Checks that are configured in specified Backend.
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -34790,6 +42791,7 @@ Returns all TCP Checks that are configured in specified Backend.
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -34851,6 +42853,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -34873,6 +42876,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ]'
@@ -34899,6 +42903,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -34921,6 +42926,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -34955,6 +42961,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -34977,6 +42984,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -34999,6 +43007,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -35021,6 +43030,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -35112,6 +43122,7 @@ Returns one TCP Check configuration by its index in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35134,6 +43145,7 @@ Returns one TCP Check configuration by its index in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35206,6 +43218,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -35228,6 +43241,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -35252,6 +43266,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35274,6 +43289,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35300,6 +43316,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -35320,6 +43337,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -35336,6 +43354,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -35354,6 +43373,9 @@ Replaces a TCP Check configuration by its index in the specified Backend.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -35373,6 +43395,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35395,6 +43418,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35415,6 +43439,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35437,6 +43462,7 @@ Replaces a TCP Check configuration by its index in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35523,6 +43549,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -35545,6 +43572,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/backends/string/tcp
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -35569,6 +43597,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35591,6 +43620,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35617,6 +43647,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -35637,6 +43668,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -35653,6 +43685,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -35671,6 +43704,9 @@ Adds a new TCP Check of the specified type in the specified Backend.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -35690,6 +43726,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35712,6 +43749,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35732,6 +43770,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -35754,6 +43793,7 @@ Adds a new TCP Check of the specified type in the specified Backend.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -35930,6 +43970,7 @@ Returns all TCP Checks that are configured in specified Defaults.
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -35952,6 +43993,7 @@ Returns all TCP Checks that are configured in specified Defaults.
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -36013,6 +44055,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -36035,6 +44078,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ]'
@@ -36061,6 +44105,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -36083,6 +44128,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -36117,6 +44163,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -36139,6 +44186,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -36161,6 +44209,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -36183,6 +44232,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -36274,6 +44324,7 @@ Returns one TCP Check configuration by its index in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36296,6 +44347,7 @@ Returns one TCP Check configuration by its index in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36368,6 +44420,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -36390,6 +44443,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -36414,6 +44468,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36436,6 +44491,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36462,6 +44518,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -36482,6 +44539,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -36498,6 +44556,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -36516,6 +44575,9 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -36535,6 +44597,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36557,6 +44620,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36577,6 +44641,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36599,6 +44664,7 @@ Replaces a TCP Check configuration by its index in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36685,6 +44751,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -36707,6 +44774,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string/tcp
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -36731,6 +44799,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36753,6 +44822,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36779,6 +44849,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -36799,6 +44870,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -36815,6 +44887,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -36833,6 +44906,9 @@ Adds a new TCP Check of the specified type in the specified Defaults.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -36852,6 +44928,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36874,6 +44951,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -36894,6 +44972,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -36916,6 +44995,7 @@ Adds a new TCP Check of the specified type in the specified Defaults.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37092,6 +45172,7 @@ Returns all TCP Checks that are configured in specified Healthcheck.
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37114,6 +45195,7 @@ Returns all TCP Checks that are configured in specified Healthcheck.
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -37175,6 +45257,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -37197,6 +45280,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ]'
@@ -37223,6 +45307,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37245,6 +45330,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -37279,6 +45365,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37301,6 +45388,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -37323,6 +45411,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37345,6 +45434,7 @@ Replaces a whole list of TCP Checks with the list given in parameter for the spe
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -37436,6 +45526,7 @@ Returns one TCP Check configuration by its index in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -37458,6 +45549,7 @@ Returns one TCP Check configuration by its index in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37530,6 +45622,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37552,6 +45645,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -37576,6 +45670,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -37598,6 +45693,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37624,6 +45720,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -37644,6 +45741,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -37660,6 +45758,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -37678,6 +45777,9 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -37697,6 +45799,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -37719,6 +45822,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37739,6 +45843,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -37761,6 +45866,7 @@ Replaces a TCP Check configuration by its index in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37847,6 +45953,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -37869,6 +45976,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/healthchecks/string
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }'
 ```
@@ -37893,6 +46001,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -37915,6 +46024,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -37941,6 +46051,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
 |» hex_fmt|body|string|false|none|
 |» hex_string|body|string|false|none|
 |» linger|body|boolean|false|none|
+|» map_file|body|string|false|none|
 |» match|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -37961,6 +46072,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
 |» var_fmt|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 |» via_socks4|body|boolean|false|none|
 
 #### Enumerated Values
@@ -37977,6 +46089,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
 |» action|set-var|
 |» action|set-var-fmt|
 |» action|unset-var|
+|» action|set-vars-from-map|
 |» error_status|L7OKC|
 |» error_status|L7RSP|
 |» error_status|L7STS|
@@ -37995,6 +46108,9 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
 |» tout_status|L7TOUT|
 |» tout_status|L6TOUT|
 |» tout_status|L4TOUT|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -38014,6 +46130,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -38036,6 +46153,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -38056,6 +46174,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -38078,6 +46197,7 @@ Adds a new TCP Check of the specified type in the specified Healthcheck.
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -38540,12 +46660,16 @@ Replaces a TCP Request Rule configuration by its index in the specified Backend.
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -38567,6 +46691,7 @@ Replaces a TCP Request Rule configuration by its index in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -38611,6 +46736,8 @@ Replaces a TCP Request Rule configuration by its index in the specified Backend.
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -38628,6 +46755,9 @@ Replaces a TCP Request Rule configuration by its index in the specified Backend.
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -38767,12 +46897,16 @@ Adds a new TCP Request Rule of the specified type in the specified Backend.
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -38794,6 +46928,7 @@ Adds a new TCP Request Rule of the specified type in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -38838,6 +46973,8 @@ Adds a new TCP Request Rule of the specified type in the specified Backend.
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -38855,6 +46992,9 @@ Adds a new TCP Request Rule of the specified type in the specified Backend.
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -39336,12 +47476,16 @@ Replaces a TCP Request Rule configuration by its index in the specified Defaults
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -39363,6 +47507,7 @@ Replaces a TCP Request Rule configuration by its index in the specified Defaults
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -39407,6 +47552,8 @@ Replaces a TCP Request Rule configuration by its index in the specified Defaults
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -39424,6 +47571,9 @@ Replaces a TCP Request Rule configuration by its index in the specified Defaults
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -39563,12 +47713,16 @@ Adds a new TCP Request Rule of the specified type in the specified Defaults.
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -39590,6 +47744,7 @@ Adds a new TCP Request Rule of the specified type in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -39634,6 +47789,8 @@ Adds a new TCP Request Rule of the specified type in the specified Defaults.
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -39651,6 +47808,9 @@ Adds a new TCP Request Rule of the specified type in the specified Defaults.
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -40132,12 +48292,16 @@ Replaces a TCP Request Rule configuration by its index in the specified Frontend
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -40159,6 +48323,7 @@ Replaces a TCP Request Rule configuration by its index in the specified Frontend
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -40203,6 +48368,8 @@ Replaces a TCP Request Rule configuration by its index in the specified Frontend
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -40220,6 +48387,9 @@ Replaces a TCP Request Rule configuration by its index in the specified Frontend
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -40359,12 +48529,16 @@ Adds a new TCP Request Rule of the specified type in the specified Frontend.
 |» gpt_value|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» nice_value|body|integer|false|none|
+|» ocsp_reason_var|body|string|false|Variable, with its scope, that receives the OCSP check error code|
+|» ocsp_status_var|body|string|false|Variable, with its scope, that receives the OCSP status of the client certificate|
 |» resolve_protocol|body|string|false|none|
 |» resolve_resolvers|body|string|false|none|
 |» resolve_var|body|string|false|none|
@@ -40386,6 +48560,7 @@ Adds a new TCP Request Rule of the specified type in the specified Frontend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -40430,6 +48605,8 @@ Adds a new TCP Request Rule of the specified type in the specified Frontend.
 |» action|use-service|
 |» action|set-retries|
 |» action|do-log|
+|» action|set-vars-from-map|
+|» action|do-ocsp-request|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -40447,6 +48624,9 @@ Adds a new TCP Request Rule of the specified type in the specified Frontend.
 |» type|content|
 |» type|inspect-delay|
 |» type|session|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -40927,8 +49107,10 @@ Replaces a TCP Response Rule configuration by its index in the specified Backend
 |» expr|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -40946,6 +49128,7 @@ Replaces a TCP Response Rule configuration by its index in the specified Backend
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -40974,6 +49157,7 @@ Replaces a TCP Response Rule configuration by its index in the specified Backend
 |» action|silent-drop|
 |» action|unset-var|
 |» action|do-log|
+|» action|set-vars-from-map|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -40987,6 +49171,9 @@ Replaces a TCP Response Rule configuration by its index in the specified Backend
 |» log_level|silent|
 |» type|content|
 |» type|inspect-delay|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -41123,8 +49310,10 @@ Adds a new TCP Response Rule of the specified type in the specified Backend.
 |» expr|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -41142,6 +49331,7 @@ Adds a new TCP Response Rule of the specified type in the specified Backend.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -41170,6 +49360,7 @@ Adds a new TCP Response Rule of the specified type in the specified Backend.
 |» action|silent-drop|
 |» action|unset-var|
 |» action|do-log|
+|» action|set-vars-from-map|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -41183,6 +49374,9 @@ Adds a new TCP Response Rule of the specified type in the specified Backend.
 |» log_level|silent|
 |» type|content|
 |» type|inspect-delay|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -41661,8 +49855,10 @@ Replaces a TCP Response Rule configuration by its index in the specified Default
 |» expr|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -41680,6 +49876,7 @@ Replaces a TCP Response Rule configuration by its index in the specified Default
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -41708,6 +49905,7 @@ Replaces a TCP Response Rule configuration by its index in the specified Default
 |» action|silent-drop|
 |» action|unset-var|
 |» action|do-log|
+|» action|set-vars-from-map|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -41721,6 +49919,9 @@ Replaces a TCP Response Rule configuration by its index in the specified Default
 |» log_level|silent|
 |» type|content|
 |» type|inspect-delay|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -41857,8 +50058,10 @@ Adds a new TCP Response Rule of the specified type in the specified Defaults.
 |» expr|body|string|false|none|
 |» log_level|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» lua_action|body|string|false|none|
 |» lua_params|body|string|false|none|
+|» map_file|body|string|false|none|
 |» mark_value|body|string|false|none|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
@@ -41876,6 +50079,7 @@ Adds a new TCP Response Rule of the specified type in the specified Defaults.
 |» var_format|body|string|false|none|
 |» var_name|body|string|false|none|
 |» var_scope|body|string|false|none|
+|» var_type|body|string|false|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -41904,6 +50108,7 @@ Adds a new TCP Response Rule of the specified type in the specified Defaults.
 |» action|silent-drop|
 |» action|unset-var|
 |» action|do-log|
+|» action|set-vars-from-map|
 |» cond|if|
 |» cond|unless|
 |» log_level|emerg|
@@ -41917,6 +50122,9 @@ Adds a new TCP Response Rule of the specified type in the specified Defaults.
 |» log_level|silent|
 |» type|content|
 |» type|inspect-delay|
+|» var_type|str|
+|» var_type|int|
+|» var_type|bool|
 
 > Example responses
 
@@ -42103,6 +50311,10 @@ Returns an array of all configured caches.
 ```json
 [
   {
+    "early_hints": {
+      "mode": "on",
+      "ratio": 1
+    },
     "max_age": 0,
     "max_object_size": 0,
     "max_secondary_entries": 0,
@@ -42160,6 +50372,10 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/caches \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
+    "early_hints": {
+      "mode": "on",
+      "ratio": 1
+    },
     "max_age": 0,
     "max_object_size": 0,
     "max_secondary_entries": 0,
@@ -42181,6 +50397,10 @@ Adds a new cache section to the configuration file.
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42202,6 +50422,9 @@ Adds a new cache section to the configuration file.
 |version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
 |force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
 |body|body|[cache](#schemacache)|true|none|
+|» early_hints|body|object \| null|false|none|
+|» » mode|body|string|true|none|
+|» » ratio|body|integer \| null|false|none|
 |» max_age|body|integer|false|none|
 |» max_object_size|body|integer|false|none|
 |» max_secondary_entries|body|integer|false|none|
@@ -42211,12 +50434,24 @@ Adds a new cache section to the configuration file.
 |» process_vary|body|boolean \| null|false|none|
 |» total_max_size|body|integer|false|none|
 
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » mode|on|
+|» » mode|off|
+|» » mode|only|
+
 > Example responses
 
 > 201 Response
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42234,6 +50469,10 @@ Adds a new cache section to the configuration file.
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42333,6 +50572,10 @@ Returns one cache section configuration by its name.
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42402,6 +50645,10 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/caches/string \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
+    "early_hints": {
+      "mode": "on",
+      "ratio": 1
+    },
     "max_age": 0,
     "max_object_size": 0,
     "max_secondary_entries": 0,
@@ -42423,6 +50670,10 @@ Replaces a cache configuration by its name.
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42445,6 +50696,9 @@ Replaces a cache configuration by its name.
 |version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
 |force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
 |body|body|[cache](#schemacache)|true|none|
+|» early_hints|body|object \| null|false|none|
+|» » mode|body|string|true|none|
+|» » ratio|body|integer \| null|false|none|
 |» max_age|body|integer|false|none|
 |» max_object_size|body|integer|false|none|
 |» max_secondary_entries|body|integer|false|none|
@@ -42454,12 +50708,24 @@ Replaces a cache configuration by its name.
 |» process_vary|body|boolean \| null|false|none|
 |» total_max_size|body|integer|false|none|
 
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » mode|on|
+|» » mode|off|
+|» » mode|only|
+
 > Example responses
 
 > 200 Response
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -42477,6 +50743,10 @@ Replaces a cache configuration by its name.
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -44497,6 +52767,16 @@ Returns an array of all configured defaults sections.
       "secure": true,
       "type": "rewrite"
     },
+    "decompression": {
+      "algos_req": [
+        "uslz-auto"
+      ],
+      "algos_res": [
+        "uslz-auto"
+      ],
+      "mode_req": "none",
+      "mode_res": "none"
+    },
     "default_backend": "string",
     "default_server": {
       "agent-addr": "string",
@@ -44537,6 +52817,8 @@ Returns an array of all configured defaults sections.
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -44561,6 +52843,7 @@ Returns an array of all configured defaults sections.
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -44855,6 +53138,39 @@ Returns an array of all configured defaults sections.
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
+      }
+    ],
     "http_after_response_rule_list": [
       {
         "cond": "unless",
@@ -44881,6 +53197,7 @@ Returns an array of all configured defaults sections.
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -44907,6 +53224,7 @@ Returns an array of all configured defaults sections.
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -44946,6 +53264,9 @@ Returns an array of all configured defaults sections.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -44976,6 +53297,7 @@ Returns an array of all configured defaults sections.
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -44998,6 +53320,7 @@ Returns an array of all configured defaults sections.
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -45144,6 +53467,16 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "secure": true,
       "type": "rewrite"
     },
+    "decompression": {
+      "algos_req": [
+        "uslz-auto"
+      ],
+      "algos_res": [
+        "uslz-auto"
+      ],
+      "mode_req": "none",
+      "mode_res": "none"
+    },
     "default_backend": "string",
     "default_server": {
       "agent-addr": "string",
@@ -45184,6 +53517,8 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -45208,6 +53543,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -45502,6 +53838,39 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
+      }
+    ],
     "http_after_response_rule_list": [
       {
         "cond": "unless",
@@ -45528,6 +53897,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -45554,6 +53924,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -45593,6 +53964,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -45623,6 +53997,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -45645,6 +54020,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -45759,6 +54135,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -45799,6 +54185,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -45823,6 +54211,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -46117,6 +54506,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -46143,6 +54565,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -46169,6 +54592,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -46208,6 +54632,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -46238,6 +54665,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -46260,6 +54688,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -46314,6 +54743,7 @@ Adds a new defaults section to the configuration file.
 |» connect_timeout|body|integer \| null|false|none|
 |» contstats|body|string|false|none|
 |» cookie|body|[cookie](#schemacookie)|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_backend|body|string|false|none|
 |» default_server|body|[default_server](#schemadefault_server)|false|none|
 |» disable_h2_upgrade|body|string|false|none|
@@ -46412,6 +54842,9 @@ Adds a new defaults section to the configuration file.
 |» unique_id_header|body|string|false|none|
 |» use_small_buffers|body|[use_small_buffers](#schemause_small_buffers)|false|Enables support for small buffers for the given categories.|
 |» acl_list|body|[acls](#schemaacls)|false|HAProxy ACL lines array (corresponds to acl directives)|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_check_list|body|[http_checks](#schemahttp_checks)|false|none|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -46629,6 +55062,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -46669,6 +55112,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -46693,6 +55138,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -46987,6 +55433,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -47013,6 +55492,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -47039,6 +55519,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -47078,6 +55559,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -47108,6 +55592,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -47130,6 +55615,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -47236,6 +55722,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -47276,6 +55772,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -47300,6 +55798,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -47594,6 +56093,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -47620,6 +56152,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -47646,6 +56179,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -47685,6 +56219,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -47715,6 +56252,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -47737,6 +56275,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -47909,6 +56448,16 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "secure": true,
       "type": "rewrite"
     },
+    "decompression": {
+      "algos_req": [
+        "uslz-auto"
+      ],
+      "algos_res": [
+        "uslz-auto"
+      ],
+      "mode_req": "none",
+      "mode_res": "none"
+    },
     "default_backend": "string",
     "default_server": {
       "agent-addr": "string",
@@ -47949,6 +56498,8 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -47973,6 +56524,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -48267,6 +56819,39 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
+      }
+    ],
     "http_after_response_rule_list": [
       {
         "cond": "unless",
@@ -48293,6 +56878,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -48319,6 +56905,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -48358,6 +56945,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -48388,6 +56978,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -48410,6 +57001,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults \
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -48520,6 +57112,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -48560,6 +57162,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -48584,6 +57188,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -48878,6 +57483,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -48904,6 +57542,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -48930,6 +57569,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -48969,6 +57609,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -48999,6 +57642,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -49021,6 +57665,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -49075,6 +57720,7 @@ Adds a new defaults section to the configuration file.
 |» connect_timeout|body|integer \| null|false|none|
 |» contstats|body|string|false|none|
 |» cookie|body|[cookie](#schemacookie)|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_backend|body|string|false|none|
 |» default_server|body|[default_server](#schemadefault_server)|false|none|
 |» disable_h2_upgrade|body|string|false|none|
@@ -49173,6 +57819,9 @@ Adds a new defaults section to the configuration file.
 |» unique_id_header|body|string|false|none|
 |» use_small_buffers|body|[use_small_buffers](#schemause_small_buffers)|false|Enables support for small buffers for the given categories.|
 |» acl_list|body|[acls](#schemaacls)|false|HAProxy ACL lines array (corresponds to acl directives)|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_check_list|body|[http_checks](#schemahttp_checks)|false|none|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -49390,6 +58039,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -49430,6 +58089,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -49454,6 +58115,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -49748,6 +58410,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -49774,6 +58469,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -49800,6 +58496,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -49839,6 +58536,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -49869,6 +58569,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -49891,6 +58592,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -49997,6 +58699,16 @@ Adds a new defaults section to the configuration file.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -50037,6 +58749,8 @@ Adds a new defaults section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -50061,6 +58775,7 @@ Adds a new defaults section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -50355,6 +59070,39 @@ Adds a new defaults section to the configuration file.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -50381,6 +59129,7 @@ Adds a new defaults section to the configuration file.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -50407,6 +59156,7 @@ Adds a new defaults section to the configuration file.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -50446,6 +59196,9 @@ Adds a new defaults section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -50476,6 +59229,7 @@ Adds a new defaults section to the configuration file.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -50498,6 +59252,7 @@ Adds a new defaults section to the configuration file.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -50687,6 +59442,16 @@ Returns one defaults section configuration by its name.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -50727,6 +59492,8 @@ Returns one defaults section configuration by its name.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -50751,6 +59518,7 @@ Returns one defaults section configuration by its name.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -51045,6 +59813,39 @@ Returns one defaults section configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -51071,6 +59872,7 @@ Returns one defaults section configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -51097,6 +59899,7 @@ Returns one defaults section configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -51136,6 +59939,9 @@ Returns one defaults section configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -51166,6 +59972,7 @@ Returns one defaults section configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -51188,6 +59995,7 @@ Returns one defaults section configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -51346,6 +60154,16 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
       "secure": true,
       "type": "rewrite"
     },
+    "decompression": {
+      "algos_req": [
+        "uslz-auto"
+      ],
+      "algos_res": [
+        "uslz-auto"
+      ],
+      "mode_req": "none",
+      "mode_res": "none"
+    },
     "default_backend": "string",
     "default_server": {
       "agent-addr": "string",
@@ -51386,6 +60204,8 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -51410,6 +60230,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -51704,6 +60525,39 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
+      }
+    ],
     "http_after_response_rule_list": [
       {
         "cond": "unless",
@@ -51730,6 +60584,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -51756,6 +60611,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -51795,6 +60651,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -51825,6 +60684,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -51847,6 +60707,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/defaults/string \
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -51957,6 +60818,16 @@ Replaces a defaults section configuration by its name.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -51997,6 +60868,8 @@ Replaces a defaults section configuration by its name.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -52021,6 +60894,7 @@ Replaces a defaults section configuration by its name.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -52315,6 +61189,39 @@ Replaces a defaults section configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -52341,6 +61248,7 @@ Replaces a defaults section configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -52367,6 +61275,7 @@ Replaces a defaults section configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -52406,6 +61315,9 @@ Replaces a defaults section configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -52436,6 +61348,7 @@ Replaces a defaults section configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -52458,6 +61371,7 @@ Replaces a defaults section configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -52513,6 +61427,7 @@ Replaces a defaults section configuration by its name.
 |» connect_timeout|body|integer \| null|false|none|
 |» contstats|body|string|false|none|
 |» cookie|body|[cookie](#schemacookie)|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_backend|body|string|false|none|
 |» default_server|body|[default_server](#schemadefault_server)|false|none|
 |» disable_h2_upgrade|body|string|false|none|
@@ -52611,6 +61526,9 @@ Replaces a defaults section configuration by its name.
 |» unique_id_header|body|string|false|none|
 |» use_small_buffers|body|[use_small_buffers](#schemause_small_buffers)|false|Enables support for small buffers for the given categories.|
 |» acl_list|body|[acls](#schemaacls)|false|HAProxy ACL lines array (corresponds to acl directives)|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_check_list|body|[http_checks](#schemahttp_checks)|false|none|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -52828,6 +61746,16 @@ Replaces a defaults section configuration by its name.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -52868,6 +61796,8 @@ Replaces a defaults section configuration by its name.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -52892,6 +61822,7 @@ Replaces a defaults section configuration by its name.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -53186,6 +62117,39 @@ Replaces a defaults section configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -53212,6 +62176,7 @@ Replaces a defaults section configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -53238,6 +62203,7 @@ Replaces a defaults section configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -53277,6 +62243,9 @@ Replaces a defaults section configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -53307,6 +62276,7 @@ Replaces a defaults section configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -53329,6 +62299,7 @@ Replaces a defaults section configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -53435,6 +62406,16 @@ Replaces a defaults section configuration by its name.
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -53475,6 +62456,8 @@ Replaces a defaults section configuration by its name.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -53499,6 +62482,7 @@ Replaces a defaults section configuration by its name.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -53793,6 +62777,39 @@ Replaces a defaults section configuration by its name.
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -53819,6 +62836,7 @@ Replaces a defaults section configuration by its name.
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -53845,6 +62863,7 @@ Replaces a defaults section configuration by its name.
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -53884,6 +62903,9 @@ Replaces a defaults section configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -53914,6 +62936,7 @@ Replaces a defaults section configuration by its name.
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -53936,6 +62959,7 @@ Replaces a defaults section configuration by its name.
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -54383,6 +63407,7 @@ Replaces a QUIC Initial Rule configuration by its index in the specified Default
 |» cond|body|string|false|none|
 |» cond_test|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» type|body|string|true|none|
@@ -54516,6 +63541,7 @@ Adds a new QUIC Initial Rule of the specified type in the specified Defaults.
 |» cond|body|string|false|none|
 |» cond_test|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» type|body|string|true|none|
@@ -54973,6 +63999,7 @@ Replaces a QUIC Initial Rule configuration by its index in the specified Fronten
 |» cond|body|string|false|none|
 |» cond_test|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» type|body|string|true|none|
@@ -55106,6 +64133,7 @@ Adds a new QUIC Initial Rule of the specified type in the specified Frontend.
 |» cond|body|string|false|none|
 |» cond_test|body|string|false|none|
 |» log_profile|body|string|false|none|
+|» loggers|body|[string]|false|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |» metadata|body|object|false|none|
 |» » **additionalProperties**|body|object|false|none|
 |» type|body|string|true|none|
@@ -56376,6 +65404,7 @@ Returns an array of all configured frontends.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -56475,6 +65504,7 @@ Returns an array of all configured frontends.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -56551,11 +65581,44 @@ Returns an array of all configured frontends.
         "type": "request"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "force_be_switch_list": [
@@ -56612,6 +65675,9 @@ Returns an array of all configured frontends.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -56772,6 +65838,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -56871,6 +65938,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -56947,11 +66015,44 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends \
         "type": "request"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "force_be_switch_list": [
@@ -57008,6 +66109,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -57132,6 +66236,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -57231,6 +66336,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -57307,11 +66413,44 @@ Adds a new frontend to the configuration file.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -57368,6 +66507,9 @@ Adds a new frontend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -57448,6 +66590,7 @@ Adds a new frontend to the configuration file.
 |» clitcpka_intvl|body|integer \| null|false|none|
 |» compression|body|[compression](#schemacompression)|false|none|
 |» contstats|body|string|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_backend|body|string|false|none|
 |» description|body|string|false|none|
 |» disable_h2_upgrade|body|string|false|none|
@@ -57515,7 +66658,10 @@ Adds a new frontend to the configuration file.
 |» binds|body|object|false|none|
 |» » **additionalProperties**|body|[bind](#schemabind)|false|HAProxy frontend bind configuration|
 |» capture_list|body|[captures](#schemacaptures)|false|none|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
 |» filter_list|body|[filters](#schemafilters)|false|HAProxy filters array (corresponds to filter directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» force_be_switch_list|body|[force_be_switches](#schemaforce_be_switches)|false|none|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -57662,6 +66808,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -57761,6 +66908,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -57837,11 +66985,44 @@ Adds a new frontend to the configuration file.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -57898,6 +67079,9 @@ Adds a new frontend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -58018,6 +67202,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -58117,6 +67302,7 @@ Adds a new frontend to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -58193,11 +67379,44 @@ Adds a new frontend to the configuration file.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -58254,6 +67473,9 @@ Adds a new frontend to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -58457,6 +67679,7 @@ Returns one frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -58556,6 +67779,7 @@ Returns one frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -58632,11 +67856,44 @@ Returns one frontend configuration by its name.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -58693,6 +67950,9 @@ Returns one frontend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -58865,6 +68125,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -58964,6 +68225,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -59040,11 +68302,44 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string \
         "type": "request"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "force_be_switch_list": [
@@ -59101,6 +68396,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -59225,6 +68523,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -59324,6 +68623,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -59400,11 +68700,44 @@ Replaces a frontend configuration by its name.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -59461,6 +68794,9 @@ Replaces a frontend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -59542,6 +68878,7 @@ Replaces a frontend configuration by its name.
 |» clitcpka_intvl|body|integer \| null|false|none|
 |» compression|body|[compression](#schemacompression)|false|none|
 |» contstats|body|string|false|none|
+|» decompression|body|[decompression](#schemadecompression)|false|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |» default_backend|body|string|false|none|
 |» description|body|string|false|none|
 |» disable_h2_upgrade|body|string|false|none|
@@ -59609,7 +68946,10 @@ Replaces a frontend configuration by its name.
 |» binds|body|object|false|none|
 |» » **additionalProperties**|body|[bind](#schemabind)|false|HAProxy frontend bind configuration|
 |» capture_list|body|[captures](#schemacaptures)|false|none|
+|» filter_config_list|body|[filter_configs](#schemafilter_configs)|false|HAProxy filter configurations array (corresponds to filter-config directive)|
 |» filter_list|body|[filters](#schemafilters)|false|HAProxy filters array (corresponds to filter directive)|
+|» filter_rule_list|body|[filter_rules](#schemafilter_rules)|false|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|» filter_sequence_list|body|[filter_sequences](#schemafilter_sequences)|false|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |» force_be_switch_list|body|[force_be_switches](#schemaforce_be_switches)|false|none|
 |» http_after_response_rule_list|body|[http_after_response_rules](#schemahttp_after_response_rules)|false|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |» http_error_rule_list|body|[http_error_rules](#schemahttp_error_rules)|false|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -59756,6 +69096,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -59855,6 +69196,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -59931,11 +69273,44 @@ Replaces a frontend configuration by its name.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -59992,6 +69367,9 @@ Replaces a frontend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -60112,6 +69490,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -60211,6 +69590,7 @@ Replaces a frontend configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -60287,11 +69667,44 @@ Replaces a frontend configuration by its name.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -60348,6 +69761,9 @@ Replaces a frontend configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -61221,6 +70637,7 @@ Returns all binds that are configured in specified Frontend.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -61365,6 +70782,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/bi
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -61473,6 +70891,7 @@ Adds a new bind in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -61580,6 +70999,7 @@ Adds a new bind in the specified Frontend.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -61731,6 +71151,7 @@ Adds a new bind in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -61835,6 +71256,7 @@ Adds a new bind in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -62022,6 +71444,7 @@ Returns one bind configuration by its name in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -62178,6 +71601,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/frontends/string/bi
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -62286,6 +71710,7 @@ Replaces a bind configuration by its name in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -62394,6 +71819,7 @@ Replaces a bind configuration by its name in the specified Frontend.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -62545,6 +71971,7 @@ Replaces a bind configuration by its name in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -62649,6 +72076,7 @@ Replaces a bind configuration by its name in the specified Frontend.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -62909,6 +72337,7 @@ Returns all binds that are configured in specified LogForward.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -63053,6 +72482,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -63161,6 +72591,7 @@ Adds a new bind in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -63268,6 +72699,7 @@ Adds a new bind in the specified LogForward.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -63419,6 +72851,7 @@ Adds a new bind in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -63523,6 +72956,7 @@ Adds a new bind in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -63710,6 +73144,7 @@ Returns one bind configuration by its name in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -63866,6 +73301,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -63974,6 +73410,7 @@ Replaces a bind configuration by its name in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -64082,6 +73519,7 @@ Replaces a bind configuration by its name in the specified LogForward.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -64233,6 +73671,7 @@ Replaces a bind configuration by its name in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -64337,6 +73776,7 @@ Replaces a bind configuration by its name in the specified LogForward.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -64597,6 +74037,7 @@ Returns all binds that are configured in specified Peer.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -64741,6 +74182,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/binds 
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -64849,6 +74291,7 @@ Adds a new bind in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -64956,6 +74399,7 @@ Adds a new bind in the specified Peer.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -65107,6 +74551,7 @@ Adds a new bind in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -65211,6 +74656,7 @@ Adds a new bind in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -65398,6 +74844,7 @@ Returns one bind configuration by its name in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -65554,6 +75001,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peers/string/binds/
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -65662,6 +75110,7 @@ Replaces a bind configuration by its name in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -65770,6 +75219,7 @@ Replaces a bind configuration by its name in the specified Peer.
 |» gid|body|integer|false|none|
 |» group|body|string|false|none|
 |» guid_prefix|body|string|false|none|
+|» http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» id|body|string|false|none|
 |» idle_ping|body|integer \| null|false|none|
 |» interface|body|string|false|none|
@@ -65921,6 +75371,7 @@ Replaces a bind configuration by its name in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -66025,6 +75476,7 @@ Replaces a bind configuration by its name in the specified Peer.
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -68203,6 +77655,12 @@ Returns global part of configuration.
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -68269,6 +77727,7 @@ Returns global part of configuration.
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -68356,8 +77815,10 @@ Returns global part of configuration.
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -68423,6 +77884,7 @@ Returns global part of configuration.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -68582,7 +78044,13 @@ Returns global part of configuration.
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -68591,6 +78059,7 @@ Returns global part of configuration.
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -68601,6 +78070,7 @@ Returns global part of configuration.
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -68639,18 +78109,48 @@ Returns global part of configuration.
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -68663,12 +78163,15 @@ Returns global part of configuration.
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -68681,8 +78184,10 @@ Returns global part of configuration.
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -68698,6 +78203,9 @@ Returns global part of configuration.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -68755,6 +78263,12 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
+    "acceptable_http_request_violations": [
+      "string"
+    ],
+    "acceptable_http_response_violations": [
+      "string"
+    ],
     "chroot": "string",
     "close_spread_time": 0,
     "cluster_secret": "string",
@@ -68821,6 +78335,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "property_name_list": "string",
       "property_separator": "string"
     },
+    "filter_api": "default",
     "force_cfg_parser_pause": 0,
     "gid": 0,
     "grace": 0,
@@ -68908,8 +78423,10 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       },
       "maxdelay": 0,
       "mindelay": 0,
-      "mode": "enabled"
+      "mode": "enabled",
+      "timeout": 0
     },
+    "on_unreliable_rules": "notice",
     "performance_options": {
       "busy_polling": true,
       "fd_hard_limit": 0,
@@ -68975,6 +78492,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -69134,7 +78652,13 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "applet_zero_copy_forwarding": "enabled",
       "cli_max_payload_size": 0,
       "comp_maxlevel": 0,
+      "comp_res_ring": "enabled",
+      "debug_file_directories": [
+        "string"
+      ],
       "defaults_purge": true,
+      "defaults_purge_servers": true,
+      "disable_elf_symbols": true,
       "disable_fast_forward": true,
       "disable_zero_copy_forwarding": true,
       "epoll_mask_events": [
@@ -69143,6 +78667,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "events_max_events_at_once": 1,
       "fail_alloc": true,
       "fd_edge_triggered": "enabled",
+      "fd_tables": "shared",
       "glitches_kill_cpu_usage": 0,
       "h1_be_glitches_threshold": 0,
       "h1_fe_glitches_threshold": 0,
@@ -69153,6 +78678,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "h2_be_max_concurrent_streams": 0,
       "h2_be_max_frames_at_once": 0,
       "h2_be_rxbuf": 0,
+      "h2_fe_enabled": "enabled",
       "h2_fe_glitches_threshold": 0,
       "h2_fe_initial_window_size": 0,
       "h2_fe_max_concurrent_streams": 0,
@@ -69191,18 +78717,48 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "ring_queues": 0,
       "runqueue_depth": 0,
       "sched_low_latency": "enabled",
+      "sched_remote_work_budget": 1,
       "stick_counters": 0,
       "streams_elasticity": 0,
       "takeover_other_tg_connections": "none"
     },
     "tune_quic_options": {
+      "be_cc_cubic_min_losses": 1,
+      "be_cc_hystart": "enabled",
+      "be_cc_max_frame_loss": 0,
+      "be_cc_max_win_size": 0,
+      "be_cc_reorder_ratio": 0,
+      "be_max_idle_timeout": 0,
+      "be_sec_glitches_threshold": 0,
+      "be_stream_data_ratio": 0,
+      "be_stream_max_concurrent": 0,
+      "be_stream_rxbuf": 0,
+      "be_tx_pacing": "enabled",
+      "be_tx_udp_gso": "enabled",
+      "fe_cc_cubic_min_losses": 1,
+      "fe_cc_hystart": "enabled",
+      "fe_cc_max_frame_loss": 0,
+      "fe_cc_max_win_size": 0,
+      "fe_cc_reorder_ratio": 0,
+      "fe_max_idle_timeout": 0,
+      "fe_sec_glitches_threshold": 0,
+      "fe_sec_retry_threshold": 0,
+      "fe_sock_per_conn": "default-on",
+      "fe_stream_data_ratio": 0,
+      "fe_stream_max_concurrent": 0,
+      "fe_stream_rxbuf": 0,
+      "fe_tx_pacing": "enabled",
+      "fe_tx_udp_gso": "enabled",
       "frontend_max_idle_timeout": 0,
       "frontend_max_streams_bidi": 0,
       "frontend_max_tx_memory": 0,
       "frontend_stream_max_total": 0,
+      "listen": "enabled",
       "max_frame_loss": 0,
+      "mem_tx_max": 0,
       "reorder_ratio": 0,
       "retry_threshold": 0,
+      "sec_stateless_reset_rate": 0,
       "socket_owner": "listener",
       "zero_copy_fwd_send": "enabled"
     },
@@ -69215,12 +78771,15 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
       "force_private_cache": true,
       "hard_maxrecord": 0,
       "keylog": "enabled",
+      "keyupdate_rate_limit": 0,
+      "ktls_unsafe": true,
       "lifetime": 0,
       "maxrecord": 0,
       "ocsp_update_max_delay": 0,
       "ocsp_update_min_delay": 0
     },
     "tune_vars_options": {
+      "from_map_max": 0,
       "global_max_size": 0,
       "proc_max_size": 0,
       "reqres_max_size": 0,
@@ -69233,8 +78792,10 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
     },
     "uid": 0,
     "ulimit_n": 0,
+    "unresolvable_server_fqdn": "fail",
     "user": "string",
     "warn_blocked_traffic_after": 1,
+    "worker_id": "string",
     "wurfl_options": {
       "cache_size": 0,
       "data_file": "string",
@@ -69250,6 +78811,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/global \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -69272,6 +78836,12 @@ Replace global part of config.
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -69338,6 +78908,7 @@ Replace global part of config.
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -69425,8 +78996,10 @@ Replace global part of config.
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -69492,6 +79065,7 @@ Replace global part of config.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -69651,7 +79225,13 @@ Replace global part of config.
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -69660,6 +79240,7 @@ Replace global part of config.
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -69670,6 +79251,7 @@ Replace global part of config.
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -69708,18 +79290,48 @@ Replace global part of config.
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -69732,12 +79344,15 @@ Replace global part of config.
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -69750,8 +79365,10 @@ Replace global part of config.
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -69767,6 +79384,9 @@ Replace global part of config.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -69790,6 +79410,8 @@ Replace global part of config.
 |force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
 |full_section|query|boolean|false|Indicates if the action affects the specified child resources as well|
 |body|body|[global](#schemaglobal)|true|none|
+|» acceptable_http_request_violations|body|[string]|false|Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
+|» acceptable_http_response_violations|body|[string]|false|Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
 |» chroot|body|string|false|none|
 |» close_spread_time|body|integer \| null|false|none|
 |» cluster_secret|body|string|false|none|
@@ -69816,6 +79438,7 @@ Replace global part of config.
 |» expose_experimental_directives|body|boolean|false|none|
 |» external_check|body|boolean|false|none|
 |» fifty_one_degrees_options|body|[fifty_one_degrees_options](#schemafifty_one_degrees_options)|false|none|
+|» filter_api|body|string|false|none|
 |» force_cfg_parser_pause|body|integer \| null|false|Pause the configuration parser to simulate long reloads|
 |» gid|body|integer|false|none|
 |» grace|body|integer \| null|false|Defines a delay between SIGUSR1 and real soft-stop|
@@ -69855,6 +79478,7 @@ Replace global part of config.
 |» node|body|string|false|none|
 |» numa_cpu_mapping|body|string|false|none|
 |» ocsp_update_options|body|[ocsp_update_options](#schemaocsp_update_options)|false|none|
+|» on_unreliable_rules|body|string|false|How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set|
 |» performance_options|body|[performance_options](#schemaperformance_options)|false|none|
 |» pidfile|body|string|false|none|
 |» pp2_never_send_local|body|boolean|false|none|
@@ -69891,6 +79515,7 @@ Replace global part of config.
 |» » gid|body|integer|false|none|
 |» » group|body|string|false|none|
 |» » guid_prefix|body|string|false|none|
+|» » http_hardening|body|string|false|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |» » id|body|string|false|none|
 |» » idle_ping|body|integer \| null|false|none|
 |» » interface|body|string|false|none|
@@ -69978,8 +79603,10 @@ Replace global part of config.
 |» tune_zlib_options|body|[tune_zlib_options](#schematune_zlib_options)|false|none|
 |» uid|body|integer|false|none|
 |» ulimit_n|body|integer|false|none|
+|» unresolvable_server_fqdn|body|string|false|What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start|
 |» user|body|string|false|none|
 |» warn_blocked_traffic_after|body|integer \| null|false|Delay after which a stuck task triggers a warning|
+|» worker_id|body|string|false|Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID|
 |» wurfl_options|body|[wurfl_options](#schemawurfl_options)|false|none|
 |» log_target_list|body|[log_targets](#schemalog_targets)|false|HAProxy log target array (corresponds to log directives)|
 
@@ -70022,6 +79649,8 @@ Replace global part of config.
 |» » type|config|
 |» » type|parent|
 |» » type|origin|
+|» filter_api|default|
+|» filter_api|downgrade-to-legacy|
 |» » » quic|enabled|
 |» » » quic|disabled|
 |» » » tcp|enabled|
@@ -70030,6 +79659,9 @@ Replace global part of config.
 |» » enabled|disabled|
 |» numa_cpu_mapping|enabled|
 |» numa_cpu_mapping|disabled|
+|» on_unreliable_rules|notice|
+|» on_unreliable_rules|warn|
+|» on_unreliable_rules|ignore|
 |» » force_strict_sni|enabled|
 |» » force_strict_sni|disabled|
 |» » ktls|on|
@@ -70076,6 +79708,8 @@ Replace global part of config.
 |» » verify|required|
 |» stats_calculate_max_counters|enabled|
 |» stats_calculate_max_counters|disabled|
+|» unresolvable_server_fqdn|fail|
+|» unresolvable_server_fqdn|warn|
 
 > Example responses
 
@@ -70083,6 +79717,12 @@ Replace global part of config.
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -70149,6 +79789,7 @@ Replace global part of config.
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -70236,8 +79877,10 @@ Replace global part of config.
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -70303,6 +79946,7 @@ Replace global part of config.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -70462,7 +80106,13 @@ Replace global part of config.
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -70471,6 +80121,7 @@ Replace global part of config.
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -70481,6 +80132,7 @@ Replace global part of config.
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -70519,18 +80171,48 @@ Replace global part of config.
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -70543,12 +80225,15 @@ Replace global part of config.
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -70561,8 +80246,10 @@ Replace global part of config.
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -70578,6 +80265,9 @@ Replace global part of config.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -70596,6 +80286,12 @@ Replace global part of config.
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -70662,6 +80358,7 @@ Replace global part of config.
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -70749,8 +80446,10 @@ Replace global part of config.
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -70816,6 +80515,7 @@ Replace global part of config.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -70975,7 +80675,13 @@ Replace global part of config.
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -70984,6 +80690,7 @@ Replace global part of config.
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -70994,6 +80701,7 @@ Replace global part of config.
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -71032,18 +80740,48 @@ Replace global part of config.
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -71056,12 +80794,15 @@ Replace global part of config.
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -71074,8 +80815,10 @@ Replace global part of config.
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -71091,6 +80834,9 @@ Replace global part of config.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -72627,6 +82373,867 @@ To perform this operation, you must be authenticated by means of one of the foll
 basic_auth
 </aside>
 
+<h1 id="haproxy-data-plane-api-httphardening">HTTPHardening</h1>
+
+## Return all the HTTP Hardening profiles
+
+<a id="opIdgetHTTPHardenings"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/http_hardenings \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/http_hardenings`
+
+Returns an array of all the configured http_hardening sections in HAProxy
+
+<h3 id="return-all-the-http-hardening-profiles-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "all": "on",
+    "all_delete": "on",
+    "all_reject": "on",
+    "delete_all_trailer_fields": "on",
+    "delete_underscore_in_header_name": "on",
+    "delete_underscore_in_trailer_name": "on",
+    "delete_unregistered_header_fields": "on",
+    "delete_unregistered_trailer_fields": "on",
+    "from": "string",
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "reject_advanced_methods": "on",
+    "reject_content_length_leading_zero": "on",
+    "reject_content_length_with_te": "on",
+    "reject_ctl_in_header_trailer": "on",
+    "reject_duplicate_content_length": "on",
+    "reject_duplicate_host_header": "on",
+    "reject_forbidden_payload": "on",
+    "reject_header_trailer_folding": "on",
+    "reject_lowercase_method": "on",
+    "reject_out_of_range_status": "on",
+    "reject_underscore_in_header_name": "on",
+    "reject_underscore_in_trailer_name": "on",
+    "reject_unexpected_request_payload": "on",
+    "reject_unexpected_request_upgrade": "on"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-all-the-http-hardening-profiles-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[http_hardenings](#schemahttp_hardenings)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a new HTTP Hardening profile
+
+<a id="opIdcreateHTTPHardening"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/http_hardenings \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "all": "on",
+    "all_delete": "on",
+    "all_reject": "on",
+    "delete_all_trailer_fields": "on",
+    "delete_underscore_in_header_name": "on",
+    "delete_underscore_in_trailer_name": "on",
+    "delete_unregistered_header_fields": "on",
+    "delete_unregistered_trailer_fields": "on",
+    "from": "string",
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "reject_advanced_methods": "on",
+    "reject_content_length_leading_zero": "on",
+    "reject_content_length_with_te": "on",
+    "reject_ctl_in_header_trailer": "on",
+    "reject_duplicate_content_length": "on",
+    "reject_duplicate_host_header": "on",
+    "reject_forbidden_payload": "on",
+    "reject_header_trailer_folding": "on",
+    "reject_lowercase_method": "on",
+    "reject_out_of_range_status": "on",
+    "reject_underscore_in_header_name": "on",
+    "reject_underscore_in_trailer_name": "on",
+    "reject_unexpected_request_payload": "on",
+    "reject_unexpected_request_upgrade": "on"
+  }'
+```
+
+`POST /services/haproxy/configuration/http_hardenings`
+
+Creates a new http_hardening section
+
+> Body parameter
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+<h3 id="add-a-new-http-hardening-profile-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[http_hardening](#schemahttp_hardening)|true|none|
+|» all|body|string|false|Enables or disables every hardening check.|
+|» all_delete|body|string|false|Enables or disables every delete check.|
+|» all_reject|body|string|false|Enables or disables every reject check.|
+|» delete_all_trailer_fields|body|string|false|Deletes all trailer fields.|
+|» delete_underscore_in_header_name|body|string|false|Deletes header fields whose name contains an underscore.|
+|» delete_underscore_in_trailer_name|body|string|false|Deletes trailer fields whose name contains an underscore.|
+|» delete_unregistered_header_fields|body|string|false|Deletes unregistered header fields.|
+|» delete_unregistered_trailer_fields|body|string|false|Deletes unregistered trailer fields.|
+|» from|body|string|false|Profile whose settings are copied when this profile is declared.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» name|body|string|true|Name of the HTTP hardening profile. The reserved name "auto" cannot be declared.|
+|» reject_advanced_methods|body|string|false|Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.|
+|» reject_content_length_leading_zero|body|string|false|Rejects a Content-Length value with a leading zero.|
+|» reject_content_length_with_te|body|string|false|Rejects a message carrying both Content-Length and Transfer-Encoding.|
+|» reject_ctl_in_header_trailer|body|string|false|Rejects control characters in header or trailer values.|
+|» reject_duplicate_content_length|body|string|false|Rejects a message with more than one Content-Length header, even when the values match.|
+|» reject_duplicate_host_header|body|string|false|Rejects duplicate Host headers.|
+|» reject_forbidden_payload|body|string|false|Rejects 1xx and 204 responses announcing a payload.|
+|» reject_header_trailer_folding|body|string|false|Rejects folded header or trailer lines.|
+|» reject_lowercase_method|body|string|false|Rejects methods containing lowercase characters.|
+|» reject_out_of_range_status|body|string|false|Rejects responses with a status code below 100 or above 599.|
+|» reject_underscore_in_header_name|body|string|false|Rejects header names containing an underscore.|
+|» reject_underscore_in_trailer_name|body|string|false|Rejects trailer names containing an underscore.|
+|» reject_unexpected_request_payload|body|string|false|Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.|
+|» reject_unexpected_request_upgrade|body|string|false|Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» all|on|
+|» all|off|
+|» all_delete|on|
+|» all_delete|off|
+|» all_reject|on|
+|» all_reject|off|
+|» delete_all_trailer_fields|on|
+|» delete_all_trailer_fields|off|
+|» delete_underscore_in_header_name|on|
+|» delete_underscore_in_header_name|off|
+|» delete_underscore_in_trailer_name|on|
+|» delete_underscore_in_trailer_name|off|
+|» delete_unregistered_header_fields|on|
+|» delete_unregistered_header_fields|off|
+|» delete_unregistered_trailer_fields|on|
+|» delete_unregistered_trailer_fields|off|
+|» reject_advanced_methods|on|
+|» reject_advanced_methods|off|
+|» reject_content_length_leading_zero|on|
+|» reject_content_length_leading_zero|off|
+|» reject_content_length_with_te|on|
+|» reject_content_length_with_te|off|
+|» reject_ctl_in_header_trailer|on|
+|» reject_ctl_in_header_trailer|off|
+|» reject_duplicate_content_length|on|
+|» reject_duplicate_content_length|off|
+|» reject_duplicate_host_header|on|
+|» reject_duplicate_host_header|off|
+|» reject_forbidden_payload|on|
+|» reject_forbidden_payload|off|
+|» reject_header_trailer_folding|on|
+|» reject_header_trailer_folding|off|
+|» reject_lowercase_method|on|
+|» reject_lowercase_method|off|
+|» reject_out_of_range_status|on|
+|» reject_out_of_range_status|off|
+|» reject_underscore_in_header_name|on|
+|» reject_underscore_in_header_name|off|
+|» reject_underscore_in_trailer_name|on|
+|» reject_underscore_in_trailer_name|off|
+|» reject_unexpected_request_payload|on|
+|» reject_unexpected_request_payload|off|
+|» reject_unexpected_request_upgrade|on|
+|» reject_unexpected_request_upgrade|off|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-new-http-hardening-profile-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|HTTP Hardening profile created|[http_hardening](#schemahttp_hardening)|
+|202|Accepted|Configuration change accepted and reload requested|[http_hardening](#schemahttp_hardening)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return an HTTP Hardening profile
+
+<a id="opIdgetHTTPHardening"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/http_hardenings/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/http_hardenings/{name}`
+
+Find an http_hardening section by its name
+
+<h3 id="return-an-http-hardening-profile-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|http_hardening name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-http-hardening-profile-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[http_hardening](#schemahttp_hardening)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Modify an HTTP Hardening profile
+
+<a id="opIdeditHTTPHardening"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/http_hardenings/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "all": "on",
+    "all_delete": "on",
+    "all_reject": "on",
+    "delete_all_trailer_fields": "on",
+    "delete_underscore_in_header_name": "on",
+    "delete_underscore_in_trailer_name": "on",
+    "delete_unregistered_header_fields": "on",
+    "delete_unregistered_trailer_fields": "on",
+    "from": "string",
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "reject_advanced_methods": "on",
+    "reject_content_length_leading_zero": "on",
+    "reject_content_length_with_te": "on",
+    "reject_ctl_in_header_trailer": "on",
+    "reject_duplicate_content_length": "on",
+    "reject_duplicate_host_header": "on",
+    "reject_forbidden_payload": "on",
+    "reject_header_trailer_folding": "on",
+    "reject_lowercase_method": "on",
+    "reject_out_of_range_status": "on",
+    "reject_underscore_in_header_name": "on",
+    "reject_underscore_in_trailer_name": "on",
+    "reject_unexpected_request_payload": "on",
+    "reject_unexpected_request_upgrade": "on"
+  }'
+```
+
+`PUT /services/haproxy/configuration/http_hardenings/{name}`
+
+Modifies an http_hardening's configuration by its name
+
+> Body parameter
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+<h3 id="modify-an-http-hardening-profile-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|http_hardening name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|body|body|[http_hardening](#schemahttp_hardening)|true|none|
+|» all|body|string|false|Enables or disables every hardening check.|
+|» all_delete|body|string|false|Enables or disables every delete check.|
+|» all_reject|body|string|false|Enables or disables every reject check.|
+|» delete_all_trailer_fields|body|string|false|Deletes all trailer fields.|
+|» delete_underscore_in_header_name|body|string|false|Deletes header fields whose name contains an underscore.|
+|» delete_underscore_in_trailer_name|body|string|false|Deletes trailer fields whose name contains an underscore.|
+|» delete_unregistered_header_fields|body|string|false|Deletes unregistered header fields.|
+|» delete_unregistered_trailer_fields|body|string|false|Deletes unregistered trailer fields.|
+|» from|body|string|false|Profile whose settings are copied when this profile is declared.|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» name|body|string|true|Name of the HTTP hardening profile. The reserved name "auto" cannot be declared.|
+|» reject_advanced_methods|body|string|false|Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.|
+|» reject_content_length_leading_zero|body|string|false|Rejects a Content-Length value with a leading zero.|
+|» reject_content_length_with_te|body|string|false|Rejects a message carrying both Content-Length and Transfer-Encoding.|
+|» reject_ctl_in_header_trailer|body|string|false|Rejects control characters in header or trailer values.|
+|» reject_duplicate_content_length|body|string|false|Rejects a message with more than one Content-Length header, even when the values match.|
+|» reject_duplicate_host_header|body|string|false|Rejects duplicate Host headers.|
+|» reject_forbidden_payload|body|string|false|Rejects 1xx and 204 responses announcing a payload.|
+|» reject_header_trailer_folding|body|string|false|Rejects folded header or trailer lines.|
+|» reject_lowercase_method|body|string|false|Rejects methods containing lowercase characters.|
+|» reject_out_of_range_status|body|string|false|Rejects responses with a status code below 100 or above 599.|
+|» reject_underscore_in_header_name|body|string|false|Rejects header names containing an underscore.|
+|» reject_underscore_in_trailer_name|body|string|false|Rejects trailer names containing an underscore.|
+|» reject_unexpected_request_payload|body|string|false|Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.|
+|» reject_unexpected_request_upgrade|body|string|false|Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» all|on|
+|» all|off|
+|» all_delete|on|
+|» all_delete|off|
+|» all_reject|on|
+|» all_reject|off|
+|» delete_all_trailer_fields|on|
+|» delete_all_trailer_fields|off|
+|» delete_underscore_in_header_name|on|
+|» delete_underscore_in_header_name|off|
+|» delete_underscore_in_trailer_name|on|
+|» delete_underscore_in_trailer_name|off|
+|» delete_unregistered_header_fields|on|
+|» delete_unregistered_header_fields|off|
+|» delete_unregistered_trailer_fields|on|
+|» delete_unregistered_trailer_fields|off|
+|» reject_advanced_methods|on|
+|» reject_advanced_methods|off|
+|» reject_content_length_leading_zero|on|
+|» reject_content_length_leading_zero|off|
+|» reject_content_length_with_te|on|
+|» reject_content_length_with_te|off|
+|» reject_ctl_in_header_trailer|on|
+|» reject_ctl_in_header_trailer|off|
+|» reject_duplicate_content_length|on|
+|» reject_duplicate_content_length|off|
+|» reject_duplicate_host_header|on|
+|» reject_duplicate_host_header|off|
+|» reject_forbidden_payload|on|
+|» reject_forbidden_payload|off|
+|» reject_header_trailer_folding|on|
+|» reject_header_trailer_folding|off|
+|» reject_lowercase_method|on|
+|» reject_lowercase_method|off|
+|» reject_out_of_range_status|on|
+|» reject_out_of_range_status|off|
+|» reject_underscore_in_header_name|on|
+|» reject_underscore_in_header_name|off|
+|» reject_underscore_in_trailer_name|on|
+|» reject_underscore_in_trailer_name|off|
+|» reject_unexpected_request_payload|on|
+|» reject_unexpected_request_payload|off|
+|» reject_unexpected_request_upgrade|on|
+|» reject_unexpected_request_upgrade|off|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="modify-an-http-hardening-profile-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|http_hardening configuration updated|[http_hardening](#schemahttp_hardening)|
+|202|Accepted|Configuration change accepted and reload requested|[http_hardening](#schemahttp_hardening)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete an HTTP Hardening profile
+
+<a id="opIddeleteHTTPHardening"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/http_hardenings/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/http_hardenings/{name}`
+
+Deletes an http_hardening section from the configuration
+
+<h3 id="delete-an-http-hardening-profile-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|http_hardening name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-an-http-hardening-profile-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|http_hardening deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
 <h1 id="haproxy-data-plane-api-logforward">LogForward</h1>
 
 ## Return an array of log forwards
@@ -72705,6 +83312,7 @@ Returns an array of all configured log forwards.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -72804,6 +83412,7 @@ Returns an array of all configured log forwards.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -72906,6 +83515,9 @@ Returns an array of all configured log forwards.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -73010,6 +83622,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -73109,6 +83722,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -73211,6 +83825,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -73279,6 +83896,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -73378,6 +83996,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -73480,6 +84099,9 @@ Adds a new log forward to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -73579,6 +84201,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -73678,6 +84301,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -73780,6 +84404,9 @@ Adds a new log forward to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -73844,6 +84471,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -73943,6 +84571,7 @@ Adds a new log forward to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -74045,6 +84674,9 @@ Adds a new log forward to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -74192,6 +84824,7 @@ Returns one log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -74291,6 +84924,7 @@ Returns one log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -74393,6 +85027,9 @@ Returns one log forward configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -74509,6 +85146,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -74608,6 +85246,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -74710,6 +85349,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/log_forwards/string
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -74778,6 +85420,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -74877,6 +85520,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -74979,6 +85623,9 @@ Replaces a log forward configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -75079,6 +85726,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -75178,6 +85826,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -75280,6 +85929,9 @@ Replaces a log forward configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -75344,6 +85996,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -75443,6 +86096,7 @@ Replaces a log forward configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -75545,6 +86199,9 @@ Replaces a log forward configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -76857,6 +87514,719 @@ Deletes a log profile from the configuration by its name.
 |---|---|---|---|
 |202|Accepted|Configuration change accepted and reload requested|None|
 |204|No Content|Log profile deleted|None|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+<h1 id="haproxy-data-plane-api-loggerssection">LoggersSection</h1>
+
+## Return an array of loggers sections
+
+<a id="opIdgetLoggersSections"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/loggers_sections`
+
+Returns an array of all configured loggers sections.
+
+<h3 id="return-an-array-of-loggers-sections-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|full_section|query|boolean|false|Indicates if the action affects the specified child resources as well|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "log_target_list": [
+      {
+        "address": "string",
+        "facility": "kern",
+        "format": "local",
+        "global": true,
+        "length": 0,
+        "level": "emerg",
+        "loggers": [
+          "string"
+        ],
+        "metadata": {
+          "property1": {},
+          "property2": {}
+        },
+        "minlevel": "emerg",
+        "nolog": true,
+        "profile": "string",
+        "sample_range": "string",
+        "sample_size": 0
+      }
+    ]
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-an-array-of-loggers-sections-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[loggers_sections](#schemaloggers_sections)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Add a loggers section
+
+<a id="opIdcreateLoggersSection"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "log_target_list": [
+      {
+        "address": "string",
+        "facility": "kern",
+        "format": "local",
+        "global": true,
+        "length": 0,
+        "level": "emerg",
+        "loggers": [
+          "string"
+        ],
+        "metadata": {
+          "property1": {},
+          "property2": {}
+        },
+        "minlevel": "emerg",
+        "nolog": true,
+        "profile": "string",
+        "sample_range": "string",
+        "sample_size": 0
+      }
+    ]
+  }'
+```
+
+`POST /services/haproxy/configuration/loggers_sections`
+
+Adds a new loggers section to the configuration file.
+
+> Body parameter
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+<h3 id="add-a-loggers-section-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|full_section|query|boolean|false|Indicates if the action affects the specified child resources as well|
+|body|body|[loggers_section](#schemaloggers_section)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» name|body|string|true|none|
+|» log_target_list|body|[log_targets](#schemalog_targets)|false|HAProxy log target array (corresponds to log directives)|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+> 202 Response
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="add-a-loggers-section-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Loggers section created|[loggers_section](#schemaloggers_section)|
+|202|Accepted|Configuration change accepted and reload requested|[loggers_section](#schemaloggers_section)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|409|Conflict|The specified resource already exists|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|409|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Return a loggers section
+
+<a id="opIdgetLoggersSection"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /services/haproxy/configuration/loggers_sections/{name}`
+
+Returns one loggers section configuration by its name.
+
+<h3 id="return-a-loggers-section-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|Loggers section name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|full_section|query|boolean|false|Indicates if the action affects the specified child resources as well|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="return-a-loggers-section-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful operation|[loggers_section](#schemaloggers_section)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Replace a loggers section
+
+<a id="opIdreplaceLoggersSection"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "log_target_list": [
+      {
+        "address": "string",
+        "facility": "kern",
+        "format": "local",
+        "global": true,
+        "length": 0,
+        "level": "emerg",
+        "loggers": [
+          "string"
+        ],
+        "metadata": {
+          "property1": {},
+          "property2": {}
+        },
+        "minlevel": "emerg",
+        "nolog": true,
+        "profile": "string",
+        "sample_range": "string",
+        "sample_size": 0
+      }
+    ]
+  }'
+```
+
+`PUT /services/haproxy/configuration/loggers_sections/{name}`
+
+Replaces a loggers section configuration by its name.
+
+> Body parameter
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+<h3 id="replace-a-loggers-section-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|Loggers section name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+|full_section|query|boolean|false|Indicates if the action affects the specified child resources as well|
+|body|body|[loggers_section](#schemaloggers_section)|true|none|
+|» metadata|body|object|false|none|
+|» » **additionalProperties**|body|object|false|none|
+|» name|body|string|true|none|
+|» log_target_list|body|[log_targets](#schemalog_targets)|false|HAProxy log target array (corresponds to log directives)|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+> 202 Response
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="replace-a-loggers-section-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Loggers section replaced|[loggers_section](#schemaloggers_section)|
+|202|Accepted|Configuration change accepted and reload requested|[loggers_section](#schemaloggers_section)|
+|400|Bad Request|Bad request|[error](#schemaerror)|
+|404|Not Found|The specified resource was not found|[error](#schemaerror)|
+|default|Default|General Error|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Reload-ID|string||ID of the requested reload|
+|400|Configuration-Version|string||Configuration file version|
+|404|Configuration-Version|string||Configuration file version|
+|default|Configuration-Version|string||Configuration file version|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basic_auth
+</aside>
+
+## Delete a loggers section
+
+<a id="opIddeleteLoggersSection"></a>
+
+> Code samples
+
+```bash
+curl http://127.0.0.1:5555/v3/services/haproxy/configuration/loggers_sections/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /services/haproxy/configuration/loggers_sections/{name}`
+
+Deletes a loggers section from the configuration by its name.
+
+<h3 id="delete-a-loggers-section-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|Loggers section name|
+|transaction_id|query|string|false|ID of the transaction where we want to add the operation. Cannot be used when version is specified.|
+|version|query|integer|false|Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.|
+|force_reload|query|boolean|false|If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+<h3 id="delete-a-loggers-section-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Configuration change accepted and reload requested|None|
+|204|No Content|Loggers section deleted|None|
 |404|Not Found|The specified resource was not found|[error](#schemaerror)|
 |default|Default|General Error|[error](#schemaerror)|
 
@@ -79206,6 +90576,7 @@ Returns an array of all configured peer sections.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -79307,6 +90678,8 @@ Returns an array of all configured peer sections.
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -79331,6 +90704,7 @@ Returns an array of all configured peer sections.
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -79429,6 +90803,7 @@ Returns an array of all configured peer sections.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -79528,6 +90903,7 @@ Returns an array of all configured peer sections.
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -79602,6 +90978,9 @@ Returns an array of all configured peer sections.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -79760,6 +91139,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -79861,6 +91241,8 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -79885,6 +91267,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -79983,6 +91366,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -80082,6 +91466,7 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -80156,6 +91541,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/configuration/peer_section \
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -80278,6 +91666,7 @@ Adds a new peer section to the configuration file.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -80379,6 +91768,8 @@ Adds a new peer section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -80403,6 +91794,7 @@ Adds a new peer section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -80501,6 +91893,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -80600,6 +91993,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -80674,6 +92068,9 @@ Adds a new peer section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -80821,6 +92218,7 @@ Adds a new peer section to the configuration file.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -80922,6 +92320,8 @@ Adds a new peer section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -80946,6 +92346,7 @@ Adds a new peer section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -81044,6 +92445,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -81143,6 +92545,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -81217,6 +92620,9 @@ Adds a new peer section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -81335,6 +92741,7 @@ Adds a new peer section to the configuration file.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -81436,6 +92843,8 @@ Adds a new peer section to the configuration file.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -81460,6 +92869,7 @@ Adds a new peer section to the configuration file.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -81558,6 +92968,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -81657,6 +93068,7 @@ Adds a new peer section to the configuration file.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -81731,6 +93143,9 @@ Adds a new peer section to the configuration file.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -81932,6 +93347,7 @@ Returns one peer section configuration by its name.
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -82033,6 +93449,8 @@ Returns one peer section configuration by its name.
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -82057,6 +93475,7 @@ Returns one peer section configuration by its name.
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -82155,6 +93574,7 @@ Returns one peer section configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -82254,6 +93674,7 @@ Returns one peer section configuration by its name.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -82328,6 +93749,9 @@ Returns one peer section configuration by its name.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -91990,6 +103414,9 @@ Returns an array of all configured spoe agents in one scope.
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -92079,6 +103506,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/spoe/spoe_files/string/scopes/str
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -92132,6 +103562,9 @@ Adds a new spoe agent to the spoe scope.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -92232,6 +103665,9 @@ Adds a new spoe agent to the spoe scope.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -92363,6 +103799,9 @@ Returns one spoe agent configuration in one SPOE scope.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -92464,6 +103903,9 @@ curl http://127.0.0.1:5555/v3/services/haproxy/spoe/spoe_files/string/scopes/str
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -92517,6 +103959,9 @@ Replaces a SPOE agent configuration in one SPOE scope.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -92618,6 +104063,9 @@ Replaces a SPOE agent configuration in one SPOE scope.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -97426,11 +108874,44 @@ AWS regions array
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "http_after_response_rule_list": [
@@ -97459,6 +108940,7 @@ AWS regions array
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -97485,6 +108967,7 @@ AWS regions array
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -97524,6 +109007,9 @@ AWS regions array
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -97588,6 +109074,7 @@ AWS regions array
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -97610,6 +109097,7 @@ AWS regions array
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -97644,11 +109132,13 @@ Backend with all its children resources
 |adv_check|string|false|none|none|
 |allbackups|string|false|none|none|
 |balance|[balance](#schemabalance)|false|none|none|
+|be_unpublished|boolean|false|none|Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run|
 |check_timeout|integer \| null|false|none|none|
 |checkcache|string|false|none|none|
 |compression|[compression](#schemacompression)|false|none|none|
 |connect_timeout|integer \| null|false|none|none|
 |cookie|[cookie](#schemacookie)|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_server|[default_server](#schemadefault_server)|false|none|none|
 |description|string|false|none|none|
 |disabled|boolean|false|none|none|
@@ -97729,7 +109219,10 @@ Backend with all its children resources
 |use_fcgi_app|string|false|none|none|
 |use_small_buffers|[use_small_buffers](#schemause_small_buffers)|false|none|Enables support for small buffers for the given categories.|
 |acl_list|[acls](#schemaacls)|false|none|HAProxy ACL lines array (corresponds to acl directives)|
+|filter_config_list|[filter_configs](#schemafilter_configs)|false|none|HAProxy filter configurations array (corresponds to filter-config directive)|
 |filter_list|[filters](#schemafilters)|false|none|HAProxy filters array (corresponds to filter directive)|
+|filter_rule_list|[filter_rules](#schemafilter_rules)|false|none|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|filter_sequence_list|[filter_sequences](#schemafilter_sequences)|false|none|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |http_after_response_rule_list|[http_after_response_rules](#schemahttp_after_response_rules)|false|none|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |http_check_list|[http_checks](#schemahttp_checks)|false|none|none|
 |http_error_rule_list|[http_error_rules](#schemahttp_error_rules)|false|none|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -97862,11 +109355,13 @@ HAProxy backend configuration
 |adv_check|string|false|none|none|
 |allbackups|string|false|none|none|
 |balance|[balance](#schemabalance)|false|none|none|
+|be_unpublished|boolean|false|none|Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run|
 |check_timeout|integer \| null|false|none|none|
 |checkcache|string|false|none|none|
 |compression|[compression](#schemacompression)|false|none|none|
 |connect_timeout|integer \| null|false|none|none|
 |cookie|[cookie](#schemacookie)|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_server|[default_server](#schemadefault_server)|false|none|none|
 |description|string|false|none|none|
 |disabled|boolean|false|none|none|
@@ -98116,11 +109611,44 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "http_after_response_rule_list": [
@@ -98149,6 +109677,7 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -98175,6 +109704,7 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -98214,6 +109744,9 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -98278,6 +109811,7 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -98300,6 +109834,7 @@ HAProxy backend switching rules array (corresponds to use_backend directives)
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -98426,6 +109961,7 @@ HAProxy backends array
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -98530,6 +110066,7 @@ HAProxy frontend bind configuration
 |gid|integer|false|none|none|
 |group|string|false|none|none|
 |guid_prefix|string|false|none|none|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |id|string|false|none|none|
 |idle_ping|integer \| null|false|none|none|
 |interface|string|false|none|none|
@@ -98683,6 +110220,7 @@ HAProxy frontend bind configuration
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -98777,6 +110315,7 @@ HAProxy frontend bind configuration
 |gid|integer|false|none|none|
 |group|string|false|none|none|
 |guid_prefix|string|false|none|none|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |id|string|false|none|none|
 |idle_ping|integer \| null|false|none|none|
 |interface|string|false|none|none|
@@ -98926,6 +110465,7 @@ HAProxy frontend bind configuration
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -99005,6 +110545,10 @@ HAProxy frontend binds array (corresponds to bind directives)
 
 ```json
 {
+  "early_hints": {
+    "mode": "on",
+    "ratio": 1
+  },
   "max_age": 0,
   "max_object_size": 0,
   "max_secondary_entries": 0,
@@ -99024,6 +110568,7 @@ HAPRoxy Cache section
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|early_hints|object \| null|false|none|none|
 |max_age|integer|false|none|none|
 |max_object_size|integer|false|none|none|
 |max_secondary_entries|integer|false|none|none|
@@ -99042,6 +110587,10 @@ HAPRoxy Cache section
 ```json
 [
   {
+    "early_hints": {
+      "mode": "on",
+      "ratio": 1
+    },
     "max_age": 0,
     "max_object_size": 0,
     "max_secondary_entries": 0,
@@ -99702,6 +111251,56 @@ List of Certificate Stores
 |counters|enabled|
 |counters|disabled|
 
+<h2 id="tocS_decompression">decompression</h2>
+<!-- backwards compatibility -->
+<a id="schemadecompression"></a>
+<a id="schema_decompression"></a>
+<a id="tocSdecompression"></a>
+<a id="tocsdecompression"></a>
+
+```json
+{
+  "algos_req": [
+    "uslz-auto"
+  ],
+  "algos_res": [
+    "uslz-auto"
+  ],
+  "mode_req": "none",
+  "mode_res": "none"
+}
+```
+
+Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|algos_req|[string]|false|none|Decompression algorithms for requests. Only the first one is used in TCP mode|
+|algos_res|[string]|false|none|Decompression algorithms for responses. Only the first one is used in TCP mode|
+|mode_req|string|false|none|How requests are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed|
+|mode_res|string|false|none|How responses are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|algos_req|uslz-auto|
+|algos_req|gzip|
+|algos_req|deflate|
+|algos_req|raw-deflate|
+|algos_res|uslz-auto|
+|algos_res|gzip|
+|algos_res|deflate|
+|algos_res|raw-deflate|
+|mode_req|none|
+|mode_req|auto|
+|mode_req|always|
+|mode_res|none|
+|mode_res|auto|
+|mode_res|always|
+
 <h2 id="tocS_default_bind">default_bind</h2>
 <!-- backwards compatibility -->
 <a id="schemadefault_bind"></a>
@@ -99744,6 +111343,7 @@ List of Certificate Stores
   "gid": 0,
   "group": "string",
   "guid_prefix": "string",
+  "http_hardening": "string",
   "id": "string",
   "idle_ping": 0,
   "interface": "string",
@@ -99845,6 +111445,7 @@ HAProxy default bind configuration
 |gid|integer|false|none|none|
 |group|string|false|none|none|
 |guid_prefix|string|false|none|none|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to connections accepted on this bind,<br>or "auto" to use no explicit profile.<br>|
 |id|string|false|none|none|
 |idle_ping|integer \| null|false|none|none|
 |interface|string|false|none|none|
@@ -100000,6 +111601,8 @@ HAProxy default bind configuration
   "hash_key": "string",
   "health_check_address": "string",
   "health_check_port": 1,
+  "healthcheck": "string",
+  "http_hardening": "string",
   "idle_ping": 0,
   "init-addr": "string",
   "init-state": "fully-up",
@@ -100024,6 +111627,7 @@ HAProxy default bind configuration
   "on-error": "fastinter",
   "on-marked-down": "shutdown-sessions",
   "on-marked-up": "shutdown-backup-sessions",
+  "pha": "enabled",
   "pool_conn_name": "string",
   "pool_low_conn": 0,
   "pool_max_conn": 0,
@@ -100123,6 +111727,8 @@ HAProxy default bind configuration
 |hash_key|string|false|none|none|
 |health_check_address|string|false|none|none|
 |health_check_port|integer \| null|false|none|none|
+|healthcheck|string|false|none|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |idle_ping|integer \| null|false|none|none|
 |init-addr|string \| null|false|none|none|
 |init-state|string|false|none|none|
@@ -100147,6 +111753,7 @@ HAProxy default bind configuration
 |on-error|string|false|none|none|
 |on-marked-down|string|false|none|none|
 |on-marked-up|string|false|none|none|
+|pha|string|false|none|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |pool_conn_name|string|false|none|none|
 |pool_low_conn|integer \| null|false|none|none|
 |pool_max_conn|integer \| null|false|none|none|
@@ -100257,6 +111864,8 @@ HAProxy default bind configuration
 |on-error|mark-down|
 |on-marked-down|shutdown-sessions|
 |on-marked-up|shutdown-backup-sessions|
+|pha|enabled|
+|pha|disabled|
 |proxy-v2-options|authority|
 |proxy-v2-options|cert-cn|
 |proxy-v2-options|cert-key|
@@ -100408,6 +112017,16 @@ HAProxy default bind configuration
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -100448,6 +112067,8 @@ HAProxy default bind configuration
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -100472,6 +112093,7 @@ HAProxy default bind configuration
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -100766,6 +112388,39 @@ HAProxy default bind configuration
       "value": "string"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
+    }
+  ],
   "http_after_response_rule_list": [
     {
       "cond": "unless",
@@ -100792,6 +112447,7 @@ HAProxy default bind configuration
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -100818,6 +112474,7 @@ HAProxy default bind configuration
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -100857,6 +112514,9 @@ HAProxy default bind configuration
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -100887,6 +112547,7 @@ HAProxy default bind configuration
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -100909,6 +112570,7 @@ HAProxy default bind configuration
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ],
@@ -100960,6 +112622,7 @@ Defaults with all its children resources
 |connect_timeout|integer \| null|false|none|none|
 |contstats|string|false|none|none|
 |cookie|[cookie](#schemacookie)|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_backend|string|false|none|none|
 |default_server|[default_server](#schemadefault_server)|false|none|none|
 |disable_h2_upgrade|string|false|none|none|
@@ -101057,6 +112720,9 @@ Defaults with all its children resources
 |unique_id_header|string|false|none|none|
 |use_small_buffers|[use_small_buffers](#schemause_small_buffers)|false|none|Enables support for small buffers for the given categories.|
 |acl_list|[acls](#schemaacls)|false|none|HAProxy ACL lines array (corresponds to acl directives)|
+|filter_config_list|[filter_configs](#schemafilter_configs)|false|none|HAProxy filter configurations array (corresponds to filter-config directive)|
+|filter_rule_list|[filter_rules](#schemafilter_rules)|false|none|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|filter_sequence_list|[filter_sequences](#schemafilter_sequences)|false|none|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |http_after_response_rule_list|[http_after_response_rules](#schemahttp_after_response_rules)|false|none|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |http_check_list|[http_checks](#schemahttp_checks)|false|none|none|
 |http_error_rule_list|[http_error_rules](#schemahttp_error_rules)|false|none|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -101277,6 +112943,16 @@ Defaults with all its children resources
     "secure": true,
     "type": "rewrite"
   },
+  "decompression": {
+    "algos_req": [
+      "uslz-auto"
+    ],
+    "algos_res": [
+      "uslz-auto"
+    ],
+    "mode_req": "none",
+    "mode_res": "none"
+  },
   "default_backend": "string",
   "default_server": {
     "agent-addr": "string",
@@ -101317,6 +112993,8 @@ Defaults with all its children resources
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -101341,6 +113019,7 @@ Defaults with all its children resources
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -101656,6 +113335,7 @@ HAProxy defaults configuration
 |connect_timeout|integer \| null|false|none|none|
 |contstats|string|false|none|none|
 |cookie|[cookie](#schemacookie)|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_backend|string|false|none|none|
 |default_server|[default_server](#schemadefault_server)|false|none|none|
 |disable_h2_upgrade|string|false|none|none|
@@ -101963,6 +113643,16 @@ HAProxy defaults configuration
       "secure": true,
       "type": "rewrite"
     },
+    "decompression": {
+      "algos_req": [
+        "uslz-auto"
+      ],
+      "algos_res": [
+        "uslz-auto"
+      ],
+      "mode_req": "none",
+      "mode_res": "none"
+    },
     "default_backend": "string",
     "default_server": {
       "agent-addr": "string",
@@ -102003,6 +113693,8 @@ HAProxy defaults configuration
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -102027,6 +113719,7 @@ HAProxy defaults configuration
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -102321,6 +114014,39 @@ HAProxy defaults configuration
         "value": "string"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
+      }
+    ],
     "http_after_response_rule_list": [
       {
         "cond": "unless",
@@ -102347,6 +114073,7 @@ HAProxy defaults configuration
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -102373,6 +114100,7 @@ HAProxy defaults configuration
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -102412,6 +114140,9 @@ HAProxy defaults configuration
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -102442,6 +114173,7 @@ HAProxy defaults configuration
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -102464,6 +114196,7 @@ HAProxy defaults configuration
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ],
@@ -103319,6 +115052,7 @@ HAProxy filters
 |trace_hexdump|boolean|false|none|none|
 |trace_max_fwd|integer \| null|false|none|none|
 |trace_name|string|false|none|none|
+|trace_quiet|boolean|false|none|none|
 |trace_rnd_forwarding|boolean|false|none|none|
 |trace_rnd_parsing|boolean|false|none|none|
 |type|string|true|none|none|
@@ -103333,10 +115067,273 @@ HAProxy filters
 |type|compression|
 |type|comp-req|
 |type|comp-res|
+|type|decomp-req|
+|type|decomp-res|
 |type|fcgi-app|
 |type|spoe|
 |type|trace|
 |type|lua|
+
+<h2 id="tocS_filter_config">filter_config</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_config"></a>
+<a id="schema_filter_config"></a>
+<a id="tocSfilter_config"></a>
+<a id="tocsfilter_config"></a>
+
+```json
+{
+  "class": "trace",
+  "id": "name",
+  "trace_rnd_parsing": true
+}
+```
+
+HAProxy filter instance configuration
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|class|string|true|none|none|
+|default_limit|integer|false|none|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|default_period|integer|false|none|The default time period used to evaluate the bandwidth limitation rate.<br>It can be specified for per-stream bandwidth limitation filters only.<br>It follows the HAProxy time format and is expressed in milliseconds.|
+|enabled|boolean|false|none|none|
+|id|string|false|none|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes. It is the cache name for cache-store,<br>the FCGI application name for fcgi and the registered Lua filter name for lua.|
+|key|string|false|none|A sample expression rule.<br>It describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.<br>It must be specified for shared bandwidth limitation filters only.|
+|limit|integer|false|none|The max number of bytes that can be forwarded over the period.<br>The value must be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|lua_args|[string]|false|none|Arguments passed to the filter registered as lua.<id>. Their meaning is<br>defined by the Lua script.|
+|metadata|object|false|none|none|
+|min_size|integer|false|none|The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.<br>This value can be specified for per-stream and shared bandwidth limitation filters.<br>It follows the HAProxy size format and is expressed in bytes.|
+|spoe_config|string|false|none|none|
+|spoe_engine|string|false|none|none|
+|table|string|false|none|An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.<br>It can be specified for shared bandwidth limitation filters only.|
+|trace_hexdump|boolean|false|none|none|
+|trace_max_fwd|integer \| null|false|none|none|
+|trace_quiet|boolean|false|none|none|
+|trace_rnd_forwarding|boolean|false|none|none|
+|trace_rnd_parsing|boolean|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|class|trace|
+|class|http-comp-req|
+|class|http-comp-res|
+|class|decomp-req|
+|class|decomp-res|
+|class|spoe|
+|class|cache-store|
+|class|fcgi|
+|class|bwlim-in|
+|class|bwlim-out|
+|class|lua|
+
+<h2 id="tocS_filter_configs">filter_configs</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_configs"></a>
+<a id="schema_filter_configs"></a>
+<a id="tocSfilter_configs"></a>
+<a id="tocsfilter_configs"></a>
+
+```json
+[
+  {
+    "class": "trace",
+    "id": "name",
+    "trace_rnd_parsing": true
+  }
+]
+```
+
+HAProxy filter configurations array (corresponds to filter-config directive)
+
+<h2 id="tocS_filter_rule">filter_rule</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_rule"></a>
+<a id="schema_filter_rule"></a>
+<a id="tocSfilter_rule"></a>
+<a id="tocsfilter_rule"></a>
+
+```json
+{
+  "filters": [
+    {
+      "class": "trace",
+      "id": "A"
+    },
+    {
+      "class": "trace"
+    }
+  ],
+  "type": "enable"
+}
+```
+
+Ordered filter enable or disable operation
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|filters|[[filter_selector](#schemafilter_selector)]|true|none|none|
+|metadata|object|false|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|enable|
+|type|disable|
+
+<h2 id="tocS_filter_rules">filter_rules</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_rules"></a>
+<a id="schema_filter_rules"></a>
+<a id="tocSfilter_rules"></a>
+<a id="tocsfilter_rules"></a>
+
+```json
+[
+  {
+    "filters": [
+      {
+        "class": "trace",
+        "id": "A"
+      },
+      {
+        "class": "trace"
+      }
+    ],
+    "type": "enable"
+  }
+]
+```
+
+HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)
+
+<h2 id="tocS_filter_selector">filter_selector</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_selector"></a>
+<a id="schema_filter_selector"></a>
+<a id="tocSfilter_selector"></a>
+<a id="tocsfilter_selector"></a>
+
+```json
+{
+  "class": "string",
+  "id": "string"
+}
+```
+
+Filter class or class/instance reference
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|class|string|true|none|none|
+|id|string|false|none|Filter instance identifier. Required by trace, spoe, cache-store, fcgi,<br>bandwidth limitation and lua classes.|
+
+<h2 id="tocS_filter_sequence">filter_sequence</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_sequence"></a>
+<a id="schema_filter_sequence"></a>
+<a id="tocSfilter_sequence"></a>
+<a id="tocsfilter_sequence"></a>
+
+```json
+{
+  "rules": [
+    {
+      "direction": "before",
+      "instance": "trace/A",
+      "target": "trace/B"
+    }
+  ],
+  "side": "request"
+}
+```
+
+Ordered filter sequence rule line
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metadata|object|false|none|none|
+|rules|[[filter_sequence_rule](#schemafilter_sequence_rule)]|true|none|none|
+|side|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|side|global|
+|side|request|
+|side|response|
+
+<h2 id="tocS_filter_sequence_rule">filter_sequence_rule</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_sequence_rule"></a>
+<a id="schema_filter_sequence_rule"></a>
+<a id="tocSfilter_sequence_rule"></a>
+<a id="tocsfilter_sequence_rule"></a>
+
+```json
+{
+  "direction": "before",
+  "instance": {
+    "class": "string",
+    "id": "string"
+  },
+  "target": {
+    "class": "string",
+    "id": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|direction|string|true|none|none|
+|instance|[filter_selector](#schemafilter_selector)|true|none|Filter class or class/instance reference|
+|target|[filter_selector](#schemafilter_selector)|true|none|Filter class or class/instance reference|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|direction|before|
+|direction|after|
+
+<h2 id="tocS_filter_sequences">filter_sequences</h2>
+<!-- backwards compatibility -->
+<a id="schemafilter_sequences"></a>
+<a id="schema_filter_sequences"></a>
+<a id="tocSfilter_sequences"></a>
+<a id="tocsfilter_sequences"></a>
+
+```json
+[
+  {
+    "rules": [
+      {
+        "direction": "before",
+        "instance": "trace/A",
+        "target": "trace/B"
+      }
+    ],
+    "side": "request"
+  }
+]
+```
+
+HAProxy filter sequence lines array (corresponds to filter-sequence directive)
 
 <h2 id="tocS_filters">filters</h2>
 <!-- backwards compatibility -->
@@ -103562,6 +115559,7 @@ Controls insertion of the HTTP Forwarded header field.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -103661,6 +115659,7 @@ Controls insertion of the HTTP Forwarded header field.
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -103737,11 +115736,44 @@ Controls insertion of the HTTP Forwarded header field.
       "type": "request"
     }
   ],
+  "filter_config_list": [
+    {
+      "class": "trace",
+      "id": "name",
+      "trace_rnd_parsing": true
+    }
+  ],
   "filter_list": [
     {
       "trace_name": "name",
       "trace_rnd_parsing": true,
       "type": "trace"
+    }
+  ],
+  "filter_rule_list": [
+    {
+      "filters": [
+        {
+          "class": "trace",
+          "id": "A"
+        },
+        {
+          "class": "trace"
+        }
+      ],
+      "type": "enable"
+    }
+  ],
+  "filter_sequence_list": [
+    {
+      "rules": [
+        {
+          "direction": "before",
+          "instance": "trace/A",
+          "target": "trace/B"
+        }
+      ],
+      "side": "request"
     }
   ],
   "force_be_switch_list": [
@@ -103798,6 +115830,9 @@ Controls insertion of the HTTP Forwarded header field.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -103875,6 +115910,7 @@ Frontend with all its children resources
 |clitcpka_intvl|integer \| null|false|none|none|
 |compression|[compression](#schemacompression)|false|none|none|
 |contstats|string|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_backend|string|false|none|none|
 |description|string|false|none|none|
 |disable_h2_upgrade|string|false|none|none|
@@ -103940,7 +115976,10 @@ Frontend with all its children resources
 |backend_switching_rule_list|[backend_switching_rules](#schemabackend_switching_rules)|false|none|HAProxy backend switching rules array (corresponds to use_backend directives)|
 |binds|object|false|none|none|
 |capture_list|[captures](#schemacaptures)|false|none|none|
+|filter_config_list|[filter_configs](#schemafilter_configs)|false|none|HAProxy filter configurations array (corresponds to filter-config directive)|
 |filter_list|[filters](#schemafilters)|false|none|HAProxy filters array (corresponds to filter directive)|
+|filter_rule_list|[filter_rules](#schemafilter_rules)|false|none|HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)|
+|filter_sequence_list|[filter_sequences](#schemafilter_sequences)|false|none|HAProxy filter sequence lines array (corresponds to filter-sequence directive)|
 |force_be_switch_list|[force_be_switches](#schemaforce_be_switches)|false|none|none|
 |http_after_response_rule_list|[http_after_response_rules](#schemahttp_after_response_rules)|false|none|HAProxy HTTP after response rules array (corresponds to http-after-response directives)|
 |http_error_rule_list|[http_error_rules](#schemahttp_error_rules)|false|none|HAProxy HTTP error rules array (corresponds to http-error directives)|
@@ -104059,6 +116098,7 @@ HAProxy frontend configuration
 |clitcpka_intvl|integer \| null|false|none|none|
 |compression|[compression](#schemacompression)|false|none|none|
 |contstats|string|false|none|none|
+|decompression|[decompression](#schemadecompression)|false|none|Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.|
 |default_backend|string|false|none|none|
 |description|string|false|none|none|
 |disable_h2_upgrade|string|false|none|none|
@@ -104261,6 +116301,7 @@ HAProxy frontend configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -104360,6 +116401,7 @@ HAProxy frontend configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -104436,11 +116478,44 @@ HAProxy frontend configuration
         "type": "request"
       }
     ],
+    "filter_config_list": [
+      {
+        "class": "trace",
+        "id": "name",
+        "trace_rnd_parsing": true
+      }
+    ],
     "filter_list": [
       {
         "trace_name": "name",
         "trace_rnd_parsing": true,
         "type": "trace"
+      }
+    ],
+    "filter_rule_list": [
+      {
+        "filters": [
+          {
+            "class": "trace",
+            "id": "A"
+          },
+          {
+            "class": "trace"
+          }
+        ],
+        "type": "enable"
+      }
+    ],
+    "filter_sequence_list": [
+      {
+        "rules": [
+          {
+            "direction": "before",
+            "instance": "trace/A",
+            "target": "trace/B"
+          }
+        ],
+        "side": "request"
       }
     ],
     "force_be_switch_list": [
@@ -104497,6 +116572,9 @@ HAProxy frontend configuration
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -104616,6 +116694,12 @@ Array of general use files
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -104682,6 +116766,7 @@ Array of general use files
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -104769,8 +116854,10 @@ Array of general use files
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -104836,6 +116923,7 @@ Array of general use files
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -104995,7 +117083,13 @@ Array of general use files
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -105004,6 +117098,7 @@ Array of general use files
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -105014,6 +117109,7 @@ Array of general use files
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -105052,18 +117148,48 @@ Array of general use files
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -105076,12 +117202,15 @@ Array of general use files
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -105094,8 +117223,10 @@ Array of general use files
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -105111,6 +117242,9 @@ Array of general use files
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -105131,6 +117265,8 @@ Frontend with all its children resources
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|acceptable_http_request_violations|[string]|false|none|Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
+|acceptable_http_response_violations|[string]|false|none|Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
 |chroot|string|false|none|none|
 |close_spread_time|integer \| null|false|none|none|
 |cluster_secret|string|false|none|none|
@@ -105149,6 +117285,7 @@ Frontend with all its children resources
 |expose_experimental_directives|boolean|false|none|none|
 |external_check|boolean|false|none|none|
 |fifty_one_degrees_options|[fifty_one_degrees_options](#schemafifty_one_degrees_options)|false|none|none|
+|filter_api|string|false|none|none|
 |force_cfg_parser_pause|integer \| null|false|none|Pause the configuration parser to simulate long reloads|
 |gid|integer|false|none|none|
 |grace|integer \| null|false|none|Defines a delay between SIGUSR1 and real soft-stop|
@@ -105180,6 +117317,7 @@ Frontend with all its children resources
 |node|string|false|none|none|
 |numa_cpu_mapping|string|false|none|none|
 |ocsp_update_options|[ocsp_update_options](#schemaocsp_update_options)|false|none|none|
+|on_unreliable_rules|string|false|none|How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set|
 |performance_options|[performance_options](#schemaperformance_options)|false|none|none|
 |pidfile|string|false|none|none|
 |pp2_never_send_local|boolean|false|none|none|
@@ -105208,8 +117346,10 @@ Frontend with all its children resources
 |tune_zlib_options|[tune_zlib_options](#schematune_zlib_options)|false|none|none|
 |uid|integer|false|none|none|
 |ulimit_n|integer|false|none|none|
+|unresolvable_server_fqdn|string|false|none|What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start|
 |user|string|false|none|none|
 |warn_blocked_traffic_after|integer \| null|false|none|Delay after which a stuck task triggers a warning|
+|worker_id|string|false|none|Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID|
 |wurfl_options|[wurfl_options](#schemawurfl_options)|false|none|none|
 |log_target_list|[log_targets](#schemalog_targets)|false|none|HAProxy log target array (corresponds to log directives)|
 
@@ -105230,10 +117370,17 @@ Frontend with all its children resources
 |cpu_policy|group-by-cluster|
 |cpu_policy|performance|
 |cpu_policy|resource|
+|filter_api|default|
+|filter_api|downgrade-to-legacy|
 |numa_cpu_mapping|enabled|
 |numa_cpu_mapping|disabled|
+|on_unreliable_rules|notice|
+|on_unreliable_rules|warn|
+|on_unreliable_rules|ignore|
 |stats_calculate_max_counters|enabled|
 |stats_calculate_max_counters|disabled|
+|unresolvable_server_fqdn|fail|
+|unresolvable_server_fqdn|warn|
 
 <h2 id="tocS_global_base">global_base</h2>
 <!-- backwards compatibility -->
@@ -105244,6 +117391,12 @@ Frontend with all its children resources
 
 ```json
 {
+  "acceptable_http_request_violations": [
+    "string"
+  ],
+  "acceptable_http_response_violations": [
+    "string"
+  ],
   "chroot": "string",
   "close_spread_time": 0,
   "cluster_secret": "string",
@@ -105310,6 +117463,7 @@ Frontend with all its children resources
     "property_name_list": "string",
     "property_separator": "string"
   },
+  "filter_api": "default",
   "force_cfg_parser_pause": 0,
   "gid": 0,
   "grace": 0,
@@ -105397,8 +117551,10 @@ Frontend with all its children resources
     },
     "maxdelay": 0,
     "mindelay": 0,
-    "mode": "enabled"
+    "mode": "enabled",
+    "timeout": 0
   },
+  "on_unreliable_rules": "notice",
   "performance_options": {
     "busy_polling": true,
     "fd_hard_limit": 0,
@@ -105464,6 +117620,7 @@ Frontend with all its children resources
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -105623,7 +117780,13 @@ Frontend with all its children resources
     "applet_zero_copy_forwarding": "enabled",
     "cli_max_payload_size": 0,
     "comp_maxlevel": 0,
+    "comp_res_ring": "enabled",
+    "debug_file_directories": [
+      "string"
+    ],
     "defaults_purge": true,
+    "defaults_purge_servers": true,
+    "disable_elf_symbols": true,
     "disable_fast_forward": true,
     "disable_zero_copy_forwarding": true,
     "epoll_mask_events": [
@@ -105632,6 +117795,7 @@ Frontend with all its children resources
     "events_max_events_at_once": 1,
     "fail_alloc": true,
     "fd_edge_triggered": "enabled",
+    "fd_tables": "shared",
     "glitches_kill_cpu_usage": 0,
     "h1_be_glitches_threshold": 0,
     "h1_fe_glitches_threshold": 0,
@@ -105642,6 +117806,7 @@ Frontend with all its children resources
     "h2_be_max_concurrent_streams": 0,
     "h2_be_max_frames_at_once": 0,
     "h2_be_rxbuf": 0,
+    "h2_fe_enabled": "enabled",
     "h2_fe_glitches_threshold": 0,
     "h2_fe_initial_window_size": 0,
     "h2_fe_max_concurrent_streams": 0,
@@ -105680,18 +117845,48 @@ Frontend with all its children resources
     "ring_queues": 0,
     "runqueue_depth": 0,
     "sched_low_latency": "enabled",
+    "sched_remote_work_budget": 1,
     "stick_counters": 0,
     "streams_elasticity": 0,
     "takeover_other_tg_connections": "none"
   },
   "tune_quic_options": {
+    "be_cc_cubic_min_losses": 1,
+    "be_cc_hystart": "enabled",
+    "be_cc_max_frame_loss": 0,
+    "be_cc_max_win_size": 0,
+    "be_cc_reorder_ratio": 0,
+    "be_max_idle_timeout": 0,
+    "be_sec_glitches_threshold": 0,
+    "be_stream_data_ratio": 0,
+    "be_stream_max_concurrent": 0,
+    "be_stream_rxbuf": 0,
+    "be_tx_pacing": "enabled",
+    "be_tx_udp_gso": "enabled",
+    "fe_cc_cubic_min_losses": 1,
+    "fe_cc_hystart": "enabled",
+    "fe_cc_max_frame_loss": 0,
+    "fe_cc_max_win_size": 0,
+    "fe_cc_reorder_ratio": 0,
+    "fe_max_idle_timeout": 0,
+    "fe_sec_glitches_threshold": 0,
+    "fe_sec_retry_threshold": 0,
+    "fe_sock_per_conn": "default-on",
+    "fe_stream_data_ratio": 0,
+    "fe_stream_max_concurrent": 0,
+    "fe_stream_rxbuf": 0,
+    "fe_tx_pacing": "enabled",
+    "fe_tx_udp_gso": "enabled",
     "frontend_max_idle_timeout": 0,
     "frontend_max_streams_bidi": 0,
     "frontend_max_tx_memory": 0,
     "frontend_stream_max_total": 0,
+    "listen": "enabled",
     "max_frame_loss": 0,
+    "mem_tx_max": 0,
     "reorder_ratio": 0,
     "retry_threshold": 0,
+    "sec_stateless_reset_rate": 0,
     "socket_owner": "listener",
     "zero_copy_fwd_send": "enabled"
   },
@@ -105704,12 +117899,15 @@ Frontend with all its children resources
     "force_private_cache": true,
     "hard_maxrecord": 0,
     "keylog": "enabled",
+    "keyupdate_rate_limit": 0,
+    "ktls_unsafe": true,
     "lifetime": 0,
     "maxrecord": 0,
     "ocsp_update_max_delay": 0,
     "ocsp_update_min_delay": 0
   },
   "tune_vars_options": {
+    "from_map_max": 0,
     "global_max_size": 0,
     "proc_max_size": 0,
     "reqres_max_size": 0,
@@ -105722,8 +117920,10 @@ Frontend with all its children resources
   },
   "uid": 0,
   "ulimit_n": 0,
+  "unresolvable_server_fqdn": "fail",
   "user": "string",
   "warn_blocked_traffic_after": 1,
+  "worker_id": "string",
   "wurfl_options": {
     "cache_size": 0,
     "data_file": "string",
@@ -105740,6 +117940,8 @@ HAProxy global configuration
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|acceptable_http_request_violations|[string]|false|none|Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
+|acceptable_http_response_violations|[string]|false|none|Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -|
 |chroot|string|false|none|none|
 |close_spread_time|integer \| null|false|none|none|
 |cluster_secret|string|false|none|none|
@@ -105758,6 +117960,7 @@ HAProxy global configuration
 |expose_experimental_directives|boolean|false|none|none|
 |external_check|boolean|false|none|none|
 |fifty_one_degrees_options|[fifty_one_degrees_options](#schemafifty_one_degrees_options)|false|none|none|
+|filter_api|string|false|none|none|
 |force_cfg_parser_pause|integer \| null|false|none|Pause the configuration parser to simulate long reloads|
 |gid|integer|false|none|none|
 |grace|integer \| null|false|none|Defines a delay between SIGUSR1 and real soft-stop|
@@ -105789,6 +117992,7 @@ HAProxy global configuration
 |node|string|false|none|none|
 |numa_cpu_mapping|string|false|none|none|
 |ocsp_update_options|[ocsp_update_options](#schemaocsp_update_options)|false|none|none|
+|on_unreliable_rules|string|false|none|How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set|
 |performance_options|[performance_options](#schemaperformance_options)|false|none|none|
 |pidfile|string|false|none|none|
 |pp2_never_send_local|boolean|false|none|none|
@@ -105817,8 +118021,10 @@ HAProxy global configuration
 |tune_zlib_options|[tune_zlib_options](#schematune_zlib_options)|false|none|none|
 |uid|integer|false|none|none|
 |ulimit_n|integer|false|none|none|
+|unresolvable_server_fqdn|string|false|none|What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start|
 |user|string|false|none|none|
 |warn_blocked_traffic_after|integer \| null|false|none|Delay after which a stuck task triggers a warning|
+|worker_id|string|false|none|Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID|
 |wurfl_options|[wurfl_options](#schemawurfl_options)|false|none|none|
 
 #### Enumerated Values
@@ -105838,10 +118044,17 @@ HAProxy global configuration
 |cpu_policy|group-by-cluster|
 |cpu_policy|performance|
 |cpu_policy|resource|
+|filter_api|default|
+|filter_api|downgrade-to-legacy|
 |numa_cpu_mapping|enabled|
 |numa_cpu_mapping|disabled|
+|on_unreliable_rules|notice|
+|on_unreliable_rules|warn|
+|on_unreliable_rules|ignore|
 |stats_calculate_max_counters|enabled|
 |stats_calculate_max_counters|disabled|
+|unresolvable_server_fqdn|fail|
+|unresolvable_server_fqdn|warn|
 
 <h2 id="tocS_group">group</h2>
 <!-- backwards compatibility -->
@@ -106025,6 +118238,7 @@ HAProxy userlist groups array
         }
       ],
       "linger": true,
+      "map_file": "string",
       "match": "status",
       "metadata": {
         "property1": {},
@@ -106051,6 +118265,7 @@ HAProxy userlist groups array
       "var_format": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "version": "string",
       "via_socks4": true
     }
@@ -106069,6 +118284,7 @@ HAProxy userlist groups array
       "hex_fmt": "string",
       "hex_string": "string",
       "linger": true,
+      "map_file": "string",
       "match": "string",
       "metadata": {
         "property1": {},
@@ -106091,6 +118307,7 @@ HAProxy userlist groups array
       "var_fmt": "string",
       "var_name": "string",
       "var_scope": "string",
+      "var_type": "str",
       "via_socks4": true
     }
   ]
@@ -106230,6 +118447,7 @@ HealthCheck with all it's children resources
           }
         ],
         "linger": true,
+        "map_file": "string",
         "match": "status",
         "metadata": {
           "property1": {},
@@ -106256,6 +118474,7 @@ HealthCheck with all it's children resources
         "var_format": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "version": "string",
         "via_socks4": true
       }
@@ -106274,6 +118493,7 @@ HealthCheck with all it's children resources
         "hex_fmt": "string",
         "hex_string": "string",
         "linger": true,
+        "map_file": "string",
         "match": "string",
         "metadata": {
           "property1": {},
@@ -106296,6 +118516,7 @@ HealthCheck with all it's children resources
         "var_fmt": "string",
         "var_name": "string",
         "var_scope": "string",
+        "var_type": "str",
         "via_socks4": true
       }
     ]
@@ -106343,6 +118564,7 @@ HAProxy HTTP after response rule configuration (corresponds to http-after-respon
 |hdr_prefix|string|false|none|none|
 |log_level|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |map_file|string|false|none|none|
 |map_keyfmt|string|false|none|none|
 |map_valuefmt|string|false|none|none|
@@ -106359,6 +118581,7 @@ HAProxy HTTP after response rule configuration (corresponds to http-after-respon
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -106403,6 +118626,10 @@ HAProxy HTTP after response rule configuration (corresponds to http-after-respon
 |type|strict-mode|
 |type|unset-var|
 |type|do-log|
+|type|set-vars-from-map|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_http_after_response_rules">http_after_response_rules</h2>
 <!-- backwards compatibility -->
@@ -106449,6 +118676,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
     }
   ],
   "linger": true,
+  "map_file": "string",
   "match": "status",
   "metadata": {
     "property1": {},
@@ -106475,6 +118703,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
   "var_format": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "version": "string",
   "via_socks4": true
 }
@@ -106494,6 +118723,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
 |exclamation_mark|boolean|false|none|none|
 |headers|[[return_header](#schemareturn_header)]|false|none|none|
 |linger|boolean|false|none|none|
+|map_file|string|false|none|none|
 |match|string|false|none|none|
 |metadata|object|false|none|none|
 |method|string|false|none|none|
@@ -106517,6 +118747,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 |version|string|false|none|none|
 |via_socks4|boolean|false|none|none|
 
@@ -106560,6 +118791,10 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
 |type|set-var|
 |type|set-var-fmt|
 |type|unset-var|
+|type|set-vars-from-map|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_http_checks">http_checks</h2>
 <!-- backwards compatibility -->
@@ -106586,6 +118821,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
       }
     ],
     "linger": true,
+    "map_file": "string",
     "match": "status",
     "metadata": {
       "property1": {},
@@ -106612,6 +118848,7 @@ HAProxy HTTP after response rules array (corresponds to http-after-response dire
     "var_format": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "version": "string",
     "via_socks4": true
   }
@@ -106818,6 +119055,171 @@ A globally declared group of HTTP errors
 
 An array of HAProxy http-error sections
 
+<h2 id="tocS_http_hardening">http_hardening</h2>
+<!-- backwards compatibility -->
+<a id="schemahttp_hardening"></a>
+<a id="schema_http_hardening"></a>
+<a id="tocShttp_hardening"></a>
+<a id="tocshttp_hardening"></a>
+
+```json
+{
+  "all": "on",
+  "all_delete": "on",
+  "all_reject": "on",
+  "delete_all_trailer_fields": "on",
+  "delete_underscore_in_header_name": "on",
+  "delete_underscore_in_trailer_name": "on",
+  "delete_unregistered_header_fields": "on",
+  "delete_unregistered_trailer_fields": "on",
+  "from": "string",
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "reject_advanced_methods": "on",
+  "reject_content_length_leading_zero": "on",
+  "reject_content_length_with_te": "on",
+  "reject_ctl_in_header_trailer": "on",
+  "reject_duplicate_content_length": "on",
+  "reject_duplicate_host_header": "on",
+  "reject_forbidden_payload": "on",
+  "reject_header_trailer_folding": "on",
+  "reject_lowercase_method": "on",
+  "reject_out_of_range_status": "on",
+  "reject_underscore_in_header_name": "on",
+  "reject_underscore_in_trailer_name": "on",
+  "reject_unexpected_request_payload": "on",
+  "reject_unexpected_request_upgrade": "on"
+}
+```
+
+Defines a named HTTP hardening profile.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|all|string|false|none|Enables or disables every hardening check.|
+|all_delete|string|false|none|Enables or disables every delete check.|
+|all_reject|string|false|none|Enables or disables every reject check.|
+|delete_all_trailer_fields|string|false|none|Deletes all trailer fields.|
+|delete_underscore_in_header_name|string|false|none|Deletes header fields whose name contains an underscore.|
+|delete_underscore_in_trailer_name|string|false|none|Deletes trailer fields whose name contains an underscore.|
+|delete_unregistered_header_fields|string|false|none|Deletes unregistered header fields.|
+|delete_unregistered_trailer_fields|string|false|none|Deletes unregistered trailer fields.|
+|from|string|false|none|Profile whose settings are copied when this profile is declared.|
+|metadata|object|false|none|none|
+|name|string|true|none|Name of the HTTP hardening profile. The reserved name "auto" cannot be declared.|
+|reject_advanced_methods|string|false|none|Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.|
+|reject_content_length_leading_zero|string|false|none|Rejects a Content-Length value with a leading zero.|
+|reject_content_length_with_te|string|false|none|Rejects a message carrying both Content-Length and Transfer-Encoding.|
+|reject_ctl_in_header_trailer|string|false|none|Rejects control characters in header or trailer values.|
+|reject_duplicate_content_length|string|false|none|Rejects a message with more than one Content-Length header, even when the values match.|
+|reject_duplicate_host_header|string|false|none|Rejects duplicate Host headers.|
+|reject_forbidden_payload|string|false|none|Rejects 1xx and 204 responses announcing a payload.|
+|reject_header_trailer_folding|string|false|none|Rejects folded header or trailer lines.|
+|reject_lowercase_method|string|false|none|Rejects methods containing lowercase characters.|
+|reject_out_of_range_status|string|false|none|Rejects responses with a status code below 100 or above 599.|
+|reject_underscore_in_header_name|string|false|none|Rejects header names containing an underscore.|
+|reject_underscore_in_trailer_name|string|false|none|Rejects trailer names containing an underscore.|
+|reject_unexpected_request_payload|string|false|none|Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.|
+|reject_unexpected_request_upgrade|string|false|none|Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|all|on|
+|all|off|
+|all_delete|on|
+|all_delete|off|
+|all_reject|on|
+|all_reject|off|
+|delete_all_trailer_fields|on|
+|delete_all_trailer_fields|off|
+|delete_underscore_in_header_name|on|
+|delete_underscore_in_header_name|off|
+|delete_underscore_in_trailer_name|on|
+|delete_underscore_in_trailer_name|off|
+|delete_unregistered_header_fields|on|
+|delete_unregistered_header_fields|off|
+|delete_unregistered_trailer_fields|on|
+|delete_unregistered_trailer_fields|off|
+|reject_advanced_methods|on|
+|reject_advanced_methods|off|
+|reject_content_length_leading_zero|on|
+|reject_content_length_leading_zero|off|
+|reject_content_length_with_te|on|
+|reject_content_length_with_te|off|
+|reject_ctl_in_header_trailer|on|
+|reject_ctl_in_header_trailer|off|
+|reject_duplicate_content_length|on|
+|reject_duplicate_content_length|off|
+|reject_duplicate_host_header|on|
+|reject_duplicate_host_header|off|
+|reject_forbidden_payload|on|
+|reject_forbidden_payload|off|
+|reject_header_trailer_folding|on|
+|reject_header_trailer_folding|off|
+|reject_lowercase_method|on|
+|reject_lowercase_method|off|
+|reject_out_of_range_status|on|
+|reject_out_of_range_status|off|
+|reject_underscore_in_header_name|on|
+|reject_underscore_in_header_name|off|
+|reject_underscore_in_trailer_name|on|
+|reject_underscore_in_trailer_name|off|
+|reject_unexpected_request_payload|on|
+|reject_unexpected_request_payload|off|
+|reject_unexpected_request_upgrade|on|
+|reject_unexpected_request_upgrade|off|
+
+<h2 id="tocS_http_hardenings">http_hardenings</h2>
+<!-- backwards compatibility -->
+<a id="schemahttp_hardenings"></a>
+<a id="schema_http_hardenings"></a>
+<a id="tocShttp_hardenings"></a>
+<a id="tocshttp_hardenings"></a>
+
+```json
+[
+  {
+    "all": "on",
+    "all_delete": "on",
+    "all_reject": "on",
+    "delete_all_trailer_fields": "on",
+    "delete_underscore_in_header_name": "on",
+    "delete_underscore_in_trailer_name": "on",
+    "delete_unregistered_header_fields": "on",
+    "delete_unregistered_trailer_fields": "on",
+    "from": "string",
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "reject_advanced_methods": "on",
+    "reject_content_length_leading_zero": "on",
+    "reject_content_length_with_te": "on",
+    "reject_ctl_in_header_trailer": "on",
+    "reject_duplicate_content_length": "on",
+    "reject_duplicate_host_header": "on",
+    "reject_forbidden_payload": "on",
+    "reject_header_trailer_folding": "on",
+    "reject_lowercase_method": "on",
+    "reject_out_of_range_status": "on",
+    "reject_underscore_in_header_name": "on",
+    "reject_underscore_in_trailer_name": "on",
+    "reject_unexpected_request_payload": "on",
+    "reject_unexpected_request_upgrade": "on"
+  }
+]
+```
+
+List of HTTP hardening profiles
+
 <h2 id="tocS_http_request_rule">http_request_rule</h2>
 <!-- backwards compatibility -->
 <a id="schemahttp_request_rule"></a>
@@ -106866,6 +119268,7 @@ HAProxy HTTP request rule configuration (corresponds to http-request directives)
 |hint_name|string|false|none|none|
 |log_level|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |lua_action|string|false|none|none|
 |lua_params|string|false|none|none|
 |map_file|string|false|none|none|
@@ -106875,9 +119278,12 @@ HAProxy HTTP request rule configuration (corresponds to http-request directives)
 |metadata|object|false|none|none|
 |method_fmt|string|false|none|none|
 |nice_value|integer|false|none|none|
+|no_early_hints|boolean|false|none|none|
 |normalizer|string|false|none|none|
 |normalizer_full|boolean|false|none|none|
 |normalizer_strict|boolean|false|none|none|
+|ocsp_reason_var|string|false|none|Variable, with its scope, that receives the OCSP check error code|
+|ocsp_status_var|string|false|none|Variable, with its scope, that receives the OCSP status of the client certificate|
 |path_fmt|string|false|none|none|
 |path_match|string|false|none|none|
 |protocol|string|false|none|none|
@@ -106914,6 +119320,7 @@ HAProxy HTTP request rule configuration (corresponds to http-request directives)
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 |wait_at_least|integer \| null|false|none|none|
 |wait_time|integer \| null|false|none|none|
 
@@ -107034,6 +119441,11 @@ HAProxy HTTP request rule configuration (corresponds to http-request directives)
 |type|set-bandwidth-limit|
 |type|set-retries|
 |type|do-log|
+|type|set-vars-from-map|
+|type|do-ocsp-request|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_http_request_rules">http_request_rules</h2>
 <!-- backwards compatibility -->
@@ -107101,6 +119513,7 @@ HAProxy HTTP response rule configuration (corresponds to http-response directive
 |hdr_prefix|string|false|none|none|
 |log_level|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |lua_action|string|false|none|none|
 |lua_params|string|false|none|none|
 |map_file|string|false|none|none|
@@ -107139,6 +119552,7 @@ HAProxy HTTP response rule configuration (corresponds to http-response directive
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 |wait_at_least|integer \| null|false|none|none|
 |wait_time|integer \| null|false|none|none|
 
@@ -107224,6 +119638,10 @@ HAProxy HTTP response rule configuration (corresponds to http-response directive
 |type|wait-for-body|
 |type|set-bandwidth-limit|
 |type|do-log|
+|type|set-vars-from-map|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_http_response_rules">http_response_rules</h2>
 <!-- backwards compatibility -->
@@ -107404,6 +119822,7 @@ General API, OS and hardware information
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -107503,6 +119922,7 @@ General API, OS and hardware information
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -107605,6 +120025,9 @@ General API, OS and hardware information
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -107749,6 +120172,7 @@ HAProxy log forward configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -107848,6 +120272,7 @@ HAProxy log forward configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -107950,6 +120375,9 @@ HAProxy log forward configuration
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -108134,6 +120562,9 @@ List of Logging Profiles
   "global": true,
   "length": 0,
   "level": "emerg",
+  "loggers": [
+    "string"
+  ],
   "metadata": {
     "property1": {},
     "property2": {}
@@ -108158,6 +120589,7 @@ Per-instance logging of events and traffic.
 |global|boolean|false|none|none|
 |length|integer|false|none|none|
 |level|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to inherit the log targets from.<br>It stands alone, as global and nolog do.<br>|
 |metadata|object|false|none|none|
 |minlevel|string|false|none|none|
 |nolog|boolean|false|none|none|
@@ -108234,6 +120666,9 @@ Per-instance logging of events and traffic.
     "global": true,
     "length": 0,
     "level": "emerg",
+    "loggers": [
+      "string"
+    ],
     "metadata": {
       "property1": {},
       "property2": {}
@@ -108248,6 +120683,125 @@ Per-instance logging of events and traffic.
 ```
 
 HAProxy log target array (corresponds to log directives)
+
+<h2 id="tocS_loggers_section">loggers_section</h2>
+<!-- backwards compatibility -->
+<a id="schemaloggers_section"></a>
+<a id="schema_loggers_section"></a>
+<a id="tocSloggers_section"></a>
+<a id="tocsloggers_section"></a>
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string",
+  "log_target_list": [
+    {
+      "address": "string",
+      "facility": "kern",
+      "format": "local",
+      "global": true,
+      "length": 0,
+      "level": "emerg",
+      "loggers": [
+        "string"
+      ],
+      "metadata": {
+        "property1": {},
+        "property2": {}
+      },
+      "minlevel": "emerg",
+      "nolog": true,
+      "profile": "string",
+      "sample_range": "string",
+      "sample_size": 0
+    }
+  ]
+}
+```
+
+Loggers section with all its children resources
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metadata|object|false|none|none|
+|name|string|true|none|none|
+|log_target_list|[log_targets](#schemalog_targets)|false|none|HAProxy log target array (corresponds to log directives)|
+
+<h2 id="tocS_loggers_section_base">loggers_section_base</h2>
+<!-- backwards compatibility -->
+<a id="schemaloggers_section_base"></a>
+<a id="schema_loggers_section_base"></a>
+<a id="tocSloggers_section_base"></a>
+<a id="tocsloggers_section_base"></a>
+
+```json
+{
+  "metadata": {
+    "property1": {},
+    "property2": {}
+  },
+  "name": "string"
+}
+```
+
+A named group of log targets. It is referenced by name from the log
+targets of other sections and from the do-log action.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metadata|object|false|none|none|
+|name|string|true|none|none|
+
+<h2 id="tocS_loggers_sections">loggers_sections</h2>
+<!-- backwards compatibility -->
+<a id="schemaloggers_sections"></a>
+<a id="schema_loggers_sections"></a>
+<a id="tocSloggers_sections"></a>
+<a id="tocsloggers_sections"></a>
+
+```json
+[
+  {
+    "metadata": {
+      "property1": {},
+      "property2": {}
+    },
+    "name": "string",
+    "log_target_list": [
+      {
+        "address": "string",
+        "facility": "kern",
+        "format": "local",
+        "global": true,
+        "length": 0,
+        "level": "emerg",
+        "loggers": [
+          "string"
+        ],
+        "metadata": {
+          "property1": {},
+          "property2": {}
+        },
+        "minlevel": "emerg",
+        "nolog": true,
+        "profile": "string",
+        "sample_range": "string",
+        "sample_size": 0
+      }
+    ]
+  }
+]
+```
+
+HAProxy loggers sections array
 
 <h2 id="tocS_lua_options">lua_options</h2>
 <!-- backwards compatibility -->
@@ -108985,7 +121539,8 @@ HAProxy stats array
   },
   "maxdelay": 0,
   "mindelay": 0,
-  "mode": "enabled"
+  "mode": "enabled",
+  "timeout": 0
 }
 ```
 
@@ -108998,6 +121553,7 @@ HAProxy stats array
 |maxdelay|integer \| null|false|none|Sets the maximum interval between two automatic updates of the same OCSP response.This time is expressed in seconds|
 |mindelay|integer \| null|false|none|Sets the minimum interval between two automatic updates of the same OCSP response. This time is expressed in seconds|
 |mode|string|false|none|none|
+|timeout|integer \| null|false|none|Sets the timeout of the request that fetches an OCSP response during an automatic update, from the connection attempt to the full response. HAProxy uses 10s when not set|
 
 #### Enumerated Values
 
@@ -109134,6 +121690,7 @@ Peer Entry from peers table
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -109235,6 +121792,8 @@ Peer Entry from peers table
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -109259,6 +121818,7 @@ Peer Entry from peers table
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -109357,6 +121917,7 @@ Peer Entry from peers table
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -109456,6 +122017,7 @@ Peer Entry from peers table
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -109530,6 +122092,9 @@ Peer Entry from peers table
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -109672,6 +122237,7 @@ Peer Section with all its children resources
     "gid": 0,
     "group": "string",
     "guid_prefix": "string",
+    "http_hardening": "string",
     "id": "string",
     "idle_ping": 0,
     "interface": "string",
@@ -109773,6 +122339,8 @@ Peer Section with all its children resources
     "hash_key": "string",
     "health_check_address": "string",
     "health_check_port": 1,
+    "healthcheck": "string",
+    "http_hardening": "string",
     "idle_ping": 0,
     "init-addr": "string",
     "init-state": "fully-up",
@@ -109797,6 +122365,7 @@ Peer Section with all its children resources
     "on-error": "fastinter",
     "on-marked-down": "shutdown-sessions",
     "on-marked-up": "shutdown-backup-sessions",
+    "pha": "enabled",
     "pool_conn_name": "string",
     "pool_low_conn": 0,
     "pool_max_conn": 0,
@@ -109921,6 +122490,7 @@ HAProxy peer_section configuration
       "gid": 0,
       "group": "string",
       "guid_prefix": "string",
+      "http_hardening": "string",
       "id": "string",
       "idle_ping": 0,
       "interface": "string",
@@ -110022,6 +122592,8 @@ HAProxy peer_section configuration
       "hash_key": "string",
       "health_check_address": "string",
       "health_check_port": 1,
+      "healthcheck": "string",
+      "http_hardening": "string",
       "idle_ping": 0,
       "init-addr": "string",
       "init-state": "fully-up",
@@ -110046,6 +122618,7 @@ HAProxy peer_section configuration
       "on-error": "fastinter",
       "on-marked-down": "shutdown-sessions",
       "on-marked-up": "shutdown-backup-sessions",
+      "pha": "enabled",
       "pool_conn_name": "string",
       "pool_low_conn": 0,
       "pool_max_conn": 0,
@@ -110144,6 +122717,7 @@ HAProxy peer_section configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -110243,6 +122817,7 @@ HAProxy peer_section configuration
         "gid": 0,
         "group": "string",
         "guid_prefix": "string",
+        "http_hardening": "string",
         "id": "string",
         "idle_ping": 0,
         "interface": "string",
@@ -110317,6 +122892,9 @@ HAProxy peer_section configuration
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -110803,6 +123381,7 @@ QUIC Initial configuration
 |cond|string|false|none|none|
 |cond_test|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |metadata|object|false|none|none|
 |type|string|true|none|none|
 
@@ -111643,6 +124222,8 @@ HAProxy backend server configuration
 |hash_key|string|false|none|none|
 |health_check_address|string|false|none|none|
 |health_check_port|integer \| null|false|none|none|
+|healthcheck|string|false|none|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |idle_ping|integer \| null|false|none|none|
 |init-addr|string \| null|false|none|none|
 |init-state|string|false|none|none|
@@ -111667,6 +124248,7 @@ HAProxy backend server configuration
 |on-error|string|false|none|none|
 |on-marked-down|string|false|none|none|
 |on-marked-up|string|false|none|none|
+|pha|string|false|none|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |pool_conn_name|string|false|none|none|
 |pool_low_conn|integer \| null|false|none|none|
 |pool_max_conn|integer \| null|false|none|none|
@@ -111782,6 +124364,8 @@ HAProxy backend server configuration
 |on-error|mark-down|
 |on-marked-down|shutdown-sessions|
 |on-marked-up|shutdown-backup-sessions|
+|pha|enabled|
+|pha|disabled|
 |proxy-v2-options|authority|
 |proxy-v2-options|cert-cn|
 |proxy-v2-options|cert-key|
@@ -111891,6 +124475,8 @@ HAProxy backend server configuration
   "hash_key": "string",
   "health_check_address": "string",
   "health_check_port": 1,
+  "healthcheck": "string",
+  "http_hardening": "string",
   "idle_ping": 0,
   "init-addr": "string",
   "init-state": "fully-up",
@@ -111915,6 +124501,7 @@ HAProxy backend server configuration
   "on-error": "fastinter",
   "on-marked-down": "shutdown-sessions",
   "on-marked-up": "shutdown-backup-sessions",
+  "pha": "enabled",
   "pool_conn_name": "string",
   "pool_low_conn": 0,
   "pool_max_conn": 0,
@@ -112014,6 +124601,8 @@ HAProxy backend server configuration
 |hash_key|string|false|none|none|
 |health_check_address|string|false|none|none|
 |health_check_port|integer \| null|false|none|none|
+|healthcheck|string|false|none|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |idle_ping|integer \| null|false|none|none|
 |init-addr|string \| null|false|none|none|
 |init-state|string|false|none|none|
@@ -112038,6 +124627,7 @@ HAProxy backend server configuration
 |on-error|string|false|none|none|
 |on-marked-down|string|false|none|none|
 |on-marked-up|string|false|none|none|
+|pha|string|false|none|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |pool_conn_name|string|false|none|none|
 |pool_low_conn|integer \| null|false|none|none|
 |pool_max_conn|integer \| null|false|none|none|
@@ -112148,6 +124738,8 @@ HAProxy backend server configuration
 |on-error|mark-down|
 |on-marked-down|shutdown-sessions|
 |on-marked-up|shutdown-backup-sessions|
+|pha|enabled|
+|pha|disabled|
 |proxy-v2-options|authority|
 |proxy-v2-options|cert-cn|
 |proxy-v2-options|cert-key|
@@ -112322,6 +124914,8 @@ Set a template to initialize servers with shared parameters.
 |hash_key|string|false|none|none|
 |health_check_address|string|false|none|none|
 |health_check_port|integer \| null|false|none|none|
+|healthcheck|string|false|none|Name of the healthcheck section used to check this server, in place of the check settings of its proxy|
+|http_hardening|string|false|none|Name of the http-hardening profile applied to traffic exchanged with this server,<br>or "auto" to use no explicit profile.<br>|
 |idle_ping|integer \| null|false|none|none|
 |init-addr|string \| null|false|none|none|
 |init-state|string|false|none|none|
@@ -112346,6 +124940,7 @@ Set a template to initialize servers with shared parameters.
 |on-error|string|false|none|none|
 |on-marked-down|string|false|none|none|
 |on-marked-up|string|false|none|none|
+|pha|string|false|none|TLS post-handshake authentication toward the backend. Omitted means unspecified;<br>enabled emits "pha", disabled emits "no-pha".<br>|
 |pool_conn_name|string|false|none|none|
 |pool_low_conn|integer \| null|false|none|none|
 |pool_max_conn|integer \| null|false|none|none|
@@ -112462,6 +125057,8 @@ Set a template to initialize servers with shared parameters.
 |on-error|mark-down|
 |on-marked-down|shutdown-sessions|
 |on-marked-up|shutdown-backup-sessions|
+|pha|enabled|
+|pha|disabled|
 |proxy-v2-options|authority|
 |proxy-v2-options|cert-cn|
 |proxy-v2-options|cert-key|
@@ -112751,6 +125348,9 @@ endpoints.
       "global": true,
       "length": 0,
       "level": "emerg",
+      "loggers": [
+        "string"
+      ],
       "metadata": {
         "property1": {},
         "property2": {}
@@ -112852,6 +125452,9 @@ SPOE agent configuration
         "global": true,
         "length": 0,
         "level": "emerg",
+        "loggers": [
+          "string"
+        ],
         "metadata": {
           "property1": {},
           "property2": {}
@@ -113224,7 +125827,7 @@ SSL Certificate ID
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|certificate_id|[ssl_certificate_idCertificateId](#schemassl_certificate_idcertificateid)|false|none|none|
+|certificate_id|object|false|none|none|
 |certificate_id_key|string|false|none|none|
 |certificate_path|string|false|none|none|
 
@@ -114334,6 +126937,7 @@ HAProxy table array
   "hex_fmt": "string",
   "hex_string": "string",
   "linger": true,
+  "map_file": "string",
   "match": "string",
   "metadata": {
     "property1": {},
@@ -114356,6 +126960,7 @@ HAProxy table array
   "var_fmt": "string",
   "var_name": "string",
   "var_scope": "string",
+  "var_type": "str",
   "via_socks4": true
 }
 ```
@@ -114376,6 +126981,7 @@ HAProxy table array
 |hex_fmt|string|false|none|none|
 |hex_string|string|false|none|none|
 |linger|boolean|false|none|none|
+|map_file|string|false|none|none|
 |match|string|false|none|none|
 |metadata|object|false|none|none|
 |min_recv|integer|false|none|none|
@@ -114395,6 +127001,7 @@ HAProxy table array
 |var_fmt|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 |via_socks4|boolean|false|none|none|
 
 #### Enumerated Values
@@ -114411,6 +127018,7 @@ HAProxy table array
 |action|set-var|
 |action|set-var-fmt|
 |action|unset-var|
+|action|set-vars-from-map|
 |error_status|L7OKC|
 |error_status|L7RSP|
 |error_status|L7STS|
@@ -114429,6 +127037,9 @@ HAProxy table array
 |tout_status|L7TOUT|
 |tout_status|L6TOUT|
 |tout_status|L4TOUT|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_tcp_checks">tcp_checks</h2>
 <!-- backwards compatibility -->
@@ -114452,6 +127063,7 @@ HAProxy table array
     "hex_fmt": "string",
     "hex_string": "string",
     "linger": true,
+    "map_file": "string",
     "match": "string",
     "metadata": {
       "property1": {},
@@ -114474,6 +127086,7 @@ HAProxy table array
     "var_fmt": "string",
     "var_name": "string",
     "var_scope": "string",
+    "var_type": "str",
     "via_socks4": true
   }
 ]
@@ -114513,11 +127126,15 @@ HAProxy TCP Request Rule configuration (corresponds to tcp-request)
 |gpt_value|string|false|none|none|
 |log_level|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |lua_action|string|false|none|none|
 |lua_params|string|false|none|none|
+|map_file|string|false|none|none|
 |mark_value|string|false|none|none|
 |metadata|object|false|none|none|
 |nice_value|integer|false|none|none|
+|ocsp_reason_var|string|false|none|Variable, with its scope, that receives the OCSP check error code|
+|ocsp_status_var|string|false|none|Variable, with its scope, that receives the OCSP status of the client certificate|
 |resolve_protocol|string|false|none|none|
 |resolve_resolvers|string|false|none|none|
 |resolve_var|string|false|none|none|
@@ -114539,6 +127156,7 @@ HAProxy TCP Request Rule configuration (corresponds to tcp-request)
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -114583,6 +127201,8 @@ HAProxy TCP Request Rule configuration (corresponds to tcp-request)
 |action|use-service|
 |action|set-retries|
 |action|do-log|
+|action|set-vars-from-map|
+|action|do-ocsp-request|
 |cond|if|
 |cond|unless|
 |log_level|emerg|
@@ -114600,6 +127220,9 @@ HAProxy TCP Request Rule configuration (corresponds to tcp-request)
 |type|content|
 |type|inspect-delay|
 |type|session|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_tcp_request_rules">tcp_request_rules</h2>
 <!-- backwards compatibility -->
@@ -114652,8 +127275,10 @@ HAProxy TCP Response Rule configuration (corresponds to tcp-response)
 |expr|string|false|none|none|
 |log_level|string|false|none|none|
 |log_profile|string|false|none|none|
+|loggers|[string]|false|none|Names of the loggers sections to log to instead of the loggers of the proxy.|
 |lua_action|string|false|none|none|
 |lua_params|string|false|none|none|
+|map_file|string|false|none|none|
 |mark_value|string|false|none|none|
 |metadata|object|false|none|none|
 |nice_value|integer|false|none|none|
@@ -114670,6 +127295,7 @@ HAProxy TCP Response Rule configuration (corresponds to tcp-response)
 |var_format|string|false|none|none|
 |var_name|string|false|none|none|
 |var_scope|string|false|none|none|
+|var_type|string|false|none|How set-vars-from-map parses the map values, str when not set|
 
 #### Enumerated Values
 
@@ -114698,6 +127324,7 @@ HAProxy TCP Response Rule configuration (corresponds to tcp-response)
 |action|silent-drop|
 |action|unset-var|
 |action|do-log|
+|action|set-vars-from-map|
 |cond|if|
 |cond|unless|
 |log_level|emerg|
@@ -114711,6 +127338,9 @@ HAProxy TCP Response Rule configuration (corresponds to tcp-response)
 |log_level|silent|
 |type|content|
 |type|inspect-delay|
+|var_type|str|
+|var_type|int|
+|var_type|bool|
 
 <h2 id="tocS_tcp_response_rules">tcp_response_rules</h2>
 <!-- backwards compatibility -->
@@ -114974,7 +127604,13 @@ Configuration transactions array
   "applet_zero_copy_forwarding": "enabled",
   "cli_max_payload_size": 0,
   "comp_maxlevel": 0,
+  "comp_res_ring": "enabled",
+  "debug_file_directories": [
+    "string"
+  ],
   "defaults_purge": true,
+  "defaults_purge_servers": true,
+  "disable_elf_symbols": true,
   "disable_fast_forward": true,
   "disable_zero_copy_forwarding": true,
   "epoll_mask_events": [
@@ -114983,6 +127619,7 @@ Configuration transactions array
   "events_max_events_at_once": 1,
   "fail_alloc": true,
   "fd_edge_triggered": "enabled",
+  "fd_tables": "shared",
   "glitches_kill_cpu_usage": 0,
   "h1_be_glitches_threshold": 0,
   "h1_fe_glitches_threshold": 0,
@@ -114993,6 +127630,7 @@ Configuration transactions array
   "h2_be_max_concurrent_streams": 0,
   "h2_be_max_frames_at_once": 0,
   "h2_be_rxbuf": 0,
+  "h2_fe_enabled": "enabled",
   "h2_fe_glitches_threshold": 0,
   "h2_fe_initial_window_size": 0,
   "h2_fe_max_concurrent_streams": 0,
@@ -115031,6 +127669,7 @@ Configuration transactions array
   "ring_queues": 0,
   "runqueue_depth": 0,
   "sched_low_latency": "enabled",
+  "sched_remote_work_budget": 1,
   "stick_counters": 0,
   "streams_elasticity": 0,
   "takeover_other_tg_connections": "none"
@@ -115044,13 +127683,18 @@ Configuration transactions array
 |applet_zero_copy_forwarding|string|false|none|Enables of disabled the zero-copy forwarding of data for the applets|
 |cli_max_payload_size|integer \| null|false|none|Maximum size in bytes allowed for the payload passed to a command on the CLI|
 |comp_maxlevel|integer|false|none|none|
+|comp_res_ring|string|false|none|Enables or disables the allocation of a ring keeping the history between flushes of compressed responses|
+|debug_file_directories|[string]|false|none|Directories searched for the separate debug files of stripped executables and libraries|
 |defaults_purge|boolean|false|none|none|
+|defaults_purge_servers|boolean|false|none|Force deletion of default-server instances after parsing to save memory|
+|disable_elf_symbols|boolean|false|none|Disables the in-process symbol table used to name functions in backtraces|
 |disable_fast_forward|boolean|false|none|none|
 |disable_zero_copy_forwarding|boolean|false|none|none|
 |epoll_mask_events|[string]|false|none|none|
 |events_max_events_at_once|integer|false|none|none|
 |fail_alloc|boolean|false|none|none|
 |fd_edge_triggered|string|false|none|none|
+|fd_tables|string|false|none|Shares the file descriptor tables between all threads or keeps one per thread group. The keyword is experimental and needs expose_experimental_directives|
 |glitches_kill_cpu_usage|integer \| null|false|none|none|
 |h1_be_glitches_threshold|integer|false|none|none|
 |h1_fe_glitches_threshold|integer|false|none|none|
@@ -115061,6 +127705,7 @@ Configuration transactions array
 |h2_be_max_concurrent_streams|integer|false|none|Maximum number of concurrent streams per outgoing connection|
 |h2_be_max_frames_at_once|integer|false|none|Maximum number of HTTP/2 incoming frames processed at once on a backend connection|
 |h2_be_rxbuf|integer \| null|false|none|HTTP/2 receive buffer size for outgoing connections|
+|h2_fe_enabled|string|false|none|Enables or disables HTTP/2 on all frontends|
 |h2_fe_glitches_threshold|integer \| null|false|none|Automatically kill a frontend connection past a number of glitches|
 |h2_fe_initial_window_size|integer|false|none|Initial window size for incoming connections|
 |h2_fe_max_concurrent_streams|integer|false|none|Maximum number of concurrent streams per incoming connection|
@@ -115099,6 +127744,7 @@ Configuration transactions array
 |ring_queues|integer \| null|false|none|Number of write queues in front of ring buffers|
 |runqueue_depth|integer|false|none|none|
 |sched_low_latency|string|false|none|none|
+|sched_remote_work_budget|integer|false|none|Maximum number of deferred work items a thread processes in a row on behalf of other threads or thread groups|
 |stick_counters|integer \| null|false|none|none|
 |streams_elasticity|integer \| null|false|none|Target ratio of streams per frontend connection relative to the maximum number of concurrent connections|
 |takeover_other_tg_connections|string|false|none|none|
@@ -115109,15 +127755,21 @@ Configuration transactions array
 |---|---|
 |applet_zero_copy_forwarding|enabled|
 |applet_zero_copy_forwarding|disabled|
+|comp_res_ring|enabled|
+|comp_res_ring|disabled|
 |epoll_mask_events|err|
 |epoll_mask_events|hup|
 |epoll_mask_events|rdhup|
 |fd_edge_triggered|enabled|
 |fd_edge_triggered|disabled|
+|fd_tables|shared|
+|fd_tables|per-thread-group|
 |h1_zero_copy_fwd_recv|enabled|
 |h1_zero_copy_fwd_recv|disabled|
 |h1_zero_copy_fwd_send|enabled|
 |h1_zero_copy_fwd_send|disabled|
+|h2_fe_enabled|enabled|
+|h2_fe_enabled|disabled|
 |h2_log_errors|none|
 |h2_log_errors|connection|
 |h2_log_errors|stream|
@@ -115148,13 +127800,42 @@ Configuration transactions array
 
 ```json
 {
+  "be_cc_cubic_min_losses": 1,
+  "be_cc_hystart": "enabled",
+  "be_cc_max_frame_loss": 0,
+  "be_cc_max_win_size": 0,
+  "be_cc_reorder_ratio": 0,
+  "be_max_idle_timeout": 0,
+  "be_sec_glitches_threshold": 0,
+  "be_stream_data_ratio": 0,
+  "be_stream_max_concurrent": 0,
+  "be_stream_rxbuf": 0,
+  "be_tx_pacing": "enabled",
+  "be_tx_udp_gso": "enabled",
+  "fe_cc_cubic_min_losses": 1,
+  "fe_cc_hystart": "enabled",
+  "fe_cc_max_frame_loss": 0,
+  "fe_cc_max_win_size": 0,
+  "fe_cc_reorder_ratio": 0,
+  "fe_max_idle_timeout": 0,
+  "fe_sec_glitches_threshold": 0,
+  "fe_sec_retry_threshold": 0,
+  "fe_sock_per_conn": "default-on",
+  "fe_stream_data_ratio": 0,
+  "fe_stream_max_concurrent": 0,
+  "fe_stream_rxbuf": 0,
+  "fe_tx_pacing": "enabled",
+  "fe_tx_udp_gso": "enabled",
   "frontend_max_idle_timeout": 0,
   "frontend_max_streams_bidi": 0,
   "frontend_max_tx_memory": 0,
   "frontend_stream_max_total": 0,
+  "listen": "enabled",
   "max_frame_loss": 0,
+  "mem_tx_max": 0,
   "reorder_ratio": 0,
   "retry_threshold": 0,
+  "sec_stateless_reset_rate": 0,
   "socket_owner": "listener",
   "zero_copy_fwd_send": "enabled"
 }
@@ -115164,20 +127845,65 @@ Configuration transactions array
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|frontend_max_idle_timeout|integer \| null|false|none|none|
-|frontend_max_streams_bidi|integer \| null|false|none|none|
-|frontend_max_tx_memory|integer \| null|false|none|none|
+|be_cc_cubic_min_losses|integer \| null|false|none|Number of lost packets needed for Cubic to consider a loss event on QUIC backend connections|
+|be_cc_hystart|string|false|none|Enables or disables the HyStart++ algorithm on QUIC backend connections|
+|be_cc_max_frame_loss|integer \| null|false|none|Number of times a single QUIC frame can be marked as lost before a backend connection is closed|
+|be_cc_max_win_size|integer \| null|false|none|Maximum congestion window size of a QUIC backend connection|
+|be_cc_reorder_ratio|integer \| null|false|none|Ratio applied to the packet reordering threshold on QUIC backend connections|
+|be_max_idle_timeout|integer \| null|false|none|QUIC max_idle_timeout transport parameter on the backend side|
+|be_sec_glitches_threshold|integer \| null|false|none|Automatically kill a QUIC backend connection past a number of glitches|
+|be_stream_data_ratio|integer \| null|false|none|Limit of the data bytes in flight per stream, as a percentage of the QUIC backend stream rxbuf|
+|be_stream_max_concurrent|integer \| null|false|none|Maximum number of concurrent bidirectional streams per QUIC backend connection|
+|be_stream_rxbuf|integer \| null|false|none|Limit of the data bytes in flight over a QUIC backend connection|
+|be_tx_pacing|string|false|none|Enables or disables pacing for QUIC emission on the backend side|
+|be_tx_udp_gso|string|false|none|Enables or disables UDP GSO for QUIC emission on the backend side|
+|fe_cc_cubic_min_losses|integer \| null|false|none|Number of lost packets needed for Cubic to consider a loss event on QUIC frontend connections|
+|fe_cc_hystart|string|false|none|Enables or disables the HyStart++ algorithm on QUIC frontend connections|
+|fe_cc_max_frame_loss|integer \| null|false|none|Number of times a single QUIC frame can be marked as lost before a frontend connection is closed|
+|fe_cc_max_win_size|integer \| null|false|none|Maximum congestion window size of a QUIC frontend connection|
+|fe_cc_reorder_ratio|integer \| null|false|none|Ratio applied to the packet reordering threshold on QUIC frontend connections|
+|fe_max_idle_timeout|integer \| null|false|none|QUIC max_idle_timeout transport parameter on the frontend side|
+|fe_sec_glitches_threshold|integer \| null|false|none|Automatically kill a QUIC frontend connection past a number of glitches|
+|fe_sec_retry_threshold|integer \| null|false|none|Number of half open connections past which QUIC Retry is enabled on all listeners|
+|fe_sock_per_conn|string|false|none|Whether QUIC frontend connections allocate a dedicated socket or share the listener one|
+|fe_stream_data_ratio|integer \| null|false|none|Limit of the data bytes in flight per stream, as a percentage of the QUIC frontend stream rxbuf|
+|fe_stream_max_concurrent|integer \| null|false|none|Maximum number of concurrent bidirectional streams per QUIC frontend connection|
+|fe_stream_rxbuf|integer \| null|false|none|Limit of the data bytes in flight over a QUIC frontend connection|
+|fe_tx_pacing|string|false|none|Enables or disables pacing for QUIC emission on the frontend side|
+|fe_tx_udp_gso|string|false|none|Enables or disables UDP GSO for QUIC emission on the frontend side|
+|frontend_max_idle_timeout|integer \| null|false|none|This field is deprecated in favor of fe_max_idle_timeout, which takes precedence when both are set, and will be removed in a future release|
+|frontend_max_streams_bidi|integer \| null|false|none|This field is deprecated in favor of fe_stream_max_concurrent, which takes precedence when both are set, and will be removed in a future release|
+|frontend_max_tx_memory|integer \| null|false|none|This field is deprecated in favor of mem_tx_max, which takes precedence when both are set, and will be removed in a future release|
 |frontend_stream_max_total|integer \| null|false|none|Maximum number of requests handled by a single QUIC frontend connection before graceful shutdown|
-|max_frame_loss|integer \| null|false|none|none|
-|reorder_ratio|integer \| null|false|none|Ratio applied to the packet reordering threshold|
-|retry_threshold|integer \| null|false|none|none|
-|socket_owner|string|false|none|none|
+|listen|string|false|none|Enables or disables the QUIC listeners, which are still created when disabled but do not receive datagrams|
+|max_frame_loss|integer \| null|false|none|This field is deprecated in favor of fe_cc_max_frame_loss, which takes precedence when both are set, and will be removed in a future release|
+|mem_tx_max|integer \| null|false|none|Maximum amount of memory usable by the QUIC stack for emission|
+|reorder_ratio|integer \| null|false|none|This field is deprecated in favor of fe_cc_reorder_ratio, which takes precedence when both are set, and will be removed in a future release|
+|retry_threshold|integer \| null|false|none|This field is deprecated in favor of fe_sec_retry_threshold, which takes precedence when both are set, and will be removed in a future release|
+|sec_stateless_reset_rate|integer \| null|false|none|Maximum number of QUIC Stateless Reset packets emitted per second across all threads|
+|socket_owner|string|false|none|This field is deprecated in favor of fe_sock_per_conn, which takes precedence when both are set, and will be removed in a future release. The value connection maps to default-on and listener to force-off|
 |zero_copy_fwd_send|string|false|none|Enables or disables the zero-copy sends for the QUIC multiplexer|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
+|be_cc_hystart|enabled|
+|be_cc_hystart|disabled|
+|be_tx_pacing|enabled|
+|be_tx_pacing|disabled|
+|be_tx_udp_gso|enabled|
+|be_tx_udp_gso|disabled|
+|fe_cc_hystart|enabled|
+|fe_cc_hystart|disabled|
+|fe_sock_per_conn|default-on|
+|fe_sock_per_conn|force-off|
+|fe_tx_pacing|enabled|
+|fe_tx_pacing|disabled|
+|fe_tx_udp_gso|enabled|
+|fe_tx_udp_gso|disabled|
+|listen|enabled|
+|listen|disabled|
 |socket_owner|listener|
 |socket_owner|connection|
 |zero_copy_fwd_send|enabled|
@@ -115200,6 +127926,8 @@ Configuration transactions array
   "force_private_cache": true,
   "hard_maxrecord": 0,
   "keylog": "enabled",
+  "keyupdate_rate_limit": 0,
+  "ktls_unsafe": true,
   "lifetime": 0,
   "maxrecord": 0,
   "ocsp_update_max_delay": 0,
@@ -115219,6 +127947,8 @@ Configuration transactions array
 |force_private_cache|boolean|false|none|none|
 |hard_maxrecord|integer \| null|false|none|none|
 |keylog|string|false|none|none|
+|keyupdate_rate_limit|integer \| null|false|none|Number of TLS KeyUpdate messages accepted per second before the connection is killed, 0 disables the limit|
+|ktls_unsafe|boolean|false|none|Use kTLS even on OpenSSL versions affected by the stream corruption bug|
 |lifetime|integer \| null|false|none|none|
 |maxrecord|integer \| null|false|none|none|
 |ocsp_update_max_delay|integer \| null|false|none|SSL Maximum Interval Between Two Automatic Updates of the same OCSP Response|
@@ -115242,6 +127972,7 @@ Configuration transactions array
 
 ```json
 {
+  "from_map_max": 0,
   "global_max_size": 0,
   "proc_max_size": 0,
   "reqres_max_size": 0,
@@ -115254,6 +127985,7 @@ Configuration transactions array
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|from_map_max|integer \| null|false|none|Maximum number of map entries processed by the set-vars-from-map action in a single rule evaluation|
 |global_max_size|integer \| null|false|none|none|
 |proc_max_size|integer \| null|false|none|none|
 |reqres_max_size|integer \| null|false|none|none|
@@ -115552,28 +128284,3 @@ HAProxy userlist users array
 |information_list|string|false|none|A space-delimited list of WURFL capabilities|
 |information_list_separator|string|false|none|A char that will be used to separate values in a response header containing WURFL results|
 |patch_file|string|false|none|A list of WURFL patch file paths|
-
-<h2 id="tocS_ssl_certificate_idCertificateId">ssl_certificate_idCertificateId</h2>
-<!-- backwards compatibility -->
-<a id="schemassl_certificate_idcertificateid"></a>
-<a id="schema_ssl_certificate_idCertificateId"></a>
-<a id="tocSssl_certificate_idcertificateid"></a>
-<a id="tocsssl_certificate_idcertificateid"></a>
-
-```json
-{
-  "hash_algorithm": "string",
-  "issuer_key_hash": "string",
-  "issuer_name_hash": "string",
-  "serial_number": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|hash_algorithm|string|false|none|none|
-|issuer_key_hash|string|false|none|none|
-|issuer_name_hash|string|false|none|none|
-|serial_number|string|false|none|none|

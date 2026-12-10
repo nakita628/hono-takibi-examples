@@ -6888,6 +6888,109 @@ export function createPatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucke
   }, queryClient)
 }
 
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+) {
+  return ['api', '/api/atlas/v2/groups/:groupId/backup/schedule', args] as const
+}
+
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+  >({
+    queryKey: getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiAtlasV2GroupsGroupIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiAtlasV2GroupsGroupIdBackupScheduleQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
 export function getApiAtlasV2GroupsGroupIdBackupCompliancePolicyQueryKey(
   args: InferRequestType<
     (typeof client.api.atlas.v2.groups)[':groupId']['backupCompliancePolicy']['$get']
@@ -47282,6 +47385,103 @@ export function createApiAtlasV2OrgsOrgIdAssociatedInvoices<
     const { query, options: clientOptions } = options?.() ?? {}
     return {
       ...getApiAtlasV2OrgsOrgIdAssociatedInvoicesQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+) {
+  return ['api', '/api/atlas/v2/orgs/:orgId/backup/schedule', args] as const
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+  >({
+    queryKey: getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiAtlasV2OrgsOrgIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiAtlasV2OrgsOrgIdBackupScheduleQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
   }, queryClient)

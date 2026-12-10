@@ -1,92 +1,70 @@
 type Amount = { currency: string; value: bigint }
 type CapitalBalance = { currency: string; fee: bigint; principal: bigint; total: bigint }
 type GrantCounterparty = {
-  accountHolderId?: string | undefined
-  balanceAccountId?: string | undefined
-  transferInstrumentId?: string | undefined
+  accountHolderId?: string
+  balanceAccountId?: string
+  transferInstrumentId?: string
 }
 type Fee = { amount: Amount }
-type RepaymentTerm = { estimatedDays: number; maximumDays?: number | undefined }
+type RepaymentTerm = { estimatedDays: number; maximumDays?: number }
 type ThresholdRepayment = { amount: Amount }
-type Repayment = {
-  basisPoints: number
-  term?: RepaymentTerm | undefined
-  threshold?: ThresholdRepayment | undefined
-}
+type Repayment = { basisPoints: number; term?: RepaymentTerm; threshold?: ThresholdRepayment }
 type CapitalGrant = {
-  amount?: Amount | undefined
+  amount?: Amount
   balances: CapitalBalance
-  counterparty?: GrantCounterparty | undefined
-  fee?: Fee | undefined
+  counterparty?: GrantCounterparty
+  fee?: Fee
   grantAccountId: string
   grantOfferId: string
   id: string
-  repayment?: Repayment | undefined
+  repayment?: Repayment
   status: 'Pending' | 'Active' | 'Repaid' | 'Failed' | 'WrittenOff' | 'Revoked'
 }
 type CapitalGrants = { grants: CapitalGrant[] }
 type InvalidField = { message: string; name: string; value: string }
-type JSONObject = { [x: string]: unknown }
+type JSONObject = { [key: string]: unknown }
 type RestServiceError = {
   detail: string
   errorCode: string
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  response?: JSONObject | undefined
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  response?: JSONObject
   status: number
   title: string
   type: string
 }
-type GrantInfoCounterparty = {
-  balanceAccountId?: string | undefined
-  transferInstrumentId?: string | undefined
-}
+type GrantInfoCounterparty = { balanceAccountId?: string; transferInstrumentId?: string }
 type CapitalGrantInfo = {
-  counterparty?: GrantInfoCounterparty | undefined
+  counterparty?: GrantInfoCounterparty
   grantAccountId: string
   grantOfferId: string
 }
-type Link = { href?: string | undefined }
-type Links = { next?: Link | undefined; prev?: Link | undefined }
-type ResourceReference = {
-  description?: string | undefined
-  id?: string | undefined
-  reference?: string | undefined
-}
+type Link = { href?: string }
+type Links = { next?: Link; prev?: Link }
+type ResourceReference = { description?: string; id?: string; reference?: string }
 type PaymentInstrument = {
-  description?: string | undefined
-  id?: string | undefined
-  reference?: string | undefined
-  tokenType?: string | undefined
+  description?: string
+  id?: string
+  reference?: string
+  tokenType?: string
 }
 type BankCategoryData = {
-  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire' | undefined
-  type?: 'bank' | undefined
+  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire'
+  type?: 'bank'
 }
 type InternalCategoryData = {
-  modificationMerchantReference?: string | undefined
-  modificationPspReference?: string | undefined
-  type?: 'internal' | undefined
+  modificationMerchantReference?: string
+  modificationPspReference?: string
+  type?: 'internal'
 }
-type RelayedAuthorisationData = {
-  metadata?: { [x: string]: string } | undefined
-  reference?: string | undefined
-}
-type ThreeDSecure = { acsTransactionId?: string | undefined }
-type TransferNotificationValidationFact = { result?: string | undefined; type?: string | undefined }
+type RelayedAuthorisationData = { metadata?: { [key: string]: string }; reference?: string }
+type ThreeDSecure = { acsTransactionId?: string }
+type TransferNotificationValidationFact = { result?: string; type?: string }
 type IssuedCard = {
-  authorisationType?: string | undefined
-  networkVariant?: 'maestro_us' | 'mastercard' | 'visa' | undefined
-  panEntryMode?:
-    | 'chip'
-    | 'cof'
-    | 'contactless'
-    | 'ecommerce'
-    | 'magstripe'
-    | 'manual'
-    | 'token'
-    | undefined
+  authorisationType?: string
+  networkVariant?: 'maestro_us' | 'mastercard' | 'visa'
+  panEntryMode?: 'chip' | 'cof' | 'contactless' | 'ecommerce' | 'magstripe' | 'manual' | 'token'
   processingType?:
     | 'atmWithdraw'
     | 'balanceInquiry'
@@ -96,18 +74,17 @@ type IssuedCard = {
     | 'purchaseWithCashback'
     | 'recurring'
     | 'token'
-    | undefined
-  relayedAuthorisationData?: RelayedAuthorisationData | undefined
-  schemeTraceId?: string | undefined
-  schemeUniqueTransactionId?: string | undefined
-  threeDSecure?: ThreeDSecure | undefined
-  type?: 'issuedCard' | undefined
-  validationFacts?: TransferNotificationValidationFact[] | undefined
+  relayedAuthorisationData?: RelayedAuthorisationData
+  schemeTraceId?: string
+  schemeUniqueTransactionId?: string
+  threeDSecure?: ThreeDSecure
+  type?: 'issuedCard'
+  validationFacts?: TransferNotificationValidationFact[]
 }
 type PlatformPayment = {
-  modificationMerchantReference?: string | undefined
-  modificationPspReference?: string | undefined
-  paymentMerchantReference?: string | undefined
+  modificationMerchantReference?: string
+  modificationPspReference?: string
+  paymentMerchantReference?: string
   platformPaymentType?:
     | 'AcquiringFees'
     | 'AdyenCommission'
@@ -127,13 +104,12 @@ type PlatformPayment = {
     | 'Tip'
     | 'TopUp'
     | 'VAT'
-    | undefined
-  pspPaymentReference?: string | undefined
-  type?: 'platformPayment' | undefined
+  pspPaymentReference?: string
+  type?: 'platformPayment'
 }
 type TransferView = {
-  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment | undefined
-  id?: string | undefined
+  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment
+  id?: string
   reference: string
 }
 type Transaction = {
@@ -142,52 +118,47 @@ type Transaction = {
   balanceAccount: ResourceReference
   balancePlatform: string
   bookingDate: string
-  creationDate?: string | undefined
-  description?: string | undefined
+  creationDate?: string
+  description?: string
   id: string
-  paymentInstrument?: PaymentInstrument | undefined
-  referenceForBeneficiary?: string | undefined
+  paymentInstrument?: PaymentInstrument
+  referenceForBeneficiary?: string
   status: 'booked' | 'pending'
-  transfer?: TransferView | undefined
+  transfer?: TransferView
   valueDate: string
 }
-type TransactionSearchResponse = { _links?: Links | undefined; data?: Transaction[] | undefined }
-type BalanceMutation = {
-  balance?: bigint | undefined
-  currency?: string | undefined
-  received?: bigint | undefined
-  reserved?: bigint | undefined
-}
+type TransactionSearchResponse = { _links?: Links; data?: Transaction[] }
+type BalanceMutation = { balance?: bigint; currency?: string; received?: bigint; reserved?: bigint }
 type Address = {
-  city?: string | undefined
+  city?: string
   country: string
-  line1?: string | undefined
-  line2?: string | undefined
-  postalCode?: string | undefined
-  stateOrProvince?: string | undefined
+  line1?: string
+  line2?: string
+  postalCode?: string
+  stateOrProvince?: string
 }
 type PartyIdentification = {
-  address?: Address | undefined
-  dateOfBirth?: string | undefined
-  email?: string | undefined
-  firstName?: string | undefined
-  fullName?: string | undefined
-  lastName?: string | undefined
-  reference?: string | undefined
-  type?: 'individual' | 'organization' | 'unknown' | undefined
-  url?: string | undefined
+  address?: Address
+  dateOfBirth?: string
+  email?: string
+  firstName?: string
+  fullName?: string
+  lastName?: string
+  reference?: string
+  type?: 'individual' | 'organization' | 'unknown'
+  url?: string
 }
 type AULocalAccountIdentification = { accountNumber: string; bsbCode: string; type: 'auLocal' }
 type BRLocalAccountIdentification = {
   accountNumber: string
   bankCode: string
   branchNumber: string
-  ispb?: string | undefined
+  ispb?: string
   type: 'brLocal'
 }
 type CALocalAccountIdentification = {
   accountNumber: string
-  accountType?: 'checking' | 'savings' | undefined
+  accountType?: 'checking' | 'savings'
   institutionNumber: string
   transitNumber: string
   type: 'caLocal'
@@ -196,16 +167,16 @@ type CZLocalAccountIdentification = { accountNumber: string; bankCode: string; t
 type DKLocalAccountIdentification = { accountNumber: string; bankCode: string; type: 'dkLocal' }
 type HKLocalAccountIdentification = { accountNumber: string; clearingCode: string; type: 'hkLocal' }
 type HULocalAccountIdentification = { accountNumber: string; type: 'huLocal' }
-type IbanAccountIdentification = { bic?: string | undefined; iban: string; type: 'iban' }
+type IbanAccountIdentification = { bic?: string; iban: string; type: 'iban' }
 type NOLocalAccountIdentification = { accountNumber: string; type: 'noLocal' }
 type NZLocalAccountIdentification = { accountNumber: string; type: 'nzLocal' }
 type AdditionalBankIdentification = {
-  code?: string | undefined
-  type?: 'auBsbCode' | 'caRoutingNumber' | 'gbSortCode' | 'usRoutingNumber' | undefined
+  code?: string
+  type?: 'auBsbCode' | 'caRoutingNumber' | 'gbSortCode' | 'usRoutingNumber'
 }
 type NumberAndBicAccountIdentification = {
   accountNumber: string
-  additionalBankIdentification?: AdditionalBankIdentification | undefined
+  additionalBankIdentification?: AdditionalBankIdentification
   bic: string
   type: 'numberAndBic'
 }
@@ -215,15 +186,11 @@ type SELocalAccountIdentification = {
   clearingNumber: string
   type: 'seLocal'
 }
-type SGLocalAccountIdentification = {
-  accountNumber: string
-  bic: string
-  type?: 'sgLocal' | undefined
-}
+type SGLocalAccountIdentification = { accountNumber: string; bic: string; type?: 'sgLocal' }
 type UKLocalAccountIdentification = { accountNumber: string; sortCode: string; type: 'ukLocal' }
 type USLocalAccountIdentification = {
   accountNumber: string
-  accountType?: 'checking' | 'savings' | undefined
+  accountType?: 'checking' | 'savings'
   routingNumber: string
   type: 'usLocal'
 }
@@ -246,80 +213,73 @@ type BankAccountV3 = {
     | SGLocalAccountIdentification
     | UKLocalAccountIdentification
     | USLocalAccountIdentification
-  storedPaymentMethodId?: string | undefined
+  storedPaymentMethodId?: string
 }
 type CardIdentification = {
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  issueNumber?: string | undefined
-  number?: string | undefined
-  startMonth?: string | undefined
-  startYear?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  expiryMonth?: string
+  expiryYear?: string
+  issueNumber?: string
+  number?: string
+  startMonth?: string
+  startYear?: string
+  storedPaymentMethodId?: string
 }
 type Card = { cardHolder: PartyIdentification; cardIdentification: CardIdentification }
 type TransferNotificationMerchantData = {
-  acquirerId?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
-  countryCode?: string | undefined
-  mcc?: string | undefined
-  merchantId?: string | undefined
-  name?: string | undefined
-  postalCode?: string | undefined
+  acquirerId?: string
+  city?: string
+  country?: string
+  countryCode?: string
+  mcc?: string
+  merchantId?: string
+  name?: string
+  postalCode?: string
 }
 type TransferNotificationCounterParty = {
-  balanceAccountId?: string | undefined
-  bankAccount?: BankAccountV3 | undefined
-  card?: Card | undefined
-  merchant?: TransferNotificationMerchantData | undefined
-  transferInstrumentId?: string | undefined
+  balanceAccountId?: string
+  bankAccount?: BankAccountV3
+  card?: Card
+  merchant?: TransferNotificationMerchantData
+  transferInstrumentId?: string
 }
 type DirectDebitInformation = {
-  dateOfSignature?: string | undefined
-  dueDate?: string | undefined
-  mandateId?: string | undefined
-  sequenceType?: string | undefined
+  dateOfSignature?: string
+  dueDate?: string
+  mandateId?: string
+  sequenceType?: string
 }
 type AmountAdjustment = {
-  amount?: Amount | undefined
-  amountAdjustmentType?: 'atmMarkup' | 'authHoldReserve' | 'exchange' | 'forexMarkup' | undefined
-  basepoints?: number | undefined
+  amount?: Amount
+  amountAdjustmentType?: 'atmMarkup' | 'authHoldReserve' | 'exchange' | 'forexMarkup'
+  basepoints?: number
 }
 type InterchangeData = {
-  interchangeAmount?: Amount | undefined
-  interchangeRateIndicator?: string | undefined
+  interchangeAmount?: Amount
+  interchangeRateIndicator?: string
   type: 'interchangeData'
 }
-type IssuingTransactionData = {
-  captureCycleId?: string | undefined
-  type: 'issuingTransactionData'
-}
+type IssuingTransactionData = { captureCycleId?: string; type: 'issuingTransactionData' }
 type Leg = {
-  arrivalAirportCode?: string | undefined
-  basicFareCode?: string | undefined
-  carrierCode?: string | undefined
-  departureAirportCode?: string | undefined
-  departureDate?: string | undefined
-  flightNumber?: string | undefined
+  arrivalAirportCode?: string
+  basicFareCode?: string
+  carrierCode?: string
+  departureAirportCode?: string
+  departureDate?: string
+  flightNumber?: string
 }
-type Airline = { legs?: Leg[] | undefined; ticketNumber?: string | undefined }
-type Lodging = { checkInDate?: string | undefined; numberOfNights?: number | undefined }
-type MerchantPurchaseData = {
-  airline?: Airline | undefined
-  lodging?: Lodging[] | undefined
-  type: 'merchantPurchaseData'
-}
-type ExternalReason = {
-  code?: string | undefined
-  description?: string | undefined
-  namespace?: string | undefined
-}
+type Airline = { legs?: Leg[]; ticketNumber?: string }
+type Lodging = { checkInDate?: string; numberOfNights?: number }
+type MerchantPurchaseData = { airline?: Airline; lodging?: Lodging[]; type: 'merchantPurchaseData' }
+type ExternalReason = { code?: string; description?: string; namespace?: string }
 type Modification = {
-  direction?: string | undefined
-  id?: string | undefined
-  reference?: string | undefined
+  direction?: string
+  id?: string
+  reference?: string
   status?:
+    | 'adviceAuthAdjustmentAuthorised'
+    | 'adviceAuthAdjustmentRefused'
+    | 'adviceAuthorised'
+    | 'adviceRefused'
     | 'approvalPending'
     | 'atmWithdrawal'
     | 'atmWithdrawalReversalPending'
@@ -391,30 +351,29 @@ type Modification = {
     | 'secondChargeback'
     | 'secondChargebackPending'
     | 'undefined'
-    | undefined
-  type?: string | undefined
+  type?: string
 }
 type UKFpsTracingData = { fpid: string; type: 'ukFps' }
 type USAchTracingData = { traceNumber: string; type: 'usAch' }
 type ConfirmationTrackingData = { status: 'credited' | 'accepted'; type: 'confirmation' }
 type EstimationTrackingData = { estimatedArrivalTime: string; type: 'estimation' }
 type InternalReviewTrackingData = {
-  reason?: 'refusedForRegulatoryReasons' | undefined
+  reason?: 'refusedForRegulatoryReasons'
   status: 'pending' | 'failed'
   type: 'internalReview'
 }
 type TransferEvent = {
-  amount?: Amount | undefined
-  amountAdjustments?: AmountAdjustment[] | undefined
-  arn?: string | undefined
-  bookingDate?: string | undefined
-  estimatedArrivalTime?: string | undefined
-  eventsData?: (InterchangeData | IssuingTransactionData | MerchantPurchaseData)[] | undefined
-  externalReason?: ExternalReason | undefined
-  id?: string | undefined
-  modification?: Modification | undefined
-  mutations?: BalanceMutation[] | undefined
-  originalAmount?: Amount | undefined
+  amount?: Amount
+  amountAdjustments?: AmountAdjustment[]
+  arn?: string
+  bookingDate?: string
+  estimatedArrivalTime?: string
+  eventsData?: (InterchangeData | IssuingTransactionData | MerchantPurchaseData)[]
+  externalReason?: ExternalReason
+  id?: string
+  modification?: Modification
+  mutations?: BalanceMutation[]
+  originalAmount?: Amount
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -501,8 +460,11 @@ type TransferEvent = {
     | 'unknown'
     | 'withdrawalAmountExceeded'
     | 'withdrawalCountExceeded'
-    | undefined
   status?:
+    | 'adviceAuthAdjustmentAuthorised'
+    | 'adviceAuthAdjustmentRefused'
+    | 'adviceAuthorised'
+    | 'adviceRefused'
     | 'approvalPending'
     | 'atmWithdrawal'
     | 'atmWithdrawalReversalPending'
@@ -574,77 +536,71 @@ type TransferEvent = {
     | 'secondChargeback'
     | 'secondChargebackPending'
     | 'undefined'
-    | undefined
-  tracingData?: UKFpsTracingData | USAchTracingData | undefined
-  trackingData?:
-    | ConfirmationTrackingData
-    | EstimationTrackingData
-    | InternalReviewTrackingData
-    | undefined
-  transactionId?: string | undefined
-  type?: 'accounting' | 'tracing' | 'tracking' | undefined
-  updateDate?: string | undefined
-  valueDate?: string | undefined
+  tracingData?: UKFpsTracingData | USAchTracingData
+  trackingData?: ConfirmationTrackingData | EstimationTrackingData | InternalReviewTrackingData
+  transactionId?: string
+  type?: 'accounting' | 'tracing' | 'tracking'
+  updateDate?: string
+  valueDate?: string
 }
-type ExecutionDate = { date?: string | undefined; timezone?: string | undefined }
+type ExecutionDate = { date?: string; timezone?: string }
 type NetworkReason = {
-  code?: string | undefined
-  description?: string | undefined
+  code?: string
+  description?: string
   namespace?:
     | 'iso8583ResponseCode'
     | 'ukFpsRejectionCode'
     | 'ukFpsReturnReasonCode'
     | 'usAchCorrectionReasonCode'
     | 'usAchReturnReasonCode'
-    | undefined
 }
 type TransferReview = {
-  numberOfApprovalsRequired?: number | undefined
-  scaOnApproval?: 'completed' | 'notApplicable' | 'required' | undefined
+  numberOfApprovalsRequired?: number
+  scaOnApproval?: 'completed' | 'notApplicable' | 'required'
 }
 type TransactionRuleReference = {
-  description?: string | undefined
-  id?: string | undefined
-  outcomeType?: string | undefined
-  reference?: string | undefined
-  score?: number | undefined
+  description?: string
+  id?: string
+  outcomeType?: string
+  reference?: string
+  score?: number
 }
-type TransactionRuleSource = { id?: string | undefined; type?: string | undefined }
+type TransactionRuleSource = { id?: string; type?: string }
 type TransactionEventViolation = {
-  reason?: string | undefined
-  transactionRule?: TransactionRuleReference | undefined
-  transactionRuleSource?: TransactionRuleSource | undefined
+  reason?: string
+  transactionRule?: TransactionRuleReference
+  transactionRuleSource?: TransactionRuleSource
 }
 type TransactionRulesResult = {
-  advice?: string | undefined
-  allHardBlockRulesPassed?: boolean | undefined
-  score?: number | undefined
-  triggeredTransactionRules?: TransactionEventViolation[] | undefined
+  advice?: string
+  allHardBlockRulesPassed?: boolean
+  score?: number
+  triggeredTransactionRules?: TransactionEventViolation[]
 }
 type FundingInstrument = {
-  cardIdentification?: CardIdentification | undefined
-  networkPaymentReference?: string | undefined
-  reference?: string | undefined
-  sourceOfFunds?: 'DEBIT' | 'DEPOSIT_ACCOUNT' | undefined
+  cardIdentification?: CardIdentification
+  networkPaymentReference?: string
+  reference?: string
+  sourceOfFunds?: 'DEBIT' | 'DEPOSIT_ACCOUNT'
 }
 type UltimatePartyIdentification = {
-  address?: Address | undefined
-  dateOfBirth?: string | undefined
-  email?: string | undefined
-  firstName?: string | undefined
-  fullName?: string | undefined
-  fundingInstrument?: FundingInstrument | undefined
-  lastName?: string | undefined
-  reference?: string | undefined
-  type?: 'individual' | 'organization' | 'unknown' | undefined
-  url?: string | undefined
+  address?: Address
+  dateOfBirth?: string
+  email?: string
+  firstName?: string
+  fullName?: string
+  fundingInstrument?: FundingInstrument
+  lastName?: string
+  reference?: string
+  type?: 'individual' | 'organization' | 'unknown'
+  url?: string
 }
 type TransferData = {
-  accountHolder?: ResourceReference | undefined
+  accountHolder?: ResourceReference
   amount: Amount
-  balanceAccount?: ResourceReference | undefined
-  balancePlatform?: string | undefined
-  balances?: BalanceMutation[] | undefined
+  balanceAccount?: ResourceReference
+  balancePlatform?: string
+  balances?: BalanceMutation[]
   category:
     | 'bank'
     | 'card'
@@ -654,20 +610,20 @@ type TransferData = {
     | 'issuedCard'
     | 'platformPayment'
     | 'topUp'
-  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment | undefined
-  counterparty?: TransferNotificationCounterParty | undefined
-  createdAt?: string | undefined
-  creationDate?: string | undefined
-  description?: string | undefined
-  directDebitInformation?: DirectDebitInformation | undefined
-  direction?: 'incoming' | 'outgoing' | undefined
-  eventId?: string | undefined
-  events?: TransferEvent[] | undefined
-  executionDate?: ExecutionDate | undefined
-  externalReason?: ExternalReason | undefined
-  id?: string | undefined
-  networkReason?: NetworkReason | undefined
-  paymentInstrument?: PaymentInstrument | undefined
+  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment
+  counterparty?: TransferNotificationCounterParty
+  createdAt?: string
+  creationDate?: string
+  description?: string
+  directDebitInformation?: DirectDebitInformation
+  direction?: 'incoming' | 'outgoing'
+  eventId?: string
+  events?: TransferEvent[]
+  executionDate?: ExecutionDate
+  externalReason?: ExternalReason
+  id?: string
+  networkReason?: NetworkReason
+  paymentInstrument?: PaymentInstrument
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -754,12 +710,15 @@ type TransferData = {
     | 'unknown'
     | 'withdrawalAmountExceeded'
     | 'withdrawalCountExceeded'
-    | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  review?: TransferReview | undefined
-  sequenceNumber?: number | undefined
+  reference?: string
+  referenceForBeneficiary?: string
+  review?: TransferReview
+  sequenceNumber?: number
   status:
+    | 'adviceAuthAdjustmentAuthorised'
+    | 'adviceAuthAdjustmentRefused'
+    | 'adviceAuthorised'
+    | 'adviceRefused'
     | 'approvalPending'
     | 'atmWithdrawal'
     | 'atmWithdrawalReversalPending'
@@ -831,13 +790,9 @@ type TransferData = {
     | 'secondChargeback'
     | 'secondChargebackPending'
     | 'undefined'
-  tracing?: UKFpsTracingData | USAchTracingData | undefined
-  tracking?:
-    | ConfirmationTrackingData
-    | EstimationTrackingData
-    | InternalReviewTrackingData
-    | undefined
-  transactionRulesResult?: TransactionRulesResult | undefined
+  tracing?: UKFpsTracingData | USAchTracingData
+  tracking?: ConfirmationTrackingData | EstimationTrackingData | InternalReviewTrackingData
+  transactionRulesResult?: TransactionRulesResult
   type?:
     | 'payment'
     | 'capture'
@@ -880,81 +835,77 @@ type TransferData = {
     | 'interestPayout'
     | 'fxSell'
     | 'fxBuy'
-    | undefined
-  ultimateParty?: UltimatePartyIdentification | undefined
-  updatedAt?: string | undefined
+  ultimateParty?: UltimatePartyIdentification
+  updatedAt?: string
 }
-type FindTransfersResponse = { _links?: Links | undefined; data?: TransferData[] | undefined }
+type FindTransfersResponse = { _links?: Links; data?: TransferData[] }
 type RoutingDetails = {
-  detail?: string | undefined
-  errorCode?: string | undefined
-  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire' | undefined
-  title?: string | undefined
+  detail?: string
+  errorCode?: string
+  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire'
+  title?: string
 }
 type TransferServiceRestServiceError = {
   detail: string
   errorCode: string
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  response?: JSONObject | undefined
-  routingDetails?: RoutingDetails[] | undefined
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  response?: JSONObject
+  routingDetails?: RoutingDetails[]
   status: number
   title: string
   type: string
 }
 type CounterpartyInfoV3 = {
-  balanceAccountId?: string | undefined
-  bankAccount?: BankAccountV3 | undefined
-  card?: Card | undefined
-  transferInstrumentId?: string | undefined
+  balanceAccountId?: string
+  bankAccount?: BankAccountV3
+  card?: Card
+  transferInstrumentId?: string
 }
-type TransferRequestReview = {
-  numberOfApprovalsRequired?: number | undefined
-  scaOnApproval?: boolean | undefined
-}
+type TransferRequestReview = { numberOfApprovalsRequired?: number; scaOnApproval?: boolean }
 type TransferInfo = {
   amount: Amount
-  balanceAccountId?: string | undefined
+  balanceAccountId?: string
   category: 'bank' | 'card' | 'internal' | 'issuedCard' | 'platformPayment' | 'topUp'
   counterparty: CounterpartyInfoV3
-  description?: string | undefined
-  executionDate?: ExecutionDate | undefined
-  paymentInstrumentId?: string | undefined
-  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[] | undefined
-  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire' | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  review?: TransferRequestReview | undefined
-  type?: 'bankTransfer' | 'internalTransfer' | 'internalDirectDebit' | undefined
-  ultimateParty?: UltimatePartyIdentification | undefined
+  description?: string
+  executionDate?: ExecutionDate
+  paymentInstrumentId?: string
+  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[]
+  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire'
+  reference?: string
+  referenceForBeneficiary?: string
+  review?: TransferRequestReview
+  type?: 'bankTransfer' | 'internalTransfer' | 'internalDirectDebit'
+  ultimateParty?: UltimatePartyIdentification
 }
 type NameLocation = {
-  city?: string | undefined
-  country?: string | undefined
-  countryOfOrigin?: string | undefined
-  name?: string | undefined
-  rawData?: string | undefined
-  state?: string | undefined
+  city?: string
+  country?: string
+  countryOfOrigin?: string
+  name?: string
+  rawData?: string
+  state?: string
 }
 type MerchantData = {
-  acquirerId?: string | undefined
-  mcc?: string | undefined
-  merchantId?: string | undefined
-  nameLocation?: NameLocation | undefined
-  postalCode?: string | undefined
+  acquirerId?: string
+  mcc?: string
+  merchantId?: string
+  nameLocation?: NameLocation
+  postalCode?: string
 }
 type CounterpartyV3 = {
-  balanceAccountId?: string | undefined
-  bankAccount?: BankAccountV3 | undefined
-  card?: Card | undefined
-  merchant?: MerchantData | undefined
-  transferInstrumentId?: string | undefined
+  balanceAccountId?: string
+  bankAccount?: BankAccountV3
+  card?: Card
+  merchant?: MerchantData
+  transferInstrumentId?: string
 }
 type Transfer = {
-  accountHolder?: ResourceReference | undefined
+  accountHolder?: ResourceReference
   amount: Amount
-  balanceAccount?: ResourceReference | undefined
+  balanceAccount?: ResourceReference
   category:
     | 'bank'
     | 'card'
@@ -964,16 +915,16 @@ type Transfer = {
     | 'issuedCard'
     | 'platformPayment'
     | 'topUp'
-  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment | undefined
+  categoryData?: BankCategoryData | InternalCategoryData | IssuedCard | PlatformPayment
   counterparty: CounterpartyV3
-  createdAt?: string | undefined
-  creationDate?: string | undefined
-  description?: string | undefined
-  directDebitInformation?: DirectDebitInformation | undefined
-  direction?: 'incoming' | 'outgoing' | undefined
-  executionDate?: ExecutionDate | undefined
-  id?: string | undefined
-  paymentInstrument?: PaymentInstrument | undefined
+  createdAt?: string
+  creationDate?: string
+  description?: string
+  directDebitInformation?: DirectDebitInformation
+  direction?: 'incoming' | 'outgoing'
+  executionDate?: ExecutionDate
+  id?: string
+  paymentInstrument?: PaymentInstrument
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -1060,11 +1011,14 @@ type Transfer = {
     | 'unknown'
     | 'withdrawalAmountExceeded'
     | 'withdrawalCountExceeded'
-    | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  review?: TransferReview | undefined
+  reference?: string
+  referenceForBeneficiary?: string
+  review?: TransferReview
   status:
+    | 'adviceAuthAdjustmentAuthorised'
+    | 'adviceAuthAdjustmentRefused'
+    | 'adviceAuthorised'
+    | 'adviceRefused'
     | 'approvalPending'
     | 'atmWithdrawal'
     | 'atmWithdrawalReversalPending'
@@ -1178,57 +1132,56 @@ type Transfer = {
     | 'interestPayout'
     | 'fxSell'
     | 'fxBuy'
-    | undefined
-  ultimateParty?: UltimatePartyIdentification | undefined
+  ultimateParty?: UltimatePartyIdentification
 }
 type ServiceError = {
-  errorCode?: string | undefined
-  errorType?: string | undefined
-  message?: string | undefined
-  pspReference?: string | undefined
-  status?: number | undefined
+  errorCode?: string
+  errorType?: string
+  message?: string
+  pspReference?: string
+  status?: number
 }
-type ApproveTransfersRequest = { transferIds?: string[] | undefined }
-type CancelTransfersRequest = { transferIds?: string[] | undefined }
-type ReturnTransferRequest = { amount: Amount; reference?: string | undefined }
+type ApproveTransfersRequest = { transferIds?: string[] }
+type CancelTransfersRequest = { transferIds?: string[] }
+type ReturnTransferRequest = { amount: Amount; reference?: string }
 type ReturnTransferResponse = {
-  id?: string | undefined
-  reference?: string | undefined
-  status?: 'Authorised' | 'Declined' | undefined
-  transferId?: string | undefined
+  id?: string
+  reference?: string
+  status?: 'Authorised' | 'Declined'
+  transferId?: string
 }
-type CashOutInfoCounterparty = { transferInstrumentId?: string | undefined }
+type CashOutInfoCounterparty = { transferInstrumentId?: string }
 type CashOutInfo = {
   amount: Amount
-  counterparty?: CashOutInfoCounterparty | undefined
-  description?: string | undefined
-  fee?: Fee | undefined
-  id?: string | undefined
+  counterparty?: CashOutInfoCounterparty
+  description?: string
+  fee?: Fee
+  id?: string
   instructingBalanceAccountId: string
-  referenceForBeneficiary?: string | undefined
-  transferInstrumentId?: string | undefined
+  referenceForBeneficiary?: string
+  transferInstrumentId?: string
 }
 type CashOutTransfer = { amount: Amount; id: string; type: 'cashoutRepayment' | 'cashoutFee' }
 type CashOut = {
   amount: Amount
-  counterparty?: CashOutInfoCounterparty | undefined
-  description?: string | undefined
-  fee?: Fee | undefined
+  counterparty?: CashOutInfoCounterparty
+  description?: string
+  fee?: Fee
   id: string
   instructingBalanceAccountId: string
-  referenceForBeneficiary?: string | undefined
-  transferInstrumentId?: string | undefined
+  referenceForBeneficiary?: string
+  transferInstrumentId?: string
   transfers: CashOutTransfer[]
 }
 type DefaultErrorResponseEntity = {
-  detail?: string | undefined
-  errorCode?: string | undefined
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  status?: number | undefined
-  title?: string | undefined
-  type?: string | undefined
+  detail?: string
+  errorCode?: string
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  status?: number
+  title?: string
+  type?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -1236,100 +1189,86 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/grants': {
       $get:
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: CapitalGrants
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { counterpartyAccountHolderId?: string | undefined } }
+            input: { query: { counterpartyAccountHolderId?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: CapitalGrant
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CapitalGrantInfo
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CapitalGrantInfo }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
@@ -1387,15 +1326,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                paymentInstrumentId?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                cursor?: string | undefined
+                balancePlatform?: string
+                paymentInstrumentId?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                cursor?: string
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
               }
             }
             output: TransactionSearchResponse
@@ -1405,15 +1344,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                paymentInstrumentId?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                cursor?: string | undefined
+                balancePlatform?: string
+                paymentInstrumentId?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                cursor?: string
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -1423,15 +1362,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                paymentInstrumentId?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                cursor?: string | undefined
+                balancePlatform?: string
+                paymentInstrumentId?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                cursor?: string
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -1441,15 +1380,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                paymentInstrumentId?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                cursor?: string | undefined
+                balancePlatform?: string
+                paymentInstrumentId?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                cursor?: string
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -1459,15 +1398,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                paymentInstrumentId?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                cursor?: string | undefined
+                balancePlatform?: string
+                paymentInstrumentId?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                cursor?: string
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -1515,11 +1454,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                reference?: string | undefined
+                balancePlatform?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                paymentInstrumentId?: string
+                reference?: string
                 category?:
                   | 'bank'
                   | 'card'
@@ -1531,12 +1470,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'platformPayment'
                   | 'topUp'
                   | 'upgrade'
-                  | undefined
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: FindTransfersResponse
@@ -1546,11 +1484,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                reference?: string | undefined
+                balancePlatform?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                paymentInstrumentId?: string
+                reference?: string
                 category?:
                   | 'bank'
                   | 'card'
@@ -1562,12 +1500,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'platformPayment'
                   | 'topUp'
                   | 'upgrade'
-                  | undefined
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: TransferServiceRestServiceError
@@ -1577,11 +1514,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                reference?: string | undefined
+                balancePlatform?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                paymentInstrumentId?: string
+                reference?: string
                 category?:
                   | 'bank'
                   | 'card'
@@ -1593,12 +1530,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'platformPayment'
                   | 'topUp'
                   | 'upgrade'
-                  | undefined
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: TransferServiceRestServiceError
@@ -1608,11 +1544,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                reference?: string | undefined
+                balancePlatform?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                paymentInstrumentId?: string
+                reference?: string
                 category?:
                   | 'bank'
                   | 'card'
@@ -1624,12 +1560,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'platformPayment'
                   | 'topUp'
                   | 'upgrade'
-                  | undefined
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: TransferServiceRestServiceError
@@ -1639,11 +1574,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                balancePlatform?: string | undefined
-                accountHolderId?: string | undefined
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                reference?: string | undefined
+                balancePlatform?: string
+                accountHolderId?: string
+                balanceAccountId?: string
+                paymentInstrumentId?: string
+                reference?: string
                 category?:
                   | 'bank'
                   | 'card'
@@ -1655,12 +1590,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'platformPayment'
                   | 'topUp'
                   | 'upgrade'
-                  | undefined
                 createdSince: string
                 createdUntil: string
-                sortOrder?: 'asc' | 'desc' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                sortOrder?: 'asc' | 'desc'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: TransferServiceRestServiceError
@@ -1669,67 +1603,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: Transfer
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: Transfer
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: TransferInfo }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: TransferInfo
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 500
@@ -1739,56 +1655,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/transfers/approve': {
       $post:
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: ApproveTransfersRequest }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransfersRequest
+            }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: ApproveTransfersRequest }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransfersRequest
+            }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: ApproveTransfersRequest }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransfersRequest
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: ApproveTransfersRequest }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransfersRequest
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: {
-                'Idempotency-Key'?: string | undefined
-                'WWW-Authenticate'?: string | undefined
-              }
-            } & { json: ApproveTransfersRequest }
+            input: { header: { 'Idempotency-Key'?: string; 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransfersRequest
+            }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 500
@@ -1798,41 +1699,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/transfers/cancel': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelTransfersRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelTransfersRequest }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelTransfersRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelTransfersRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelTransfersRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelTransfersRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelTransfersRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelTransfersRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelTransfersRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelTransfersRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
             status: 500
@@ -1877,7 +1768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { transferId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: ReturnTransferRequest }
             output: ReturnTransferResponse
             outputFormat: 'json'
@@ -1885,7 +1776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: ReturnTransferRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
@@ -1893,7 +1784,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: ReturnTransferRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
@@ -1901,7 +1792,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: ReturnTransferRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'
@@ -1909,7 +1800,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: ReturnTransferRequest }
             output: TransferServiceRestServiceError
             outputFormat: 'json'

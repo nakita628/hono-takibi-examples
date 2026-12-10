@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -102,7 +94,6 @@ export function injectCrmAssociations202609DefinitionsConfigurationsAll<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -112,7 +103,7 @@ export function injectCrmAssociations202609DefinitionsConfigurationsAll<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmAssociations202609DefinitionsConfigurationsFromObjectTypeToObjectTypeQueryKey(
@@ -217,7 +208,6 @@ export function injectCrmAssociations202609DefinitionsConfigurationsFromObjectTy
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -228,7 +218,7 @@ export function injectCrmAssociations202609DefinitionsConfigurationsFromObjectTy
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmAssociations202609DefinitionsConfigurationsFromObjectTypeToObjectTypeBatchCreateMutationKey() {
@@ -305,7 +295,6 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -319,7 +308,7 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmAssociations202609DefinitionsConfigurationsFromObjectTypeToObjectTypeBatchPurgeMutationKey() {
@@ -396,7 +385,6 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -410,7 +398,7 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmAssociations202609DefinitionsConfigurationsFromObjectTypeToObjectTypeBatchUpdateMutationKey() {
@@ -487,7 +475,6 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -501,7 +488,7 @@ export function injectPostCrmAssociations202609DefinitionsConfigurationsFromObje
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmAssociations202609FromObjectTypeToObjectTypeLabelsQueryKey(
@@ -598,7 +585,6 @@ export function injectCrmAssociations202609FromObjectTypeToObjectTypeLabels<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -609,7 +595,7 @@ export function injectCrmAssociations202609FromObjectTypeToObjectTypeLabels<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCrmAssociations202609FromObjectTypeToObjectTypeLabelsMutationKey() {
@@ -684,7 +670,6 @@ export function injectPutCrmAssociations202609FromObjectTypeToObjectTypeLabels<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -698,7 +683,7 @@ export function injectPutCrmAssociations202609FromObjectTypeToObjectTypeLabels<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmAssociations202609FromObjectTypeToObjectTypeLabelsMutationKey() {
@@ -771,7 +756,6 @@ export function injectPostCrmAssociations202609FromObjectTypeToObjectTypeLabels<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -785,7 +769,7 @@ export function injectPostCrmAssociations202609FromObjectTypeToObjectTypeLabels<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmAssociations202609FromObjectTypeToObjectTypeLabelsAssociationTypeIdMutationKey() {
@@ -864,7 +848,6 @@ export function injectDeleteCrmAssociations202609FromObjectTypeToObjectTypeLabel
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -878,5 +861,5 @@ export function injectDeleteCrmAssociations202609FromObjectTypeToObjectTypeLabel
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

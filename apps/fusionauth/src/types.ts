@@ -14,167 +14,162 @@ type Algorithm =
   | 'none'
 type KeyType = 'EC' | 'RSA' | 'HMAC' | 'OKP' | 'Secret'
 type JSONWebKey = {
-  alg?: Algorithm | undefined
-  crv?: string | undefined
-  d?: string | undefined
-  dp?: string | undefined
-  dq?: string | undefined
-  e?: string | undefined
-  kid?: string | undefined
-  kty?: KeyType | undefined
-  n?: string | undefined
-  other?: { [x: string]: { [x: string]: unknown } } | undefined
-  p?: string | undefined
-  q?: string | undefined
-  qi?: string | undefined
-  use?: string | undefined
-  x?: string | undefined
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  y?: string | undefined
+  alg?: Algorithm
+  crv?: string
+  d?: string
+  dp?: string
+  dq?: string
+  e?: string
+  kid?: string
+  kty?: KeyType
+  n?: string
+  other?: { [key: string]: { [key: string]: unknown } }
+  p?: string
+  q?: string
+  qi?: string
+  use?: string
+  x?: string
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  y?: string
 }
-type JWKSResponse = { keys?: JSONWebKey[] | undefined }
+type JWKSResponse = { keys?: JSONWebKey[] }
 type OpenIdConfiguration = {
-  authorization_endpoint?: string | undefined
-  authorization_response_iss_parameter_supported?: boolean | undefined
-  backchannel_logout_supported?: boolean | undefined
-  claims_supported?: string[] | undefined
-  client_id_metadata_document_supported?: boolean | undefined
-  code_challenge_methods_supported?: string[] | undefined
-  device_authorization_endpoint?: string | undefined
-  dpop_signing_alg_values_supported?: string[] | undefined
-  end_session_endpoint?: string | undefined
-  frontchannel_logout_supported?: boolean | undefined
-  grant_types_supported?: string[] | undefined
-  id_token_signing_alg_values_supported?: string[] | undefined
-  issuer?: string | undefined
-  jwks_uri?: string | undefined
-  response_modes_supported?: string[] | undefined
-  response_types_supported?: string[] | undefined
-  scopes_supported?: string[] | undefined
-  subject_types_supported?: string[] | undefined
-  token_endpoint?: string | undefined
-  token_endpoint_auth_methods_supported?: string[] | undefined
-  userinfo_endpoint?: string | undefined
-  userinfo_signing_alg_values_supported?: string[] | undefined
+  authorization_endpoint?: string
+  authorization_response_iss_parameter_supported?: boolean
+  backchannel_logout_supported?: boolean
+  claims_supported?: string[]
+  client_id_metadata_document_supported?: boolean
+  code_challenge_methods_supported?: string[]
+  device_authorization_endpoint?: string
+  dpop_signing_alg_values_supported?: string[]
+  end_session_endpoint?: string
+  frontchannel_logout_supported?: boolean
+  grant_types_supported?: string[]
+  id_token_signing_alg_values_supported?: string[]
+  issuer?: string
+  jwks_uri?: string
+  response_modes_supported?: string[]
+  response_types_supported?: string[]
+  scopes_supported?: string[]
+  subject_types_supported?: string[]
+  token_endpoint?: string
+  token_endpoint_auth_methods_supported?: string[]
+  userinfo_endpoint?: string
+  userinfo_signing_alg_values_supported?: string[]
 }
 type ZonedDateTime = bigint
-type APIKeyMetaData = { attributes?: { [x: string]: string } | undefined }
-type APIKeyPermissions = { endpoints?: { [x: string]: { [x: string]: unknown }[] } | undefined }
+type APIKeyMetaData = { attributes?: { [key: string]: string } }
+type APIKeyPermissions = { endpoints?: { [key: string]: any[] } }
 type APIKey = {
-  expirationInstant?: ZonedDateTime | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  ipAccessControlListId?: string | undefined
-  key?: string | undefined
-  keyManager?: boolean | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  metaData?: APIKeyMetaData | undefined
-  name?: string | undefined
-  permissions?: APIKeyPermissions | undefined
-  retrievable?: boolean | undefined
-  tenantId?: string | undefined
+  expirationInstant?: ZonedDateTime
+  id?: string
+  insertInstant?: ZonedDateTime
+  ipAccessControlListId?: string
+  key?: string
+  keyManager?: boolean
+  lastUpdateInstant?: ZonedDateTime
+  metaData?: APIKeyMetaData
+  name?: string
+  permissions?: APIKeyPermissions
+  retrievable?: boolean
+  tenantId?: string
 }
-type APIKeyRequest = { apiKey?: APIKey | undefined; sourceKeyId?: string | undefined }
-type APIKeyResponse = { apiKey?: APIKey | undefined }
+type APIKeyRequest = { apiKey?: APIKey; sourceKeyId?: string }
+type APIKeyResponse = { apiKey?: APIKey }
 type Error = {
-  code?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  message?: string | undefined
+  code?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  message?: string
 }
-type Errors = {
-  fieldErrors?: { [x: string]: Error[] } | undefined
-  generalErrors?: Error[] | undefined
-}
-type ApplicationAccessControlConfiguration = { uiIPAccessControlListId?: string | undefined }
-type AuthenticationTokenConfiguration = { enabled?: boolean | undefined }
-type UsernameModeration = { applicationId?: string | undefined; enabled?: boolean | undefined }
+type Errors = { fieldErrors?: { [key: string]: Error[] }; generalErrors?: Error[] }
+type ApplicationAccessControlConfiguration = { uiIPAccessControlListId?: string }
+type AuthenticationTokenConfiguration = { enabled?: boolean }
+type UsernameModeration = { applicationId?: string; enabled?: boolean }
 type CleanSpeakConfiguration = {
-  apiKey?: string | undefined
-  applicationIds?: string[] | undefined
-  url?: string | undefined
-  usernameModeration?: UsernameModeration | undefined
-  enabled?: boolean | undefined
+  apiKey?: string
+  applicationIds?: string[]
+  url?: string
+  usernameModeration?: UsernameModeration
+  enabled?: boolean
 }
 type ApplicationEmailConfiguration = {
-  emailUpdateEmailTemplateId?: string | undefined
-  emailVerificationEmailTemplateId?: string | undefined
-  emailVerifiedEmailTemplateId?: string | undefined
-  forgotPasswordEmailTemplateId?: string | undefined
-  loginIdInUseOnCreateEmailTemplateId?: string | undefined
-  loginIdInUseOnUpdateEmailTemplateId?: string | undefined
-  loginNewDeviceEmailTemplateId?: string | undefined
-  loginSuspiciousEmailTemplateId?: string | undefined
-  passwordResetSuccessEmailTemplateId?: string | undefined
-  passwordUpdateEmailTemplateId?: string | undefined
-  passwordlessEmailTemplateId?: string | undefined
-  setPasswordEmailTemplateId?: string | undefined
-  twoFactorMethodAddEmailTemplateId?: string | undefined
-  twoFactorMethodRemoveEmailTemplateId?: string | undefined
+  emailUpdateEmailTemplateId?: string
+  emailVerificationEmailTemplateId?: string
+  emailVerifiedEmailTemplateId?: string
+  forgotPasswordEmailTemplateId?: string
+  loginIdInUseOnCreateEmailTemplateId?: string
+  loginIdInUseOnUpdateEmailTemplateId?: string
+  loginNewDeviceEmailTemplateId?: string
+  loginSuspiciousEmailTemplateId?: string
+  passwordResetSuccessEmailTemplateId?: string
+  passwordUpdateEmailTemplateId?: string
+  passwordlessEmailTemplateId?: string
+  setPasswordEmailTemplateId?: string
+  twoFactorMethodAddEmailTemplateId?: string
+  twoFactorMethodRemoveEmailTemplateId?: string
 }
-type ApplicationExternalIdentifierConfiguration = {
-  twoFactorTrustIdTimeToLiveInSeconds?: number | undefined
-}
-type SelfServiceFormConfiguration = { requireCurrentPasswordOnPasswordChange?: boolean | undefined }
+type ApplicationExternalIdentifierConfiguration = { twoFactorTrustIdTimeToLiveInSeconds?: number }
+type SelfServiceFormConfiguration = { requireCurrentPasswordOnPasswordChange?: boolean }
 type ApplicationFormConfiguration = {
-  adminRegistrationFormId?: string | undefined
-  selfServiceFormConfiguration?: SelfServiceFormConfiguration | undefined
-  selfServiceFormId?: string | undefined
+  adminRegistrationFormId?: string
+  selfServiceFormConfiguration?: SelfServiceFormConfiguration
+  selfServiceFormId?: string
 }
 type RefreshTokenExpirationPolicy = 'Fixed' | 'SlidingWindow' | 'SlidingWindowWithMaximumLifetime'
-type RefreshTokenOneTimeUseConfiguration = { gracePeriodInSeconds?: number | undefined }
+type RefreshTokenOneTimeUseConfiguration = { gracePeriodInSeconds?: number }
 type RefreshTokenRevocationPolicy = {
-  onLoginPrevented?: boolean | undefined
-  onMultiFactorEnable?: boolean | undefined
-  onOneTimeTokenReuse?: boolean | undefined
-  onPasswordChanged?: boolean | undefined
+  onLoginPrevented?: boolean
+  onMultiFactorEnable?: boolean
+  onOneTimeTokenReuse?: boolean
+  onPasswordChanged?: boolean
 }
-type RefreshTokenSlidingWindowConfiguration = { maximumTimeToLiveInMinutes?: number | undefined }
+type RefreshTokenSlidingWindowConfiguration = { maximumTimeToLiveInMinutes?: number }
 type RefreshTokenUsagePolicy = 'Reusable' | 'OneTimeUse'
 type JWTConfiguration = {
-  accessTokenKeyId?: string | undefined
-  accessTokenVerificationKeyIds?: string[] | undefined
-  idTokenKeyId?: string | undefined
-  idTokenVerificationKeyIds?: string[] | undefined
-  refreshTokenExpirationPolicy?: RefreshTokenExpirationPolicy | undefined
-  refreshTokenOneTimeUseConfiguration?: RefreshTokenOneTimeUseConfiguration | undefined
-  refreshTokenRevocationPolicy?: RefreshTokenRevocationPolicy | undefined
-  refreshTokenSlidingWindowConfiguration?: RefreshTokenSlidingWindowConfiguration | undefined
-  refreshTokenTimeToLiveInMinutes?: number | undefined
-  refreshTokenUsagePolicy?: RefreshTokenUsagePolicy | undefined
-  timeToLiveInSeconds?: number | undefined
-  enabled?: boolean | undefined
+  accessTokenKeyId?: string
+  accessTokenVerificationKeyIds?: string[]
+  idTokenKeyId?: string
+  idTokenVerificationKeyIds?: string[]
+  refreshTokenExpirationPolicy?: RefreshTokenExpirationPolicy
+  refreshTokenOneTimeUseConfiguration?: RefreshTokenOneTimeUseConfiguration
+  refreshTokenRevocationPolicy?: RefreshTokenRevocationPolicy
+  refreshTokenSlidingWindowConfiguration?: RefreshTokenSlidingWindowConfiguration
+  refreshTokenTimeToLiveInMinutes?: number
+  refreshTokenUsagePolicy?: RefreshTokenUsagePolicy
+  timeToLiveInSeconds?: number
+  enabled?: boolean
 }
 type LambdaConfiguration = {
-  accessTokenPopulateId?: string | undefined
-  idTokenPopulateId?: string | undefined
-  multiFactorRequirementId?: string | undefined
-  samlv2PopulateId?: string | undefined
-  selfServiceRegistrationValidationId?: string | undefined
-  userinfoPopulateId?: string | undefined
+  accessTokenPopulateId?: string
+  idTokenPopulateId?: string
+  multiFactorRequirementId?: string
+  samlv2PopulateId?: string
+  selfServiceRegistrationValidationId?: string
+  userinfoPopulateId?: string
 }
 type LoginConfiguration = {
-  allowTokenRefresh?: boolean | undefined
-  generateRefreshTokens?: boolean | undefined
-  requireAuthentication?: boolean | undefined
+  allowTokenRefresh?: boolean
+  generateRefreshTokens?: boolean
+  requireAuthentication?: boolean
 }
-type MultiFactorEmailTemplate = { templateId?: string | undefined }
+type MultiFactorEmailTemplate = { templateId?: string }
 type MultiFactorLoginPolicy =
   | 'ChallengeOnHighRisk'
   | 'ChallengeOnMediumRisk'
   | 'Disabled'
   | 'Enabled'
   | 'Required'
-type MultiFactorSMSTemplate = { templateId?: string | undefined }
+type MultiFactorSMSTemplate = { templateId?: string }
 type ApplicationMultiFactorTrustPolicy = 'Any' | 'This' | 'None'
-type MultiFactorVoiceTemplate = { templateId?: string | undefined }
+type MultiFactorVoiceTemplate = { templateId?: string }
 type ApplicationMultiFactorConfiguration = {
-  email?: MultiFactorEmailTemplate | undefined
-  loginPolicy?: MultiFactorLoginPolicy | undefined
-  sms?: MultiFactorSMSTemplate | undefined
-  trustPolicy?: ApplicationMultiFactorTrustPolicy | undefined
-  voice?: MultiFactorVoiceTemplate | undefined
+  email?: MultiFactorEmailTemplate
+  loginPolicy?: MultiFactorLoginPolicy
+  sms?: MultiFactorSMSTemplate
+  trustPolicy?: ApplicationMultiFactorTrustPolicy
+  voice?: MultiFactorVoiceTemplate
 }
 type Oauth2AuthorizedURLValidationPolicy = 'AllowWildcards' | 'ExactMatch'
 type ClientAuthenticationPolicy = 'Required' | 'NotRequired' | 'NotRequiredWhenUsingPKCE'
@@ -184,107 +179,104 @@ type ProofKeyForCodeExchangePolicy =
   | 'Required'
   | 'NotRequired'
   | 'NotRequiredWhenUsingClientAuthentication'
-type Requirable = { required?: boolean | undefined; enabled?: boolean | undefined }
+type Requirable = { required?: boolean; enabled?: boolean }
 type ProvidedScopePolicy = {
-  address?: Requirable | undefined
-  email?: Requirable | undefined
-  phone?: Requirable | undefined
-  profile?: Requirable | undefined
+  address?: Requirable
+  email?: Requirable
+  phone?: Requirable
+  profile?: Requirable
 }
 type OAuthApplicationRelationship = 'FirstParty' | 'ThirdParty'
 type OAuthScopeHandlingPolicy = 'Compatibility' | 'Strict'
 type UnknownScopePolicy = 'Allow' | 'Remove' | 'Reject'
 type OAuth2Configuration = {
-  authorizedOriginURLs?: string[] | undefined
-  authorizedRedirectURLs?: string[] | undefined
-  authorizedResourceUris?: string[] | undefined
-  authorizedURLValidationPolicy?: Oauth2AuthorizedURLValidationPolicy | undefined
-  clientAuthenticationPolicy?: ClientAuthenticationPolicy | undefined
-  clientId?: string | undefined
-  clientSecret?: string | undefined
-  consentMode?: OAuthScopeConsentMode | undefined
-  debug?: boolean | undefined
-  deviceVerificationURL?: string | undefined
-  enabledGrants?: { [x: string]: unknown }[] | undefined
-  generateRefreshTokens?: boolean | undefined
-  logoutBehavior?: LogoutBehavior | undefined
-  logoutURL?: string | undefined
-  proofKeyForCodeExchangePolicy?: ProofKeyForCodeExchangePolicy | undefined
-  providedScopePolicy?: ProvidedScopePolicy | undefined
-  relationship?: OAuthApplicationRelationship | undefined
-  requireClientAuthentication?: boolean | undefined
-  requireRegistration?: boolean | undefined
-  scopeHandlingPolicy?: OAuthScopeHandlingPolicy | undefined
-  unknownScopePolicy?: UnknownScopePolicy | undefined
+  authorizedOriginURLs?: string[]
+  authorizedRedirectURLs?: string[]
+  authorizedResourceUris?: string[]
+  authorizedURLValidationPolicy?: Oauth2AuthorizedURLValidationPolicy
+  clientAuthenticationPolicy?: ClientAuthenticationPolicy
+  clientId?: string
+  clientSecret?: string
+  consentMode?: OAuthScopeConsentMode
+  debug?: boolean
+  deviceVerificationURL?: string
+  enabledGrants?: any[]
+  generateRefreshTokens?: boolean
+  logoutBehavior?: LogoutBehavior
+  logoutURL?: string
+  proofKeyForCodeExchangePolicy?: ProofKeyForCodeExchangePolicy
+  providedScopePolicy?: ProvidedScopePolicy
+  relationship?: OAuthApplicationRelationship
+  requireClientAuthentication?: boolean
+  requireRegistration?: boolean
+  scopeHandlingPolicy?: OAuthScopeHandlingPolicy
+  unknownScopePolicy?: UnknownScopePolicy
 }
 type PasswordlessStrategy = 'ClickableLink' | 'FormField'
 type PasswordlessConfiguration = {
-  emailLoginStrategy?: PasswordlessStrategy | undefined
-  phoneLoginStrategy?: PasswordlessStrategy | undefined
-  enabled?: boolean | undefined
+  emailLoginStrategy?: PasswordlessStrategy
+  phoneLoginStrategy?: PasswordlessStrategy
+  enabled?: boolean
 }
 type ApplicationPhoneConfiguration = {
-  forgotPasswordTemplateId?: string | undefined
-  identityUpdateTemplateId?: string | undefined
-  loginIdInUseOnCreateTemplateId?: string | undefined
-  loginIdInUseOnUpdateTemplateId?: string | undefined
-  loginNewDeviceTemplateId?: string | undefined
-  loginSuspiciousTemplateId?: string | undefined
-  passwordResetSuccessTemplateId?: string | undefined
-  passwordUpdateTemplateId?: string | undefined
-  passwordlessTemplateId?: string | undefined
-  setPasswordTemplateId?: string | undefined
-  twoFactorMethodAddTemplateId?: string | undefined
-  twoFactorMethodRemoveTemplateId?: string | undefined
-  verificationCompleteTemplateId?: string | undefined
-  verificationTemplateId?: string | undefined
+  forgotPasswordTemplateId?: string
+  identityUpdateTemplateId?: string
+  loginIdInUseOnCreateTemplateId?: string
+  loginIdInUseOnUpdateTemplateId?: string
+  loginNewDeviceTemplateId?: string
+  loginSuspiciousTemplateId?: string
+  passwordResetSuccessTemplateId?: string
+  passwordUpdateTemplateId?: string
+  passwordlessTemplateId?: string
+  setPasswordTemplateId?: string
+  twoFactorMethodAddTemplateId?: string
+  twoFactorMethodRemoveTemplateId?: string
+  verificationCompleteTemplateId?: string
+  verificationTemplateId?: string
 }
 type LoginIdType = 'email' | 'phoneNumber' | 'username'
 type RegistrationType = 'basic' | 'advanced'
 type RegistrationConfiguration = {
-  birthDate?: Requirable | undefined
-  completeRegistration?: boolean | undefined
-  confirmPassword?: boolean | undefined
-  firstName?: Requirable | undefined
-  formId?: string | undefined
-  fullName?: Requirable | undefined
-  lastName?: Requirable | undefined
-  loginIdType?: LoginIdType | undefined
-  middleName?: Requirable | undefined
-  mobilePhone?: Requirable | undefined
-  preferredLanguages?: Requirable | undefined
-  type?: RegistrationType | undefined
-  enabled?: boolean | undefined
+  birthDate?: Requirable
+  completeRegistration?: boolean
+  confirmPassword?: boolean
+  firstName?: Requirable
+  formId?: string
+  fullName?: Requirable
+  lastName?: Requirable
+  loginIdType?: LoginIdType
+  middleName?: Requirable
+  mobilePhone?: Requirable
+  preferredLanguages?: Requirable
+  type?: RegistrationType
+  enabled?: boolean
 }
 type TimeBasedDeletePolicy = {
-  enabledInstant?: ZonedDateTime | undefined
-  numberOfDaysToRetain?: number | undefined
-  enabled?: boolean | undefined
+  enabledInstant?: ZonedDateTime
+  numberOfDaysToRetain?: number
+  enabled?: boolean
 }
-type ApplicationRegistrationDeletePolicy = { unverified?: TimeBasedDeletePolicy | undefined }
+type ApplicationRegistrationDeletePolicy = { unverified?: TimeBasedDeletePolicy }
 type ApplicationRole = {
-  description?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  isDefault?: boolean | undefined
-  isSuperRole?: boolean | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
+  description?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  isDefault?: boolean
+  isSuperRole?: boolean
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
 }
 type SAMLv2AssertionEncryptionConfiguration = {
-  digestAlgorithm?: string | undefined
-  encryptionAlgorithm?: string | undefined
-  keyLocation?: string | undefined
-  keyTransportAlgorithm?: string | undefined
-  keyTransportEncryptionKeyId?: string | undefined
-  maskGenerationFunction?: string | undefined
-  enabled?: boolean | undefined
+  digestAlgorithm?: string
+  encryptionAlgorithm?: string
+  keyLocation?: string
+  keyTransportAlgorithm?: string
+  keyTransportEncryptionKeyId?: string
+  maskGenerationFunction?: string
+  enabled?: boolean
 }
-type SAMLv2IdPInitiatedLoginConfiguration = {
-  nameIdFormat?: string | undefined
-  enabled?: boolean | undefined
-}
-type LoginHintConfiguration = { parameterName?: string | undefined; enabled?: boolean | undefined }
+type SAMLv2IdPInitiatedLoginConfiguration = { nameIdFormat?: string; enabled?: boolean }
+type LoginHintConfiguration = { parameterName?: string; enabled?: boolean }
 type SAMLLogoutBehavior = 'AllParticipants' | 'OnlyOriginator'
 type CanonicalizationMethod =
   | 'exclusive'
@@ -292,541 +284,509 @@ type CanonicalizationMethod =
   | 'inclusive'
   | 'inclusive_with_comments'
 type SAMLv2SingleLogout = {
-  keyId?: string | undefined
-  url?: string | undefined
-  xmlSignatureC14nMethod?: CanonicalizationMethod | undefined
-  enabled?: boolean | undefined
+  keyId?: string
+  url?: string
+  xmlSignatureC14nMethod?: CanonicalizationMethod
+  enabled?: boolean
 }
 type SAMLv2Logout = {
-  behavior?: SAMLLogoutBehavior | undefined
-  defaultVerificationKeyId?: string | undefined
-  keyId?: string | undefined
-  requireSignedRequests?: boolean | undefined
-  singleLogout?: SAMLv2SingleLogout | undefined
-  verificationKeyIds?: string[] | undefined
-  xmlSignatureC14nMethod?: CanonicalizationMethod | undefined
+  behavior?: SAMLLogoutBehavior
+  defaultVerificationKeyId?: string
+  keyId?: string
+  requireSignedRequests?: boolean
+  singleLogout?: SAMLv2SingleLogout
+  verificationKeyIds?: string[]
+  xmlSignatureC14nMethod?: CanonicalizationMethod
 }
 type XMLSignatureLocation = 'Assertion' | 'Response'
 type SAMLv2Configuration = {
-  assertionEncryptionConfiguration?: SAMLv2AssertionEncryptionConfiguration | undefined
-  audience?: string | undefined
-  authorizedRedirectURLs?: string[] | undefined
-  debug?: boolean | undefined
-  defaultVerificationKeyId?: string | undefined
-  initiatedLogin?: SAMLv2IdPInitiatedLoginConfiguration | undefined
-  issuer?: string | undefined
-  keyId?: string | undefined
-  loginHintConfiguration?: LoginHintConfiguration | undefined
-  logout?: SAMLv2Logout | undefined
-  logoutURL?: string | undefined
-  requireSignedRequests?: boolean | undefined
-  verificationKeyIds?: string[] | undefined
-  xmlSignatureC14nMethod?: CanonicalizationMethod | undefined
-  xmlSignatureLocation?: XMLSignatureLocation | undefined
-  callbackURL?: string | undefined
-  enabled?: boolean | undefined
+  assertionEncryptionConfiguration?: SAMLv2AssertionEncryptionConfiguration
+  audience?: string
+  authorizedRedirectURLs?: string[]
+  debug?: boolean
+  defaultVerificationKeyId?: string
+  initiatedLogin?: SAMLv2IdPInitiatedLoginConfiguration
+  issuer?: string
+  keyId?: string
+  loginHintConfiguration?: LoginHintConfiguration
+  logout?: SAMLv2Logout
+  logoutURL?: string
+  requireSignedRequests?: boolean
+  verificationKeyIds?: string[]
+  xmlSignatureC14nMethod?: CanonicalizationMethod
+  xmlSignatureLocation?: XMLSignatureLocation
+  callbackURL?: string
+  enabled?: boolean
 }
 type ApplicationOAuthScope = {
-  applicationId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  defaultConsentDetail?: string | undefined
-  defaultConsentMessage?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  required?: boolean | undefined
+  applicationId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  defaultConsentDetail?: string
+  defaultConsentMessage?: string
+  description?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  required?: boolean
 }
 type ObjectState = 'Active' | 'Inactive' | 'PendingDelete'
-type UniversalApplicationConfiguration = { universal?: boolean | undefined }
+type UniversalApplicationConfiguration = { universal?: boolean }
 type UnverifiedBehavior = 'Allow' | 'Gated'
-type RegistrationUnverifiedOptions = { behavior?: UnverifiedBehavior | undefined }
+type RegistrationUnverifiedOptions = { behavior?: UnverifiedBehavior }
 type VerificationStrategy = 'ClickableLink' | 'FormField'
-type ApplicationWebAuthnWorkflowConfiguration = { enabled?: boolean | undefined }
+type ApplicationWebAuthnWorkflowConfiguration = { enabled?: boolean }
 type ApplicationWebAuthnConfiguration = {
-  bootstrapWorkflow?: ApplicationWebAuthnWorkflowConfiguration | undefined
-  reauthenticationWorkflow?: ApplicationWebAuthnWorkflowConfiguration | undefined
-  enabled?: boolean | undefined
+  bootstrapWorkflow?: ApplicationWebAuthnWorkflowConfiguration
+  reauthenticationWorkflow?: ApplicationWebAuthnWorkflowConfiguration
+  enabled?: boolean
 }
 type Application = {
-  accessControlConfiguration?: ApplicationAccessControlConfiguration | undefined
-  active?: boolean | undefined
-  authenticationTokenConfiguration?: AuthenticationTokenConfiguration | undefined
-  baseURL?: string | undefined
-  cleanSpeakConfiguration?: CleanSpeakConfiguration | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  emailConfiguration?: ApplicationEmailConfiguration | undefined
-  externalIdentifierConfiguration?: ApplicationExternalIdentifierConfiguration | undefined
-  formConfiguration?: ApplicationFormConfiguration | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  jwtConfiguration?: JWTConfiguration | undefined
-  lambdaConfiguration?: LambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  loginConfiguration?: LoginConfiguration | undefined
-  multiFactorConfiguration?: ApplicationMultiFactorConfiguration | undefined
-  name?: string | undefined
-  oauthConfiguration?: OAuth2Configuration | undefined
-  passwordlessConfiguration?: PasswordlessConfiguration | undefined
-  phoneConfiguration?: ApplicationPhoneConfiguration | undefined
-  registrationConfiguration?: RegistrationConfiguration | undefined
-  registrationDeletePolicy?: ApplicationRegistrationDeletePolicy | undefined
-  roles?: ApplicationRole[] | undefined
-  samlv2Configuration?: SAMLv2Configuration | undefined
-  scopes?: ApplicationOAuthScope[] | undefined
-  state?: ObjectState | undefined
-  tenantId?: string | undefined
-  themeId?: string | undefined
-  universalConfiguration?: UniversalApplicationConfiguration | undefined
-  unverified?: RegistrationUnverifiedOptions | undefined
-  verificationEmailTemplateId?: string | undefined
-  verificationStrategy?: VerificationStrategy | undefined
-  verifyRegistration?: boolean | undefined
-  webAuthnConfiguration?: ApplicationWebAuthnConfiguration | undefined
+  accessControlConfiguration?: ApplicationAccessControlConfiguration
+  active?: boolean
+  authenticationTokenConfiguration?: AuthenticationTokenConfiguration
+  baseURL?: string
+  cleanSpeakConfiguration?: CleanSpeakConfiguration
+  data?: { [key: string]: { [key: string]: unknown } }
+  emailConfiguration?: ApplicationEmailConfiguration
+  externalIdentifierConfiguration?: ApplicationExternalIdentifierConfiguration
+  formConfiguration?: ApplicationFormConfiguration
+  id?: string
+  insertInstant?: ZonedDateTime
+  jwtConfiguration?: JWTConfiguration
+  lambdaConfiguration?: LambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  loginConfiguration?: LoginConfiguration
+  multiFactorConfiguration?: ApplicationMultiFactorConfiguration
+  name?: string
+  oauthConfiguration?: OAuth2Configuration
+  passwordlessConfiguration?: PasswordlessConfiguration
+  phoneConfiguration?: ApplicationPhoneConfiguration
+  registrationConfiguration?: RegistrationConfiguration
+  registrationDeletePolicy?: ApplicationRegistrationDeletePolicy
+  roles?: ApplicationRole[]
+  samlv2Configuration?: SAMLv2Configuration
+  scopes?: ApplicationOAuthScope[]
+  state?: ObjectState
+  tenantId?: string
+  themeId?: string
+  universalConfiguration?: UniversalApplicationConfiguration
+  unverified?: RegistrationUnverifiedOptions
+  verificationEmailTemplateId?: string
+  verificationStrategy?: VerificationStrategy
+  verifyRegistration?: boolean
+  webAuthnConfiguration?: ApplicationWebAuthnConfiguration
 }
 type Location = {
-  city?: string | undefined
-  country?: string | undefined
-  latitude?: number | undefined
-  longitude?: number | undefined
-  region?: string | undefined
-  zipcode?: string | undefined
-  displayString?: string | undefined
+  city?: string
+  country?: string
+  latitude?: number
+  longitude?: number
+  region?: string
+  zipcode?: string
+  displayString?: string
 }
 type EventInfo = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  deviceDescription?: string | undefined
-  deviceName?: string | undefined
-  deviceType?: string | undefined
-  ipAddress?: string | undefined
-  location?: Location | undefined
-  os?: string | undefined
-  userAgent?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  deviceDescription?: string
+  deviceName?: string
+  deviceType?: string
+  ipAddress?: string
+  location?: Location
+  os?: string
+  userAgent?: string
 }
 type ApplicationRequest = {
-  application?: Application | undefined
-  role?: ApplicationRole | undefined
-  sourceApplicationId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  application?: Application
+  role?: ApplicationRole
+  sourceApplicationId?: string
+  eventInfo?: EventInfo
 }
 type ApplicationResponse = {
-  application?: Application | undefined
-  applications?: Application[] | undefined
-  role?: ApplicationRole | undefined
+  application?: Application
+  applications?: Application[]
+  role?: ApplicationRole
 }
 type ApplicationSearchCriteria = {
-  name?: string | undefined
-  state?: ObjectState | undefined
-  tenantId?: string | undefined
-  universal?: boolean | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  state?: ObjectState
+  tenantId?: string
+  universal?: boolean
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type ApplicationSearchRequest = {
-  search?: ApplicationSearchCriteria | undefined
-  expand?: string[] | undefined
-}
+type ApplicationSearchRequest = { search?: ApplicationSearchCriteria; expand?: string[] }
 type ApplicationSearchResponse = {
-  applications?: Application[] | undefined
-  total?: bigint | undefined
-  expandable?: string[] | undefined
+  applications?: Application[]
+  total?: bigint
+  expandable?: string[]
 }
 type OAuthConfigurationResponse = {
-  httpSessionMaxInactiveInterval?: number | undefined
-  logoutURL?: string | undefined
-  oauthConfiguration?: OAuth2Configuration | undefined
+  httpSessionMaxInactiveInterval?: number
+  logoutURL?: string
+  oauthConfiguration?: OAuth2Configuration
 }
-type ApplicationOAuthScopeRequest = { scope?: ApplicationOAuthScope | undefined }
-type ApplicationOAuthScopeResponse = { scope?: ApplicationOAuthScope | undefined }
+type ApplicationOAuthScopeRequest = { scope?: ApplicationOAuthScope }
+type ApplicationOAuthScopeResponse = { scope?: ApplicationOAuthScope }
 type CimdDomainOAuthScope = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  defaultConsentDetail?: string | undefined
-  defaultConsentMessage?: string | undefined
-  description?: string | undefined
-  domainId?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  required?: boolean | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  defaultConsentDetail?: string
+  defaultConsentMessage?: string
+  description?: string
+  domainId?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  required?: boolean
 }
 type CimdDomain = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  allowLocalhostRedirectUris?: boolean | undefined
-  authorizedResourceUris?: string[] | undefined
-  consentMode?: OAuthScopeConsentMode | undefined
-  debug?: boolean | undefined
-  domain?: string | undefined
-  gracePeriodInSeconds?: number | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  jwtPopulateLambdaId?: string | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  maxCacheTtlInSeconds?: number | undefined
-  name?: string | undefined
-  providedScopePolicy?: ProvidedScopePolicy | undefined
-  registrationLambdaId?: string | undefined
-  scopes?: CimdDomainOAuthScope[] | undefined
-  tenantId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  allowLocalhostRedirectUris?: boolean
+  authorizedResourceUris?: string[]
+  consentMode?: OAuthScopeConsentMode
+  debug?: boolean
+  domain?: string
+  gracePeriodInSeconds?: number
+  id?: string
+  insertInstant?: ZonedDateTime
+  jwtPopulateLambdaId?: string
+  lastUpdateInstant?: ZonedDateTime
+  maxCacheTtlInSeconds?: number
+  name?: string
+  providedScopePolicy?: ProvidedScopePolicy
+  registrationLambdaId?: string
+  scopes?: CimdDomainOAuthScope[]
+  tenantId?: string
 }
-type CimdDomainRequest = { domain?: CimdDomain | undefined }
-type CimdDomainResponse = { domain?: CimdDomain | undefined; domains?: CimdDomain[] | undefined }
+type CimdDomainRequest = { domain?: CimdDomain }
+type CimdDomainResponse = { domain?: CimdDomain; domains?: CimdDomain[] }
 type CimdDomainSearchCriteria = {
-  domain?: string | undefined
-  name?: string | undefined
-  tenantId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  domain?: string
+  name?: string
+  tenantId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type CimdDomainSearchRequest = { search?: CimdDomainSearchCriteria | undefined }
-type CimdDomainSearchResponse = { domains?: CimdDomain[] | undefined; total?: bigint | undefined }
-type CimdDomainOAuthScopeRequest = { scope?: CimdDomainOAuthScope | undefined }
-type CimdDomainOAuthScopeResponse = { scope?: CimdDomainOAuthScope | undefined }
+type CimdDomainSearchRequest = { search?: CimdDomainSearchCriteria }
+type CimdDomainSearchResponse = { domains?: CimdDomain[]; total?: bigint }
+type CimdDomainOAuthScopeRequest = { scope?: CimdDomainOAuthScope }
+type CimdDomainOAuthScopeResponse = { scope?: CimdDomainOAuthScope }
 type CimdClientRegistrationSearchCriteria = {
-  cimdDomainId?: string | undefined
-  clientId?: string | undefined
-  tenantId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  cimdDomainId?: string
+  clientId?: string
+  tenantId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type CimdClientRegistrationSearchRequest = {
-  search?: CimdClientRegistrationSearchCriteria | undefined
-}
+type CimdClientRegistrationSearchRequest = { search?: CimdClientRegistrationSearchCriteria }
 type CimdClientRegistrationResourceOverride = {
-  providedScopePolicy?: ProvidedScopePolicy | undefined
-  scopes?: ApplicationOAuthScope[] | undefined
+  providedScopePolicy?: ProvidedScopePolicy
+  scopes?: ApplicationOAuthScope[]
 }
 type CimdClientRegistrationState = 'Active' | 'Grace' | 'Expired'
 type CimdClientRegistration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  cacheExpirationInstant?: ZonedDateTime | undefined
-  cimdDomainId?: string | undefined
-  clientIdUrl?: string | undefined
-  clientName?: string | undefined
-  clientUri?: string | undefined
-  graceExpirationInstant?: ZonedDateTime | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  jwtPopulateLambdaId?: string | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  overridesByResource?: { [x: string]: CimdClientRegistrationResourceOverride } | undefined
-  redirectUris?: string[] | undefined
-  tenantId?: string | undefined
-  state?: CimdClientRegistrationState | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  cacheExpirationInstant?: ZonedDateTime
+  cimdDomainId?: string
+  clientIdUrl?: string
+  clientName?: string
+  clientUri?: string
+  graceExpirationInstant?: ZonedDateTime
+  id?: string
+  insertInstant?: ZonedDateTime
+  jwtPopulateLambdaId?: string
+  lastUpdateInstant?: ZonedDateTime
+  overridesByResource?: { [key: string]: CimdClientRegistrationResourceOverride }
+  redirectUris?: string[]
+  tenantId?: string
+  state?: CimdClientRegistrationState
 }
 type CimdClientRegistrationSearchResponse = {
-  registrations?: CimdClientRegistration[] | undefined
-  total?: bigint | undefined
+  registrations?: CimdClientRegistration[]
+  total?: bigint
 }
-type CimdClientRegistrationResponse = { registration?: CimdClientRegistration | undefined }
+type CimdClientRegistrationResponse = { registration?: CimdClientRegistration }
 type ConnectorType = 'FusionAuth' | 'Generic' | 'LDAP'
 type BaseConnectorConfiguration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  type?: ConnectorType | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  type?: ConnectorType
 }
-type ConnectorRequest = { connector?: BaseConnectorConfiguration | undefined }
+type ConnectorRequest = { connector?: BaseConnectorConfiguration }
 type ConnectorResponse = {
-  connector?: BaseConnectorConfiguration | undefined
-  connectors?: BaseConnectorConfiguration[] | undefined
+  connector?: BaseConnectorConfiguration
+  connectors?: BaseConnectorConfiguration[]
 }
-type LocalizedIntegers = { [x: string]: unknown }
+type LocalizedIntegers = { [key: string]: unknown }
 type EmailPlus = {
-  emailTemplateId?: string | undefined
-  maximumTimeToSendEmailInHours?: number | undefined
-  minimumTimeToSendEmailInHours?: number | undefined
-  enabled?: boolean | undefined
+  emailTemplateId?: string
+  maximumTimeToSendEmailInHours?: number
+  minimumTimeToSendEmailInHours?: number
+  enabled?: boolean
 }
 type Consent = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  consentEmailTemplateId?: string | undefined
-  countryMinimumAgeForSelfConsent?: LocalizedIntegers | undefined
-  defaultMinimumAgeForSelfConsent?: number | undefined
-  emailPlus?: EmailPlus | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  multipleValuesAllowed?: boolean | undefined
-  name?: string | undefined
-  values?: string[] | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  consentEmailTemplateId?: string
+  countryMinimumAgeForSelfConsent?: LocalizedIntegers
+  defaultMinimumAgeForSelfConsent?: number
+  emailPlus?: EmailPlus
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  multipleValuesAllowed?: boolean
+  name?: string
+  values?: string[]
 }
-type ConsentRequest = { consent?: Consent | undefined }
-type ConsentResponse = { consent?: Consent | undefined; consents?: Consent[] | undefined }
+type ConsentRequest = { consent?: Consent }
+type ConsentResponse = { consent?: Consent; consents?: Consent[] }
 type ConsentSearchCriteria = {
-  name?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type ConsentSearchRequest = { search?: ConsentSearchCriteria | undefined }
-type ConsentSearchResponse = { consents?: Consent[] | undefined; total?: bigint | undefined }
+type ConsentSearchRequest = { search?: ConsentSearchCriteria }
+type ConsentSearchResponse = { consents?: Consent[]; total?: bigint }
 type Locale = string
-type EmailAddress = { address?: string | undefined; display?: string | undefined }
+type EmailAddress = { address?: string; display?: string }
 type SendRequest = {
-  applicationId?: string | undefined
-  bccAddresses?: string[] | undefined
-  ccAddresses?: string[] | undefined
-  preferredLanguages?: Locale[] | undefined
-  requestData?: { [x: string]: { [x: string]: unknown } } | undefined
-  toAddresses?: EmailAddress[] | undefined
-  userIds?: string[] | undefined
+  applicationId?: string
+  bccAddresses?: string[]
+  ccAddresses?: string[]
+  preferredLanguages?: Locale[]
+  requestData?: { [key: string]: { [key: string]: unknown } }
+  toAddresses?: EmailAddress[]
+  userIds?: string[]
 }
 type EmailTemplateErrors = {
-  parseErrors?: { [x: string]: string } | undefined
-  renderErrors?: { [x: string]: string } | undefined
+  parseErrors?: { [key: string]: string }
+  renderErrors?: { [key: string]: string }
 }
 type SendResponse = {
-  anonymousResults?: { [x: string]: EmailTemplateErrors } | undefined
-  results?: { [x: string]: EmailTemplateErrors } | undefined
+  anonymousResults?: { [key: string]: EmailTemplateErrors }
+  results?: { [key: string]: EmailTemplateErrors }
 }
-type LocalizedStrings = { [x: string]: unknown }
+type LocalizedStrings = { [key: string]: unknown }
 type EmailTemplate = {
-  defaultFromName?: string | undefined
-  defaultHtmlTemplate?: string | undefined
-  defaultSubject?: string | undefined
-  defaultTextTemplate?: string | undefined
-  fromEmail?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  localizedFromNames?: LocalizedStrings | undefined
-  localizedHtmlTemplates?: LocalizedStrings | undefined
-  localizedSubjects?: LocalizedStrings | undefined
-  localizedTextTemplates?: LocalizedStrings | undefined
-  name?: string | undefined
+  defaultFromName?: string
+  defaultHtmlTemplate?: string
+  defaultSubject?: string
+  defaultTextTemplate?: string
+  fromEmail?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  localizedFromNames?: LocalizedStrings
+  localizedHtmlTemplates?: LocalizedStrings
+  localizedSubjects?: LocalizedStrings
+  localizedTextTemplates?: LocalizedStrings
+  name?: string
 }
-type EmailTemplateRequest = { emailTemplate?: EmailTemplate | undefined }
-type EmailTemplateResponse = {
-  emailTemplate?: EmailTemplate | undefined
-  emailTemplates?: EmailTemplate[] | undefined
-}
-type PreviewRequest = { emailTemplate?: EmailTemplate | undefined; locale?: Locale | undefined }
-type Attachment = {
-  attachment?: File | undefined
-  mime?: string | undefined
-  name?: string | undefined
-}
+type EmailTemplateRequest = { emailTemplate?: EmailTemplate }
+type EmailTemplateResponse = { emailTemplate?: EmailTemplate; emailTemplates?: EmailTemplate[] }
+type PreviewRequest = { emailTemplate?: EmailTemplate; locale?: Locale }
+type Attachment = { attachment?: File; mime?: string; name?: string }
 type Email = {
-  attachments?: Attachment[] | undefined
-  bcc?: EmailAddress[] | undefined
-  cc?: EmailAddress[] | undefined
-  from?: EmailAddress | undefined
-  html?: string | undefined
-  replyTo?: EmailAddress | undefined
-  subject?: string | undefined
-  text?: string | undefined
-  to?: EmailAddress[] | undefined
+  attachments?: Attachment[]
+  bcc?: EmailAddress[]
+  cc?: EmailAddress[]
+  from?: EmailAddress
+  html?: string
+  replyTo?: EmailAddress
+  subject?: string
+  text?: string
+  to?: EmailAddress[]
 }
-type PreviewResponse = { email?: Email | undefined; errors?: Errors | undefined }
+type PreviewResponse = { email?: Email; errors?: Errors }
 type EmailTemplateSearchCriteria = {
-  name?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type EmailTemplateSearchRequest = { search?: EmailTemplateSearchCriteria | undefined }
-type EmailTemplateSearchResponse = {
-  emailTemplates?: EmailTemplate[] | undefined
-  total?: bigint | undefined
-}
+type EmailTemplateSearchRequest = { search?: EmailTemplateSearchCriteria }
+type EmailTemplateSearchResponse = { emailTemplates?: EmailTemplate[]; total?: bigint }
 type EntityJWTConfiguration = {
-  accessTokenKeyId?: string | undefined
-  accessTokenVerificationKeyIds?: string[] | undefined
-  timeToLiveInSeconds?: number | undefined
-  enabled?: boolean | undefined
+  accessTokenKeyId?: string
+  accessTokenVerificationKeyIds?: string[]
+  timeToLiveInSeconds?: number
+  enabled?: boolean
 }
 type EntityTypePermission = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  description?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  isDefault?: boolean | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  description?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  isDefault?: boolean
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
 }
 type EntityType = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  jwtConfiguration?: EntityJWTConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  permissions?: EntityTypePermission[] | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: string
+  insertInstant?: ZonedDateTime
+  jwtConfiguration?: EntityJWTConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  permissions?: EntityTypePermission[]
 }
 type Entity = {
-  actAsTokenExchangeClient?: boolean | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  clientId?: string | undefined
-  clientSecret?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  parentId?: string | undefined
-  tenantId?: string | undefined
-  type?: EntityType | undefined
+  actAsTokenExchangeClient?: boolean
+  data?: { [key: string]: { [key: string]: unknown } }
+  clientId?: string
+  clientSecret?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  parentId?: string
+  tenantId?: string
+  type?: EntityType
 }
-type EntityRequest = { entity?: Entity | undefined }
-type EntityResponse = { entity?: Entity | undefined }
+type EntityRequest = { entity?: Entity }
+type EntityResponse = { entity?: Entity }
 type EntityGrantSearchCriteria = {
-  entityId?: string | undefined
-  name?: string | undefined
-  userId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  entityId?: string
+  name?: string
+  userId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type EntityGrantSearchRequest = { search?: EntityGrantSearchCriteria | undefined }
+type EntityGrantSearchRequest = { search?: EntityGrantSearchCriteria }
 type EntityGrant = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  entity?: Entity | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  permissions?: { [x: string]: unknown }[] | undefined
-  recipientEntityId?: string | undefined
-  userId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  entity?: Entity
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  permissions?: any[]
+  recipientEntityId?: string
+  userId?: string
 }
-type EntityGrantSearchResponse = { grants?: EntityGrant[] | undefined; total?: bigint | undefined }
+type EntityGrantSearchResponse = { grants?: EntityGrant[]; total?: bigint }
 type Sort = 'asc' | 'desc'
-type SortField = {
-  missing?: string | undefined
-  name?: string | undefined
-  order?: Sort | undefined
-}
+type SortField = { missing?: string; name?: string; order?: Sort }
 type EntitySearchCriteria = {
-  accurateTotal?: boolean | undefined
-  ids?: string[] | undefined
-  nextResults?: string | undefined
-  query?: string | undefined
-  queryString?: string | undefined
-  sortFields?: SortField[] | undefined
+  accurateTotal?: boolean
+  ids?: string[]
+  nextResults?: string
+  query?: string
+  queryString?: string
+  sortFields?: SortField[]
 }
-type EntitySearchRequest = { search?: EntitySearchCriteria | undefined }
-type EntitySearchResponse = {
-  entities?: Entity[] | undefined
-  nextResults?: string | undefined
-  total?: bigint | undefined
-}
-type EntityTypeRequest = {
-  entityType?: EntityType | undefined
-  permission?: EntityTypePermission | undefined
-}
+type EntitySearchRequest = { search?: EntitySearchCriteria }
+type EntitySearchResponse = { entities?: Entity[]; nextResults?: string; total?: bigint }
+type EntityTypeRequest = { entityType?: EntityType; permission?: EntityTypePermission }
 type EntityTypeResponse = {
-  entityType?: EntityType | undefined
-  entityTypes?: EntityType[] | undefined
-  permission?: EntityTypePermission | undefined
+  entityType?: EntityType
+  entityTypes?: EntityType[]
+  permission?: EntityTypePermission
 }
 type EntityTypeSearchCriteria = {
-  name?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type EntityTypeSearchRequest = { search?: EntityTypeSearchCriteria | undefined }
-type EntityTypeSearchResponse = {
-  entityTypes?: EntityType[] | undefined
-  total?: bigint | undefined
-}
-type EntityGrantResponse = { grants?: EntityGrant[] | undefined; grant?: EntityGrant | undefined }
-type EntityGrantRequest = { grant?: EntityGrant | undefined }
+type EntityTypeSearchRequest = { search?: EntityTypeSearchCriteria }
+type EntityTypeSearchResponse = { entityTypes?: EntityType[]; total?: bigint }
+type EntityGrantResponse = { grants?: EntityGrant[]; grant?: EntityGrant }
+type EntityGrantRequest = { grant?: EntityGrant }
 type FormStepType = 'collectData' | 'verifyEmail' | 'verifyPhoneNumber'
-type FormStep = { fields?: string[] | undefined; type?: FormStepType | undefined }
+type FormStep = { fields?: string[]; type?: FormStepType }
 type FormType = 'registration' | 'adminRegistration' | 'adminUser' | 'selfServiceUser'
 type Form = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  steps?: FormStep[] | undefined
-  type?: FormType | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  steps?: FormStep[]
+  type?: FormType
 }
-type FormRequest = { form?: Form | undefined }
-type FormResponse = { form?: Form | undefined; forms?: Form[] | undefined }
+type FormRequest = { form?: Form }
+type FormResponse = { form?: Form; forms?: Form[] }
 type FormControl = 'checkbox' | 'number' | 'password' | 'radio' | 'select' | 'textarea' | 'text'
 type FormDataType = 'bool' | 'consent' | 'date' | 'email' | 'number' | 'phoneNumber' | 'string'
-type FormFieldValidator = { expression?: string | undefined; enabled?: boolean | undefined }
+type FormFieldValidator = { expression?: string; enabled?: boolean }
 type FormField = {
-  confirm?: boolean | undefined
-  consentId?: string | undefined
-  control?: FormControl | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  description?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  key?: string | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  options?: string[] | undefined
-  required?: boolean | undefined
-  type?: FormDataType | undefined
-  validator?: FormFieldValidator | undefined
+  confirm?: boolean
+  consentId?: string
+  control?: FormControl
+  data?: { [key: string]: { [key: string]: unknown } }
+  description?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  key?: string
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  options?: string[]
+  required?: boolean
+  type?: FormDataType
+  validator?: FormFieldValidator
 }
-type FormFieldRequest = { field?: FormField | undefined; fields?: FormField[] | undefined }
-type FormFieldResponse = { field?: FormField | undefined; fields?: FormField[] | undefined }
+type FormFieldRequest = { field?: FormField; fields?: FormField[] }
+type FormFieldResponse = { field?: FormField; fields?: FormField[] }
 type Group = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  roles?: { [x: string]: ApplicationRole[] } | undefined
-  tenantId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  roles?: { [key: string]: ApplicationRole[] }
+  tenantId?: string
 }
-type GroupRequest = { group?: Group | undefined; roleIds?: string[] | undefined }
-type GroupResponse = { group?: Group | undefined; groups?: Group[] | undefined }
+type GroupRequest = { group?: Group; roleIds?: string[] }
+type GroupResponse = { group?: Group; groups?: Group[] }
 type GroupMember = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  groupId?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  userId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  groupId?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  userId?: string
 }
-type MemberRequest = { members?: { [x: string]: GroupMember[] } | undefined }
-type MemberResponse = { members?: { [x: string]: GroupMember[] } | undefined }
-type MemberDeleteRequest = {
-  memberIds?: string[] | undefined
-  members?: { [x: string]: string[] } | undefined
-}
+type MemberRequest = { members?: { [key: string]: GroupMember[] } }
+type MemberResponse = { members?: { [key: string]: GroupMember[] } }
+type MemberDeleteRequest = { memberIds?: string[]; members?: { [key: string]: string[] } }
 type GroupMemberSearchCriteria = {
-  groupId?: string | undefined
-  tenantId?: string | undefined
-  userId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  groupId?: string
+  tenantId?: string
+  userId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type GroupMemberSearchRequest = { search?: GroupMemberSearchCriteria | undefined }
-type GroupMemberSearchResponse = { members?: GroupMember[] | undefined; total?: bigint | undefined }
+type GroupMemberSearchRequest = { search?: GroupMemberSearchCriteria }
+type GroupMemberSearchResponse = { members?: GroupMember[]; total?: bigint }
 type GroupSearchCriteria = {
-  name?: string | undefined
-  tenantId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  tenantId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type GroupSearchRequest = { search?: GroupSearchCriteria | undefined }
-type GroupSearchResponse = { groups?: Group[] | undefined; total?: bigint | undefined }
+type GroupSearchRequest = { search?: GroupSearchCriteria }
+type GroupSearchResponse = { groups?: Group[]; total?: bigint }
 type AppleApplicationConfiguration = {
-  bundleId?: string | undefined
-  buttonText?: string | undefined
-  keyId?: string | undefined
-  scope?: string | undefined
-  servicesId?: string | undefined
-  teamId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  bundleId?: string
+  buttonText?: string
+  keyId?: string
+  scope?: string
+  servicesId?: string
+  teamId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
-type ProviderLambdaConfiguration = { reconcileId?: string | undefined }
+type ProviderLambdaConfiguration = { reconcileId?: string }
 type IdentityProviderLinkingStrategy =
   | 'CreatePendingLink'
   | 'Disabled'
@@ -836,13 +796,10 @@ type IdentityProviderLinkingStrategy =
   | 'LinkByUsername'
   | 'LinkByUsernameForExistingUser'
   | 'Unsupported'
-type IdentityProviderLimitUserLinkingPolicy = {
-  maximumLinks?: number | undefined
-  enabled?: boolean | undefined
-}
+type IdentityProviderLimitUserLinkingPolicy = { maximumLinks?: number; enabled?: boolean }
 type IdentityProviderTenantConfiguration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  limitUserLinkCount?: IdentityProviderLimitUserLinkingPolicy | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  limitUserLinkCount?: IdentityProviderLimitUserLinkingPolicy
 }
 type IdentityProviderType =
   | 'Apple'
@@ -862,465 +819,460 @@ type IdentityProviderType =
   | 'Twitter'
   | 'Xbox'
 type AppleIdentityProvider = {
-  bundleId?: string | undefined
-  buttonText?: string | undefined
-  keyId?: string | undefined
-  scope?: string | undefined
-  servicesId?: string | undefined
-  teamId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: AppleApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  bundleId?: string
+  buttonText?: string
+  keyId?: string
+  scope?: string
+  servicesId?: string
+  teamId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: AppleApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type EpicGamesApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type EpicGamesIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: EpicGamesApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: EpicGamesApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type ClientAuthenticationMethod = 'none' | 'client_secret_basic' | 'client_secret_post'
 type IdentityProviderOauth2Configuration = {
-  authorization_endpoint?: string | undefined
-  clientAuthenticationMethod?: ClientAuthenticationMethod | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  emailClaim?: string | undefined
-  emailVerifiedClaim?: string | undefined
-  issuer?: string | undefined
-  scope?: string | undefined
-  token_endpoint?: string | undefined
-  uniqueIdClaim?: string | undefined
-  userinfo_endpoint?: string | undefined
-  usernameClaim?: string | undefined
+  authorization_endpoint?: string
+  clientAuthenticationMethod?: ClientAuthenticationMethod
+  client_id?: string
+  client_secret?: string
+  emailClaim?: string
+  emailVerifiedClaim?: string
+  issuer?: string
+  scope?: string
+  token_endpoint?: string
+  uniqueIdClaim?: string
+  userinfo_endpoint?: string
+  usernameClaim?: string
 }
 type ExternalJWTApplicationConfiguration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type ExternalJWTIdentityProvider = {
-  claimMap?: { [x: string]: string } | undefined
-  domains?: { [x: string]: unknown }[] | undefined
-  defaultKeyId?: string | undefined
-  verificationKeyIds?: string[] | undefined
-  headerKeyParameter?: string | undefined
-  oauth2?: IdentityProviderOauth2Configuration | undefined
-  uniqueIdentityClaim?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: ExternalJWTApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  claimMap?: { [key: string]: string }
+  domains?: any[]
+  defaultKeyId?: string
+  verificationKeyIds?: string[]
+  headerKeyParameter?: string
+  oauth2?: IdentityProviderOauth2Configuration
+  uniqueIdentityClaim?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: ExternalJWTApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type IdentityProviderLoginMethod = 'UsePopup' | 'UseRedirect' | 'UseVendorJavaScript'
 type FacebookApplicationConfiguration = {
-  appId?: string | undefined
-  buttonText?: string | undefined
-  client_secret?: string | undefined
-  fields?: string | undefined
-  loginMethod?: IdentityProviderLoginMethod | undefined
-  permissions?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  appId?: string
+  buttonText?: string
+  client_secret?: string
+  fields?: string
+  loginMethod?: IdentityProviderLoginMethod
+  permissions?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type FacebookIdentityProvider = {
-  appId?: string | undefined
-  buttonText?: string | undefined
-  client_secret?: string | undefined
-  fields?: string | undefined
-  loginMethod?: IdentityProviderLoginMethod | undefined
-  permissions?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: FacebookApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  appId?: string
+  buttonText?: string
+  client_secret?: string
+  fields?: string
+  loginMethod?: IdentityProviderLoginMethod
+  permissions?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: FacebookApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
-type GoogleIdentityProviderProperties = { api?: string | undefined; button?: string | undefined }
+type GoogleIdentityProviderProperties = { api?: string; button?: string }
 type GoogleApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  loginMethod?: IdentityProviderLoginMethod | undefined
-  properties?: GoogleIdentityProviderProperties | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  loginMethod?: IdentityProviderLoginMethod
+  properties?: GoogleIdentityProviderProperties
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type GoogleIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  loginMethod?: IdentityProviderLoginMethod | undefined
-  properties?: GoogleIdentityProviderProperties | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: GoogleApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  loginMethod?: IdentityProviderLoginMethod
+  properties?: GoogleIdentityProviderProperties
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: GoogleApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type HYPRApplicationConfiguration = {
-  relyingPartyApplicationId?: string | undefined
-  relyingPartyURL?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  relyingPartyApplicationId?: string
+  relyingPartyURL?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type HYPRIdentityProvider = {
-  relyingPartyApplicationId?: string | undefined
-  relyingPartyURL?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: HYPRApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  relyingPartyApplicationId?: string
+  relyingPartyURL?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: HYPRApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type LinkedInApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type LinkedInIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: LinkedInApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: LinkedInApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type NintendoApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  emailClaim?: string | undefined
-  scope?: string | undefined
-  uniqueIdClaim?: string | undefined
-  usernameClaim?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  emailClaim?: string
+  scope?: string
+  uniqueIdClaim?: string
+  usernameClaim?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type NintendoIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  emailClaim?: string | undefined
-  scope?: string | undefined
-  uniqueIdClaim?: string | undefined
-  usernameClaim?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: NintendoApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  emailClaim?: string
+  scope?: string
+  uniqueIdClaim?: string
+  usernameClaim?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: NintendoApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type OpenIdConnectApplicationConfiguration = {
-  buttonImageURL?: string | undefined
-  buttonText?: string | undefined
-  oauth2?: IdentityProviderOauth2Configuration | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonImageURL?: string
+  buttonText?: string
+  oauth2?: IdentityProviderOauth2Configuration
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type OpenIdConnectIdentityProvider = {
-  domains?: { [x: string]: unknown }[] | undefined
-  buttonImageURL?: string | undefined
-  buttonText?: string | undefined
-  oauth2?: IdentityProviderOauth2Configuration | undefined
-  postRequest?: boolean | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: OpenIdConnectApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  domains?: any[]
+  buttonImageURL?: string
+  buttonText?: string
+  oauth2?: IdentityProviderOauth2Configuration
+  postRequest?: boolean
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: OpenIdConnectApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type SAMLv2AssertionDecryptionConfiguration = {
-  keyTransportDecryptionKeyId?: string | undefined
-  enabled?: boolean | undefined
+  keyTransportDecryptionKeyId?: string
+  enabled?: boolean
 }
 type SAMLv2IdPInitiatedIdentityProvider = {
-  issuer?: string | undefined
-  assertionDecryptionConfiguration?: SAMLv2AssertionDecryptionConfiguration | undefined
-  emailClaim?: string | undefined
-  keyId?: string | undefined
-  verificationKeyIds?: string[] | undefined
-  uniqueIdClaim?: string | undefined
-  useNameIdForEmail?: boolean | undefined
-  usernameClaim?: string | undefined
+  issuer?: string
+  assertionDecryptionConfiguration?: SAMLv2AssertionDecryptionConfiguration
+  emailClaim?: string
+  keyId?: string
+  verificationKeyIds?: string[]
+  uniqueIdClaim?: string
+  useNameIdForEmail?: boolean
+  usernameClaim?: string
 }
 type SAMLv2DestinationAssertionPolicy = 'Enabled' | 'Disabled' | 'AllowAlternates'
 type SAMLv2DestinationAssertionConfiguration = {
-  alternates?: string[] | undefined
-  policy?: SAMLv2DestinationAssertionPolicy | undefined
+  alternates?: string[]
+  policy?: SAMLv2DestinationAssertionPolicy
 }
-type SAMLv2AssertionConfiguration = {
-  destination?: SAMLv2DestinationAssertionConfiguration | undefined
-}
-type SAMLv2IdpInitiatedConfiguration = {
-  issuer?: string | undefined
-  enabled?: boolean | undefined
-}
+type SAMLv2AssertionConfiguration = { destination?: SAMLv2DestinationAssertionConfiguration }
+type SAMLv2IdpInitiatedConfiguration = { issuer?: string; enabled?: boolean }
 type SAMLv2IdentityProvider = {
-  domains?: { [x: string]: unknown }[] | undefined
-  assertionConfiguration?: SAMLv2AssertionConfiguration | undefined
-  buttonImageURL?: string | undefined
-  buttonText?: string | undefined
-  idpEndpoint?: string | undefined
-  idpInitiatedConfiguration?: SAMLv2IdpInitiatedConfiguration | undefined
-  issuer?: string | undefined
-  loginHintConfiguration?: LoginHintConfiguration | undefined
-  nameIdFormat?: string | undefined
-  postRequest?: boolean | undefined
-  requestSigningKeyId?: string | undefined
-  signRequest?: boolean | undefined
-  xmlSignatureC14nMethod?: CanonicalizationMethod | undefined
-  assertionDecryptionConfiguration?: SAMLv2AssertionDecryptionConfiguration | undefined
-  emailClaim?: string | undefined
-  keyId?: string | undefined
-  verificationKeyIds?: string[] | undefined
-  uniqueIdClaim?: string | undefined
-  useNameIdForEmail?: boolean | undefined
-  usernameClaim?: string | undefined
+  domains?: any[]
+  assertionConfiguration?: SAMLv2AssertionConfiguration
+  buttonImageURL?: string
+  buttonText?: string
+  idpEndpoint?: string
+  idpInitiatedConfiguration?: SAMLv2IdpInitiatedConfiguration
+  issuer?: string
+  loginHintConfiguration?: LoginHintConfiguration
+  nameIdFormat?: string
+  postRequest?: boolean
+  requestSigningKeyId?: string
+  signRequest?: boolean
+  xmlSignatureC14nMethod?: CanonicalizationMethod
+  assertionDecryptionConfiguration?: SAMLv2AssertionDecryptionConfiguration
+  emailClaim?: string
+  keyId?: string
+  verificationKeyIds?: string[]
+  uniqueIdClaim?: string
+  useNameIdForEmail?: boolean
+  usernameClaim?: string
 }
 type SonyPSNApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type SonyPSNIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: SonyPSNApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: SonyPSNApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type SteamAPIMode = 'Public' | 'Partner'
 type SteamApplicationConfiguration = {
-  apiMode?: SteamAPIMode | undefined
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  scope?: string | undefined
-  webAPIKey?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  apiMode?: SteamAPIMode
+  buttonText?: string
+  client_id?: string
+  scope?: string
+  webAPIKey?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type SteamIdentityProvider = {
-  apiMode?: SteamAPIMode | undefined
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  scope?: string | undefined
-  webAPIKey?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: SteamApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  apiMode?: SteamAPIMode
+  buttonText?: string
+  client_id?: string
+  scope?: string
+  webAPIKey?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: SteamApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type TwitchApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type TwitchIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: TwitchApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: TwitchApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type TwitterApplicationConfiguration = {
-  buttonText?: string | undefined
-  consumerKey?: string | undefined
-  consumerSecret?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  consumerKey?: string
+  consumerSecret?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type TwitterIdentityProvider = {
-  buttonText?: string | undefined
-  consumerKey?: string | undefined
-  consumerSecret?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: TwitterApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  consumerKey?: string
+  consumerSecret?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: TwitterApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type XboxApplicationConfiguration = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  createRegistration?: boolean | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  createRegistration?: boolean
 }
 type XboxIdentityProvider = {
-  buttonText?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationConfiguration?: { [x: string]: XboxApplicationConfiguration } | undefined
-  attributeMappings?: { [x: string]: string } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lambdaConfiguration?: ProviderLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantConfiguration?: { [x: string]: IdentityProviderTenantConfiguration } | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  buttonText?: string
+  client_id?: string
+  client_secret?: string
+  scope?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  applicationConfiguration?: { [key: string]: XboxApplicationConfiguration }
+  attributeMappings?: { [key: string]: string }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lambdaConfiguration?: ProviderLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  name?: string
+  source?: string
+  tenantConfiguration?: { [key: string]: IdentityProviderTenantConfiguration }
+  tenantId?: string
+  type?: IdentityProviderType
 }
 type IdentityProviderField =
   | AppleIdentityProvider
@@ -1339,75 +1291,72 @@ type IdentityProviderField =
   | TwitchIdentityProvider
   | TwitterIdentityProvider
   | XboxIdentityProvider
-type IdentityProviderRequest = { identityProvider?: IdentityProviderField | undefined }
+type IdentityProviderRequest = { identityProvider?: IdentityProviderField }
 type IdentityProviderResponse = {
-  identityProvider?: IdentityProviderField | undefined
-  identityProviders?: IdentityProviderField[] | undefined
+  identityProvider?: IdentityProviderField
+  identityProviders?: IdentityProviderField[]
 }
 type IdentityProviderLink = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  displayName?: string | undefined
-  identityProviderId?: string | undefined
-  identityProviderName?: string | undefined
-  identityProviderType?: IdentityProviderType | undefined
-  identityProviderUserId?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastLoginInstant?: ZonedDateTime | undefined
-  tenantId?: string | undefined
-  token?: string | undefined
-  userId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  displayName?: string
+  identityProviderId?: string
+  identityProviderName?: string
+  identityProviderType?: IdentityProviderType
+  identityProviderUserId?: string
+  insertInstant?: ZonedDateTime
+  lastLoginInstant?: ZonedDateTime
+  tenantId?: string
+  token?: string
+  userId?: string
 }
 type IdentityProviderLinkRequest = {
-  identityProviderLink?: IdentityProviderLink | undefined
-  pendingIdPLinkId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  identityProviderLink?: IdentityProviderLink
+  pendingIdPLinkId?: string
+  eventInfo?: EventInfo
 }
 type IdentityProviderLinkResponse = {
-  identityProviderLink?: IdentityProviderLink | undefined
-  identityProviderLinks?: IdentityProviderLink[] | undefined
+  identityProviderLink?: IdentityProviderLink
+  identityProviderLinks?: IdentityProviderLink[]
 }
 type LocalDate = string
 type ZoneId = string
 type TOTPAlgorithm = 'HmacSHA1' | 'HmacSHA256' | 'HmacSHA512'
 type AuthenticatorConfiguration = {
-  algorithm?: TOTPAlgorithm | undefined
-  codeLength?: number | undefined
-  timeStep?: number | undefined
+  algorithm?: TOTPAlgorithm
+  codeLength?: number
+  timeStep?: number
 }
 type TwoFactorMethod = {
-  authenticator?: AuthenticatorConfiguration | undefined
-  email?: string | undefined
-  id?: string | undefined
-  lastUsed?: boolean | undefined
-  method?: string | undefined
-  mobilePhone?: string | undefined
-  name?: string | undefined
-  secret?: string | undefined
+  authenticator?: AuthenticatorConfiguration
+  email?: string
+  id?: string
+  lastUsed?: boolean
+  method?: string
+  mobilePhone?: string
+  name?: string
+  secret?: string
 }
-type UserTwoFactorConfiguration = {
-  methods?: TwoFactorMethod[] | undefined
-  recoveryCodes?: string[] | undefined
-}
+type UserTwoFactorConfiguration = { methods?: TwoFactorMethod[]; recoveryCodes?: string[] }
 type ContentStatus = 'ACTIVE' | 'PENDING' | 'REJECTED'
 type UserRegistration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  preferredLanguages?: Locale[] | undefined
-  tokens?: { [x: string]: string } | undefined
-  applicationId?: string | undefined
-  authenticationToken?: string | undefined
-  cleanSpeakId?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastLoginInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  roles?: { [x: string]: unknown }[] | undefined
-  timezone?: ZoneId | undefined
-  username?: string | undefined
-  usernameStatus?: ContentStatus | undefined
-  verified?: boolean | undefined
-  verifiedInstant?: ZonedDateTime | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  preferredLanguages?: Locale[]
+  tokens?: { [key: string]: string }
+  applicationId?: string
+  authenticationToken?: string
+  cleanSpeakId?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastLoginInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  roles?: any[]
+  timezone?: ZoneId
+  username?: string
+  usernameStatus?: ContentStatus
+  verified?: boolean
+  verifiedInstant?: ZonedDateTime
 }
-type IdentityType = { name?: string | undefined }
+type IdentityType = { name?: string }
 type IdentityVerifiedReason =
   | 'Skipped'
   | 'Trusted'
@@ -1419,17 +1368,17 @@ type IdentityVerifiedReason =
   | 'Administrative'
   | 'Import'
 type UserIdentity = {
-  displayValue?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastLoginInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  moderationStatus?: ContentStatus | undefined
-  primary?: boolean | undefined
-  type?: IdentityType | undefined
-  value?: string | undefined
-  verified?: boolean | undefined
-  verifiedInstant?: ZonedDateTime | undefined
-  verifiedReason?: IdentityVerifiedReason | undefined
+  displayValue?: string
+  insertInstant?: ZonedDateTime
+  lastLoginInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  moderationStatus?: ContentStatus
+  primary?: boolean
+  type?: IdentityType
+  value?: string
+  verified?: boolean
+  verifiedInstant?: ZonedDateTime
+  verifiedReason?: IdentityVerifiedReason
 }
 type BreachedPasswordStatus =
   | 'None'
@@ -1439,304 +1388,280 @@ type BreachedPasswordStatus =
   | 'CommonPassword'
 type ChangePasswordReason = 'Administrative' | 'Breached' | 'Expired' | 'Validation'
 type User = {
-  preferredLanguages?: Locale[] | undefined
-  active?: boolean | undefined
-  birthDate?: LocalDate | undefined
-  cleanSpeakId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  email?: string | undefined
-  expiry?: ZonedDateTime | undefined
-  firstName?: string | undefined
-  fullName?: string | undefined
-  imageUrl?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastName?: string | undefined
-  legacyIdentifier?: string | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  middleName?: string | undefined
-  mobilePhone?: string | undefined
-  parentEmail?: string | undefined
-  phoneNumber?: string | undefined
-  tenantId?: string | undefined
-  timezone?: ZoneId | undefined
-  twoFactor?: UserTwoFactorConfiguration | undefined
-  memberships?: GroupMember[] | undefined
-  registrations?: UserRegistration[] | undefined
-  identities?: UserIdentity[] | undefined
-  breachedPasswordLastCheckedInstant?: ZonedDateTime | undefined
-  breachedPasswordStatus?: BreachedPasswordStatus | undefined
-  connectorId?: string | undefined
-  encryptionScheme?: string | undefined
-  factor?: number | undefined
-  id?: string | undefined
-  lastLoginInstant?: ZonedDateTime | undefined
-  password?: string | undefined
-  passwordChangeReason?: ChangePasswordReason | undefined
-  passwordChangeRequired?: boolean | undefined
-  passwordLastUpdateInstant?: ZonedDateTime | undefined
-  salt?: string | undefined
-  uniqueUsername?: string | undefined
-  username?: string | undefined
-  usernameStatus?: ContentStatus | undefined
-  verified?: boolean | undefined
-  verifiedInstant?: ZonedDateTime | undefined
+  preferredLanguages?: Locale[]
+  active?: boolean
+  birthDate?: LocalDate
+  cleanSpeakId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  email?: string
+  expiry?: ZonedDateTime
+  firstName?: string
+  fullName?: string
+  imageUrl?: string
+  insertInstant?: ZonedDateTime
+  lastName?: string
+  legacyIdentifier?: string
+  lastUpdateInstant?: ZonedDateTime
+  middleName?: string
+  mobilePhone?: string
+  parentEmail?: string
+  phoneNumber?: string
+  tenantId?: string
+  timezone?: ZoneId
+  twoFactor?: UserTwoFactorConfiguration
+  memberships?: GroupMember[]
+  registrations?: UserRegistration[]
+  identities?: UserIdentity[]
+  breachedPasswordLastCheckedInstant?: ZonedDateTime
+  breachedPasswordStatus?: BreachedPasswordStatus
+  connectorId?: string
+  encryptionScheme?: string
+  factor?: number
+  id?: string
+  lastLoginInstant?: ZonedDateTime
+  password?: string
+  passwordChangeReason?: ChangePasswordReason
+  passwordChangeRequired?: boolean
+  passwordLastUpdateInstant?: ZonedDateTime
+  salt?: string
+  uniqueUsername?: string
+  username?: string
+  usernameStatus?: ContentStatus
+  verified?: boolean
+  verifiedInstant?: ZonedDateTime
 }
 type PendingIdPLink = {
-  displayName?: string | undefined
-  email?: string | undefined
-  identityProviderId?: string | undefined
-  identityProviderLinks?: IdentityProviderLink[] | undefined
-  identityProviderName?: string | undefined
-  identityProviderTenantConfiguration?: IdentityProviderTenantConfiguration | undefined
-  identityProviderType?: IdentityProviderType | undefined
-  identityProviderUserId?: string | undefined
-  user?: User | undefined
-  username?: string | undefined
+  displayName?: string
+  email?: string
+  identityProviderId?: string
+  identityProviderLinks?: IdentityProviderLink[]
+  identityProviderName?: string
+  identityProviderTenantConfiguration?: IdentityProviderTenantConfiguration
+  identityProviderType?: IdentityProviderType
+  identityProviderUserId?: string
+  user?: User
+  username?: string
 }
 type IdentityProviderPendingLinkResponse = {
-  identityProviderTenantConfiguration?: IdentityProviderTenantConfiguration | undefined
-  linkCount?: number | undefined
-  pendingIdPLink?: PendingIdPLink | undefined
+  identityProviderTenantConfiguration?: IdentityProviderTenantConfiguration
+  linkCount?: number
+  pendingIdPLink?: PendingIdPLink
 }
 type DeviceInfo = {
-  description?: string | undefined
-  lastAccessedAddress?: string | undefined
-  lastAccessedInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  type?: string | undefined
+  description?: string
+  lastAccessedAddress?: string
+  lastAccessedInstant?: ZonedDateTime
+  name?: string
+  type?: string
 }
 type MetaData = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  device?: DeviceInfo | undefined
-  resources?: string[] | undefined
-  scopes?: { [x: string]: unknown }[] | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  device?: DeviceInfo
+  resources?: string[]
+  scopes?: any[]
 }
 type IdentityProviderLoginRequest = {
-  connectionTestId?: string | undefined
-  data?: { [x: string]: string } | undefined
-  identityProviderId?: string | undefined
-  noLink?: boolean | undefined
-  encodedJWT?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  connectionTestId?: string
+  data?: { [key: string]: string }
+  identityProviderId?: string
+  noLink?: boolean
+  encodedJWT?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
 type LoginPreventedResponse = {
-  actionId?: string | undefined
-  actionerUserId?: string | undefined
-  expiry?: ZonedDateTime | undefined
-  localizedName?: string | undefined
-  localizedOption?: string | undefined
-  localizedReason?: string | undefined
-  name?: string | undefined
-  option?: string | undefined
-  reason?: string | undefined
-  reasonCode?: string | undefined
+  actionId?: string
+  actionerUserId?: string
+  expiry?: ZonedDateTime
+  localizedName?: string
+  localizedOption?: string
+  localizedReason?: string
+  name?: string
+  option?: string
+  reason?: string
+  reasonCode?: string
 }
 type LoginResponse = {
-  actions?: LoginPreventedResponse[] | undefined
-  changePasswordId?: string | undefined
-  changePasswordReason?: ChangePasswordReason | undefined
-  configurableMethods?: string[] | undefined
-  emailVerificationId?: string | undefined
-  identityVerificationId?: string | undefined
-  methods?: TwoFactorMethod[] | undefined
-  pendingIdPLinkId?: string | undefined
-  refreshToken?: string | undefined
-  refreshTokenId?: string | undefined
-  registrationVerificationId?: string | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  threatsDetected?: { [x: string]: unknown }[] | undefined
-  token?: string | undefined
-  tokenExpirationInstant?: ZonedDateTime | undefined
-  trustToken?: string | undefined
-  twoFactorId?: string | undefined
-  twoFactorTrustId?: string | undefined
-  user?: User | undefined
+  actions?: LoginPreventedResponse[]
+  changePasswordId?: string
+  changePasswordReason?: ChangePasswordReason
+  configurableMethods?: string[]
+  emailVerificationId?: string
+  identityVerificationId?: string
+  methods?: TwoFactorMethod[]
+  pendingIdPLinkId?: string
+  refreshToken?: string
+  refreshTokenId?: string
+  registrationVerificationId?: string
+  state?: { [key: string]: { [key: string]: unknown } }
+  threatsDetected?: any[]
+  token?: string
+  tokenExpirationInstant?: ZonedDateTime
+  trustToken?: string
+  twoFactorId?: string
+  twoFactorTrustId?: string
+  user?: User
 }
 type IdentityProviderDetails = {
-  applicationIds?: string[] | undefined
-  id?: string | undefined
-  idpEndpoint?: string | undefined
-  name?: string | undefined
-  oauth2?: IdentityProviderOauth2Configuration | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
+  applicationIds?: string[]
+  id?: string
+  idpEndpoint?: string
+  name?: string
+  oauth2?: IdentityProviderOauth2Configuration
+  tenantId?: string
+  type?: IdentityProviderType
 }
-type LookupResponse = { identityProvider?: IdentityProviderDetails | undefined }
+type LookupResponse = { identityProvider?: IdentityProviderDetails }
 type IdentityProviderSearchCriteria = {
-  applicationId?: string | undefined
-  name?: string | undefined
-  source?: string | undefined
-  tenantId?: string | undefined
-  type?: IdentityProviderType | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  applicationId?: string
+  name?: string
+  source?: string
+  tenantId?: string
+  type?: IdentityProviderType
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type IdentityProviderSearchRequest = { search?: IdentityProviderSearchCriteria | undefined }
+type IdentityProviderSearchRequest = { search?: IdentityProviderSearchCriteria }
 type IdentityProviderSearchResponse = {
-  identityProviders?: IdentityProviderField[] | undefined
-  total?: bigint | undefined
+  identityProviders?: IdentityProviderField[]
+  total?: bigint
 }
 type IdentityProviderStartLoginRequest = {
-  connectionTestId?: string | undefined
-  data?: { [x: string]: string } | undefined
-  identityProviderId?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  connectionTestId?: string
+  data?: { [key: string]: string }
+  identityProviderId?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  state?: { [key: string]: { [key: string]: unknown } }
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
-type IdentityProviderStartLoginResponse = { code?: string | undefined }
-type IdentityProviderLoginStep = {
-  detail?: string | undefined
-  success?: boolean | undefined
-  title?: string | undefined
-}
+type IdentityProviderStartLoginResponse = { code?: string }
+type IdentityProviderLoginStep = { detail?: string; success?: boolean; title?: string }
 type IdentityProviderConnectionTestResult = {
-  email?: string | undefined
-  identityProviderId?: string | undefined
-  identityProviderUserId?: string | undefined
-  startInstant?: ZonedDateTime | undefined
-  steps?: IdentityProviderLoginStep[] | undefined
-  success?: boolean | undefined
-  username?: string | undefined
+  email?: string
+  identityProviderId?: string
+  identityProviderUserId?: string
+  startInstant?: ZonedDateTime
+  steps?: IdentityProviderLoginStep[]
+  success?: boolean
+  username?: string
 }
 type IdentityProviderConnectionTestResponse = {
-  connectionTestId?: string | undefined
-  result?: IdentityProviderConnectionTestResult | undefined
+  connectionTestId?: string
+  result?: IdentityProviderConnectionTestResult
 }
-type IdentityProviderConnectionTestRequest = {
-  identityProviderId?: string | undefined
-  tenantId?: string | undefined
-}
-type VerifyRequest = {
-  loginId?: string | undefined
-  loginIdType?: string | undefined
-  eventInfo?: EventInfo | undefined
-}
+type IdentityProviderConnectionTestRequest = { identityProviderId?: string; tenantId?: string }
+type VerifyRequest = { loginId?: string; loginIdType?: string; eventInfo?: EventInfo }
 type VerifyCompleteRequest = {
-  oneTimeCode?: string | undefined
-  verificationId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  oneTimeCode?: string
+  verificationId?: string
+  eventInfo?: EventInfo
 }
-type VerifyCompleteResponse = { state?: { [x: string]: { [x: string]: unknown } } | undefined }
-type VerifySendRequest = { verificationId?: string | undefined }
+type VerifyCompleteResponse = { state?: { [key: string]: { [key: string]: unknown } } }
+type VerifySendRequest = { verificationId?: string }
 type ExistingUserStrategy = 'mustExist' | 'mustNotExist'
 type VerifyStartRequest = {
-  applicationId?: string | undefined
-  existingUserStrategy?: ExistingUserStrategy | undefined
-  loginId?: string | undefined
-  loginIdType?: string | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  verificationStrategy?: VerificationStrategy | undefined
+  applicationId?: string
+  existingUserStrategy?: ExistingUserStrategy
+  loginId?: string
+  loginIdType?: string
+  state?: { [key: string]: { [key: string]: unknown } }
+  verificationStrategy?: VerificationStrategy
 }
-type VerifyStartResponse = { oneTimeCode?: string | undefined; verificationId?: string | undefined }
+type VerifyStartResponse = { oneTimeCode?: string; verificationId?: string }
 type KafkaConfiguration = {
-  defaultTopic?: string | undefined
-  producer?: { [x: string]: string } | undefined
-  enabled?: boolean | undefined
+  defaultTopic?: string
+  producer?: { [key: string]: string }
+  enabled?: boolean
 }
-type Integrations = {
-  cleanspeak?: CleanSpeakConfiguration | undefined
-  kafka?: KafkaConfiguration | undefined
-}
-type IntegrationRequest = { integrations?: Integrations | undefined }
-type IntegrationResponse = { integrations?: Integrations | undefined }
+type Integrations = { cleanspeak?: CleanSpeakConfiguration; kafka?: KafkaConfiguration }
+type IntegrationRequest = { integrations?: Integrations }
+type IntegrationResponse = { integrations?: Integrations }
 type IPAccessControlEntryAction = 'Allow' | 'Block'
 type IPAccessControlEntry = {
-  action?: IPAccessControlEntryAction | undefined
-  endIPAddress?: string | undefined
-  startIPAddress?: string | undefined
+  action?: IPAccessControlEntryAction
+  endIPAddress?: string
+  startIPAddress?: string
 }
 type IPAccessControlList = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  entries?: IPAccessControlEntry[] | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  entries?: IPAccessControlEntry[]
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
 }
-type IPAccessControlListRequest = { ipAccessControlList?: IPAccessControlList | undefined }
+type IPAccessControlListRequest = { ipAccessControlList?: IPAccessControlList }
 type IPAccessControlListResponse = {
-  ipAccessControlList?: IPAccessControlList | undefined
-  ipAccessControlLists?: IPAccessControlList[] | undefined
+  ipAccessControlList?: IPAccessControlList
+  ipAccessControlLists?: IPAccessControlList[]
 }
 type IPAccessControlListSearchCriteria = {
-  name?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type IPAccessControlListSearchRequest = { search?: IPAccessControlListSearchCriteria | undefined }
+type IPAccessControlListSearchRequest = { search?: IPAccessControlListSearchCriteria }
 type IPAccessControlListSearchResponse = {
-  ipAccessControlLists?: IPAccessControlList[] | undefined
-  total?: bigint | undefined
+  ipAccessControlLists?: IPAccessControlList[]
+  total?: bigint
 }
-type IssueResponse = { refreshToken?: string | undefined; token?: string | undefined }
-type PublicKeyResponse = {
-  publicKey?: string | undefined
-  publicKeys?: { [x: string]: string } | undefined
-}
+type IssueResponse = { refreshToken?: string; token?: string }
+type PublicKeyResponse = { publicKey?: string; publicKeys?: { [key: string]: string } }
 type RefreshRequest = {
-  refreshToken?: string | undefined
-  timeToLiveInSeconds?: number | undefined
-  token?: string | undefined
-  eventInfo?: EventInfo | undefined
+  refreshToken?: string
+  timeToLiveInSeconds?: number
+  token?: string
+  eventInfo?: EventInfo
 }
-type JWTRefreshResponse = {
-  refreshToken?: string | undefined
-  refreshTokenId?: string | undefined
-  token?: string | undefined
-}
+type JWTRefreshResponse = { refreshToken?: string; refreshTokenId?: string; token?: string }
 type RefreshToken = {
-  applicationId?: string | undefined
-  cimdClientRegistrationId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  metaData?: MetaData | undefined
-  startInstant?: ZonedDateTime | undefined
-  tenantId?: string | undefined
-  token?: string | undefined
-  userId?: string | undefined
+  applicationId?: string
+  cimdClientRegistrationId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: string
+  insertInstant?: ZonedDateTime
+  metaData?: MetaData
+  startInstant?: ZonedDateTime
+  tenantId?: string
+  token?: string
+  userId?: string
 }
-type RefreshTokenResponse = {
-  refreshToken?: RefreshToken | undefined
-  refreshTokens?: RefreshToken[] | undefined
-}
+type RefreshTokenResponse = { refreshToken?: RefreshToken; refreshTokens?: RefreshToken[] }
 type RefreshTokenRevokeRequest = {
-  applicationId?: string | undefined
-  token?: string | undefined
-  userId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  token?: string
+  userId?: string
+  eventInfo?: EventInfo
 }
 type JWT = {
-  aud?: { [x: string]: unknown } | undefined
-  exp?: ZonedDateTime | undefined
-  iat?: ZonedDateTime | undefined
-  iss?: string | undefined
-  nbf?: ZonedDateTime | undefined
-  otherClaims?: { [x: string]: { [x: string]: unknown } } | undefined
-  sub?: string | undefined
-  jti?: string | undefined
+  aud?: { [key: string]: unknown }
+  exp?: ZonedDateTime
+  iat?: ZonedDateTime
+  iss?: string
+  nbf?: ZonedDateTime
+  otherClaims?: { [key: string]: { [key: string]: unknown } }
+  sub?: string
+  jti?: string
 }
-type ValidateResponse = { jwt?: JWT | undefined }
+type ValidateResponse = { jwt?: JWT }
 type JWTVendRequest = {
-  claims?: { [x: string]: { [x: string]: unknown } } | undefined
-  keyId?: string | undefined
-  timeToLiveInSeconds?: number | undefined
+  claims?: { [key: string]: { [key: string]: unknown } }
+  keyId?: string
+  timeToLiveInSeconds?: number
 }
-type JWTVendResponse = { token?: string | undefined }
+type JWTVendResponse = { token?: string }
 type KeyAlgorithm =
   | 'ES256'
   | 'ES384'
@@ -1750,47 +1675,47 @@ type KeyAlgorithm =
   | 'Ed25519'
   | 'None'
 type CertificateInformation = {
-  issuer?: string | undefined
-  md5Fingerprint?: string | undefined
-  serialNumber?: string | undefined
-  sha1Fingerprint?: string | undefined
-  sha1Thumbprint?: string | undefined
-  sha256Fingerprint?: string | undefined
-  sha256Thumbprint?: string | undefined
-  subject?: string | undefined
-  validFrom?: ZonedDateTime | undefined
-  validTo?: ZonedDateTime | undefined
+  issuer?: string
+  md5Fingerprint?: string
+  serialNumber?: string
+  sha1Fingerprint?: string
+  sha1Thumbprint?: string
+  sha256Fingerprint?: string
+  sha256Thumbprint?: string
+  subject?: string
+  validFrom?: ZonedDateTime
+  validTo?: ZonedDateTime
 }
 type Key = {
-  algorithm?: KeyAlgorithm | undefined
-  certificate?: string | undefined
-  certificateInformation?: CertificateInformation | undefined
-  expirationInstant?: ZonedDateTime | undefined
-  hasPrivateKey?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  issuer?: string | undefined
-  kid?: string | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  length?: number | undefined
-  name?: string | undefined
-  privateKey?: string | undefined
-  publicKey?: string | undefined
-  secret?: string | undefined
-  type?: KeyType | undefined
+  algorithm?: KeyAlgorithm
+  certificate?: string
+  certificateInformation?: CertificateInformation
+  expirationInstant?: ZonedDateTime
+  hasPrivateKey?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  issuer?: string
+  kid?: string
+  lastUpdateInstant?: ZonedDateTime
+  length?: number
+  name?: string
+  privateKey?: string
+  publicKey?: string
+  secret?: string
+  type?: KeyType
 }
-type KeyResponse = { key?: Key | undefined; keys?: Key[] | undefined }
-type KeyRequest = { key?: Key | undefined }
+type KeyResponse = { key?: Key; keys?: Key[] }
+type KeyRequest = { key?: Key }
 type KeySearchCriteria = {
-  algorithm?: KeyAlgorithm | undefined
-  name?: string | undefined
-  type?: KeyType | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  algorithm?: KeyAlgorithm
+  name?: string
+  type?: KeyType
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type KeySearchRequest = { search?: KeySearchCriteria | undefined }
-type KeySearchResponse = { keys?: Key[] | undefined; total?: bigint | undefined }
+type KeySearchRequest = { search?: KeySearchCriteria }
+type KeySearchResponse = { keys?: Key[]; total?: bigint }
 type LambdaEngineType = 'GraalJS' | 'Nashorn'
 type LambdaType =
   | 'JWTPopulate'
@@ -1824,350 +1749,305 @@ type LambdaType =
   | 'TokenExchangePopulate'
   | 'CimdClientRegistration'
 type Lambda = {
-  body?: string | undefined
-  debug?: boolean | undefined
-  engineType?: LambdaEngineType | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  type?: LambdaType | undefined
+  body?: string
+  debug?: boolean
+  engineType?: LambdaEngineType
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  type?: LambdaType
 }
-type LambdaRequest = { lambda?: Lambda | undefined }
-type LambdaResponse = { lambda?: Lambda | undefined; lambdas?: Lambda[] | undefined }
+type LambdaRequest = { lambda?: Lambda }
+type LambdaResponse = { lambda?: Lambda; lambdas?: Lambda[] }
 type LambdaSearchCriteria = {
-  body?: string | undefined
-  name?: string | undefined
-  type?: LambdaType | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  body?: string
+  name?: string
+  type?: LambdaType
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type LambdaSearchRequest = { search?: LambdaSearchCriteria | undefined }
-type LambdaSearchResponse = { lambdas?: Lambda[] | undefined; total?: bigint | undefined }
+type LambdaSearchRequest = { search?: LambdaSearchCriteria }
+type LambdaSearchResponse = { lambdas?: Lambda[]; total?: bigint }
 type LoginRequest = {
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  oneTimePassword?: string | undefined
-  password?: string | undefined
-  twoFactorTrustId?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  loginId?: string
+  loginIdTypes?: string[]
+  oneTimePassword?: string
+  password?: string
+  twoFactorTrustId?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
 type LoginPingRequest = {
-  userId?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  userId?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
-type LogoutRequest = {
-  global?: boolean | undefined
-  refreshToken?: string | undefined
-  eventInfo?: EventInfo | undefined
-}
+type LogoutRequest = { global?: boolean; refreshToken?: string; eventInfo?: EventInfo }
 type MessageType = 'SMS' | 'Voice'
 type MessageTemplate = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  type?: MessageType | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  name?: string
+  type?: MessageType
 }
-type MessageTemplateRequest = { messageTemplate?: MessageTemplate | undefined }
+type MessageTemplateRequest = { messageTemplate?: MessageTemplate }
 type MessageTemplateResponse = {
-  messageTemplate?: MessageTemplate | undefined
-  messageTemplates?: MessageTemplate[] | undefined
+  messageTemplate?: MessageTemplate
+  messageTemplates?: MessageTemplate[]
 }
-type PreviewMessageTemplateRequest = {
-  locale?: Locale | undefined
-  messageTemplate?: MessageTemplate | undefined
-}
-type SMSMessage = {
-  code?: string | undefined
-  phoneNumber?: string | undefined
-  textMessage?: string | undefined
-  userId?: string | undefined
-}
+type PreviewMessageTemplateRequest = { locale?: Locale; messageTemplate?: MessageTemplate }
+type SMSMessage = { code?: string; phoneNumber?: string; textMessage?: string; userId?: string }
 type PreviewMessageTemplateResponse = {
-  errors?: Errors | undefined
-  message?: SMSMessage | undefined
-  previewMessage?: string | undefined
+  errors?: Errors
+  message?: SMSMessage
+  previewMessage?: string
 }
 type MessengerType = 'Generic' | 'Kafka' | 'Twilio'
 type BaseMessengerConfiguration = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  debug?: boolean | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  messageTypes?: { [x: string]: unknown }[] | undefined
-  name?: string | undefined
-  transport?: string | undefined
-  type?: MessengerType | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  debug?: boolean
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  messageTypes?: any[]
+  name?: string
+  transport?: string
+  type?: MessengerType
 }
-type MessengerRequest = { messenger?: BaseMessengerConfiguration | undefined }
+type MessengerRequest = { messenger?: BaseMessengerConfiguration }
 type MessengerResponse = {
-  messenger?: BaseMessengerConfiguration | undefined
-  messengers?: BaseMessengerConfiguration[] | undefined
+  messenger?: BaseMessengerConfiguration
+  messengers?: BaseMessengerConfiguration[]
 }
 type PasswordlessLoginRequest = {
-  code?: string | undefined
-  oneTimeCode?: string | undefined
-  twoFactorTrustId?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  code?: string
+  oneTimeCode?: string
+  twoFactorTrustId?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
 type PasswordlessSendRequest = {
-  applicationId?: string | undefined
-  code?: string | undefined
-  loginId?: string | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
+  applicationId?: string
+  code?: string
+  loginId?: string
+  state?: { [key: string]: { [key: string]: unknown } }
 }
 type PasswordlessStartRequest = {
-  applicationId?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  loginStrategy?: PasswordlessStrategy | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
+  applicationId?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  loginStrategy?: PasswordlessStrategy
+  state?: { [key: string]: { [key: string]: unknown } }
 }
-type PasswordlessStartResponse = { code?: string | undefined; oneTimeCode?: string | undefined }
-type ReactorRequest = { license?: string | undefined; licenseId?: string | undefined }
+type PasswordlessStartResponse = { code?: string; oneTimeCode?: string }
+type ReactorRequest = { license?: string; licenseId?: string }
 type ReactorFeatureStatus = 'ACTIVE' | 'DISCONNECTED' | 'PENDING' | 'DISABLED' | 'UNKNOWN'
 type ReactorStatus = {
-  advancedIdentityProviders?: ReactorFeatureStatus | undefined
-  advancedLambdas?: ReactorFeatureStatus | undefined
-  advancedMultiFactorAuthentication?: ReactorFeatureStatus | undefined
-  advancedOAuthScopes?: ReactorFeatureStatus | undefined
-  advancedOAuthScopesCustomScopes?: ReactorFeatureStatus | undefined
-  advancedOAuthScopesThirdPartyApplications?: ReactorFeatureStatus | undefined
-  advancedRegistration?: ReactorFeatureStatus | undefined
-  applicationMultiFactorAuthentication?: ReactorFeatureStatus | undefined
-  applicationThemes?: ReactorFeatureStatus | undefined
-  breachedPasswordDetection?: ReactorFeatureStatus | undefined
-  cimd?: ReactorFeatureStatus | undefined
-  clientRiskConfiguration?: ReactorFeatureStatus | undefined
-  connectors?: ReactorFeatureStatus | undefined
-  dPoP?: ReactorFeatureStatus | undefined
-  entityManagement?: ReactorFeatureStatus | undefined
-  expiration?: LocalDate | undefined
-  imfaWebhooks?: ReactorFeatureStatus | undefined
-  intelligentMFA?: ReactorFeatureStatus | undefined
-  ipGeoLocation?: ReactorFeatureStatus | undefined
-  ipReputation?: ReactorFeatureStatus | undefined
-  legacyAdapter?: ReactorFeatureStatus | undefined
-  licenseAttributes?: { [x: string]: string } | undefined
-  licensed?: boolean | undefined
-  multiFactorLambdas?: ReactorFeatureStatus | undefined
-  scimServer?: ReactorFeatureStatus | undefined
-  tenantManagerApplication?: ReactorFeatureStatus | undefined
-  threatDetection?: ReactorFeatureStatus | undefined
-  tokenExchange?: ReactorFeatureStatus | undefined
-  universalApplication?: ReactorFeatureStatus | undefined
-  userAgentReputation?: ReactorFeatureStatus | undefined
-  webAuthn?: ReactorFeatureStatus | undefined
-  webAuthnPlatformAuthenticators?: ReactorFeatureStatus | undefined
-  webAuthnRoamingAuthenticators?: ReactorFeatureStatus | undefined
+  advancedIdentityProviders?: ReactorFeatureStatus
+  advancedLambdas?: ReactorFeatureStatus
+  advancedMultiFactorAuthentication?: ReactorFeatureStatus
+  advancedOAuthScopes?: ReactorFeatureStatus
+  advancedOAuthScopesCustomScopes?: ReactorFeatureStatus
+  advancedOAuthScopesThirdPartyApplications?: ReactorFeatureStatus
+  advancedRegistration?: ReactorFeatureStatus
+  applicationMultiFactorAuthentication?: ReactorFeatureStatus
+  applicationThemes?: ReactorFeatureStatus
+  breachedPasswordDetection?: ReactorFeatureStatus
+  cimd?: ReactorFeatureStatus
+  clientRiskConfiguration?: ReactorFeatureStatus
+  connectors?: ReactorFeatureStatus
+  dPoP?: ReactorFeatureStatus
+  entityManagement?: ReactorFeatureStatus
+  expiration?: LocalDate
+  imfaWebhooks?: ReactorFeatureStatus
+  intelligentMFA?: ReactorFeatureStatus
+  ipGeoLocation?: ReactorFeatureStatus
+  ipReputation?: ReactorFeatureStatus
+  legacyAdapter?: ReactorFeatureStatus
+  licenseAttributes?: { [key: string]: string }
+  licensed?: boolean
+  multiFactorLambdas?: ReactorFeatureStatus
+  scimServer?: ReactorFeatureStatus
+  tenantManagerApplication?: ReactorFeatureStatus
+  threatDetection?: ReactorFeatureStatus
+  tokenExchange?: ReactorFeatureStatus
+  universalApplication?: ReactorFeatureStatus
+  userAgentReputation?: ReactorFeatureStatus
+  webAuthn?: ReactorFeatureStatus
+  webAuthnPlatformAuthenticators?: ReactorFeatureStatus
+  webAuthnRoamingAuthenticators?: ReactorFeatureStatus
 }
-type ReactorResponse = { status?: ReactorStatus | undefined }
+type ReactorResponse = { status?: ReactorStatus }
 type BreachedPasswordTenantMetric = {
-  actionRequired?: number | undefined
-  matchedCommonPasswordCount?: number | undefined
-  matchedExactCount?: number | undefined
-  matchedPasswordCount?: number | undefined
-  matchedSubAddressCount?: number | undefined
-  passwordsCheckedCount?: number | undefined
+  actionRequired?: number
+  matchedCommonPasswordCount?: number
+  matchedExactCount?: number
+  matchedPasswordCount?: number
+  matchedSubAddressCount?: number
+  passwordsCheckedCount?: number
 }
 type MFATenantMetric = {
-  challengeCount?: bigint | undefined
-  failedAttemptCount?: bigint | undefined
-  successCount?: bigint | undefined
+  challengeCount?: bigint
+  failedAttemptCount?: bigint
+  successCount?: bigint
 }
 type ReactorMetrics = {
-  breachedPasswordMetrics?: { [x: string]: BreachedPasswordTenantMetric } | undefined
-  mfaMetrics?: { [x: string]: MFATenantMetric } | undefined
+  breachedPasswordMetrics?: { [key: string]: BreachedPasswordTenantMetric }
+  mfaMetrics?: { [key: string]: MFATenantMetric }
 }
-type ReactorMetricsResponse = { metrics?: ReactorMetrics | undefined }
-type Count = { count?: number | undefined; interval?: number | undefined }
-type DailyActiveUserReportResponse = {
-  dailyActiveUsers?: Count[] | undefined
-  total?: bigint | undefined
-}
-type LoginReportResponse = { hourlyCounts?: Count[] | undefined; total?: bigint | undefined }
-type MonthlyActiveUserReportResponse = {
-  monthlyActiveUsers?: Count[] | undefined
-  total?: bigint | undefined
-}
-type RegistrationReportResponse = { hourlyCounts?: Count[] | undefined; total?: bigint | undefined }
-type Totals = {
-  logins?: bigint | undefined
-  registrations?: bigint | undefined
-  totalRegistrations?: bigint | undefined
-}
+type ReactorMetricsResponse = { metrics?: ReactorMetrics }
+type Count = { count?: number; interval?: number }
+type DailyActiveUserReportResponse = { dailyActiveUsers?: Count[]; total?: bigint }
+type LoginReportResponse = { hourlyCounts?: Count[]; total?: bigint }
+type MonthlyActiveUserReportResponse = { monthlyActiveUsers?: Count[]; total?: bigint }
+type RegistrationReportResponse = { hourlyCounts?: Count[]; total?: bigint }
+type Totals = { logins?: bigint; registrations?: bigint; totalRegistrations?: bigint }
 type TotalsReportResponse = {
-  applicationTotals?: { [x: string]: Totals } | undefined
-  globalRegistrations?: bigint | undefined
-  totalGlobalRegistrations?: bigint | undefined
+  applicationTotals?: { [key: string]: Totals }
+  globalRegistrations?: bigint
+  totalGlobalRegistrations?: bigint
 }
-type StatusResponse = { [x: string]: unknown }
-type DeleteConfiguration = {
-  numberOfDaysToRetain?: number | undefined
-  enabled?: boolean | undefined
-}
-type AuditLogConfiguration = { delete?: DeleteConfiguration | undefined }
+type StatusResponse = { [key: string]: unknown }
+type DeleteConfiguration = { numberOfDaysToRetain?: number; enabled?: boolean }
+type AuditLogConfiguration = { delete?: DeleteConfiguration }
 type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'PATCH'
 type CORSConfiguration = {
-  allowCredentials?: boolean | undefined
-  allowedHeaders?: string[] | undefined
-  allowedMethods?: HTTPMethod[] | undefined
-  allowedOrigins?: string[] | undefined
-  debug?: boolean | undefined
-  exposedHeaders?: string[] | undefined
-  preflightMaxAgeInSeconds?: number | undefined
-  enabled?: boolean | undefined
+  allowCredentials?: boolean
+  allowedHeaders?: string[]
+  allowedMethods?: HTTPMethod[]
+  allowedOrigins?: string[]
+  debug?: boolean
+  exposedHeaders?: string[]
+  preflightMaxAgeInSeconds?: number
+  enabled?: boolean
 }
-type EventLogConfiguration = { numberToRetain?: number | undefined }
-type LoginRecordConfiguration = { delete?: DeleteConfiguration | undefined }
-type TokenExchangeAuditLogConfiguration = { numberOfDaysToRetain?: number | undefined }
+type EventLogConfiguration = { numberToRetain?: number }
+type LoginRecordConfiguration = { delete?: DeleteConfiguration }
+type TokenExchangeAuditLogConfiguration = { numberOfDaysToRetain?: number }
 type SystemTrustedProxyConfigurationPolicy = 'All' | 'OnlyConfigured'
 type SystemTrustedProxyConfiguration = {
-  trustPolicy?: SystemTrustedProxyConfigurationPolicy | undefined
-  trusted?: string[] | undefined
+  trustPolicy?: SystemTrustedProxyConfigurationPolicy
+  trusted?: string[]
 }
-type UIConfiguration = {
-  headerColor?: string | undefined
-  logoURL?: string | undefined
-  menuFontColor?: string | undefined
-}
-type UsageDataConfiguration = {
-  numberOfDaysToRetain?: number | undefined
-  enabled?: boolean | undefined
-}
-type WebhookEventLogConfiguration = {
-  delete?: DeleteConfiguration | undefined
-  enabled?: boolean | undefined
-}
+type UIConfiguration = { headerColor?: string; logoURL?: string; menuFontColor?: string }
+type UsageDataConfiguration = { numberOfDaysToRetain?: number; enabled?: boolean }
+type WebhookEventLogConfiguration = { delete?: DeleteConfiguration; enabled?: boolean }
 type SystemConfiguration = {
-  auditLogConfiguration?: AuditLogConfiguration | undefined
-  corsConfiguration?: CORSConfiguration | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  eventLogConfiguration?: EventLogConfiguration | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  loginRecordConfiguration?: LoginRecordConfiguration | undefined
-  reportTimezone?: ZoneId | undefined
-  tokenExchangeAuditLogConfiguration?: TokenExchangeAuditLogConfiguration | undefined
-  trustedProxyConfiguration?: SystemTrustedProxyConfiguration | undefined
-  uiConfiguration?: UIConfiguration | undefined
-  usageDataConfiguration?: UsageDataConfiguration | undefined
-  webhookEventLogConfiguration?: WebhookEventLogConfiguration | undefined
+  auditLogConfiguration?: AuditLogConfiguration
+  corsConfiguration?: CORSConfiguration
+  data?: { [key: string]: { [key: string]: unknown } }
+  eventLogConfiguration?: EventLogConfiguration
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  loginRecordConfiguration?: LoginRecordConfiguration
+  reportTimezone?: ZoneId
+  tokenExchangeAuditLogConfiguration?: TokenExchangeAuditLogConfiguration
+  trustedProxyConfiguration?: SystemTrustedProxyConfiguration
+  uiConfiguration?: UIConfiguration
+  usageDataConfiguration?: UsageDataConfiguration
+  webhookEventLogConfiguration?: WebhookEventLogConfiguration
 }
-type SystemConfigurationRequest = { systemConfiguration?: SystemConfiguration | undefined }
-type SystemConfigurationResponse = { systemConfiguration?: SystemConfiguration | undefined }
+type SystemConfigurationRequest = { systemConfiguration?: SystemConfiguration }
+type SystemConfigurationResponse = { systemConfiguration?: SystemConfiguration }
 type AuditLog = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  id?: bigint | undefined
-  insertInstant?: ZonedDateTime | undefined
-  insertUser?: string | undefined
-  message?: string | undefined
-  newValue?: { [x: string]: unknown } | undefined
-  oldValue?: { [x: string]: unknown } | undefined
-  reason?: string | undefined
-  tenantId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  id?: bigint
+  insertInstant?: ZonedDateTime
+  insertUser?: string
+  message?: string
+  newValue?: { [key: string]: unknown }
+  oldValue?: { [key: string]: unknown }
+  reason?: string
+  tenantId?: string
 }
-type AuditLogRequest = { auditLog?: AuditLog | undefined; eventInfo?: EventInfo | undefined }
-type AuditLogResponse = { auditLog?: AuditLog | undefined }
+type AuditLogRequest = { auditLog?: AuditLog; eventInfo?: EventInfo }
+type AuditLogResponse = { auditLog?: AuditLog }
 type AuditLogSearchCriteria = {
-  end?: ZonedDateTime | undefined
-  message?: string | undefined
-  newValue?: string | undefined
-  oldValue?: string | undefined
-  reason?: string | undefined
-  start?: ZonedDateTime | undefined
-  tenantId?: string | undefined
-  user?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  end?: ZonedDateTime
+  message?: string
+  newValue?: string
+  oldValue?: string
+  reason?: string
+  start?: ZonedDateTime
+  tenantId?: string
+  user?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type AuditLogSearchRequest = { search?: AuditLogSearchCriteria | undefined }
-type AuditLogSearchResponse = { auditLogs?: AuditLog[] | undefined; total?: bigint | undefined }
+type AuditLogSearchRequest = { search?: AuditLogSearchCriteria }
+type AuditLogSearchResponse = { auditLogs?: AuditLog[]; total?: bigint }
 type EventLogType = 'Information' | 'Debug' | 'Error'
 type EventLogSearchCriteria = {
-  end?: ZonedDateTime | undefined
-  message?: string | undefined
-  start?: ZonedDateTime | undefined
-  type?: EventLogType | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  end?: ZonedDateTime
+  message?: string
+  start?: ZonedDateTime
+  type?: EventLogType
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type EventLogSearchRequest = { search?: EventLogSearchCriteria | undefined }
+type EventLogSearchRequest = { search?: EventLogSearchCriteria }
 type EventLog = {
-  id?: bigint | undefined
-  insertInstant?: ZonedDateTime | undefined
-  message?: string | undefined
-  type?: EventLogType | undefined
+  id?: bigint
+  insertInstant?: ZonedDateTime
+  message?: string
+  type?: EventLogType
 }
-type EventLogSearchResponse = { eventLogs?: EventLog[] | undefined; total?: bigint | undefined }
-type EventLogResponse = { eventLog?: EventLog | undefined }
+type EventLogSearchResponse = { eventLogs?: EventLog[]; total?: bigint }
+type EventLogResponse = { eventLog?: EventLog }
 type LoginRecordSearchCriteria = {
-  applicationId?: string | undefined
-  end?: ZonedDateTime | undefined
-  start?: ZonedDateTime | undefined
-  userId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  applicationId?: string
+  end?: ZonedDateTime
+  start?: ZonedDateTime
+  userId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type LoginRecordSearchRequest = {
-  retrieveTotal?: boolean | undefined
-  search?: LoginRecordSearchCriteria | undefined
-}
+type LoginRecordSearchRequest = { retrieveTotal?: boolean; search?: LoginRecordSearchCriteria }
 type DisplayableRawLogin = {
-  applicationName?: string | undefined
-  location?: Location | undefined
-  loginId?: string | undefined
-  loginIdType?: IdentityType | undefined
-  applicationId?: string | undefined
-  instant?: ZonedDateTime | undefined
-  ipAddress?: string | undefined
-  userId?: string | undefined
+  applicationName?: string
+  location?: Location
+  loginId?: string
+  loginIdType?: IdentityType
+  applicationId?: string
+  instant?: ZonedDateTime
+  ipAddress?: string
+  userId?: string
 }
-type LoginRecordSearchResponse = {
-  logins?: DisplayableRawLogin[] | undefined
-  total?: bigint | undefined
-}
-type ReindexRequest = { index?: string | undefined }
-type VersionResponse = { version?: string | undefined }
-type WebhookCallResponse = {
-  exception?: string | undefined
-  statusCode?: number | undefined
-  url?: string | undefined
-}
+type LoginRecordSearchResponse = { logins?: DisplayableRawLogin[]; total?: bigint }
+type ReindexRequest = { index?: string }
+type VersionResponse = { version?: string }
+type WebhookCallResponse = { exception?: string; statusCode?: number; url?: string }
 type WebhookAttemptResult = 'Success' | 'Failure' | 'Unknown'
 type WebhookAttemptLog = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  endInstant?: ZonedDateTime | undefined
-  id?: string | undefined
-  startInstant?: ZonedDateTime | undefined
-  webhookCallResponse?: WebhookCallResponse | undefined
-  webhookEventLogId?: string | undefined
-  webhookId?: string | undefined
-  attemptResult?: WebhookAttemptResult | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  endInstant?: ZonedDateTime
+  id?: string
+  startInstant?: ZonedDateTime
+  webhookCallResponse?: WebhookCallResponse
+  webhookEventLogId?: string
+  webhookId?: string
+  attemptResult?: WebhookAttemptResult
 }
-type WebhookAttemptLogResponse = { webhookAttemptLog?: WebhookAttemptLog | undefined }
+type WebhookAttemptLogResponse = { webhookAttemptLog?: WebhookAttemptLog }
 type WebhookEventResult = 'Failed' | 'Running' | 'Succeeded'
 type EventType =
   | 'JWTPublicKeyUpdate'
@@ -2239,919 +2119,849 @@ type EventType =
   | 'CimdRegistrationSuccess'
   | 'CimdRegistrationFailed'
 type WebhookEventLogSearchCriteria = {
-  end?: ZonedDateTime | undefined
-  event?: string | undefined
-  eventResult?: WebhookEventResult | undefined
-  eventType?: EventType | undefined
-  start?: ZonedDateTime | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  end?: ZonedDateTime
+  event?: string
+  eventResult?: WebhookEventResult
+  eventType?: EventType
+  start?: ZonedDateTime
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type WebhookEventLogSearchRequest = { search?: WebhookEventLogSearchCriteria | undefined }
+type WebhookEventLogSearchRequest = { search?: WebhookEventLogSearchCriteria }
 type BaseEvent = {
-  createInstant?: ZonedDateTime | undefined
-  id?: string | undefined
-  info?: EventInfo | undefined
-  tenantId?: string | undefined
-  type?: EventType | undefined
+  createInstant?: ZonedDateTime
+  id?: string
+  info?: EventInfo
+  tenantId?: string
+  type?: EventType
 }
-type EventRequest = { event?: BaseEvent | undefined }
+type EventRequest = { event?: BaseEvent }
 type WebhookEventLog = {
-  attempts?: WebhookAttemptLog[] | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  event?: EventRequest | undefined
-  eventResult?: WebhookEventResult | undefined
-  eventType?: EventType | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastAttemptInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkedObjectId?: string | undefined
-  sequence?: bigint | undefined
-  failedAttempts?: number | undefined
-  successfulAttempts?: number | undefined
+  attempts?: WebhookAttemptLog[]
+  data?: { [key: string]: { [key: string]: unknown } }
+  event?: EventRequest
+  eventResult?: WebhookEventResult
+  eventType?: EventType
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastAttemptInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  linkedObjectId?: string
+  sequence?: bigint
+  failedAttempts?: number
+  successfulAttempts?: number
 }
-type WebhookEventLogSearchResponse = {
-  total?: bigint | undefined
-  webhookEventLogs?: WebhookEventLog[] | undefined
-}
-type WebhookEventLogResponse = { webhookEventLog?: WebhookEventLog | undefined }
-type TenantAccessControlConfiguration = { uiIPAccessControlListId?: string | undefined }
+type WebhookEventLogSearchResponse = { total?: bigint; webhookEventLogs?: WebhookEventLog[] }
+type WebhookEventLogResponse = { webhookEventLog?: WebhookEventLog }
+type TenantAccessControlConfiguration = { uiIPAccessControlListId?: string }
 type CaptchaMethod = 'GoogleRecaptchaV2' | 'GoogleRecaptchaV3' | 'HCaptcha' | 'HCaptchaEnterprise'
 type TenantCaptchaConfiguration = {
-  captchaMethod?: CaptchaMethod | undefined
-  secretKey?: string | undefined
-  siteKey?: string | undefined
-  threshold?: number | undefined
-  enabled?: boolean | undefined
+  captchaMethod?: CaptchaMethod
+  secretKey?: string
+  siteKey?: string
+  threshold?: number
+  enabled?: boolean
 }
 type ClientRiskConfiguration = {
-  blocklistedIp?: boolean | undefined
-  botDetected?: boolean | undefined
-  dormantAccount?: boolean | undefined
-  dormantPassword?: boolean | undefined
-  impossibleTravel?: boolean | undefined
-  recentIdentityChange?: boolean | undefined
-  recentPasswordChange?: boolean | undefined
-  suspiciousUserAgent?: boolean | undefined
-  unrecognizedDevice?: boolean | undefined
-  untrustedDevice?: boolean | undefined
-  enabled?: boolean | undefined
+  blocklistedIp?: boolean
+  botDetected?: boolean
+  dormantAccount?: boolean
+  dormantPassword?: boolean
+  impossibleTravel?: boolean
+  recentIdentityChange?: boolean
+  recentPasswordChange?: boolean
+  suspiciousUserAgent?: boolean
+  unrecognizedDevice?: boolean
+  untrustedDevice?: boolean
+  enabled?: boolean
 }
 type ConnectorPolicy = {
-  connectorId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  domains?: { [x: string]: unknown }[] | undefined
-  migrate?: boolean | undefined
+  connectorId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  domains?: any[]
+  migrate?: boolean
 }
-type EmailHeader = { name?: string | undefined; value?: string | undefined }
+type EmailHeader = { name?: string; value?: string }
 type EmailSecurityType = 'NONE' | 'SSL' | 'TLS'
-type EmailUnverifiedOptions = {
-  allowEmailChangeWhenGated?: boolean | undefined
-  behavior?: UnverifiedBehavior | undefined
-}
+type EmailUnverifiedOptions = { allowEmailChangeWhenGated?: boolean; behavior?: UnverifiedBehavior }
 type EmailConfiguration = {
-  additionalHeaders?: EmailHeader[] | undefined
-  adminTwoFactorMethodRemoveEmailTemplateId?: string | undefined
-  debug?: boolean | undefined
-  defaultFromEmail?: string | undefined
-  defaultFromName?: string | undefined
-  emailUpdateEmailTemplateId?: string | undefined
-  emailVerifiedEmailTemplateId?: string | undefined
-  forgotPasswordEmailTemplateId?: string | undefined
-  host?: string | undefined
-  implicitEmailVerificationAllowed?: boolean | undefined
-  loginIdInUseOnCreateEmailTemplateId?: string | undefined
-  loginIdInUseOnUpdateEmailTemplateId?: string | undefined
-  loginNewDeviceEmailTemplateId?: string | undefined
-  loginSuspiciousEmailTemplateId?: string | undefined
-  password?: string | undefined
-  passwordResetSuccessEmailTemplateId?: string | undefined
-  passwordUpdateEmailTemplateId?: string | undefined
-  passwordlessEmailTemplateId?: string | undefined
-  port?: number | undefined
-  properties?: string | undefined
-  security?: EmailSecurityType | undefined
-  setPasswordEmailTemplateId?: string | undefined
-  twoFactorMethodAddEmailTemplateId?: string | undefined
-  twoFactorMethodRemoveEmailTemplateId?: string | undefined
-  unverified?: EmailUnverifiedOptions | undefined
-  username?: string | undefined
-  verificationEmailTemplateId?: string | undefined
-  verificationStrategy?: VerificationStrategy | undefined
-  verifyEmail?: boolean | undefined
-  verifyEmailWhenChanged?: boolean | undefined
+  additionalHeaders?: EmailHeader[]
+  adminTwoFactorMethodRemoveEmailTemplateId?: string
+  debug?: boolean
+  defaultFromEmail?: string
+  defaultFromName?: string
+  emailUpdateEmailTemplateId?: string
+  emailVerifiedEmailTemplateId?: string
+  forgotPasswordEmailTemplateId?: string
+  host?: string
+  implicitEmailVerificationAllowed?: boolean
+  loginIdInUseOnCreateEmailTemplateId?: string
+  loginIdInUseOnUpdateEmailTemplateId?: string
+  loginNewDeviceEmailTemplateId?: string
+  loginSuspiciousEmailTemplateId?: string
+  password?: string
+  passwordResetSuccessEmailTemplateId?: string
+  passwordUpdateEmailTemplateId?: string
+  passwordlessEmailTemplateId?: string
+  port?: number
+  properties?: string
+  security?: EmailSecurityType
+  setPasswordEmailTemplateId?: string
+  twoFactorMethodAddEmailTemplateId?: string
+  twoFactorMethodRemoveEmailTemplateId?: string
+  unverified?: EmailUnverifiedOptions
+  username?: string
+  verificationEmailTemplateId?: string
+  verificationStrategy?: VerificationStrategy
+  verifyEmail?: boolean
+  verifyEmailWhenChanged?: boolean
 }
 type TransactionType = 'None' | 'Any' | 'SimpleMajority' | 'SuperMajority' | 'AbsoluteMajority'
-type EventConfigurationData = {
-  transactionType?: TransactionType | undefined
-  enabled?: boolean | undefined
-}
-type EventConfiguration = { events?: { [x: string]: EventConfigurationData } | undefined }
+type EventConfigurationData = { transactionType?: TransactionType; enabled?: boolean }
+type EventConfiguration = { events?: { [key: string]: EventConfigurationData } }
 type SecureGeneratorType = 'randomDigits' | 'randomBytes' | 'randomAlpha' | 'randomAlphaNumeric'
-type SecureGeneratorConfiguration = {
-  length?: number | undefined
-  type?: SecureGeneratorType | undefined
-}
+type SecureGeneratorConfiguration = { length?: number; type?: SecureGeneratorType }
 type ExternalIdentifierConfiguration = {
-  authorizationGrantIdTimeToLiveInSeconds?: number | undefined
-  changePasswordIdGenerator?: SecureGeneratorConfiguration | undefined
-  changePasswordIdTimeToLiveInSeconds?: number | undefined
-  deviceCodeTimeToLiveInSeconds?: number | undefined
-  deviceUserCodeIdGenerator?: SecureGeneratorConfiguration | undefined
-  emailVerificationIdGenerator?: SecureGeneratorConfiguration | undefined
-  emailVerificationIdTimeToLiveInSeconds?: number | undefined
-  emailVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration | undefined
-  externalAuthenticationIdTimeToLiveInSeconds?: number | undefined
-  identityProviderConnectionTestTimeToLiveInSeconds?: number | undefined
-  loginIntentTimeToLiveInSeconds?: number | undefined
-  oneTimePasswordTimeToLiveInSeconds?: number | undefined
-  passwordlessLoginGenerator?: SecureGeneratorConfiguration | undefined
-  passwordlessLoginOneTimeCodeGenerator?: SecureGeneratorConfiguration | undefined
-  passwordlessLoginTimeToLiveInSeconds?: number | undefined
-  pendingAccountLinkTimeToLiveInSeconds?: number | undefined
-  phoneVerificationIdGenerator?: SecureGeneratorConfiguration | undefined
-  phoneVerificationIdTimeToLiveInSeconds?: number | undefined
-  phoneVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration | undefined
-  registrationVerificationIdGenerator?: SecureGeneratorConfiguration | undefined
-  registrationVerificationIdTimeToLiveInSeconds?: number | undefined
-  registrationVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration | undefined
-  rememberOAuthScopeConsentChoiceTimeToLiveInSeconds?: number | undefined
-  samlv2AuthNRequestIdTimeToLiveInSeconds?: number | undefined
-  setupPasswordIdGenerator?: SecureGeneratorConfiguration | undefined
-  setupPasswordIdTimeToLiveInSeconds?: number | undefined
-  trustTokenTimeToLiveInSeconds?: number | undefined
-  twoFactorIdTimeToLiveInSeconds?: number | undefined
-  twoFactorOneTimeCodeIdGenerator?: SecureGeneratorConfiguration | undefined
-  twoFactorOneTimeCodeIdTimeToLiveInSeconds?: number | undefined
-  twoFactorTrustIdTimeToLiveInSeconds?: number | undefined
-  webAuthnAuthenticationChallengeTimeToLiveInSeconds?: number | undefined
-  webAuthnRegistrationChallengeTimeToLiveInSeconds?: number | undefined
+  authorizationGrantIdTimeToLiveInSeconds?: number
+  changePasswordIdGenerator?: SecureGeneratorConfiguration
+  changePasswordIdTimeToLiveInSeconds?: number
+  deviceCodeTimeToLiveInSeconds?: number
+  deviceUserCodeIdGenerator?: SecureGeneratorConfiguration
+  emailVerificationIdGenerator?: SecureGeneratorConfiguration
+  emailVerificationIdTimeToLiveInSeconds?: number
+  emailVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration
+  externalAuthenticationIdTimeToLiveInSeconds?: number
+  identityProviderConnectionTestTimeToLiveInSeconds?: number
+  loginIntentTimeToLiveInSeconds?: number
+  oneTimePasswordTimeToLiveInSeconds?: number
+  passwordlessLoginGenerator?: SecureGeneratorConfiguration
+  passwordlessLoginOneTimeCodeGenerator?: SecureGeneratorConfiguration
+  passwordlessLoginTimeToLiveInSeconds?: number
+  pendingAccountLinkTimeToLiveInSeconds?: number
+  phoneVerificationIdGenerator?: SecureGeneratorConfiguration
+  phoneVerificationIdTimeToLiveInSeconds?: number
+  phoneVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration
+  registrationVerificationIdGenerator?: SecureGeneratorConfiguration
+  registrationVerificationIdTimeToLiveInSeconds?: number
+  registrationVerificationOneTimeCodeGenerator?: SecureGeneratorConfiguration
+  rememberOAuthScopeConsentChoiceTimeToLiveInSeconds?: number
+  samlv2AuthNRequestIdTimeToLiveInSeconds?: number
+  setupPasswordIdGenerator?: SecureGeneratorConfiguration
+  setupPasswordIdTimeToLiveInSeconds?: number
+  trustTokenTimeToLiveInSeconds?: number
+  twoFactorIdTimeToLiveInSeconds?: number
+  twoFactorOneTimeCodeIdGenerator?: SecureGeneratorConfiguration
+  twoFactorOneTimeCodeIdTimeToLiveInSeconds?: number
+  twoFactorTrustIdTimeToLiveInSeconds?: number
+  webAuthnAuthenticationChallengeTimeToLiveInSeconds?: number
+  webAuthnRegistrationChallengeTimeToLiveInSeconds?: number
 }
-type FailedAuthenticationActionCancelPolicy = { onPasswordReset?: boolean | undefined }
+type FailedAuthenticationActionCancelPolicy = { onPasswordReset?: boolean }
 type ExpiryUnit = 'MINUTES' | 'HOURS' | 'DAYS' | 'WEEKS' | 'MONTHS' | 'YEARS'
 type FailedAuthenticationConfiguration = {
-  actionCancelPolicy?: FailedAuthenticationActionCancelPolicy | undefined
-  actionDuration?: bigint | undefined
-  actionDurationUnit?: ExpiryUnit | undefined
-  emailUser?: boolean | undefined
-  resetCountInSeconds?: number | undefined
-  tooManyAttempts?: number | undefined
-  userActionId?: string | undefined
+  actionCancelPolicy?: FailedAuthenticationActionCancelPolicy
+  actionDuration?: bigint
+  actionDurationUnit?: ExpiryUnit
+  emailUser?: boolean
+  resetCountInSeconds?: number
+  tooManyAttempts?: number
+  userActionId?: string
 }
 type FamilyConfiguration = {
-  allowChildRegistrations?: boolean | undefined
-  confirmChildEmailTemplateId?: string | undefined
-  deleteOrphanedAccounts?: boolean | undefined
-  deleteOrphanedAccountsDays?: number | undefined
-  familyRequestEmailTemplateId?: string | undefined
-  maximumChildAge?: number | undefined
-  minimumOwnerAge?: number | undefined
-  parentEmailRequired?: boolean | undefined
-  parentRegistrationEmailTemplateId?: string | undefined
-  enabled?: boolean | undefined
+  allowChildRegistrations?: boolean
+  confirmChildEmailTemplateId?: string
+  deleteOrphanedAccounts?: boolean
+  deleteOrphanedAccountsDays?: number
+  familyRequestEmailTemplateId?: string
+  maximumChildAge?: number
+  minimumOwnerAge?: number
+  parentEmailRequired?: boolean
+  parentRegistrationEmailTemplateId?: string
+  enabled?: boolean
 }
-type TenantFormConfiguration = { adminUserFormId?: string | undefined }
+type TenantFormConfiguration = { adminUserFormId?: string }
 type TenantLambdaConfiguration = {
-  loginValidationId?: string | undefined
-  multiFactorRequirementId?: string | undefined
-  scimEnterpriseUserRequestConverterId?: string | undefined
-  scimEnterpriseUserResponseConverterId?: string | undefined
-  scimGroupRequestConverterId?: string | undefined
-  scimGroupResponseConverterId?: string | undefined
-  scimUserRequestConverterId?: string | undefined
-  scimUserResponseConverterId?: string | undefined
+  loginValidationId?: string
+  multiFactorRequirementId?: string
+  scimEnterpriseUserRequestConverterId?: string
+  scimEnterpriseUserResponseConverterId?: string
+  scimGroupRequestConverterId?: string
+  scimGroupResponseConverterId?: string
+  scimUserRequestConverterId?: string
+  scimUserResponseConverterId?: string
 }
-type TenantLoginConfiguration = { requireAuthentication?: boolean | undefined }
-type MaximumPasswordAge = { days?: number | undefined; enabled?: boolean | undefined }
-type MinimumPasswordAge = { seconds?: number | undefined; enabled?: boolean | undefined }
+type TenantLoginConfiguration = { requireAuthentication?: boolean }
+type MaximumPasswordAge = { days?: number; enabled?: boolean }
+type MinimumPasswordAge = { seconds?: number; enabled?: boolean }
 type MultiFactorAuthenticatorMethod = {
-  algorithm?: TOTPAlgorithm | undefined
-  codeLength?: number | undefined
-  timeStep?: number | undefined
-  enabled?: boolean | undefined
+  algorithm?: TOTPAlgorithm
+  codeLength?: number
+  timeStep?: number
+  enabled?: boolean
 }
-type MultiFactorEmailMethod = { templateId?: string | undefined; enabled?: boolean | undefined }
-type MultiFactorSMSMethod = {
-  messengerId?: string | undefined
-  templateId?: string | undefined
-  enabled?: boolean | undefined
-}
-type MultiFactorVoiceMethod = {
-  messengerId?: string | undefined
-  templateId?: string | undefined
-  enabled?: boolean | undefined
-}
+type MultiFactorEmailMethod = { templateId?: string; enabled?: boolean }
+type MultiFactorSMSMethod = { messengerId?: string; templateId?: string; enabled?: boolean }
+type MultiFactorVoiceMethod = { messengerId?: string; templateId?: string; enabled?: boolean }
 type TenantMultiFactorConfiguration = {
-  authenticator?: MultiFactorAuthenticatorMethod | undefined
-  debug?: boolean | undefined
-  email?: MultiFactorEmailMethod | undefined
-  loginPolicy?: MultiFactorLoginPolicy | undefined
-  sms?: MultiFactorSMSMethod | undefined
-  voice?: MultiFactorVoiceMethod | undefined
+  authenticator?: MultiFactorAuthenticatorMethod
+  debug?: boolean
+  email?: MultiFactorEmailMethod
+  loginPolicy?: MultiFactorLoginPolicy
+  sms?: MultiFactorSMSMethod
+  voice?: MultiFactorVoiceMethod
 }
-type TenantOAuth2Configuration = {
-  clientCredentialsAccessTokenPopulateLambdaId?: string | undefined
-}
+type TenantOAuth2Configuration = { clientCredentialsAccessTokenPopulateLambdaId?: string }
 type PasswordEncryptionConfiguration = {
-  encryptionScheme?: string | undefined
-  encryptionSchemeFactor?: number | undefined
-  modifyEncryptionSchemeOnLogin?: boolean | undefined
+  encryptionScheme?: string
+  encryptionSchemeFactor?: number
+  modifyEncryptionSchemeOnLogin?: boolean
 }
 type BreachMatchMode = 'Low' | 'Medium' | 'High'
 type BreachAction = 'Off' | 'RecordOnly' | 'NotifyUser' | 'RequireChange'
 type PasswordBreachDetection = {
-  matchMode?: BreachMatchMode | undefined
-  notifyUserEmailTemplateId?: string | undefined
-  onLogin?: BreachAction | undefined
-  enabled?: boolean | undefined
+  matchMode?: BreachMatchMode
+  notifyUserEmailTemplateId?: string
+  onLogin?: BreachAction
+  enabled?: boolean
 }
-type RememberPreviousPasswords = { count?: number | undefined; enabled?: boolean | undefined }
+type RememberPreviousPasswords = { count?: number; enabled?: boolean }
 type PasswordValidationRules = {
-  breachDetection?: PasswordBreachDetection | undefined
-  disallowUserLoginId?: boolean | undefined
-  maxLength?: number | undefined
-  minLength?: number | undefined
-  rememberPreviousPasswords?: RememberPreviousPasswords | undefined
-  requireMixedCase?: boolean | undefined
-  requireNonAlpha?: boolean | undefined
-  requireNumber?: boolean | undefined
-  validateOnLogin?: boolean | undefined
+  breachDetection?: PasswordBreachDetection
+  disallowUserLoginId?: boolean
+  maxLength?: number
+  minLength?: number
+  rememberPreviousPasswords?: RememberPreviousPasswords
+  requireMixedCase?: boolean
+  requireNonAlpha?: boolean
+  requireNumber?: boolean
+  validateOnLogin?: boolean
 }
 type PhoneUnverifiedOptions = {
-  allowPhoneNumberChangeWhenGated?: boolean | undefined
-  behavior?: UnverifiedBehavior | undefined
+  allowPhoneNumberChangeWhenGated?: boolean
+  behavior?: UnverifiedBehavior
 }
 type TenantPhoneConfiguration = {
-  adminTwoFactorMethodRemoveTemplateId?: string | undefined
-  forgotPasswordTemplateId?: string | undefined
-  identityUpdateTemplateId?: string | undefined
-  implicitPhoneVerificationAllowed?: boolean | undefined
-  loginIdInUseOnCreateTemplateId?: string | undefined
-  loginIdInUseOnUpdateTemplateId?: string | undefined
-  loginNewDeviceTemplateId?: string | undefined
-  loginSuspiciousTemplateId?: string | undefined
-  messengerId?: string | undefined
-  passwordResetSuccessTemplateId?: string | undefined
-  passwordUpdateTemplateId?: string | undefined
-  passwordlessTemplateId?: string | undefined
-  setPasswordTemplateId?: string | undefined
-  twoFactorMethodAddTemplateId?: string | undefined
-  twoFactorMethodRemoveTemplateId?: string | undefined
-  unverified?: PhoneUnverifiedOptions | undefined
-  verificationCompleteTemplateId?: string | undefined
-  verificationStrategy?: VerificationStrategy | undefined
-  verificationTemplateId?: string | undefined
-  verifyPhoneNumber?: boolean | undefined
+  adminTwoFactorMethodRemoveTemplateId?: string
+  forgotPasswordTemplateId?: string
+  identityUpdateTemplateId?: string
+  implicitPhoneVerificationAllowed?: boolean
+  loginIdInUseOnCreateTemplateId?: string
+  loginIdInUseOnUpdateTemplateId?: string
+  loginNewDeviceTemplateId?: string
+  loginSuspiciousTemplateId?: string
+  messengerId?: string
+  passwordResetSuccessTemplateId?: string
+  passwordUpdateTemplateId?: string
+  passwordlessTemplateId?: string
+  setPasswordTemplateId?: string
+  twoFactorMethodAddTemplateId?: string
+  twoFactorMethodRemoveTemplateId?: string
+  unverified?: PhoneUnverifiedOptions
+  verificationCompleteTemplateId?: string
+  verificationStrategy?: VerificationStrategy
+  verificationTemplateId?: string
+  verifyPhoneNumber?: boolean
 }
 type RateLimitedRequestConfiguration = {
-  limit?: number | undefined
-  timePeriodInSeconds?: number | undefined
-  enabled?: boolean | undefined
+  limit?: number
+  timePeriodInSeconds?: number
+  enabled?: boolean
 }
 type TenantRateLimitConfiguration = {
-  cimdClientRegistration?: RateLimitedRequestConfiguration | undefined
-  failedLogin?: RateLimitedRequestConfiguration | undefined
-  forgotPassword?: RateLimitedRequestConfiguration | undefined
-  sendEmailVerification?: RateLimitedRequestConfiguration | undefined
-  sendPasswordless?: RateLimitedRequestConfiguration | undefined
-  sendPasswordlessPhone?: RateLimitedRequestConfiguration | undefined
-  sendPhoneVerification?: RateLimitedRequestConfiguration | undefined
-  sendRegistrationVerification?: RateLimitedRequestConfiguration | undefined
-  sendTwoFactor?: RateLimitedRequestConfiguration | undefined
+  cimdClientRegistration?: RateLimitedRequestConfiguration
+  failedLogin?: RateLimitedRequestConfiguration
+  forgotPassword?: RateLimitedRequestConfiguration
+  passwordlessLogin?: RateLimitedRequestConfiguration
+  sendEmailVerification?: RateLimitedRequestConfiguration
+  sendPasswordless?: RateLimitedRequestConfiguration
+  sendPasswordlessPhone?: RateLimitedRequestConfiguration
+  sendPhoneVerification?: RateLimitedRequestConfiguration
+  sendRegistrationVerification?: RateLimitedRequestConfiguration
+  sendTwoFactor?: RateLimitedRequestConfiguration
 }
-type TenantRegistrationConfiguration = { blockedDomains?: { [x: string]: unknown }[] | undefined }
+type TenantRegistrationConfiguration = { blockedDomains?: any[] }
 type TenantSCIMServerConfiguration = {
-  clientEntityTypeId?: string | undefined
-  schemas?: { [x: string]: { [x: string]: unknown } } | undefined
-  serverEntityTypeId?: string | undefined
-  enabled?: boolean | undefined
+  clientEntityTypeId?: string
+  schemas?: { [key: string]: { [key: string]: unknown } }
+  serverEntityTypeId?: string
+  enabled?: boolean
 }
 type TenantSSOConfiguration = {
-  allowAccessTokenBootstrap?: boolean | undefined
-  deviceTrustTimeToLiveInSeconds?: number | undefined
+  allowAccessTokenBootstrap?: boolean
+  deviceTrustTimeToLiveInSeconds?: number
 }
 type TokenExchangePolicyEngine = 'ENTITY' | 'LAMBDA'
 type TenantTokenExchangeConfiguration = {
-  allowedIssuers?: string[] | undefined
-  debug?: boolean | undefined
-  maxClaimDepth?: number | undefined
-  policyEngine?: TokenExchangePolicyEngine | undefined
-  policyEngineLambdaId?: string | undefined
-  populateLambdaId?: string | undefined
-  enabled?: boolean | undefined
+  allowedIssuers?: string[]
+  debug?: boolean
+  maxClaimDepth?: number
+  policyEngine?: TokenExchangePolicyEngine
+  policyEngineLambdaId?: string
+  populateLambdaId?: string
+  enabled?: boolean
 }
-type TenantUserDeletePolicy = { unverified?: TimeBasedDeletePolicy | undefined }
+type TenantUserDeletePolicy = { unverified?: TimeBasedDeletePolicy }
 type UniqueUsernameStrategy = 'Always' | 'OnCollision'
 type UniqueUsernameConfiguration = {
-  numberOfDigits?: number | undefined
-  separator?: string | undefined
-  strategy?: UniqueUsernameStrategy | undefined
-  enabled?: boolean | undefined
+  numberOfDigits?: number
+  separator?: string
+  strategy?: UniqueUsernameStrategy
+  enabled?: boolean
 }
-type TenantUsernameConfiguration = { unique?: UniqueUsernameConfiguration | undefined }
+type TenantUsernameConfiguration = { unique?: UniqueUsernameConfiguration }
 type AuthenticatorAttachmentPreference = 'any' | 'platform' | 'crossPlatform'
 type UserVerificationRequirement = 'required' | 'preferred' | 'discouraged'
 type TenantWebAuthnWorkflowConfiguration = {
-  authenticatorAttachmentPreference?: AuthenticatorAttachmentPreference | undefined
-  userVerificationRequirement?: UserVerificationRequirement | undefined
-  enabled?: boolean | undefined
+  authenticatorAttachmentPreference?: AuthenticatorAttachmentPreference
+  userVerificationRequirement?: UserVerificationRequirement
+  enabled?: boolean
 }
 type TenantWebAuthnConfiguration = {
-  bootstrapWorkflow?: TenantWebAuthnWorkflowConfiguration | undefined
-  debug?: boolean | undefined
-  reauthenticationWorkflow?: TenantWebAuthnWorkflowConfiguration | undefined
-  relyingPartyId?: string | undefined
-  relyingPartyName?: string | undefined
-  enabled?: boolean | undefined
+  allowedOrigins?: string[]
+  bootstrapWorkflow?: TenantWebAuthnWorkflowConfiguration
+  debug?: boolean
+  reauthenticationWorkflow?: TenantWebAuthnWorkflowConfiguration
+  relyingPartyId?: string
+  relyingPartyName?: string
+  enabled?: boolean
 }
 type Tenant = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  accessControlConfiguration?: TenantAccessControlConfiguration | undefined
-  baseURL?: string | undefined
-  captchaConfiguration?: TenantCaptchaConfiguration | undefined
-  clientRiskConfiguration?: ClientRiskConfiguration | undefined
-  configured?: boolean | undefined
-  connectorPolicies?: ConnectorPolicy[] | undefined
-  emailConfiguration?: EmailConfiguration | undefined
-  eventConfiguration?: EventConfiguration | undefined
-  externalIdentifierConfiguration?: ExternalIdentifierConfiguration | undefined
-  failedAuthenticationConfiguration?: FailedAuthenticationConfiguration | undefined
-  familyConfiguration?: FamilyConfiguration | undefined
-  formConfiguration?: TenantFormConfiguration | undefined
-  httpSessionMaxInactiveInterval?: number | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  issuer?: string | undefined
-  jwtConfiguration?: JWTConfiguration | undefined
-  lambdaConfiguration?: TenantLambdaConfiguration | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  loginConfiguration?: TenantLoginConfiguration | undefined
-  logoutURL?: string | undefined
-  maximumPasswordAge?: MaximumPasswordAge | undefined
-  minimumPasswordAge?: MinimumPasswordAge | undefined
-  multiFactorConfiguration?: TenantMultiFactorConfiguration | undefined
-  name?: string | undefined
-  oauthConfiguration?: TenantOAuth2Configuration | undefined
-  passwordEncryptionConfiguration?: PasswordEncryptionConfiguration | undefined
-  passwordValidationRules?: PasswordValidationRules | undefined
-  phoneConfiguration?: TenantPhoneConfiguration | undefined
-  rateLimitConfiguration?: TenantRateLimitConfiguration | undefined
-  registrationConfiguration?: TenantRegistrationConfiguration | undefined
-  scimServerConfiguration?: TenantSCIMServerConfiguration | undefined
-  ssoConfiguration?: TenantSSOConfiguration | undefined
-  state?: ObjectState | undefined
-  themeId?: string | undefined
-  tokenExchangeConfiguration?: TenantTokenExchangeConfiguration | undefined
-  userDeletePolicy?: TenantUserDeletePolicy | undefined
-  usernameConfiguration?: TenantUsernameConfiguration | undefined
-  webAuthnConfiguration?: TenantWebAuthnConfiguration | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  accessControlConfiguration?: TenantAccessControlConfiguration
+  baseURL?: string
+  captchaConfiguration?: TenantCaptchaConfiguration
+  clientRiskConfiguration?: ClientRiskConfiguration
+  configured?: boolean
+  connectorPolicies?: ConnectorPolicy[]
+  emailConfiguration?: EmailConfiguration
+  eventConfiguration?: EventConfiguration
+  externalIdentifierConfiguration?: ExternalIdentifierConfiguration
+  failedAuthenticationConfiguration?: FailedAuthenticationConfiguration
+  familyConfiguration?: FamilyConfiguration
+  formConfiguration?: TenantFormConfiguration
+  httpSessionMaxInactiveInterval?: number
+  id?: string
+  insertInstant?: ZonedDateTime
+  issuer?: string
+  jwtConfiguration?: JWTConfiguration
+  lambdaConfiguration?: TenantLambdaConfiguration
+  lastUpdateInstant?: ZonedDateTime
+  loginConfiguration?: TenantLoginConfiguration
+  logoutURL?: string
+  maximumPasswordAge?: MaximumPasswordAge
+  minimumPasswordAge?: MinimumPasswordAge
+  multiFactorConfiguration?: TenantMultiFactorConfiguration
+  name?: string
+  oauthConfiguration?: TenantOAuth2Configuration
+  passwordEncryptionConfiguration?: PasswordEncryptionConfiguration
+  passwordValidationRules?: PasswordValidationRules
+  phoneConfiguration?: TenantPhoneConfiguration
+  rateLimitConfiguration?: TenantRateLimitConfiguration
+  registrationConfiguration?: TenantRegistrationConfiguration
+  scimServerConfiguration?: TenantSCIMServerConfiguration
+  ssoConfiguration?: TenantSSOConfiguration
+  state?: ObjectState
+  themeId?: string
+  tokenExchangeConfiguration?: TenantTokenExchangeConfiguration
+  userDeletePolicy?: TenantUserDeletePolicy
+  usernameConfiguration?: TenantUsernameConfiguration
+  webAuthnConfiguration?: TenantWebAuthnConfiguration
 }
 type TenantRequest = {
-  sourceTenantId?: string | undefined
-  tenant?: Tenant | undefined
-  webhookIds?: string[] | undefined
-  eventInfo?: EventInfo | undefined
+  sourceTenantId?: string
+  tenant?: Tenant
+  webhookIds?: string[]
+  eventInfo?: EventInfo
 }
-type TenantResponse = { tenant?: Tenant | undefined; tenants?: Tenant[] | undefined }
-type TenantManagerApplicationConfiguration = { applicationId?: string | undefined }
+type TenantResponse = { tenant?: Tenant; tenants?: Tenant[] }
+type TenantManagerApplicationConfiguration = { applicationId?: string }
 type TenantManagerIdentityProviderTypeConfiguration = {
-  defaultAttributeMappings?: { [x: string]: string } | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  linkingStrategy?: IdentityProviderLinkingStrategy | undefined
-  type?: IdentityProviderType | undefined
-  enabled?: boolean | undefined
+  defaultAttributeMappings?: { [key: string]: string }
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  linkingStrategy?: IdentityProviderLinkingStrategy
+  type?: IdentityProviderType
+  enabled?: boolean
 }
 type TenantManagerConfiguration = {
-  applicationConfigurations?: TenantManagerApplicationConfiguration[] | undefined
-  attributeFormId?: string | undefined
-  brandName?: string | undefined
-  identityProviderTypeConfigurations?:
-    | { [x: string]: TenantManagerIdentityProviderTypeConfiguration }
-    | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
+  applicationConfigurations?: TenantManagerApplicationConfiguration[]
+  attributeFormId?: string
+  brandName?: string
+  identityProviderTypeConfigurations?: {
+    [key: string]: TenantManagerIdentityProviderTypeConfiguration
+  }
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
 }
-type TenantManagerConfigurationRequest = {
-  tenantManagerConfiguration?: TenantManagerConfiguration | undefined
-}
+type TenantManagerConfigurationRequest = { tenantManagerConfiguration?: TenantManagerConfiguration }
 type TenantManagerConfigurationResponse = {
-  tenantManagerConfiguration?: TenantManagerConfiguration | undefined
+  tenantManagerConfiguration?: TenantManagerConfiguration
 }
 type TenantManagerIdentityProviderTypeConfigurationRequest = {
-  typeConfiguration?: TenantManagerIdentityProviderTypeConfiguration | undefined
+  typeConfiguration?: TenantManagerIdentityProviderTypeConfiguration
 }
 type TenantManagerIdentityProviderTypeConfigurationResponse = {
-  typeConfiguration?: TenantManagerIdentityProviderTypeConfiguration | undefined
+  typeConfiguration?: TenantManagerIdentityProviderTypeConfiguration
 }
-type PasswordValidationRulesResponse = {
-  passwordValidationRules?: PasswordValidationRules | undefined
-}
+type PasswordValidationRulesResponse = { passwordValidationRules?: PasswordValidationRules }
 type TenantSearchCriteria = {
-  name?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type TenantSearchRequest = { search?: TenantSearchCriteria | undefined }
-type TenantSearchResponse = { tenants?: Tenant[] | undefined; total?: bigint | undefined }
-type TenantDeleteRequest = { async?: boolean | undefined; eventInfo?: EventInfo | undefined }
+type TenantSearchRequest = { search?: TenantSearchCriteria }
+type TenantSearchResponse = { tenants?: Tenant[]; total?: bigint }
+type TenantDeleteRequest = { async?: boolean; eventInfo?: EventInfo }
 type Templates = {
-  accountEdit?: string | undefined
-  accountIndex?: string | undefined
-  accountTwoFactorDisable?: string | undefined
-  accountTwoFactorEdit?: string | undefined
-  accountTwoFactorEnable?: string | undefined
-  accountTwoFactorIndex?: string | undefined
-  accountWebAuthnAdd?: string | undefined
-  accountWebAuthnDelete?: string | undefined
-  accountWebAuthnIndex?: string | undefined
-  confirmationRequired?: string | undefined
-  emailComplete?: string | undefined
-  emailSent?: string | undefined
-  emailVerificationRequired?: string | undefined
-  emailVerify?: string | undefined
-  helpers?: string | undefined
-  index?: string | undefined
-  oauth2Authorize?: string | undefined
-  oauth2AuthorizedNotRegistered?: string | undefined
-  oauth2ChildRegistrationNotAllowed?: string | undefined
-  oauth2ChildRegistrationNotAllowedComplete?: string | undefined
-  oauth2CompleteRegistration?: string | undefined
-  oauth2Consent?: string | undefined
-  oauth2Device?: string | undefined
-  oauth2DeviceComplete?: string | undefined
-  oauth2Error?: string | undefined
-  oauth2Logout?: string | undefined
-  oauth2Passwordless?: string | undefined
-  oauth2Register?: string | undefined
-  oauth2StartIdPLink?: string | undefined
-  oauth2TwoFactor?: string | undefined
-  oauth2TwoFactorEnable?: string | undefined
-  oauth2TwoFactorEnableComplete?: string | undefined
-  oauth2TwoFactorMethods?: string | undefined
-  oauth2Wait?: string | undefined
-  oauth2WebAuthn?: string | undefined
-  oauth2WebAuthnReauth?: string | undefined
-  oauth2WebAuthnReauthEnable?: string | undefined
-  passwordChange?: string | undefined
-  passwordComplete?: string | undefined
-  passwordForgot?: string | undefined
-  passwordSent?: string | undefined
-  phoneComplete?: string | undefined
-  phoneSent?: string | undefined
-  phoneVerificationRequired?: string | undefined
-  phoneVerify?: string | undefined
-  registrationComplete?: string | undefined
-  registrationSent?: string | undefined
-  registrationVerificationRequired?: string | undefined
-  registrationVerify?: string | undefined
-  samlv2Logout?: string | undefined
-  unauthorized?: string | undefined
-  emailSend?: string | undefined
-  registrationSend?: string | undefined
+  accountEdit?: string
+  accountIndex?: string
+  accountTwoFactorDisable?: string
+  accountTwoFactorEdit?: string
+  accountTwoFactorEnable?: string
+  accountTwoFactorIndex?: string
+  accountWebAuthnAdd?: string
+  accountWebAuthnDelete?: string
+  accountWebAuthnIndex?: string
+  confirmationRequired?: string
+  emailComplete?: string
+  emailSent?: string
+  emailVerificationRequired?: string
+  emailVerify?: string
+  helpers?: string
+  index?: string
+  oauth2Authorize?: string
+  oauth2AuthorizedNotRegistered?: string
+  oauth2ChildRegistrationNotAllowed?: string
+  oauth2ChildRegistrationNotAllowedComplete?: string
+  oauth2CompleteRegistration?: string
+  oauth2Consent?: string
+  oauth2Device?: string
+  oauth2DeviceComplete?: string
+  oauth2Error?: string
+  oauth2Logout?: string
+  oauth2Passwordless?: string
+  oauth2Register?: string
+  oauth2StartIdPLink?: string
+  oauth2TwoFactor?: string
+  oauth2TwoFactorEnable?: string
+  oauth2TwoFactorEnableComplete?: string
+  oauth2TwoFactorMethods?: string
+  oauth2Wait?: string
+  oauth2WebAuthn?: string
+  oauth2WebAuthnReauth?: string
+  oauth2WebAuthnReauthEnable?: string
+  passwordChange?: string
+  passwordComplete?: string
+  passwordForgot?: string
+  passwordSent?: string
+  phoneComplete?: string
+  phoneSent?: string
+  phoneVerificationRequired?: string
+  phoneVerify?: string
+  registrationComplete?: string
+  registrationSent?: string
+  registrationVerificationRequired?: string
+  registrationVerify?: string
+  samlv2Logout?: string
+  unauthorized?: string
+  emailSend?: string
+  registrationSend?: string
 }
 type ThemeType = 'advanced' | 'simple'
-type Favicon = {
-  href?: string | undefined
-  rel?: string | undefined
-  sizes?: string | undefined
-  type?: string | undefined
-}
+type Favicon = { href?: string; rel?: string; sizes?: string; type?: string }
 type SimpleThemeVariables = {
-  alertBackgroundColor?: string | undefined
-  alertFontColor?: string | undefined
-  backgroundImageURL?: string | undefined
-  backgroundSize?: string | undefined
-  borderRadius?: string | undefined
-  deleteButtonColor?: string | undefined
-  deleteButtonFocusColor?: string | undefined
-  deleteButtonTextColor?: string | undefined
-  deleteButtonTextFocusColor?: string | undefined
-  errorFontColor?: string | undefined
-  errorIconColor?: string | undefined
-  favicons?: Favicon[] | undefined
-  fontColor?: string | undefined
-  fontFamily?: string | undefined
-  footerDisplay?: boolean | undefined
-  iconBackgroundColor?: string | undefined
-  iconColor?: string | undefined
-  infoIconColor?: string | undefined
-  inputBackgroundColor?: string | undefined
-  inputIconColor?: string | undefined
-  inputTextColor?: string | undefined
-  linkTextColor?: string | undefined
-  linkTextFocusColor?: string | undefined
-  logoImageSize?: string | undefined
-  logoImageURL?: string | undefined
-  monoFontColor?: string | undefined
-  monoFontFamily?: string | undefined
-  pageBackgroundColor?: string | undefined
-  panelBackgroundColor?: string | undefined
-  primaryButtonColor?: string | undefined
-  primaryButtonFocusColor?: string | undefined
-  primaryButtonTextColor?: string | undefined
-  primaryButtonTextFocusColor?: string | undefined
+  alertBackgroundColor?: string
+  alertFontColor?: string
+  backgroundImageURL?: string
+  backgroundSize?: string
+  borderRadius?: string
+  deleteButtonColor?: string
+  deleteButtonFocusColor?: string
+  deleteButtonTextColor?: string
+  deleteButtonTextFocusColor?: string
+  errorFontColor?: string
+  errorIconColor?: string
+  favicons?: Favicon[]
+  fontColor?: string
+  fontFamily?: string
+  footerDisplay?: boolean
+  iconBackgroundColor?: string
+  iconColor?: string
+  infoIconColor?: string
+  inputBackgroundColor?: string
+  inputIconColor?: string
+  inputTextColor?: string
+  linkTextColor?: string
+  linkTextFocusColor?: string
+  logoImageSize?: string
+  logoImageURL?: string
+  monoFontColor?: string
+  monoFontFamily?: string
+  pageBackgroundColor?: string
+  panelBackgroundColor?: string
+  primaryButtonColor?: string
+  primaryButtonFocusColor?: string
+  primaryButtonTextColor?: string
+  primaryButtonTextFocusColor?: string
 }
 type Theme = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  defaultMessages?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  localizedMessages?: LocalizedStrings | undefined
-  name?: string | undefined
-  stylesheet?: string | undefined
-  templates?: Templates | undefined
-  type?: ThemeType | undefined
-  variables?: SimpleThemeVariables | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  defaultMessages?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  localizedMessages?: LocalizedStrings
+  name?: string
+  stylesheet?: string
+  templates?: Templates
+  type?: ThemeType
+  variables?: SimpleThemeVariables
 }
-type ThemeRequest = { sourceThemeId?: string | undefined; theme?: Theme | undefined }
-type ThemeResponse = { theme?: Theme | undefined; themes?: Theme[] | undefined }
+type ThemeRequest = { sourceThemeId?: string; theme?: Theme }
+type ThemeResponse = { theme?: Theme; themes?: Theme[] }
 type ThemeSearchCriteria = {
-  name?: string | undefined
-  type?: ThemeType | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  name?: string
+  type?: ThemeType
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type ThemeSearchRequest = { search?: ThemeSearchCriteria | undefined }
-type ThemeSearchResponse = { themes?: Theme[] | undefined; total?: bigint | undefined }
+type ThemeSearchRequest = { search?: ThemeSearchCriteria }
+type ThemeSearchResponse = { themes?: Theme[]; total?: bigint }
 type TwoFactorLoginRequest = {
-  code?: string | undefined
-  trustComputer?: boolean | undefined
-  twoFactorId?: string | undefined
-  userId?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  code?: string
+  trustComputer?: boolean
+  twoFactorId?: string
+  userId?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
-type SecretResponse = { secret?: string | undefined; secretBase32Encoded?: string | undefined }
+type SecretResponse = { secret?: string; secretBase32Encoded?: string }
 type TwoFactorSendRequest = {
-  applicationId?: string | undefined
-  email?: string | undefined
-  messageType?: MessageType | undefined
-  method?: string | undefined
-  methodId?: string | undefined
-  mobilePhone?: string | undefined
-  userId?: string | undefined
+  applicationId?: string
+  email?: string
+  messageType?: MessageType
+  method?: string
+  methodId?: string
+  mobilePhone?: string
+  userId?: string
 }
 type TwoFactorStartRequest = {
-  applicationId?: string | undefined
-  code?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  trustChallenge?: string | undefined
-  userId?: string | undefined
+  applicationId?: string
+  code?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  state?: { [key: string]: { [key: string]: unknown } }
+  trustChallenge?: string
+  userId?: string
 }
-type TwoFactorStartResponse = {
-  code?: string | undefined
-  methods?: TwoFactorMethod[] | undefined
-  twoFactorId?: string | undefined
-}
+type TwoFactorStartResponse = { code?: string; methods?: TwoFactorMethod[]; twoFactorId?: string }
 type MultiFactorAction = 'changePassword' | 'login' | 'stepUp'
 type TwoFactorStatusRequest = {
-  userId?: string | undefined
-  accessToken?: string | undefined
-  action?: MultiFactorAction | undefined
-  applicationId?: string | undefined
-  twoFactorTrustId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  userId?: string
+  accessToken?: string
+  action?: MultiFactorAction
+  applicationId?: string
+  twoFactorTrustId?: string
+  eventInfo?: EventInfo
 }
 type TwoFactorTrust = {
-  applicationId?: string | undefined
-  expiration?: ZonedDateTime | undefined
-  startInstant?: ZonedDateTime | undefined
+  applicationId?: string
+  expiration?: ZonedDateTime
+  startInstant?: ZonedDateTime
 }
-type TwoFactorStatusResponse = {
-  trusts?: TwoFactorTrust[] | undefined
-  twoFactorTrustId?: string | undefined
-}
+type TwoFactorStatusResponse = { trusts?: TwoFactorTrust[]; twoFactorTrustId?: string }
 type PasswordType = 'PLAINTEXT' | 'HASHED'
 type SendSetPasswordIdentityType = 'email' | 'phone' | 'doNotSend'
 type UserRequest = {
-  applicationId?: string | undefined
-  currentPassword?: string | undefined
-  disableDomainBlock?: boolean | undefined
-  passwordFieldType?: PasswordType | undefined
-  sendSetPasswordEmail?: boolean | undefined
-  sendSetPasswordIdentityType?: SendSetPasswordIdentityType | undefined
-  skipVerification?: boolean | undefined
-  user?: User | undefined
-  verificationIds?: string[] | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  currentPassword?: string
+  disableDomainBlock?: boolean
+  passwordFieldType?: PasswordType
+  sendSetPasswordEmail?: boolean
+  sendSetPasswordIdentityType?: SendSetPasswordIdentityType
+  skipVerification?: boolean
+  user?: User
+  verificationIds?: string[]
+  eventInfo?: EventInfo
 }
-type VerificationId = {
-  id?: string | undefined
-  oneTimeCode?: string | undefined
-  type?: IdentityType | undefined
-  value?: string | undefined
-}
+type VerificationId = { id?: string; oneTimeCode?: string; type?: IdentityType; value?: string }
 type UserResponse = {
-  emailVerificationId?: string | undefined
-  emailVerificationOneTimeCode?: string | undefined
-  registrationVerificationIds?: { [x: string]: string } | undefined
-  registrationVerificationOneTimeCodes?: { [x: string]: string } | undefined
-  token?: string | undefined
-  tokenExpirationInstant?: ZonedDateTime | undefined
-  user?: User | undefined
-  verificationIds?: VerificationId[] | undefined
+  emailVerificationId?: string
+  emailVerificationOneTimeCode?: string
+  registrationVerificationIds?: { [key: string]: string }
+  registrationVerificationOneTimeCodes?: { [key: string]: string }
+  token?: string
+  tokenExpirationInstant?: ZonedDateTime
+  user?: User
+  verificationIds?: VerificationId[]
 }
-type UserActionOption = { localizedNames?: LocalizedStrings | undefined; name?: string | undefined }
+type UserActionOption = { localizedNames?: LocalizedStrings; name?: string }
 type UserAction = {
-  active?: boolean | undefined
-  cancelEmailTemplateId?: string | undefined
-  endEmailTemplateId?: string | undefined
-  id?: string | undefined
-  includeEmailInEventJSON?: boolean | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  localizedNames?: LocalizedStrings | undefined
-  modifyEmailTemplateId?: string | undefined
-  name?: string | undefined
-  options?: UserActionOption[] | undefined
-  preventLogin?: boolean | undefined
-  sendEndEvent?: boolean | undefined
-  startEmailTemplateId?: string | undefined
-  temporal?: boolean | undefined
-  transactionType?: TransactionType | undefined
-  userEmailingEnabled?: boolean | undefined
-  userNotificationsEnabled?: boolean | undefined
+  active?: boolean
+  cancelEmailTemplateId?: string
+  endEmailTemplateId?: string
+  id?: string
+  includeEmailInEventJSON?: boolean
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  localizedNames?: LocalizedStrings
+  modifyEmailTemplateId?: string
+  name?: string
+  options?: UserActionOption[]
+  preventLogin?: boolean
+  sendEndEvent?: boolean
+  startEmailTemplateId?: string
+  temporal?: boolean
+  transactionType?: TransactionType
+  userEmailingEnabled?: boolean
+  userNotificationsEnabled?: boolean
 }
-type UserActionRequest = { userAction?: UserAction | undefined }
-type UserActionResponse = {
-  userAction?: UserAction | undefined
-  userActions?: UserAction[] | undefined
-}
+type UserActionRequest = { userAction?: UserAction }
+type UserActionResponse = { userAction?: UserAction; userActions?: UserAction[] }
 type UserActionReason = {
-  code?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  localizedTexts?: LocalizedStrings | undefined
-  text?: string | undefined
+  code?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  localizedTexts?: LocalizedStrings
+  text?: string
 }
-type UserActionReasonRequest = { userActionReason?: UserActionReason | undefined }
+type UserActionReasonRequest = { userActionReason?: UserActionReason }
 type UserActionReasonResponse = {
-  userActionReason?: UserActionReason | undefined
-  userActionReasons?: UserActionReason[] | undefined
+  userActionReason?: UserActionReason
+  userActionReasons?: UserActionReason[]
 }
 type ActionData = {
-  actioneeUserId?: string | undefined
-  actionerUserId?: string | undefined
-  applicationIds?: string[] | undefined
-  comment?: string | undefined
-  emailUser?: boolean | undefined
-  expiry?: ZonedDateTime | undefined
-  notifyUser?: boolean | undefined
-  option?: string | undefined
-  reasonId?: string | undefined
-  userActionId?: string | undefined
+  actioneeUserId?: string
+  actionerUserId?: string
+  applicationIds?: string[]
+  comment?: string
+  emailUser?: boolean
+  expiry?: ZonedDateTime
+  notifyUser?: boolean
+  option?: string
+  reasonId?: string
+  userActionId?: string
 }
-type ActionRequest = {
-  action?: ActionData | undefined
-  broadcast?: boolean | undefined
-  eventInfo?: EventInfo | undefined
-}
+type ActionRequest = { action?: ActionData; broadcast?: boolean; eventInfo?: EventInfo }
 type HistoryItem = {
-  actionerUserId?: string | undefined
-  comment?: string | undefined
-  createInstant?: ZonedDateTime | undefined
-  expiry?: ZonedDateTime | undefined
+  actionerUserId?: string
+  comment?: string
+  createInstant?: ZonedDateTime
+  expiry?: ZonedDateTime
 }
-type LogHistory = { historyItems?: HistoryItem[] | undefined }
+type LogHistory = { historyItems?: HistoryItem[] }
 type UserActionLog = {
-  actioneeUserId?: string | undefined
-  actionerUserId?: string | undefined
-  applicationIds?: string[] | undefined
-  comment?: string | undefined
-  emailUserOnEnd?: boolean | undefined
-  endEventSent?: boolean | undefined
-  expiry?: ZonedDateTime | undefined
-  history?: LogHistory | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  localizedName?: string | undefined
-  localizedOption?: string | undefined
-  localizedReason?: string | undefined
-  name?: string | undefined
-  notifyUserOnEnd?: boolean | undefined
-  option?: string | undefined
-  reason?: string | undefined
-  reasonCode?: string | undefined
-  userActionId?: string | undefined
+  actioneeUserId?: string
+  actionerUserId?: string
+  applicationIds?: string[]
+  comment?: string
+  emailUserOnEnd?: boolean
+  endEventSent?: boolean
+  expiry?: ZonedDateTime
+  history?: LogHistory
+  id?: string
+  insertInstant?: ZonedDateTime
+  localizedName?: string
+  localizedOption?: string
+  localizedReason?: string
+  name?: string
+  notifyUserOnEnd?: boolean
+  option?: string
+  reason?: string
+  reasonCode?: string
+  userActionId?: string
 }
-type ActionResponse = { action?: UserActionLog | undefined; actions?: UserActionLog[] | undefined }
+type ActionResponse = { action?: UserActionLog; actions?: UserActionLog[] }
 type UserDeleteRequest = {
-  dryRun?: boolean | undefined
-  hardDelete?: boolean | undefined
-  limit?: number | undefined
-  query?: string | undefined
-  queryString?: string | undefined
-  userIds?: string[] | undefined
-  eventInfo?: EventInfo | undefined
+  dryRun?: boolean
+  hardDelete?: boolean
+  limit?: number
+  query?: string
+  queryString?: string
+  userIds?: string[]
+  eventInfo?: EventInfo
 }
 type UserDeleteResponse = {
-  dryRun?: boolean | undefined
-  hardDelete?: boolean | undefined
-  total?: number | undefined
-  userIds?: string[] | undefined
+  dryRun?: boolean
+  hardDelete?: boolean
+  total?: number
+  userIds?: string[]
 }
 type ChangePasswordRequest = {
-  applicationId?: string | undefined
-  changePasswordId?: string | undefined
-  currentPassword?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  password?: string | undefined
-  refreshToken?: string | undefined
-  trustChallenge?: string | undefined
-  trustToken?: string | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  changePasswordId?: string
+  currentPassword?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  password?: string
+  refreshToken?: string
+  trustChallenge?: string
+  trustToken?: string
+  eventInfo?: EventInfo
 }
 type ChangePasswordResponse = {
-  oneTimePassword?: string | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
+  oneTimePassword?: string
+  state?: { [key: string]: { [key: string]: unknown } }
 }
 type UserComment = {
-  comment?: string | undefined
-  commenterId?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  userId?: string | undefined
+  comment?: string
+  commenterId?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  userId?: string
 }
-type UserCommentRequest = { userComment?: UserComment | undefined }
-type UserCommentResponse = {
-  userComment?: UserComment | undefined
-  userComments?: UserComment[] | undefined
-}
+type UserCommentRequest = { userComment?: UserComment }
+type UserCommentResponse = { userComment?: UserComment; userComments?: UserComment[] }
 type UserCommentSearchCriteria = {
-  comment?: string | undefined
-  commenterId?: string | undefined
-  tenantId?: string | undefined
-  userId?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  comment?: string
+  commenterId?: string
+  tenantId?: string
+  userId?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type UserCommentSearchRequest = { search?: UserCommentSearchCriteria | undefined }
-type UserCommentSearchResponse = {
-  total?: bigint | undefined
-  userComments?: UserComment[] | undefined
-}
+type UserCommentSearchRequest = { search?: UserCommentSearchCriteria }
+type UserCommentSearchResponse = { total?: bigint; userComments?: UserComment[] }
 type ConsentStatus = 'Active' | 'Revoked'
 type UserConsent = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  consent?: Consent | undefined
-  consentId?: string | undefined
-  giverUserId?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  status?: ConsentStatus | undefined
-  userId?: string | undefined
-  values?: string[] | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  consent?: Consent
+  consentId?: string
+  giverUserId?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  status?: ConsentStatus
+  userId?: string
+  values?: string[]
 }
-type UserConsentRequest = { userConsent?: UserConsent | undefined }
-type UserConsentResponse = {
-  userConsent?: UserConsent | undefined
-  userConsents?: UserConsent[] | undefined
-}
+type UserConsentRequest = { userConsent?: UserConsent }
+type UserConsentResponse = { userConsent?: UserConsent; userConsents?: UserConsent[] }
 type FamilyRole = 'Child' | 'Teen' | 'Adult'
 type FamilyMember = {
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  owner?: boolean | undefined
-  role?: FamilyRole | undefined
-  userId?: string | undefined
+  data?: { [key: string]: { [key: string]: unknown } }
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  owner?: boolean
+  role?: FamilyRole
+  userId?: string
 }
-type FamilyRequest = { familyMember?: FamilyMember | undefined }
+type FamilyRequest = { familyMember?: FamilyMember }
 type Family = {
-  members?: FamilyMember[] | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
+  members?: FamilyMember[]
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
 }
-type FamilyResponse = { families?: Family[] | undefined; family?: Family | undefined }
-type PendingResponse = { users?: User[] | undefined }
-type FamilyEmailRequest = { parentEmail?: string | undefined }
+type FamilyResponse = { families?: Family[]; family?: Family }
+type PendingResponse = { users?: User[] }
+type FamilyEmailRequest = { parentEmail?: string }
 type ForgotPasswordRequest = {
-  applicationId?: string | undefined
-  changePasswordId?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  sendForgotPasswordEmail?: boolean | undefined
-  sendForgotPasswordMessage?: boolean | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  email?: string | undefined
-  username?: string | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  changePasswordId?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  sendForgotPasswordEmail?: boolean
+  sendForgotPasswordMessage?: boolean
+  state?: { [key: string]: { [key: string]: unknown } }
+  email?: string
+  username?: string
+  eventInfo?: EventInfo
 }
-type ForgotPasswordResponse = { changePasswordId?: string | undefined }
+type ForgotPasswordResponse = { changePasswordId?: string }
 type ImportRequest = {
-  encryptionScheme?: string | undefined
-  factor?: number | undefined
-  users?: User[] | undefined
-  validateDbConstraints?: boolean | undefined
-  eventInfo?: EventInfo | undefined
+  encryptionScheme?: string
+  factor?: number
+  users?: User[]
+  validateDbConstraints?: boolean
+  eventInfo?: EventInfo
 }
-type RecentLoginResponse = { logins?: DisplayableRawLogin[] | undefined }
-type RefreshTokenImportRequest = {
-  refreshTokens?: RefreshToken[] | undefined
-  validateDbConstraints?: boolean | undefined
-}
+type RecentLoginResponse = { logins?: DisplayableRawLogin[] }
+type RefreshTokenImportRequest = { refreshTokens?: RefreshToken[]; validateDbConstraints?: boolean }
 type RegistrationRequest = {
-  disableDomainBlock?: boolean | undefined
-  generateAuthenticationToken?: boolean | undefined
-  registration?: UserRegistration | undefined
-  sendSetPasswordEmail?: boolean | undefined
-  sendSetPasswordIdentityType?: SendSetPasswordIdentityType | undefined
-  skipRegistrationVerification?: boolean | undefined
-  skipVerification?: boolean | undefined
-  user?: User | undefined
-  verificationIds?: string[] | undefined
-  eventInfo?: EventInfo | undefined
+  disableDomainBlock?: boolean
+  generateAuthenticationToken?: boolean
+  registration?: UserRegistration
+  sendSetPasswordEmail?: boolean
+  sendSetPasswordIdentityType?: SendSetPasswordIdentityType
+  skipRegistrationVerification?: boolean
+  skipVerification?: boolean
+  user?: User
+  verificationIds?: string[]
+  eventInfo?: EventInfo
 }
 type RegistrationResponse = {
-  refreshToken?: string | undefined
-  refreshTokenId?: string | undefined
-  registration?: UserRegistration | undefined
-  registrationVerificationId?: string | undefined
-  registrationVerificationOneTimeCode?: string | undefined
-  token?: string | undefined
-  tokenExpirationInstant?: ZonedDateTime | undefined
-  user?: User | undefined
-  verificationIds?: VerificationId[] | undefined
+  refreshToken?: string
+  refreshTokenId?: string
+  registration?: UserRegistration
+  registrationVerificationId?: string
+  registrationVerificationOneTimeCode?: string
+  token?: string
+  tokenExpirationInstant?: ZonedDateTime
+  user?: User
+  verificationIds?: VerificationId[]
 }
-type RegistrationDeleteRequest = { eventInfo?: EventInfo | undefined }
+type RegistrationDeleteRequest = { eventInfo?: EventInfo }
 type SearchResponse = {
-  total?: bigint | undefined
-  nextResults?: string | undefined
-  users?: User[] | undefined
-  expandable?: string[] | undefined
+  total?: bigint
+  nextResults?: string
+  users?: User[]
+  expandable?: string[]
 }
 type UserSearchCriteria = {
-  accurateTotal?: boolean | undefined
-  ids?: string[] | undefined
-  nextResults?: string | undefined
-  query?: string | undefined
-  queryString?: string | undefined
-  sortFields?: SortField[] | undefined
+  accurateTotal?: boolean
+  ids?: string[]
+  nextResults?: string
+  query?: string
+  queryString?: string
+  sortFields?: SortField[]
 }
-type SearchRequest = { search?: UserSearchCriteria | undefined; expand?: string[] | undefined }
-type TwoFactorRecoveryCodeResponse = { recoveryCodes?: string[] | undefined }
+type SearchRequest = { search?: UserSearchCriteria; expand?: string[] }
+type TwoFactorRecoveryCodeResponse = { recoveryCodes?: string[] }
 type TwoFactorDisableRequest = {
-  applicationId?: string | undefined
-  code?: string | undefined
-  methodId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  code?: string
+  methodId?: string
+  eventInfo?: EventInfo
 }
 type TwoFactorRequest = {
-  applicationId?: string | undefined
-  authenticatorId?: string | undefined
-  code?: string | undefined
-  email?: string | undefined
-  method?: string | undefined
-  mobilePhone?: string | undefined
-  name?: string | undefined
-  secret?: string | undefined
-  secretBase32Encoded?: string | undefined
-  twoFactorId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  applicationId?: string
+  authenticatorId?: string
+  code?: string
+  email?: string
+  method?: string
+  mobilePhone?: string
+  name?: string
+  secret?: string
+  secretBase32Encoded?: string
+  twoFactorId?: string
+  eventInfo?: EventInfo
 }
-type TwoFactorResponse = { code?: string | undefined; recoveryCodes?: string[] | undefined }
-type TwoFactorUpdateRequest = {
-  methodId?: string | undefined
-  name?: string | undefined
-  eventInfo?: EventInfo | undefined
-}
-type VerifyEmailResponse = { oneTimeCode?: string | undefined; verificationId?: string | undefined }
+type TwoFactorResponse = { code?: string; recoveryCodes?: string[] }
+type TwoFactorUpdateRequest = { methodId?: string; name?: string; eventInfo?: EventInfo }
+type VerifyEmailResponse = { oneTimeCode?: string; verificationId?: string }
 type VerifyEmailRequest = {
-  oneTimeCode?: string | undefined
-  userId?: string | undefined
-  verificationId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  oneTimeCode?: string
+  userId?: string
+  verificationId?: string
+  eventInfo?: EventInfo
 }
-type VerifyRegistrationResponse = {
-  oneTimeCode?: string | undefined
-  verificationId?: string | undefined
-}
+type VerifyRegistrationResponse = { oneTimeCode?: string; verificationId?: string }
 type VerifyRegistrationRequest = {
-  oneTimeCode?: string | undefined
-  verificationId?: string | undefined
-  eventInfo?: EventInfo | undefined
+  oneTimeCode?: string
+  verificationId?: string
+  eventInfo?: EventInfo
 }
-type UserDeleteSingleRequest = {
-  hardDelete?: boolean | undefined
-  eventInfo?: EventInfo | undefined
-}
+type UserDeleteSingleRequest = { hardDelete?: boolean; eventInfo?: EventInfo }
 type CoseAlgorithmIdentifier =
   | 'ES256'
   | 'ES384'
@@ -3164,193 +2974,186 @@ type CoseAlgorithmIdentifier =
   | 'PS512'
 type AttestationType = 'basic' | 'self' | 'attestationCa' | 'anonymizationCa' | 'none'
 type WebAuthnCredential = {
-  algorithm?: CoseAlgorithmIdentifier | undefined
-  attestationType?: AttestationType | undefined
-  authenticatorSupportsUserVerification?: boolean | undefined
-  credentialId?: string | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  discoverable?: boolean | undefined
-  displayName?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUseInstant?: ZonedDateTime | undefined
-  name?: string | undefined
-  publicKey?: string | undefined
-  relyingPartyId?: string | undefined
-  signCount?: number | undefined
-  tenantId?: string | undefined
-  transports?: string[] | undefined
-  userAgent?: string | undefined
-  userId?: string | undefined
+  algorithm?: CoseAlgorithmIdentifier
+  attestationType?: AttestationType
+  authenticatorSupportsUserVerification?: boolean
+  credentialId?: string
+  data?: { [key: string]: { [key: string]: unknown } }
+  discoverable?: boolean
+  displayName?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUseInstant?: ZonedDateTime
+  name?: string
+  publicKey?: string
+  relyingPartyId?: string
+  signCount?: number
+  tenantId?: string
+  transports?: string[]
+  userAgent?: string
+  userId?: string
 }
 type WebAuthnCredentialResponse = {
-  credential?: WebAuthnCredential | undefined
-  credentials?: WebAuthnCredential[] | undefined
+  credential?: WebAuthnCredential
+  credentials?: WebAuthnCredential[]
 }
-type CredentialPropertiesOutput = { rk?: boolean | undefined }
-type WebAuthnExtensionsClientOutputs = { credProps?: CredentialPropertiesOutput | undefined }
+type CredentialPropertiesOutput = { rk?: boolean }
+type WebAuthnExtensionsClientOutputs = { credProps?: CredentialPropertiesOutput }
 type WebAuthnAuthenticatorAuthenticationResponse = {
-  authenticatorData?: string | undefined
-  clientDataJSON?: string | undefined
-  signature?: string | undefined
-  userHandle?: string | undefined
+  authenticatorData?: string
+  clientDataJSON?: string
+  signature?: string
+  userHandle?: string
 }
 type WebAuthnPublicKeyAuthenticationRequest = {
-  clientExtensionResults?: WebAuthnExtensionsClientOutputs | undefined
-  id?: string | undefined
-  rpId?: string | undefined
-  response?: WebAuthnAuthenticatorAuthenticationResponse | undefined
-  type?: string | undefined
+  clientExtensionResults?: WebAuthnExtensionsClientOutputs
+  id?: string
+  rpId?: string
+  response?: WebAuthnAuthenticatorAuthenticationResponse
+  type?: string
 }
 type WebAuthnLoginRequest = {
-  credential?: WebAuthnPublicKeyAuthenticationRequest | undefined
-  origin?: string | undefined
-  rpId?: string | undefined
-  twoFactorTrustId?: string | undefined
-  applicationId?: string | undefined
-  botDetectionScore?: number | undefined
-  ipAddress?: string | undefined
-  metaData?: MetaData | undefined
-  newDevice?: boolean | undefined
-  noJWT?: boolean | undefined
+  credential?: WebAuthnPublicKeyAuthenticationRequest
+  origin?: string
+  rpId?: string
+  twoFactorTrustId?: string
+  applicationId?: string
+  botDetectionScore?: number
+  ipAddress?: string
+  metaData?: MetaData
+  newDevice?: boolean
+  noJWT?: boolean
 }
-type WebAuthnAssertResponse = { credential?: WebAuthnCredential | undefined }
+type WebAuthnAssertResponse = { credential?: WebAuthnCredential }
 type WebAuthnCredentialImportRequest = {
-  credentials?: WebAuthnCredential[] | undefined
-  validateDbConstraints?: boolean | undefined
+  credentials?: WebAuthnCredential[]
+  validateDbConstraints?: boolean
 }
 type WebAuthnAuthenticatorRegistrationResponse = {
-  attestationObject?: string | undefined
-  clientDataJSON?: string | undefined
+  attestationObject?: string
+  clientDataJSON?: string
 }
 type WebAuthnPublicKeyRegistrationRequest = {
-  clientExtensionResults?: WebAuthnExtensionsClientOutputs | undefined
-  id?: string | undefined
-  rpId?: string | undefined
-  response?: WebAuthnAuthenticatorRegistrationResponse | undefined
-  transports?: string[] | undefined
-  type?: string | undefined
+  clientExtensionResults?: WebAuthnExtensionsClientOutputs
+  id?: string
+  rpId?: string
+  response?: WebAuthnAuthenticatorRegistrationResponse
+  transports?: string[]
+  type?: string
 }
 type WebAuthnRegisterCompleteRequest = {
-  credential?: WebAuthnPublicKeyRegistrationRequest | undefined
-  origin?: string | undefined
-  rpId?: string | undefined
-  userId?: string | undefined
+  credential?: WebAuthnPublicKeyRegistrationRequest
+  origin?: string
+  rpId?: string
+  userId?: string
 }
-type WebAuthnRegisterCompleteResponse = { credential?: WebAuthnCredential | undefined }
+type WebAuthnRegisterCompleteResponse = { credential?: WebAuthnCredential }
 type WebAuthnWorkflow = 'bootstrap' | 'general' | 'reauthentication'
 type WebAuthnRegisterStartRequest = {
-  displayName?: string | undefined
-  name?: string | undefined
-  userAgent?: string | undefined
-  userId?: string | undefined
-  workflow?: WebAuthnWorkflow | undefined
+  displayName?: string
+  name?: string
+  userAgent?: string
+  userId?: string
+  workflow?: WebAuthnWorkflow
 }
 type AttestationConveyancePreference = 'none' | 'indirect' | 'direct' | 'enterprise'
 type AuthenticatorAttachment = 'platform' | 'crossPlatform'
 type ResidentKeyRequirement = 'discouraged' | 'preferred' | 'required'
 type AuthenticatorSelectionCriteria = {
-  authenticatorAttachment?: AuthenticatorAttachment | undefined
-  requireResidentKey?: boolean | undefined
-  residentKey?: ResidentKeyRequirement | undefined
-  userVerification?: UserVerificationRequirement | undefined
+  authenticatorAttachment?: AuthenticatorAttachment
+  requireResidentKey?: boolean
+  residentKey?: ResidentKeyRequirement
+  userVerification?: UserVerificationRequirement
 }
 type PublicKeyCredentialType = 'publicKey'
 type PublicKeyCredentialDescriptor = {
-  id?: string | undefined
-  transports?: string[] | undefined
-  type?: PublicKeyCredentialType | undefined
+  id?: string
+  transports?: string[]
+  type?: PublicKeyCredentialType
 }
-type WebAuthnRegistrationExtensionOptions = { credProps?: boolean | undefined }
+type WebAuthnRegistrationExtensionOptions = { credProps?: boolean }
 type PublicKeyCredentialParameters = {
-  alg?: CoseAlgorithmIdentifier | undefined
-  type?: PublicKeyCredentialType | undefined
+  alg?: CoseAlgorithmIdentifier
+  type?: PublicKeyCredentialType
 }
-type PublicKeyCredentialRelyingPartyEntity = { id?: string | undefined; name?: string | undefined }
-type PublicKeyCredentialUserEntity = {
-  displayName?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-}
+type PublicKeyCredentialRelyingPartyEntity = { id?: string; name?: string }
+type PublicKeyCredentialUserEntity = { displayName?: string; id?: string; name?: string }
 type PublicKeyCredentialCreationOptions = {
-  attestation?: AttestationConveyancePreference | undefined
-  authenticatorSelection?: AuthenticatorSelectionCriteria | undefined
-  challenge?: string | undefined
-  excludeCredentials?: PublicKeyCredentialDescriptor[] | undefined
-  extensions?: WebAuthnRegistrationExtensionOptions | undefined
-  pubKeyCredParams?: PublicKeyCredentialParameters[] | undefined
-  rp?: PublicKeyCredentialRelyingPartyEntity | undefined
-  timeout?: bigint | undefined
-  user?: PublicKeyCredentialUserEntity | undefined
+  attestation?: AttestationConveyancePreference
+  authenticatorSelection?: AuthenticatorSelectionCriteria
+  challenge?: string
+  excludeCredentials?: PublicKeyCredentialDescriptor[]
+  extensions?: WebAuthnRegistrationExtensionOptions
+  pubKeyCredParams?: PublicKeyCredentialParameters[]
+  rp?: PublicKeyCredentialRelyingPartyEntity
+  timeout?: bigint
+  user?: PublicKeyCredentialUserEntity
 }
-type WebAuthnRegisterStartResponse = { options?: PublicKeyCredentialCreationOptions | undefined }
+type WebAuthnRegisterStartResponse = { options?: PublicKeyCredentialCreationOptions }
 type WebAuthnStartRequest = {
-  applicationId?: string | undefined
-  credentialId?: string | undefined
-  loginId?: string | undefined
-  loginIdTypes?: string[] | undefined
-  state?: { [x: string]: { [x: string]: unknown } } | undefined
-  userId?: string | undefined
-  workflow?: WebAuthnWorkflow | undefined
+  applicationId?: string
+  credentialId?: string
+  loginId?: string
+  loginIdTypes?: string[]
+  state?: { [key: string]: { [key: string]: unknown } }
+  userId?: string
+  workflow?: WebAuthnWorkflow
 }
 type PublicKeyCredentialRequestOptions = {
-  allowCredentials?: PublicKeyCredentialDescriptor[] | undefined
-  challenge?: string | undefined
-  rpId?: string | undefined
-  timeout?: bigint | undefined
-  userVerification?: UserVerificationRequirement | undefined
+  allowCredentials?: PublicKeyCredentialDescriptor[]
+  challenge?: string
+  rpId?: string
+  timeout?: bigint
+  userVerification?: UserVerificationRequirement
 }
-type WebAuthnStartResponse = { options?: PublicKeyCredentialRequestOptions | undefined }
-type HTTPHeaders = { [x: string]: unknown }
-type WebhookSignatureConfiguration = {
-  signingKeyId?: string | undefined
-  enabled?: boolean | undefined
-}
+type WebAuthnStartResponse = { options?: PublicKeyCredentialRequestOptions }
+type HTTPHeaders = { [key: string]: unknown }
+type WebhookSignatureConfiguration = { signingKeyId?: string; enabled?: boolean }
 type Webhook = {
-  connectTimeout?: number | undefined
-  data?: { [x: string]: { [x: string]: unknown } } | undefined
-  description?: string | undefined
-  eventsEnabled?: { [x: string]: boolean } | undefined
-  global?: boolean | undefined
-  headers?: HTTPHeaders | undefined
-  httpAuthenticationPassword?: string | undefined
-  httpAuthenticationUsername?: string | undefined
-  id?: string | undefined
-  insertInstant?: ZonedDateTime | undefined
-  lastUpdateInstant?: ZonedDateTime | undefined
-  readTimeout?: number | undefined
-  signatureConfiguration?: WebhookSignatureConfiguration | undefined
-  sslCertificate?: string | undefined
-  sslCertificateKeyId?: string | undefined
-  tenantIds?: string[] | undefined
-  url?: string | undefined
+  connectTimeout?: number
+  data?: { [key: string]: { [key: string]: unknown } }
+  description?: string
+  eventsEnabled?: { [key: string]: boolean }
+  global?: boolean
+  headers?: HTTPHeaders
+  httpAuthenticationPassword?: string
+  httpAuthenticationUsername?: string
+  id?: string
+  insertInstant?: ZonedDateTime
+  lastUpdateInstant?: ZonedDateTime
+  readTimeout?: number
+  signatureConfiguration?: WebhookSignatureConfiguration
+  sslCertificate?: string
+  sslCertificateKeyId?: string
+  tenantIds?: string[]
+  url?: string
 }
-type WebhookRequest = { webhook?: Webhook | undefined }
-type WebhookResponse = { webhook?: Webhook | undefined; webhooks?: Webhook[] | undefined }
+type WebhookRequest = { webhook?: Webhook }
+type WebhookResponse = { webhook?: Webhook; webhooks?: Webhook[] }
 type WebhookSearchCriteria = {
-  description?: string | undefined
-  tenantId?: string | undefined
-  url?: string | undefined
-  numberOfResults?: number | undefined
-  orderBy?: string | undefined
-  startRow?: number | undefined
+  description?: string
+  tenantId?: string
+  url?: string
+  numberOfResults?: number
+  orderBy?: string
+  startRow?: number
 }
-type WebhookSearchRequest = { search?: WebhookSearchCriteria | undefined }
-type WebhookSearchResponse = { total?: bigint | undefined; webhooks?: Webhook[] | undefined }
+type WebhookSearchRequest = { search?: WebhookSearchCriteria }
+type WebhookSearchResponse = { total?: bigint; webhooks?: Webhook[] }
 type DeviceApprovalResponse = {
-  deviceGrantStatus?: string | undefined
-  deviceInfo?: DeviceInfo | undefined
-  identityProviderLink?: IdentityProviderLink | undefined
-  tenantId?: string | undefined
-  userId?: string | undefined
+  deviceGrantStatus?: string
+  deviceInfo?: DeviceInfo
+  identityProviderLink?: IdentityProviderLink
+  tenantId?: string
+  userId?: string
 }
 type DeviceResponse = {
-  device_code?: string | undefined
-  expires_in?: number | undefined
-  interval?: number | undefined
-  user_code?: string | undefined
-  verification_uri?: string | undefined
-  verification_uri_complete?: string | undefined
+  device_code?: string
+  expires_in?: number
+  interval?: number
+  user_code?: string
+  verification_uri?: string
+  verification_uri_complete?: string
 }
 type OAuthErrorType =
   | 'invalid_request'
@@ -3462,28 +3265,28 @@ type OAuthErrorReason =
   | 'invalid_resource'
   | 'lambda_denied'
 type OAuthError = {
-  change_password_id?: string | undefined
-  error_description?: string | undefined
-  error?: OAuthErrorType | undefined
-  error_uri?: string | undefined
-  two_factor_methods?: TwoFactorMethod[] | undefined
-  error_reason?: OAuthErrorReason | undefined
-  two_factor_id?: string | undefined
+  change_password_id?: string
+  error_description?: string
+  error?: OAuthErrorType
+  error_uri?: string
+  two_factor_methods?: TwoFactorMethod[]
+  error_reason?: OAuthErrorReason
+  two_factor_id?: string
 }
-type IntrospectResponse = { [x: string]: unknown }
+type IntrospectResponse = { [key: string]: unknown }
 type TokenType = 'Bearer' | 'MAC' | 'DPoP'
 type AccessToken = {
-  expires_in?: number | undefined
-  id_token?: string | undefined
-  issued_token_type?: string | undefined
-  refresh_token?: string | undefined
-  refresh_token_id?: string | undefined
-  scope?: string | undefined
-  access_token?: string | undefined
-  token_type?: TokenType | undefined
-  userId?: string | undefined
+  expires_in?: number
+  id_token?: string
+  issued_token_type?: string
+  refresh_token?: string
+  refresh_token_id?: string
+  scope?: string
+  access_token?: string
+  token_type?: TokenType
+  userId?: string
 }
-type UserinfoResponse = { [x: string]: unknown }
+type UserinfoResponse = { [key: string]: unknown }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -3566,33 +3369,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/application': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ApplicationRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ApplicationRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { query: { inactive?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { query: { inactive?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: ApplicationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { inactive?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { query: { inactive?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -3620,7 +3419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3628,7 +3427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3636,17 +3435,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { applicationId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { param: { applicationId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { applicationId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { param: { applicationId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -3654,7 +3453,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3662,7 +3461,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3670,21 +3469,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { applicationId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ApplicationRequest
-            }
+            input: { param: { applicationId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { applicationId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ApplicationRequest
-            }
+            input: { param: { applicationId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -3692,7 +3487,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3700,7 +3495,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -3712,7 +3507,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: OAuthConfigurationResponse
             outputFormat: 'json'
@@ -3720,7 +3515,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -3732,7 +3527,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3740,7 +3535,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3752,7 +3547,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3760,7 +3555,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3769,7 +3564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -3777,7 +3572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -3786,7 +3581,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3794,7 +3589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3803,7 +3598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: ApplicationResponse
             outputFormat: 'json'
@@ -3811,7 +3606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; roleId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationRequest }
             output: Errors
             outputFormat: 'json'
@@ -3823,7 +3618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: ApplicationOAuthScopeResponse
             outputFormat: 'json'
@@ -3831,7 +3626,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: Errors
             outputFormat: 'json'
@@ -3843,7 +3638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: ApplicationOAuthScopeResponse
             outputFormat: 'json'
@@ -3851,7 +3646,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: Errors
             outputFormat: 'json'
@@ -3860,7 +3655,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -3868,7 +3663,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -3877,7 +3672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: ApplicationOAuthScopeResponse
             outputFormat: 'json'
@@ -3885,7 +3680,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: Errors
             outputFormat: 'json'
@@ -3894,7 +3689,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: ApplicationOAuthScopeResponse
             outputFormat: 'json'
@@ -3902,7 +3697,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -3911,7 +3706,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: ApplicationOAuthScopeResponse
             outputFormat: 'json'
@@ -3919,7 +3714,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { applicationId: string; scopeId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ApplicationOAuthScopeRequest }
             output: Errors
             outputFormat: 'json'
@@ -4246,30 +4041,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/consent': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ConsentRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: ConsentRequest }
             output: ConsentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: ConsentRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: ConsentRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: ConsentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -4294,10 +4085,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: ConsentSearchResponse
@@ -4307,10 +4098,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: Errors
@@ -4323,7 +4114,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: ConsentResponse
             outputFormat: 'json'
@@ -4331,7 +4122,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: Errors
             outputFormat: 'json'
@@ -4340,7 +4131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -4348,7 +4139,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -4357,7 +4148,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: ConsentResponse
             outputFormat: 'json'
@@ -4365,7 +4156,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: Errors
             outputFormat: 'json'
@@ -4374,7 +4165,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: ConsentResponse
             outputFormat: 'json'
@@ -4382,7 +4173,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -4391,7 +4182,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: ConsentResponse
             outputFormat: 'json'
@@ -4399,7 +4190,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { consentId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: ConsentRequest }
             output: Errors
             outputFormat: 'json'
@@ -4426,30 +4217,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/email/template': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: EmailTemplateRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: EmailTemplateRequest }
             output: EmailTemplateResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: EmailTemplateRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: EmailTemplateRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: EmailTemplateResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -4487,7 +4274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: EmailTemplateResponse
             outputFormat: 'json'
@@ -4495,7 +4282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: Errors
             outputFormat: 'json'
@@ -4504,7 +4291,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -4512,7 +4299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -4521,7 +4308,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: EmailTemplateResponse
             outputFormat: 'json'
@@ -4529,7 +4316,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: Errors
             outputFormat: 'json'
@@ -4538,7 +4325,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: EmailTemplateResponse
             outputFormat: 'json'
@@ -4546,7 +4333,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -4555,7 +4342,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: EmailTemplateResponse
             outputFormat: 'json'
@@ -4563,7 +4350,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { emailTemplateId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EmailTemplateRequest }
             output: Errors
             outputFormat: 'json'
@@ -4574,17 +4361,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/entity': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: EntityRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: EntityRequest }
             output: EntityResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: EntityRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: EntityRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -4609,12 +4392,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entityId?: string | undefined
-                name?: string | undefined
-                userId?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                entityId?: string
+                name?: string
+                userId?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: EntityGrantSearchResponse
@@ -4624,12 +4407,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entityId?: string | undefined
-                name?: string | undefined
-                userId?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                entityId?: string
+                name?: string
+                userId?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: Errors
@@ -4654,17 +4437,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { ids?: string | undefined } }
+            input: { query: { ids?: string } }
             output: EntitySearchResponse
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { ids?: string | undefined } }
-            output: Errors
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { query: { ids?: string } }; output: Errors; outputFormat: 'json'; status: 200 }
       $put:
         | { input: {}; output: {}; outputFormat: string; status: 200 }
         | { input: {}; output: {}; outputFormat: string; status: 200 }
@@ -4702,10 +4480,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: EntityTypeSearchResponse
@@ -4715,10 +4493,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: Errors
@@ -4882,7 +4660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: EntityResponse
             outputFormat: 'json'
@@ -4890,7 +4668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: Errors
             outputFormat: 'json'
@@ -4899,7 +4677,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -4907,7 +4685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -4916,7 +4694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: EntityResponse
             outputFormat: 'json'
@@ -4924,7 +4702,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: Errors
             outputFormat: 'json'
@@ -4933,7 +4711,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: EntityResponse
             outputFormat: 'json'
@@ -4941,7 +4719,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -4950,7 +4728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: EntityResponse
             outputFormat: 'json'
@@ -4958,7 +4736,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityRequest }
             output: Errors
             outputFormat: 'json'
@@ -4970,16 +4748,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { entityId: string } } & {
-              query: { recipientEntityId?: string | undefined; userId?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { recipientEntityId?: string; userId?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
             input: { param: { entityId: string } } & {
-              query: { recipientEntityId?: string | undefined; userId?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { recipientEntityId?: string; userId?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -4987,16 +4765,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { entityId: string } } & {
-              query: { recipientEntityId?: string | undefined; userId?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { recipientEntityId?: string; userId?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: EntityGrantResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { entityId: string } } & {
-              query: { recipientEntityId?: string | undefined; userId?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { recipientEntityId?: string; userId?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5004,7 +4782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityGrantRequest }
             output: {}
             outputFormat: string
@@ -5012,7 +4790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { entityId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: EntityGrantRequest }
             output: Errors
             outputFormat: 'json'
@@ -5162,30 +4940,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/group': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: GroupRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: GroupRequest }
             output: GroupResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: GroupRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: GroupRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: GroupResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -5250,7 +5024,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: GroupResponse
             outputFormat: 'json'
@@ -5258,7 +5032,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: Errors
             outputFormat: 'json'
@@ -5266,17 +5040,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { groupId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { groupId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5284,7 +5054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: GroupResponse
             outputFormat: 'json'
@@ -5292,7 +5062,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: Errors
             outputFormat: 'json'
@@ -5300,17 +5070,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { groupId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: GroupResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { groupId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5318,7 +5084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: GroupResponse
             outputFormat: 'json'
@@ -5326,7 +5092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { groupId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: GroupRequest }
             output: Errors
             outputFormat: 'json'
@@ -5356,17 +5122,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { type?: string | undefined } }
+            input: { query: { type?: string } }
             output: IdentityProviderResponse
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { type?: string | undefined } }
-            output: Errors
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { query: { type?: string } }; output: Errors; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/identity-provider/link': {
@@ -5387,9 +5148,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                identityProviderId?: string | undefined
-                identityProviderUserId?: string | undefined
-                userId?: string | undefined
+                identityProviderId?: string
+                identityProviderUserId?: string
+                userId?: string
               }
             }
             output: IdentityProviderLinkResponse
@@ -5399,9 +5160,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                identityProviderId?: string | undefined
-                identityProviderUserId?: string | undefined
-                userId?: string | undefined
+                identityProviderId?: string
+                identityProviderUserId?: string
+                userId?: string
               }
             }
             output: Errors
@@ -5412,9 +5173,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                identityProviderId?: string | undefined
-                userId?: string | undefined
-                identityProviderUserId?: string | undefined
+                identityProviderId?: string
+                userId?: string
+                identityProviderUserId?: string
               }
             }
             output: IdentityProviderLinkResponse
@@ -5424,9 +5185,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                identityProviderId?: string | undefined
-                userId?: string | undefined
-                identityProviderUserId?: string | undefined
+                identityProviderId?: string
+                userId?: string
+                identityProviderUserId?: string
               }
             }
             output: Errors
@@ -5438,13 +5199,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/identity-provider/link/pending/:pendingLinkId': {
       $get:
         | {
-            input: { param: { pendingLinkId: string } } & { query: { userId?: string | undefined } }
+            input: { param: { pendingLinkId: string } } & { query: { userId?: string } }
             output: IdentityProviderPendingLinkResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pendingLinkId: string } } & { query: { userId?: string | undefined } }
+            input: { param: { pendingLinkId: string } } & { query: { userId?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5454,7 +5215,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/identity-provider/login': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & {
               json: IdentityProviderLoginRequest
             }
             output: LoginResponse
@@ -5462,7 +5223,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & {
               json: IdentityProviderLoginRequest
             }
             output: Errors
@@ -5474,13 +5235,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/identity-provider/lookup': {
       $get:
         | {
-            input: { query: { domain?: string | undefined; tenantId?: string | undefined } }
+            input: { query: { domain?: string; tenantId?: string } }
             output: LookupResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { domain?: string | undefined; tenantId?: string | undefined } }
+            input: { query: { domain?: string; tenantId?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -5505,13 +5266,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                applicationId?: string | undefined
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                tenantId?: string | undefined
-                type?: string | undefined
+                applicationId?: string
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                tenantId?: string
+                type?: string
               }
             }
             output: IdentityProviderSearchResponse
@@ -5521,13 +5282,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                applicationId?: string | undefined
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                tenantId?: string | undefined
-                type?: string | undefined
+                applicationId?: string
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                tenantId?: string
+                type?: string
               }
             }
             output: Errors
@@ -5555,13 +5316,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/identity-provider/test': {
       $get:
         | {
-            input: { query: { connectionTestId?: string | undefined } }
+            input: { query: { connectionTestId?: string } }
             output: IdentityProviderConnectionTestResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { connectionTestId?: string | undefined } }
+            input: { query: { connectionTestId?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5744,10 +5505,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: IPAccessControlListSearchResponse
@@ -5757,10 +5518,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
               }
             }
             output: Errors
@@ -5843,17 +5604,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/jwt/issue': {
       $get:
         | {
-            input: {
-              query: { applicationId?: string | undefined; refreshToken?: string | undefined }
-            }
+            input: { query: { applicationId?: string; refreshToken?: string } }
             output: IssueResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { applicationId?: string | undefined; refreshToken?: string | undefined }
-            }
+            input: { query: { applicationId?: string; refreshToken?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -5863,13 +5620,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/jwt/public-key': {
       $get:
         | {
-            input: { query: { applicationId?: string | undefined; kid?: string | undefined } }
+            input: { query: { applicationId?: string; kid?: string } }
             output: PublicKeyResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { applicationId?: string | undefined; kid?: string | undefined } }
+            input: { query: { applicationId?: string; kid?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -5903,38 +5660,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: RefreshRequest }; output: Errors; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: RefreshTokenResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $delete:
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                applicationId?: string | undefined
-                token?: string | undefined
-              }
-            } & { json: RefreshTokenRevokeRequest }
+            input: { query: { userId?: string; applicationId?: string; token?: string } } & {
+              json: RefreshTokenRevokeRequest
+            }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                applicationId?: string | undefined
-                token?: string | undefined
-              }
-            } & { json: RefreshTokenRevokeRequest }
+            input: { query: { userId?: string; applicationId?: string; token?: string } } & {
+              json: RefreshTokenRevokeRequest
+            }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6045,12 +5794,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                algorithm?: string | undefined
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                type?: string | undefined
+                algorithm?: string
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                type?: string
               }
             }
             output: KeySearchResponse
@@ -6060,12 +5809,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                algorithm?: string | undefined
-                name?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                type?: string | undefined
+                algorithm?: string
+                name?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                type?: string
               }
             }
             output: Errors
@@ -6112,17 +5861,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: LambdaRequest }; output: Errors; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { query: { type?: string | undefined } }
+            input: { query: { type?: string } }
             output: LambdaResponse
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { type?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: { query: { type?: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/lambda/search': {
@@ -6207,34 +5951,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/login': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: LoginRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: LoginRequest }
             output: LoginResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: LoginRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: LoginRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $put:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: LoginPingRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: LoginPingRequest }
             output: LoginResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: LoginPingRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: LoginPingRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6245,16 +5981,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              query: { ipAddress?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { ipAddress?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: LoginResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              query: { ipAddress?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+              query: { ipAddress?: string }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6264,17 +6000,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/logout': {
       $post:
         | {
-            input: { query: { global?: string | undefined; refreshToken?: string | undefined } } & {
-              json: LogoutRequest
-            }
+            input: { query: { global?: string; refreshToken?: string } } & { json: LogoutRequest }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { query: { global?: string | undefined; refreshToken?: string | undefined } } & {
-              json: LogoutRequest
-            }
+            input: { query: { global?: string; refreshToken?: string } } & { json: LogoutRequest }
             output: {}
             outputFormat: string
             status: 200
@@ -6538,25 +6270,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/report/daily-active-user': {
       $get:
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: DailyActiveUserReportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6568,12 +6288,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                applicationId?: string | undefined
-                loginId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                loginIdTypes?: string[] | undefined
-                userId?: string | undefined
+                applicationId?: string
+                loginId?: string
+                start?: string
+                end?: string
+                loginIdTypes?: unknown
+                userId?: string
               }
             }
             output: LoginReportResponse
@@ -6583,12 +6303,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                applicationId?: string | undefined
-                loginId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                loginIdTypes?: string[] | undefined
-                userId?: string | undefined
+                applicationId?: string
+                loginId?: string
+                start?: string
+                end?: string
+                loginIdTypes?: unknown
+                userId?: string
               }
             }
             output: Errors
@@ -6600,25 +6320,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/report/monthly-active-user': {
       $get:
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: MonthlyActiveUserReportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6628,25 +6336,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/report/registration': {
       $get:
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: RegistrationReportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; start?: string; end?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -6656,13 +6352,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/report/totals': {
       $get:
         | {
-            input: { query: { excludes?: string[] | undefined } }
+            input: { query: { excludes?: unknown } }
             output: TotalsReportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { excludes?: string[] | undefined } }
+            input: { query: { excludes?: unknown } }
             output: {}
             outputFormat: string
             status: 200
@@ -6864,30 +6560,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/tenant': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: TenantRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: TenantRequest }
             output: TenantResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: TenantRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: TenantRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: TenantResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -7025,7 +6717,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: TenantResponse
             outputFormat: 'json'
@@ -7033,7 +6725,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: Errors
             outputFormat: 'json'
@@ -7041,16 +6733,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { tenantId: string } } & { query: { async?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { param: { tenantId: string } } & { query: { async?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantDeleteRequest }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { tenantId: string } } & { query: { async?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { param: { tenantId: string } } & { query: { async?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantDeleteRequest }
             output: Errors
             outputFormat: 'json'
@@ -7059,7 +6751,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: TenantResponse
             outputFormat: 'json'
@@ -7067,7 +6759,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: Errors
             outputFormat: 'json'
@@ -7076,7 +6768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: TenantResponse
             outputFormat: 'json'
@@ -7084,7 +6776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -7093,7 +6785,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: TenantResponse
             outputFormat: 'json'
@@ -7101,7 +6793,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tenantId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: TenantRequest }
             output: Errors
             outputFormat: 'json'
@@ -7282,7 +6974,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { twoFactorTrustId: string } } & {
-              query: { userId?: string | undefined; applicationId?: string | undefined }
+              query: { userId?: string; applicationId?: string }
             }
             output: TwoFactorStatusResponse
             outputFormat: 'json'
@@ -7290,7 +6982,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { twoFactorTrustId: string } } & {
-              query: { userId?: string | undefined; applicationId?: string | undefined }
+              query: { userId?: string; applicationId?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -7301,17 +6993,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserRequest }
             output: UserResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7320,14 +7008,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                verificationId?: string | undefined
-                username?: string | undefined
-                loginId?: string | undefined
-                loginIdTypes?: string[] | undefined
-                email?: string | undefined
-                changePasswordId?: string | undefined
+                verificationId?: string
+                username?: string
+                loginId?: string
+                loginIdTypes?: unknown
+                email?: string
+                changePasswordId?: string
               }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: UserResponse
             outputFormat: 'json'
             status: 200
@@ -7335,14 +7023,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                verificationId?: string | undefined
-                username?: string | undefined
-                loginId?: string | undefined
-                loginIdTypes?: string[] | undefined
-                email?: string | undefined
-                changePasswordId?: string | undefined
+                verificationId?: string
+                username?: string
+                loginId?: string
+                loginIdTypes?: unknown
+                email?: string
+                changePasswordId?: string
               }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7352,33 +7040,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user-action': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserActionRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserActionRequest }
             output: UserActionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserActionRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserActionRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { query: { inactive?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { query: { inactive?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: UserActionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { inactive?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+            input: { query: { inactive?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -7477,7 +7161,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserActionRequest }
             output: UserActionResponse
             outputFormat: 'json'
@@ -7485,7 +7169,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserActionRequest }
             output: Errors
             outputFormat: 'json'
@@ -7493,17 +7177,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { userActionId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { param: { userActionId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { userActionId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } }
+            input: { param: { userActionId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7511,7 +7195,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserActionRequest }
             output: UserActionResponse
             outputFormat: 'json'
@@ -7519,7 +7203,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserActionRequest }
             output: Errors
             outputFormat: 'json'
@@ -7527,21 +7211,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { userActionId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserActionRequest
-            }
+            input: { param: { userActionId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserActionRequest }
             output: UserActionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userActionId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserActionRequest
-            }
+            input: { param: { userActionId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserActionRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7549,7 +7229,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: UserActionResponse
             outputFormat: 'json'
@@ -7557,7 +7237,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userActionId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -7576,25 +7256,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: ActionRequest }; output: Errors; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                active?: string | undefined
-                preventingLogin?: string | undefined
-              }
-            }
+            input: { query: { userId?: string; active?: string; preventingLogin?: string } }
             output: ActionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                active?: string | undefined
-                preventingLogin?: string | undefined
-              }
-            }
+            input: { query: { userId?: string; active?: string; preventingLogin?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7646,25 +7314,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/bulk': {
       $delete:
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                dryRun?: string | undefined
-                hardDelete?: string | undefined
-              }
-            } & { json: UserDeleteRequest }
+            input: { query: { userId?: string; dryRun?: string; hardDelete?: string } } & {
+              json: UserDeleteRequest
+            }
             output: UserDeleteResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                dryRun?: string | undefined
-                hardDelete?: string | undefined
-              }
-            } & { json: UserDeleteRequest }
+            input: { query: { userId?: string; dryRun?: string; hardDelete?: string } } & {
+              json: UserDeleteRequest
+            }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7687,25 +7347,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: {
-              query: {
-                loginId?: string | undefined
-                loginIdTypes?: string[] | undefined
-                ipAddress?: string | undefined
-              }
-            }
+            input: { query: { loginId?: string; loginIdTypes?: unknown; ipAddress?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                loginId?: string | undefined
-                loginIdTypes?: string[] | undefined
-                ipAddress?: string | undefined
-              }
-            }
+            input: { query: { loginId?: string; loginIdTypes?: unknown; ipAddress?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7728,17 +7376,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { changePasswordId: string } } & {
-              query: { ipAddress?: string | undefined }
-            }
+            input: { param: { changePasswordId: string } } & { query: { ipAddress?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { changePasswordId: string } } & {
-              query: { ipAddress?: string | undefined }
-            }
+            input: { param: { changePasswordId: string } } & { query: { ipAddress?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7748,17 +7392,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/comment': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserCommentRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserCommentRequest }
             output: UserCommentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserCommentRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: UserCommentRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7784,17 +7424,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/comment/:userId': {
       $get:
         | {
-            input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { userId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: UserCommentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { userId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7812,17 +7448,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: UserConsentRequest }; output: Errors; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: UserConsentResponse
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { userId?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: { query: { userId?: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/user/consent/:userConsentId': {
@@ -7896,34 +7527,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/family': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: FamilyRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: FamilyRequest }
             output: FamilyResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: FamilyRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: FamilyRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { query: { userId?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { query: { userId?: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: FamilyResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { userId?: string | undefined } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { query: { userId?: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -7933,13 +7556,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/family/pending': {
       $get:
         | {
-            input: { query: { parentEmail?: string | undefined } }
+            input: { query: { parentEmail?: string } }
             output: PendingResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { parentEmail?: string | undefined } }
+            input: { query: { parentEmail?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -7956,7 +7579,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: FamilyRequest }
             output: FamilyResponse
             outputFormat: 'json'
@@ -7964,7 +7587,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: FamilyRequest }
             output: Errors
             outputFormat: 'json'
@@ -7973,7 +7596,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: FamilyRequest }
             output: FamilyResponse
             outputFormat: 'json'
@@ -7981,7 +7604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: FamilyRequest }
             output: Errors
             outputFormat: 'json'
@@ -7990,7 +7613,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: FamilyResponse
             outputFormat: 'json'
@@ -7998,7 +7621,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { familyId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -8010,7 +7633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { familyId: string; userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: {}
             outputFormat: string
@@ -8018,7 +7641,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { familyId: string; userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -8051,25 +7674,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/recent-login': {
       $get:
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                offset?: string | undefined
-                limit?: string | undefined
-              }
-            }
+            input: { query: { userId?: string; offset?: string; limit?: string } }
             output: RecentLoginResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                offset?: string | undefined
-                limit?: string | undefined
-              }
-            }
+            input: { query: { userId?: string; offset?: string; limit?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8095,17 +7706,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/registration': {
       $post:
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: RegistrationRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: RegistrationRequest }
             output: RegistrationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: RegistrationRequest
-            }
+            input: { header: { 'X-FusionAuth-TenantId'?: string } } & { json: RegistrationRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8116,7 +7723,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: RegistrationResponse
             outputFormat: 'json'
@@ -8124,7 +7731,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: Errors
             outputFormat: 'json'
@@ -8133,7 +7740,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: RegistrationResponse
             outputFormat: 'json'
@@ -8141,7 +7748,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: Errors
             outputFormat: 'json'
@@ -8150,7 +7757,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: RegistrationResponse
             outputFormat: 'json'
@@ -8158,7 +7765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationRequest }
             output: Errors
             outputFormat: 'json'
@@ -8170,7 +7777,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationDeleteRequest }
             output: {}
             outputFormat: string
@@ -8178,7 +7785,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: RegistrationDeleteRequest }
             output: Errors
             outputFormat: 'json'
@@ -8187,7 +7794,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: RegistrationResponse
             outputFormat: 'json'
@@ -8195,7 +7802,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; applicationId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -8206,17 +7813,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/search': {
       $get:
         | {
-            input: { query: { ids?: string | undefined } }
+            input: { query: { ids?: string } }
             output: SearchResponse
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { ids?: string | undefined } }
-            output: Errors
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { query: { ids?: string } }; output: Errors; outputFormat: 'json'; status: 200 }
       $post:
         | {
             input: { json: SearchRequest }
@@ -8263,7 +7865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { userId: string } } & {
-              query: { methodId?: string | undefined; code?: string | undefined }
+              query: { methodId?: string; code?: string }
             } & { json: TwoFactorDisableRequest }
             output: {}
             outputFormat: string
@@ -8271,7 +7873,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              query: { methodId?: string | undefined; code?: string | undefined }
+              query: { methodId?: string; code?: string }
             } & { json: TwoFactorDisableRequest }
             output: Errors
             outputFormat: 'json'
@@ -8308,25 +7910,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/user/verify-email': {
       $put:
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                email?: string | undefined
-                sendVerifyEmail?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; email?: string; sendVerifyEmail?: string } }
             output: VerifyEmailResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                applicationId?: string | undefined
-                email?: string | undefined
-                sendVerifyEmail?: string | undefined
-              }
-            }
+            input: { query: { applicationId?: string; email?: string; sendVerifyEmail?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8340,11 +7930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: {
-              query: {
-                email?: string | undefined
-                applicationId?: string | undefined
-                sendVerifyPasswordEmail?: string | undefined
-              }
+              query: { email?: string; applicationId?: string; sendVerifyPasswordEmail?: string }
             }
             output: VerifyRegistrationResponse
             outputFormat: 'json'
@@ -8352,11 +7938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                email?: string | undefined
-                applicationId?: string | undefined
-                sendVerifyPasswordEmail?: string | undefined
-              }
+              query: { email?: string; applicationId?: string; sendVerifyPasswordEmail?: string }
             }
             output: Errors
             outputFormat: 'json'
@@ -8381,7 +7963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserRequest }
             output: UserResponse
             outputFormat: 'json'
@@ -8389,7 +7971,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserRequest }
             output: Errors
             outputFormat: 'json'
@@ -8397,21 +7979,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { userId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserDeleteSingleRequest
-            }
+            input: { param: { userId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserDeleteSingleRequest }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { hardDelete?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & {
-              json: UserDeleteSingleRequest
-            }
+            input: { param: { userId: string } } & { query: { hardDelete?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserDeleteSingleRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8419,7 +7997,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserRequest }
             output: UserResponse
             outputFormat: 'json'
@@ -8427,7 +8005,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
+              header: { 'X-FusionAuth-TenantId'?: string }
             } & { json: UserRequest }
             output: Errors
             outputFormat: 'json'
@@ -8435,34 +8013,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { userId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & { json: UserRequest }
+            input: { param: { userId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserRequest }
             output: UserResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { reactivate?: string | undefined }
-            } & { header: { 'X-FusionAuth-TenantId'?: string | undefined } } & { json: UserRequest }
+            input: { param: { userId: string } } & { query: { reactivate?: string } } & {
+              header: { 'X-FusionAuth-TenantId'?: string }
+            } & { json: UserRequest }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { userId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: UserResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & {
-              header: { 'X-FusionAuth-TenantId'?: string | undefined }
-            }
+            input: { param: { userId: string } } & { header: { 'X-FusionAuth-TenantId'?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8471,27 +8045,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webauthn': {
       $delete:
+        | { input: { query: { userId?: string } }; output: {}; outputFormat: string; status: 200 }
         | {
-            input: { query: { userId?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
           }
       $get:
         | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: WebAuthnCredentialResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { userId?: string | undefined } }
+            input: { query: { userId?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8640,12 +8209,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                description?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                tenantId?: string | undefined
-                url?: string | undefined
+                description?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                tenantId?: string
+                url?: string
               }
             }
             output: WebhookSearchResponse
@@ -8655,12 +8224,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                description?: string | undefined
-                numberOfResults?: string | undefined
-                orderBy?: string | undefined
-                startRow?: string | undefined
-                tenantId?: string | undefined
-                url?: string | undefined
+                description?: string
+                numberOfResults?: string
+                orderBy?: string
+                startRow?: string
+                tenantId?: string
+                url?: string
               }
             }
             output: Errors
@@ -8730,37 +8299,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/device/approve': {
       $post:
         | {
-            input: {
-              json: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                user_code?: string | undefined
-              }
-            } & {
-              form: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                user_code?: string | undefined
-              }
-            }
+            input: { form: { client_id?: string; client_secret?: string; user_code?: string } }
             output: DeviceApprovalResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              json: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                user_code?: string | undefined
-              }
-            } & {
-              form: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                user_code?: string | undefined
-              }
-            }
+            input: { form: { client_id?: string; client_secret?: string; user_code?: string } }
             output: Errors
             outputFormat: 'json'
             status: 200
@@ -8776,13 +8321,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/device/validate': {
       $get:
         | {
-            input: { query: { user_code?: string | undefined; client_id?: string | undefined } }
+            input: { query: { user_code?: string; client_id?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { query: { user_code?: string | undefined; client_id?: string | undefined } }
+            input: { query: { user_code?: string; client_id?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -8792,37 +8337,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/device_authorize': {
       $post:
         | {
-            input: {
-              json: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                scope?: string | undefined
-              }
-            } & {
-              form: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                scope?: string | undefined
-              }
-            }
+            input: { form: { client_id?: string; client_secret?: string; scope?: string } }
             output: DeviceResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              json: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                scope?: string | undefined
-              }
-            } & {
-              form: {
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                scope?: string | undefined
-              }
-            }
+            input: { form: { client_id?: string; client_secret?: string; scope?: string } }
             output: OAuthError
             outputFormat: 'json'
             status: 200
@@ -8832,17 +8353,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/introspect': {
       $post:
         | {
-            input: { json: { token?: string | undefined } } & {
-              form: { token?: string | undefined }
-            }
+            input: { form: { token?: string } }
             output: IntrospectResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { token?: string | undefined } } & {
-              form: { token?: string | undefined }
-            }
+            input: { form: { token?: string } }
             output: OAuthError
             outputFormat: 'json'
             status: 200
@@ -8853,24 +8370,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                username?: string | undefined
-                password?: string | undefined
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                grant_type?: string | undefined
-                scope?: string | undefined
-                user_code?: string | undefined
-              }
-            } & {
               form: {
-                username?: string | undefined
-                password?: string | undefined
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                grant_type?: string | undefined
-                scope?: string | undefined
-                user_code?: string | undefined
+                username?: string
+                password?: string
+                client_id?: string
+                client_secret?: string
+                grant_type?: string
+                scope?: string
+                user_code?: string
               }
             }
             output: AccessToken
@@ -8879,24 +8386,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                username?: string | undefined
-                password?: string | undefined
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                grant_type?: string | undefined
-                scope?: string | undefined
-                user_code?: string | undefined
-              }
-            } & {
               form: {
-                username?: string | undefined
-                password?: string | undefined
-                client_id?: string | undefined
-                client_secret?: string | undefined
-                grant_type?: string | undefined
-                scope?: string | undefined
-                user_code?: string | undefined
+                username?: string
+                password?: string
+                client_id?: string
+                client_secret?: string
+                grant_type?: string
+                scope?: string
+                user_code?: string
               }
             }
             output: OAuthError

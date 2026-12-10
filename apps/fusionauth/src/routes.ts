@@ -6784,6 +6784,7 @@ const TenantRateLimitConfigurationSchema = z
     cimdClientRegistration: RateLimitedRequestConfigurationSchema.exactOptional(),
     failedLogin: RateLimitedRequestConfigurationSchema.exactOptional(),
     forgotPassword: RateLimitedRequestConfigurationSchema.exactOptional(),
+    passwordlessLogin: RateLimitedRequestConfigurationSchema.exactOptional(),
     sendEmailVerification: RateLimitedRequestConfigurationSchema.exactOptional(),
     sendPasswordless: RateLimitedRequestConfigurationSchema.exactOptional(),
     sendPasswordlessPhone: RateLimitedRequestConfigurationSchema.exactOptional(),
@@ -6877,6 +6878,7 @@ const TenantWebAuthnWorkflowConfigurationSchema = z
 
 const TenantWebAuthnConfigurationSchema = z
   .object({
+    allowedOrigins: z.array(z.string()).exactOptional(),
     bootstrapWorkflow: TenantWebAuthnWorkflowConfigurationSchema.exactOptional(),
     debug: z.boolean().exactOptional(),
     reauthenticationWorkflow: TenantWebAuthnWorkflowConfigurationSchema.exactOptional(),

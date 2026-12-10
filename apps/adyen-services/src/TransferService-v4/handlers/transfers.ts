@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getTransfersIdRoute,
   getTransfersRoute,
+  postTransfersRoute,
   postTransfersApproveRoute,
   postTransfersCancelRoute,
-  postTransfersRoute,
+  getTransfersIdRoute,
   postTransfersTransferIdReturnsRoute,
 } from '../routes'
 

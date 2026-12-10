@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -66,12 +58,11 @@ export function injectApiAtlasV2<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2QueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2AlertConfigsMatchersFieldNamesQueryKey(
@@ -146,7 +137,6 @@ export function injectApiAtlasV2AlertConfigsMatchersFieldNames<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -157,7 +147,7 @@ export function injectApiAtlasV2AlertConfigsMatchersFieldNames<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2ClustersQueryKey(
@@ -217,12 +207,11 @@ export function injectApiAtlasV2Clusters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2ClustersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2DefaultGroupLimitsQueryKey(
@@ -293,7 +282,6 @@ export function injectApiAtlasV2DefaultGroupLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -301,7 +289,7 @@ export function injectApiAtlasV2DefaultGroupLimits<
       ...getApiAtlasV2DefaultGroupLimitsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2DefaultGroupLimitsLimitNameQueryKey(
@@ -380,7 +368,6 @@ export function injectApiAtlasV2DefaultGroupLimitsLimitName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -388,7 +375,7 @@ export function injectApiAtlasV2DefaultGroupLimitsLimitName<
       ...getApiAtlasV2DefaultGroupLimitsLimitNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2EventTypesQueryKey(
@@ -455,7 +442,6 @@ export function injectApiAtlasV2EventTypes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -463,7 +449,7 @@ export function injectApiAtlasV2EventTypes<
       ...getApiAtlasV2EventTypesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2FederationSettingsFederationSettingsIdMutationKey() {
@@ -535,7 +521,6 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -549,7 +534,7 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsQueryKey(
@@ -654,7 +639,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -665,7 +649,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdQueryKey(
@@ -770,7 +754,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -781,7 +764,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdMutationKey() {
@@ -860,7 +843,6 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdConn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -874,7 +856,7 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdConn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdMutationKey() {
@@ -951,7 +933,6 @@ export function injectPatchApiAtlasV2FederationSettingsFederationSettingsIdConne
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -965,7 +946,7 @@ export function injectPatchApiAtlasV2FederationSettingsFederationSettingsIdConne
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdRoleMappingsQueryKey(
@@ -1072,7 +1053,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1083,7 +1063,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdRoleMappingsMutationKey() {
@@ -1160,7 +1140,6 @@ export function injectPostApiAtlasV2FederationSettingsFederationSettingsIdConnec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1174,7 +1153,7 @@ export function injectPostApiAtlasV2FederationSettingsFederationSettingsIdConnec
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdRoleMappingsIdQueryKey(
@@ -1281,7 +1260,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1292,7 +1270,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdConnectedO
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdRoleMappingsIdMutationKey() {
@@ -1369,7 +1347,6 @@ export function injectPutApiAtlasV2FederationSettingsFederationSettingsIdConnect
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1383,7 +1360,7 @@ export function injectPutApiAtlasV2FederationSettingsFederationSettingsIdConnect
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2FederationSettingsFederationSettingsIdConnectedOrgConfigsOrgIdRoleMappingsIdMutationKey() {
@@ -1462,7 +1439,6 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdConn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1476,7 +1452,7 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdConn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersQueryKey(
@@ -1579,7 +1555,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1590,7 +1565,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersMutationKey() {
@@ -1668,7 +1643,6 @@ export function injectPostApiAtlasV2FederationSettingsFederationSettingsIdIdenti
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1682,7 +1656,7 @@ export function injectPostApiAtlasV2FederationSettingsFederationSettingsIdIdenti
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersIdentityProviderIdQueryKey(
@@ -1789,7 +1763,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1800,7 +1773,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersIdentityProviderIdMutationKey() {
@@ -1879,7 +1852,6 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdIden
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1893,7 +1865,7 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdIden
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersIdentityProviderIdMutationKey() {
@@ -1970,7 +1942,6 @@ export function injectPatchApiAtlasV2FederationSettingsFederationSettingsIdIdent
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1984,7 +1955,7 @@ export function injectPatchApiAtlasV2FederationSettingsFederationSettingsIdIdent
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersIdentityProviderIdJwksMutationKey() {
@@ -2063,7 +2034,6 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdIden
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2077,7 +2047,7 @@ export function injectDeleteApiAtlasV2FederationSettingsFederationSettingsIdIden
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2FederationSettingsFederationSettingsIdIdentityProvidersIdentityProviderIdMetadataXmlQueryKey(
@@ -2184,7 +2154,6 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2195,7 +2164,7 @@ export function injectApiAtlasV2FederationSettingsFederationSettingsIdIdentityPr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsQueryKey(
@@ -2250,12 +2219,11 @@ export function injectApiAtlasV2Groups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2GroupsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsMutationKey() {
@@ -2298,7 +2266,6 @@ export function injectPostApiAtlasV2Groups<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2310,7 +2277,7 @@ export function injectPostApiAtlasV2Groups<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdQueryKey(
@@ -2385,7 +2352,6 @@ export function injectApiAtlasV2GroupsGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2393,7 +2359,7 @@ export function injectApiAtlasV2GroupsGroupId<
       ...getApiAtlasV2GroupsGroupIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMutationKey() {
@@ -2449,7 +2415,6 @@ export function injectDeleteApiAtlasV2GroupsGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2462,7 +2427,7 @@ export function injectDeleteApiAtlasV2GroupsGroupId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdMutationKey() {
@@ -2516,7 +2481,6 @@ export function injectPatchApiAtlasV2GroupsGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2529,7 +2493,7 @@ export function injectPatchApiAtlasV2GroupsGroupId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAccessMutationKey() {
@@ -2587,7 +2551,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAccess<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2600,7 +2563,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAccess<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAccessListQueryKey(
@@ -2679,7 +2642,6 @@ export function injectApiAtlasV2GroupsGroupIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2687,7 +2649,7 @@ export function injectApiAtlasV2GroupsGroupIdAccessList<
       ...getApiAtlasV2GroupsGroupIdAccessListQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAccessListMutationKey() {
@@ -2747,7 +2709,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2760,7 +2721,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAccessList<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAccessListEntryValueQueryKey(
@@ -2857,7 +2818,6 @@ export function injectApiAtlasV2GroupsGroupIdAccessListEntryValue<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2868,7 +2828,7 @@ export function injectApiAtlasV2GroupsGroupIdAccessListEntryValue<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdAccessListEntryValueMutationKey() {
@@ -2940,7 +2900,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAccessListEntryValue<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2953,7 +2912,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAccessListEntryValue<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAccessListEntryValueStatusQueryKey(
@@ -3050,7 +3009,6 @@ export function injectApiAtlasV2GroupsGroupIdAccessListEntryValueStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3061,7 +3019,7 @@ export function injectApiAtlasV2GroupsGroupIdAccessListEntryValueStatus<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdActivityFeedQueryKey(
@@ -3142,7 +3100,6 @@ export function injectApiAtlasV2GroupsGroupIdActivityFeed<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3150,7 +3107,7 @@ export function injectApiAtlasV2GroupsGroupIdActivityFeed<
       ...getApiAtlasV2GroupsGroupIdActivityFeedQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographiesGeographyModelGroupNamesModelGroupNameRateLimitsQueryKey(
@@ -3260,7 +3217,6 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographiesGeo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3271,7 +3227,7 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographiesGeo
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographiesGeographyModelGroupNamesModelGroupNameRateLimitsMutationKey() {
@@ -3348,7 +3304,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3362,7 +3317,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographiesGeographyModelGroupNamesModelGroupNameRateLimitsResetMutationKey() {
@@ -3439,7 +3394,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographie
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3453,7 +3407,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiCloudsCloudGeographie
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAiModelApiKeysQueryKey(
@@ -3540,7 +3494,6 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3548,7 +3501,7 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiKeys<
       ...getApiAtlasV2GroupsGroupIdAiModelApiKeysQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAiModelApiKeysMutationKey() {
@@ -3614,7 +3567,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3627,7 +3579,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiKeys<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyIdQueryKey(
@@ -3724,7 +3676,6 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3735,7 +3686,7 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyIdMutationKey() {
@@ -3807,7 +3758,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3820,7 +3770,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyIdMutationKey() {
@@ -3890,7 +3840,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3903,7 +3852,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAiModelApiKeysApiKeyId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAiModelApiRateLimitsQueryKey(
@@ -4000,7 +3949,6 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiRateLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4011,7 +3959,7 @@ export function injectApiAtlasV2GroupsGroupIdAiModelApiRateLimits<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAiModelApiRateLimitsResetMutationKey() {
@@ -4081,7 +4029,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiRateLimitsReset<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4094,7 +4041,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAiModelApiRateLimitsReset<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertConfigsQueryKey(
@@ -4175,7 +4122,6 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4183,7 +4129,7 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigs<
       ...getApiAtlasV2GroupsGroupIdAlertConfigsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdAlertConfigsMutationKey() {
@@ -4243,7 +4189,6 @@ export function injectPostApiAtlasV2GroupsGroupIdAlertConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4256,7 +4201,7 @@ export function injectPostApiAtlasV2GroupsGroupIdAlertConfigs<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdQueryKey(
@@ -4353,7 +4298,6 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4364,7 +4308,7 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdMutationKey() {
@@ -4434,7 +4378,6 @@ export function injectPutApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4447,7 +4390,7 @@ export function injectPutApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdMutationKey() {
@@ -4522,7 +4465,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4536,7 +4478,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdMutationKey() {
@@ -4606,7 +4548,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4620,7 +4561,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdAlertsQueryKey(
@@ -4717,7 +4658,6 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdAlerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4728,7 +4668,7 @@ export function injectApiAtlasV2GroupsGroupIdAlertConfigsAlertConfigIdAlerts<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertsQueryKey(
@@ -4803,7 +4743,6 @@ export function injectApiAtlasV2GroupsGroupIdAlerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4811,7 +4750,7 @@ export function injectApiAtlasV2GroupsGroupIdAlerts<
       ...getApiAtlasV2GroupsGroupIdAlertsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertsAlertIdQueryKey(
@@ -4904,7 +4843,6 @@ export function injectApiAtlasV2GroupsGroupIdAlertsAlertId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4912,7 +4850,7 @@ export function injectApiAtlasV2GroupsGroupIdAlertsAlertId<
       ...getApiAtlasV2GroupsGroupIdAlertsAlertIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAlertsAlertIdMutationKey() {
@@ -4982,7 +4920,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAlertsAlertId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4995,7 +4932,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAlertsAlertId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAlertsAlertIdAlertConfigsQueryKey(
@@ -5092,7 +5029,6 @@ export function injectApiAtlasV2GroupsGroupIdAlertsAlertIdAlertConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5103,7 +5039,7 @@ export function injectApiAtlasV2GroupsGroupIdAlertsAlertIdAlertConfigs<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdApiKeysQueryKey(
@@ -5180,7 +5116,6 @@ export function injectApiAtlasV2GroupsGroupIdApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5188,7 +5123,7 @@ export function injectApiAtlasV2GroupsGroupIdApiKeys<
       ...getApiAtlasV2GroupsGroupIdApiKeysQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdApiKeysMutationKey() {
@@ -5244,7 +5179,6 @@ export function injectPostApiAtlasV2GroupsGroupIdApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5257,7 +5191,7 @@ export function injectPostApiAtlasV2GroupsGroupIdApiKeys<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdApiKeysApiUserIdMutationKey() {
@@ -5329,7 +5263,6 @@ export function injectPostApiAtlasV2GroupsGroupIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5342,7 +5275,7 @@ export function injectPostApiAtlasV2GroupsGroupIdApiKeysApiUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdApiKeysApiUserIdMutationKey() {
@@ -5414,7 +5347,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5427,7 +5359,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdApiKeysApiUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdApiKeysApiUserIdMutationKey() {
@@ -5497,7 +5429,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5510,7 +5441,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdApiKeysApiUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAuditLogQueryKey(
@@ -5587,7 +5518,6 @@ export function injectApiAtlasV2GroupsGroupIdAuditLog<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5595,7 +5525,7 @@ export function injectApiAtlasV2GroupsGroupIdAuditLog<
       ...getApiAtlasV2GroupsGroupIdAuditLogQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAuditLogMutationKey() {
@@ -5651,7 +5581,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAuditLog<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5664,7 +5593,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAuditLog<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdAwsCustomDNSQueryKey(
@@ -5745,7 +5674,6 @@ export function injectApiAtlasV2GroupsGroupIdAwsCustomDNS<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5753,7 +5681,7 @@ export function injectApiAtlasV2GroupsGroupIdAwsCustomDNS<
       ...getApiAtlasV2GroupsGroupIdAwsCustomDNSQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdAwsCustomDNSMutationKey() {
@@ -5817,7 +5745,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdAwsCustomDNS<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5830,7 +5757,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdAwsCustomDNS<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsQueryKey(
@@ -5931,7 +5858,6 @@ export function injectApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpoints
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5942,7 +5868,7 @@ export function injectApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpoints
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsMutationKey() {
@@ -6019,7 +5945,6 @@ export function injectPostApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6033,7 +5958,7 @@ export function injectPostApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEndpointIdQueryKey(
@@ -6137,7 +6062,6 @@ export function injectApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpoints
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6148,7 +6072,7 @@ export function injectApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpoints
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEndpointsEndpointIdMutationKey() {
@@ -6227,7 +6151,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEnd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6241,7 +6164,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupCloudProviderPrivateEnd
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdBackupExportBucketsQueryKey(
@@ -6338,7 +6261,6 @@ export function injectApiAtlasV2GroupsGroupIdBackupExportBuckets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6349,7 +6271,7 @@ export function injectApiAtlasV2GroupsGroupIdBackupExportBuckets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdBackupExportBucketsMutationKey() {
@@ -6419,7 +6341,6 @@ export function injectPostApiAtlasV2GroupsGroupIdBackupExportBuckets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6432,7 +6353,7 @@ export function injectPostApiAtlasV2GroupsGroupIdBackupExportBuckets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdQueryKey(
@@ -6533,7 +6454,6 @@ export function injectApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6544,7 +6464,7 @@ export function injectApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdMutationKey() {
@@ -6623,7 +6543,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupExportBucketsExportBuck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6637,7 +6556,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupExportBucketsExportBuck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketIdMutationKey() {
@@ -6714,7 +6633,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucke
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6728,7 +6646,107 @@ export function injectPatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucke
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+) {
+  return ['api', '/api/atlas/v2/groups/:groupId/backup/schedule', args] as const
+}
+
+export function getApiAtlasV2GroupsGroupIdBackupScheduleQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+  >({
+    queryKey: getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectApiAtlasV2GroupsGroupIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiAtlasV2GroupsGroupIdBackupScheduleQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiAtlasV2GroupsGroupIdBackupScheduleQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdBackupCompliancePolicyQueryKey(
@@ -6825,7 +6843,6 @@ export function injectApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6836,7 +6853,7 @@ export function injectApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdBackupCompliancePolicyMutationKey() {
@@ -6906,7 +6923,6 @@ export function injectPutApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6919,7 +6935,7 @@ export function injectPutApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdBackupCompliancePolicyMutationKey() {
@@ -6991,7 +7007,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7004,7 +7019,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdBackupCompliancePolicy<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdCloudProviderAccessQueryKey(
@@ -7097,7 +7112,6 @@ export function injectApiAtlasV2GroupsGroupIdCloudProviderAccess<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7108,7 +7122,7 @@ export function injectApiAtlasV2GroupsGroupIdCloudProviderAccess<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdCloudProviderAccessMutationKey() {
@@ -7178,7 +7192,6 @@ export function injectPostApiAtlasV2GroupsGroupIdCloudProviderAccess<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7191,7 +7204,7 @@ export function injectPostApiAtlasV2GroupsGroupIdCloudProviderAccess<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdCloudProviderAccessCloudProviderRoleIdMutationKey() {
@@ -7270,7 +7283,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdCloudProviderAccessCloudProvi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7284,7 +7296,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdCloudProviderAccessCloudProvi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdCloudProviderAccessRoleIdQueryKey(
@@ -7381,7 +7393,6 @@ export function injectApiAtlasV2GroupsGroupIdCloudProviderAccessRoleId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7392,7 +7403,7 @@ export function injectApiAtlasV2GroupsGroupIdCloudProviderAccessRoleId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdCloudProviderAccessRoleIdMutationKey() {
@@ -7462,7 +7473,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdCloudProviderAccessRoleId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7476,7 +7486,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdCloudProviderAccessRoleId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClusterConfigurationsValidateMutationKey() {
@@ -7549,7 +7559,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClusterConfigurationsValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7563,7 +7572,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClusterConfigurationsValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersQueryKey(
@@ -7641,7 +7650,6 @@ export function injectApiAtlasV2GroupsGroupIdClusters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7649,7 +7657,7 @@ export function injectApiAtlasV2GroupsGroupIdClusters<
       ...getApiAtlasV2GroupsGroupIdClustersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersMutationKey() {
@@ -7705,7 +7713,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClusters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7718,7 +7725,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClusters<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQueryKey(
@@ -7816,7 +7823,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7827,7 +7833,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameMutationKey() {
@@ -7897,7 +7903,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7910,7 +7915,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameMutationKey() {
@@ -7980,7 +7985,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7993,7 +7997,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewDatabaseNameCollectionNameCollStatsMeasurementsQueryKey(
@@ -8103,7 +8107,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewDatab
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8114,7 +8117,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewDatab
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewCollStatsNamespacesQueryKey(
@@ -8219,7 +8222,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewCollS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8230,7 +8232,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameClusterViewCollS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSettingsQueryKey(
@@ -8331,7 +8333,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSettings
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8342,7 +8343,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSettings
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSettingsMutationKey() {
@@ -8419,7 +8420,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSet
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8433,7 +8433,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameAdaptiveSet
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInferenceQueryKey(
@@ -8536,7 +8536,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8547,7 +8546,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInferenceMutationKey() {
@@ -8624,7 +8623,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8638,7 +8636,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInferenceOperationsQueryKey(
@@ -8746,7 +8744,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8757,7 +8754,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInferenceOperationsOperationIdQueryKey(
@@ -8867,7 +8864,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8878,7 +8874,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInf
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddingInferenceResetMutationKey() {
@@ -8955,7 +8951,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8969,7 +8964,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameAutoEmbeddin
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameAutoScalingConfigurationQueryKey(
@@ -9071,7 +9066,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoScalingConfi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9082,7 +9076,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameAutoScalingConfi
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupExportsQueryKey(
@@ -9183,7 +9177,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupExports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9194,7 +9187,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupExports<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupExportsMutationKey() {
@@ -9271,7 +9264,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupExport
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9285,7 +9277,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupExport
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupExportsExportIdQueryKey(
@@ -9387,7 +9379,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupExportsExp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9398,7 +9389,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupExportsExp
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJobsQueryKey(
@@ -9499,7 +9490,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJob
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9510,7 +9500,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJob
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJobsMutationKey() {
@@ -9587,7 +9577,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9601,7 +9590,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestor
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJobsRestoreJobIdQueryKey(
@@ -9706,7 +9695,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJob
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9717,7 +9705,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJob
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupRestoreJobsRestoreJobIdMutationKey() {
@@ -9796,7 +9784,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupRest
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9810,7 +9797,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupRest
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupScheduleQueryKey(
@@ -9911,7 +9898,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSchedule<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9922,7 +9908,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSchedule<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupScheduleMutationKey() {
@@ -9999,7 +9985,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSche
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10013,7 +9998,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSche
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupScheduleMutationKey() {
@@ -10090,7 +10075,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupSched
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10104,7 +10088,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupSched
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsQueryKey(
@@ -10205,7 +10189,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10216,7 +10199,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshots<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsMutationKey() {
@@ -10293,7 +10276,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapsh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10307,7 +10289,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapsh
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdQueryKey(
@@ -10411,7 +10393,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10422,7 +10403,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdMutationKey() {
@@ -10501,7 +10482,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnap
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10515,7 +10495,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnap
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdMutationKey() {
@@ -10592,7 +10572,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnaps
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10606,7 +10585,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnaps
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdDatabasesQueryKey(
@@ -10711,7 +10690,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10722,7 +10700,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdDatabasesDatabaseNameQueryKey(
@@ -10829,7 +10807,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10840,7 +10817,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdDatabasesDatabaseNameCollectionsQueryKey(
@@ -10950,7 +10927,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10961,7 +10937,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsSnapshotIdDatabasesDatabaseNameCollectionsCollectionNameQueryKey(
@@ -11071,7 +11047,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11082,7 +11057,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsShardedClusterSnapshotIdQueryKey(
@@ -11192,7 +11167,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11203,7 +11177,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsShardedClusterSnapshotIdMutationKey() {
@@ -11282,7 +11256,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnap
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11296,7 +11269,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnap
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsShardedClustersQueryKey(
@@ -11404,7 +11377,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11415,7 +11387,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupSnapshotsS
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpointsQueryKey(
@@ -11516,7 +11488,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpoint
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11527,7 +11498,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpoint
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpointsCheckpointIdQueryKey(
@@ -11632,7 +11603,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpoint
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11643,7 +11613,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameBackupCheckpoint
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinnedQueryKey(
@@ -11744,7 +11714,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinned<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11755,7 +11724,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinned<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinnedMutationKey() {
@@ -11832,7 +11801,6 @@ export function injectPutApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11846,7 +11814,7 @@ export function injectPutApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPinnedMutationKey() {
@@ -11923,7 +11891,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11937,7 +11904,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsPi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsUnpinMutationKey() {
@@ -12014,7 +11981,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsUn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12028,7 +11994,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameCollStatsUn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobsQueryKey(
@@ -12131,7 +12097,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12142,7 +12107,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobsMutationKey() {
@@ -12220,7 +12185,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12234,7 +12198,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobsJobIdQueryKey(
@@ -12338,7 +12302,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12349,7 +12312,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobsJobIdCollectionsQueryKey(
@@ -12456,7 +12419,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12467,7 +12429,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestoreJobsJobIdCollectionsSourceNamespaceQueryKey(
@@ -12577,7 +12539,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12588,7 +12549,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameCollectionRestor
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesMutationKey() {
@@ -12661,7 +12622,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12675,7 +12635,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexes<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDatabaseNameCollectionNameQueryKey(
@@ -12782,7 +12742,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDataba
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12793,7 +12752,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesDataba
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdQueryKey(
@@ -12893,7 +12852,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12904,7 +12862,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexI
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdMutationKey() {
@@ -12982,7 +12940,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12996,7 +12953,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesIndexIdMutationKey() {
@@ -13072,7 +13029,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13086,7 +13042,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameFtsIndexesI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWritesQueryKey(
@@ -13183,7 +13139,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13194,7 +13149,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWritesCustomZoneMappingMutationKey() {
@@ -13271,7 +13226,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13285,7 +13239,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWritesCustomZoneMappingMutationKey() {
@@ -13362,7 +13316,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13376,7 +13329,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWritesManagedNamespacesMutationKey() {
@@ -13453,7 +13406,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13467,7 +13419,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrites
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWritesManagedNamespacesMutationKey() {
@@ -13544,7 +13496,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13558,7 +13509,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameGlobalWrit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameIndexMutationKey() {
@@ -13628,7 +13579,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13641,7 +13591,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameIndex<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesQueryKey(
@@ -13742,7 +13692,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchives<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13753,7 +13702,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchives<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesMutationKey() {
@@ -13830,7 +13779,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchiv
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13844,7 +13792,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchiv
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesArchiveIdQueryKey(
@@ -13946,7 +13894,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesAr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13957,7 +13904,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesAr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesArchiveIdMutationKey() {
@@ -14036,7 +13983,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArch
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14050,7 +13996,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArch
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesArchiveIdMutationKey() {
@@ -14127,7 +14073,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14141,7 +14086,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesQueryLogsGzQueryKey(
@@ -14245,7 +14190,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesQu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14256,7 +14200,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOnlineArchivesQu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimulationQueryKey(
@@ -14357,7 +14301,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimulation
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14368,7 +14311,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimulation
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimulationMutationKey() {
@@ -14445,7 +14388,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimula
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14459,7 +14401,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimula
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimulationMutationKey() {
@@ -14536,7 +14478,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14550,7 +14491,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOutageSimu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulationsQueryKey(
@@ -14651,7 +14592,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulati
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14662,7 +14602,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulati
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulationsMutationKey() {
@@ -14739,7 +14679,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14753,7 +14692,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulationsSimulationIdQueryKey(
@@ -14858,7 +14797,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulati
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14869,7 +14807,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulati
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSimulationsSimulationIdMutationKey() {
@@ -14946,7 +14884,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14960,7 +14897,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameOverloadSi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvisorDropIndexSuggestionsQueryKey(
@@ -15070,7 +15007,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15081,7 +15017,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvisorSchemaAdviceQueryKey(
@@ -15189,7 +15125,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15200,7 +15135,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvisorSuggestedIndexesQueryKey(
@@ -15308,7 +15243,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15319,7 +15253,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePerformanceAdvis
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointConnectionStringsQueryKey(
@@ -15427,7 +15361,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15438,7 +15371,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointC
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointConnectionStringsMutationKey() {
@@ -15515,7 +15448,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15529,7 +15461,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointConnectionStringsConnectionStringIdQueryKey(
@@ -15639,7 +15571,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15650,7 +15581,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointC
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointConnectionStringsConnectionStringIdMutationKey() {
@@ -15729,7 +15660,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEnd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15743,7 +15673,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEnd
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndpointConnectionStringsConnectionStringIdMutationKey() {
@@ -15820,7 +15750,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15834,7 +15763,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNamePrivateEndp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgsQueryKey(
@@ -15931,7 +15860,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15942,7 +15870,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgs<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgsMutationKey() {
@@ -16019,7 +15947,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgs
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16033,7 +15960,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameProcessArgs
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplingMutationKey() {
@@ -16110,7 +16037,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16124,7 +16050,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplin
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplingNamespaceQueryKey(
@@ -16226,7 +16152,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplingNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16237,7 +16162,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplingNam
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameQuerySamplingNamespaceMutationKey() {
@@ -16316,7 +16241,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameQuerySampl
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16330,7 +16254,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameQuerySampl
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsightsQueryShapeHashDetailsQueryKey(
@@ -16437,7 +16361,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsigh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16448,7 +16371,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsigh
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsightsSummariesQueryKey(
@@ -16556,7 +16479,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsigh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16567,7 +16489,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapeInsigh
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapesQueryKey(
@@ -16664,7 +16586,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16675,7 +16596,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapes<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapesQueryShapeHashQueryKey(
@@ -16779,7 +16700,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapesQuery
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16790,7 +16710,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapesQuery
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapesQueryShapeHashMutationKey() {
@@ -16867,7 +16787,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16881,7 +16800,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameQueryShapes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameRestartPrimariesMutationKey() {
@@ -16958,7 +16877,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRestartPrima
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16972,7 +16890,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRestartPrima
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobsQueryKey(
@@ -17069,7 +16987,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17080,7 +16997,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobs<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobsMutationKey() {
@@ -17153,7 +17070,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17167,7 +17083,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobs<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobsJobIdQueryKey(
@@ -17268,7 +17184,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobsJobId
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17279,7 +17194,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameRestoreJobsJobId
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentQueryKey(
@@ -17380,7 +17295,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeployment
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17391,7 +17305,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeployment
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentMutationKey() {
@@ -17468,7 +17382,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploy
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17482,7 +17395,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploy
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentMutationKey() {
@@ -17561,7 +17474,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchDepl
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17575,7 +17487,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchDepl
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeploymentMutationKey() {
@@ -17652,7 +17564,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeplo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17666,7 +17577,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchDeplo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesQueryKey(
@@ -17767,7 +17678,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17778,7 +17688,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexes<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesMutationKey() {
@@ -17855,7 +17765,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17869,7 +17778,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseNameCollectionNameQueryKey(
@@ -17976,7 +17885,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17987,7 +17895,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDat
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseNameCollectionNameIndexNameQueryKey(
@@ -18097,7 +18005,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18108,7 +18015,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDat
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseNameCollectionNameIndexNameMutationKey() {
@@ -18187,7 +18094,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18201,7 +18107,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesDatabaseNameCollectionNameIndexNameMutationKey() {
@@ -18278,7 +18184,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18292,7 +18197,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndex
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexIdQueryKey(
@@ -18392,7 +18297,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesInd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18403,7 +18307,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesInd
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexIdMutationKey() {
@@ -18482,7 +18386,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18496,7 +18399,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSearchInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndexesIndexIdMutationKey() {
@@ -18573,7 +18476,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18587,7 +18489,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSearchIndex
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalysesQueryKey(
@@ -18688,7 +18590,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18699,7 +18600,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalysesMutationKey() {
@@ -18776,7 +18677,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnal
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18790,7 +18690,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnal
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalysesAnalysisIdQueryKey(
@@ -18894,7 +18794,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18905,7 +18804,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalysesOperationsQueryKey(
@@ -19012,7 +18911,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19023,7 +18921,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalysesOperationsOperationIdQueryKey(
@@ -19130,7 +19028,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19141,7 +19038,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardKeyAnalyses
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsQueryKey(
@@ -19238,7 +19135,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetrics<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19249,7 +19145,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetrics<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsReplicaSetNameQueryKey(
@@ -19353,7 +19249,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsRepl
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19364,7 +19259,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsRepl
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsReplicaSetNameMeasurementsQueryKey(
@@ -19471,7 +19366,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsRepl
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19482,7 +19376,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsRepl
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsListMeasurementsQueryKey(
@@ -19587,7 +19481,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsList
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19598,7 +19491,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardMetricsList
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardingInsightsQueryKey(
@@ -19699,7 +19592,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardingInsights
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19710,7 +19602,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardingInsights
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameShardingRecommendationsQueryKey(
@@ -19812,7 +19704,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardingRecommen
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19823,7 +19714,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameShardingRecommen
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotScheduleQueryKey(
@@ -19924,7 +19815,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotSchedule
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19935,7 +19825,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotSchedule
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotScheduleMutationKey() {
@@ -20012,7 +19902,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotSch
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20026,7 +19915,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotSch
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsQueryKey(
@@ -20123,7 +20012,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20134,7 +20022,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshots<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSnapshotIdQueryKey(
@@ -20234,7 +20122,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSnapsho
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20245,7 +20132,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSnapsho
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSnapshotIdMutationKey() {
@@ -20324,7 +20211,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20338,7 +20224,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsS
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSnapshotIdMutationKey() {
@@ -20414,7 +20300,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20428,7 +20313,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSnapshotsSn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterfaceQueryKey(
@@ -20525,7 +20410,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterface<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20536,7 +20420,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterface<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterfaceMutationKey() {
@@ -20613,7 +20497,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterfac
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20627,7 +20510,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdClustersClusterNameSqlInterfac
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersClusterNameStatusQueryKey(
@@ -20724,7 +20607,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20735,7 +20617,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersClusterNameStatus<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameGrantMongoDBEmployeeAccessMutationKey() {
@@ -20814,7 +20696,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGrantMongoDB
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20828,7 +20709,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameGrantMongoDB
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNamePinFeatureCompatibilityVersionMutationKey() {
@@ -20907,7 +20788,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNamePinFeatureCo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20921,7 +20801,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNamePinFeatureCo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameRevokeMongoDBEmployeeAccessMutationKey() {
@@ -21000,7 +20880,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRevokeMongoD
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21014,7 +20893,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameRevokeMongoD
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersClusterNameUnpinFeatureCompatibilityVersionMutationKey() {
@@ -21093,7 +20972,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameUnpinFeature
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21107,7 +20985,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersClusterNameUnpinFeature
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersHostNameLogsLogNameGzQueryKey(
@@ -21204,7 +21082,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersHostNameLogsLogNameGz<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21215,7 +21092,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersHostNameLogsLogNameGz<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdClustersProviderRegionsQueryKey(
@@ -21312,7 +21189,6 @@ export function injectApiAtlasV2GroupsGroupIdClustersProviderRegions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21323,7 +21199,7 @@ export function injectApiAtlasV2GroupsGroupIdClustersProviderRegions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersTenantUpgradeMutationKey() {
@@ -21393,7 +21269,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersTenantUpgrade<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21406,7 +21281,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersTenantUpgrade<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdClustersTenantUpgradeToServerlessMutationKey() {
@@ -21483,7 +21358,6 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersTenantUpgradeToServerle
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21497,7 +21371,7 @@ export function injectPostApiAtlasV2GroupsGroupIdClustersTenantUpgradeToServerle
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdCollStatsMetricsQueryKey(
@@ -21594,7 +21468,6 @@ export function injectApiAtlasV2GroupsGroupIdCollStatsMetrics<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21605,7 +21478,7 @@ export function injectApiAtlasV2GroupsGroupIdCollStatsMetrics<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdContainersQueryKey(
@@ -21684,7 +21557,6 @@ export function injectApiAtlasV2GroupsGroupIdContainers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21692,7 +21564,7 @@ export function injectApiAtlasV2GroupsGroupIdContainers<
       ...getApiAtlasV2GroupsGroupIdContainersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdContainersMutationKey() {
@@ -21752,7 +21624,6 @@ export function injectPostApiAtlasV2GroupsGroupIdContainers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21765,7 +21636,7 @@ export function injectPostApiAtlasV2GroupsGroupIdContainers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdContainersContainerIdQueryKey(
@@ -21862,7 +21733,6 @@ export function injectApiAtlasV2GroupsGroupIdContainersContainerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21873,7 +21743,7 @@ export function injectApiAtlasV2GroupsGroupIdContainersContainerId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdContainersContainerIdMutationKey() {
@@ -21945,7 +21815,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdContainersContainerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21958,7 +21827,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdContainersContainerId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdContainersContainerIdMutationKey() {
@@ -22028,7 +21897,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdContainersContainerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22041,7 +21909,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdContainersContainerId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdContainersAllQueryKey(
@@ -22132,7 +22000,6 @@ export function injectApiAtlasV2GroupsGroupIdContainersAll<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22140,7 +22007,7 @@ export function injectApiAtlasV2GroupsGroupIdContainersAll<
       ...getApiAtlasV2GroupsGroupIdContainersAllQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdCustomDBRolesRolesQueryKey(
@@ -22237,7 +22104,6 @@ export function injectApiAtlasV2GroupsGroupIdCustomDBRolesRoles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22248,7 +22114,7 @@ export function injectApiAtlasV2GroupsGroupIdCustomDBRolesRoles<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdCustomDBRolesRolesMutationKey() {
@@ -22318,7 +22184,6 @@ export function injectPostApiAtlasV2GroupsGroupIdCustomDBRolesRoles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22331,7 +22196,7 @@ export function injectPostApiAtlasV2GroupsGroupIdCustomDBRolesRoles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleNameQueryKey(
@@ -22428,7 +22293,6 @@ export function injectApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22439,7 +22303,7 @@ export function injectApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleNameMutationKey() {
@@ -22514,7 +22378,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22528,7 +22391,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleNameMutationKey() {
@@ -22601,7 +22464,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22615,7 +22477,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdCustomDBRolesRolesRoleName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDataFederationQueryKey(
@@ -22702,7 +22564,6 @@ export function injectApiAtlasV2GroupsGroupIdDataFederation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22710,7 +22571,7 @@ export function injectApiAtlasV2GroupsGroupIdDataFederation<
       ...getApiAtlasV2GroupsGroupIdDataFederationQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdDataFederationMutationKey() {
@@ -22776,7 +22637,6 @@ export function injectPostApiAtlasV2GroupsGroupIdDataFederation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22789,7 +22649,7 @@ export function injectPostApiAtlasV2GroupsGroupIdDataFederation<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDataFederationTenantNameQueryKey(
@@ -22886,7 +22746,6 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22897,7 +22756,7 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdDataFederationTenantNameMutationKey() {
@@ -22969,7 +22828,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDataFederationTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22983,7 +22841,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDataFederationTenantName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdDataFederationTenantNameMutationKey() {
@@ -23053,7 +22911,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdDataFederationTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23066,7 +22923,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdDataFederationTenantName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsQueryKey(
@@ -23163,7 +23020,6 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23174,7 +23030,7 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameLimits<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsLimitNameQueryKey(
@@ -23274,7 +23130,6 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsLimit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23285,7 +23140,7 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsLimit
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsLimitNameMutationKey() {
@@ -23364,7 +23219,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDataFederationTenantNameLimit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23378,7 +23232,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDataFederationTenantNameLimit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdDataFederationTenantNameLimitsLimitNameMutationKey() {
@@ -23455,7 +23309,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdDataFederationTenantNameLimits
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23469,7 +23322,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdDataFederationTenantNameLimits
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDataFederationTenantNameQueryLogsGzQueryKey(
@@ -23570,7 +23423,6 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameQueryLogsGz
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23581,7 +23433,7 @@ export function injectApiAtlasV2GroupsGroupIdDataFederationTenantNameQueryLogsGz
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDatabaseUsersQueryKey(
@@ -23666,7 +23518,6 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23674,7 +23525,7 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsers<
       ...getApiAtlasV2GroupsGroupIdDatabaseUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdDatabaseUsersMutationKey() {
@@ -23738,7 +23589,6 @@ export function injectPostApiAtlasV2GroupsGroupIdDatabaseUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23751,7 +23601,7 @@ export function injectPostApiAtlasV2GroupsGroupIdDatabaseUsers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsernameQueryKey(
@@ -23852,7 +23702,6 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsername<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23863,7 +23712,7 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsername<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsernameMutationKey() {
@@ -23942,7 +23791,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUser
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23956,7 +23804,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUser
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsernameMutationKey() {
@@ -24033,7 +23881,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsern
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24047,7 +23894,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdDatabaseUsersDatabaseNameUsern
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCertsQueryKey(
@@ -24144,7 +23991,6 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24155,7 +24001,7 @@ export function injectApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCerts<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCertsMutationKey() {
@@ -24228,7 +24074,6 @@ export function injectPostApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24242,7 +24087,7 @@ export function injectPostApiAtlasV2GroupsGroupIdDatabaseUsersUsernameCerts<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDbAccessHistoryClustersClusterNameQueryKey(
@@ -24343,7 +24188,6 @@ export function injectApiAtlasV2GroupsGroupIdDbAccessHistoryClustersClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24354,7 +24198,7 @@ export function injectApiAtlasV2GroupsGroupIdDbAccessHistoryClustersClusterName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdDbAccessHistoryProcessesHostnameQueryKey(
@@ -24451,7 +24295,6 @@ export function injectApiAtlasV2GroupsGroupIdDbAccessHistoryProcessesHostname<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24462,7 +24305,7 @@ export function injectApiAtlasV2GroupsGroupIdDbAccessHistoryProcessesHostname<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdEncryptionAtRestQueryKey(
@@ -24553,7 +24396,6 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24564,7 +24406,7 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRest<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdEncryptionAtRestMutationKey() {
@@ -24632,7 +24474,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdEncryptionAtRest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24645,7 +24486,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdEncryptionAtRest<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivateEndpointsQueryKey(
@@ -24749,7 +24590,6 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24760,7 +24600,7 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivat
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivateEndpointsMutationKey() {
@@ -24837,7 +24677,6 @@ export function injectPostApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24851,7 +24690,7 @@ export function injectPostApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivateEndpointsEndpointIdQueryKey(
@@ -24958,7 +24797,6 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24969,7 +24807,7 @@ export function injectApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivat
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProviderPrivateEndpointsEndpointIdMutationKey() {
@@ -25048,7 +24886,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProvider
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25062,7 +24899,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdEncryptionAtRestCloudProvider
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdEventsQueryKey(
@@ -25137,7 +24974,6 @@ export function injectApiAtlasV2GroupsGroupIdEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25145,7 +24981,7 @@ export function injectApiAtlasV2GroupsGroupIdEvents<
       ...getApiAtlasV2GroupsGroupIdEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdEventsEventIdQueryKey(
@@ -25238,7 +25074,6 @@ export function injectApiAtlasV2GroupsGroupIdEventsEventId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25246,7 +25081,7 @@ export function injectApiAtlasV2GroupsGroupIdEventsEventId<
       ...getApiAtlasV2GroupsGroupIdEventsEventIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersQueryKey(
@@ -25327,7 +25162,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClusters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25335,7 +25169,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClusters<
       ...getApiAtlasV2GroupsGroupIdFlexClustersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdFlexClustersMutationKey() {
@@ -25395,7 +25229,6 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClusters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25408,7 +25241,7 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClusters<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersNameQueryKey(
@@ -25505,7 +25338,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25516,7 +25348,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdFlexClustersNameMutationKey() {
@@ -25588,7 +25420,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdFlexClustersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25601,7 +25432,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdFlexClustersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdFlexClustersNameMutationKey() {
@@ -25671,7 +25502,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdFlexClustersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25684,7 +25514,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdFlexClustersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupDownloadMutationKey() {
@@ -25761,7 +25591,6 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupDownload<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25775,7 +25604,7 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupDownload<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobsQueryKey(
@@ -25876,7 +25705,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25887,7 +25715,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobs<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobsMutationKey() {
@@ -25964,7 +25792,6 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25978,7 +25805,7 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobsRestoreJobIdQueryKey(
@@ -26082,7 +25909,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobsRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26093,7 +25919,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupRestoreJobsRe
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshotsQueryKey(
@@ -26190,7 +26016,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26201,7 +26026,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshots<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshotsSnapshotIdQueryKey(
@@ -26303,7 +26128,6 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshotsSnap
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26314,7 +26138,7 @@ export function injectApiAtlasV2GroupsGroupIdFlexClustersNameBackupSnapshotsSnap
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdFlexClustersTenantUpgradeMutationKey() {
@@ -26384,7 +26208,6 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersTenantUpgrade<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26397,7 +26220,7 @@ export function injectPostApiAtlasV2GroupsGroupIdFlexClustersTenantUpgrade<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsQueryKey(
@@ -26494,7 +26317,6 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetrics<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26505,7 +26327,7 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetrics<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesDatabaseNameCollectionNameIndexNameMeasurementsQueryKey(
@@ -26615,7 +26437,6 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesData
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26626,7 +26447,7 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesData
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesDatabaseNameCollectionNameMeasurementsQueryKey(
@@ -26736,7 +26557,6 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesData
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26747,7 +26567,7 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsIndexesData
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsMeasurementsQueryKey(
@@ -26848,7 +26668,6 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsMeasurement
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26859,7 +26678,7 @@ export function injectApiAtlasV2GroupsGroupIdHostsProcessIdFtsMetricsMeasurement
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdIntegrationsQueryKey(
@@ -26940,7 +26759,6 @@ export function injectApiAtlasV2GroupsGroupIdIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26948,7 +26766,7 @@ export function injectApiAtlasV2GroupsGroupIdIntegrations<
       ...getApiAtlasV2GroupsGroupIdIntegrationsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdIntegrationsIntegrationTypeQueryKey(
@@ -27045,7 +26863,6 @@ export function injectApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27056,7 +26873,7 @@ export function injectApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdIntegrationsIntegrationTypeMutationKey() {
@@ -27126,7 +26943,6 @@ export function injectPutApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27140,7 +26956,7 @@ export function injectPutApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdIntegrationsIntegrationTypeMutationKey() {
@@ -27213,7 +27029,6 @@ export function injectPostApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27227,7 +27042,7 @@ export function injectPostApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdIntegrationsIntegrationTypeMutationKey() {
@@ -27302,7 +27117,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27316,7 +27130,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdIntegrationsIntegrationType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdInvitesQueryKey(
@@ -27393,7 +27207,6 @@ export function injectApiAtlasV2GroupsGroupIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27401,7 +27214,7 @@ export function injectApiAtlasV2GroupsGroupIdInvites<
       ...getApiAtlasV2GroupsGroupIdInvitesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdInvitesMutationKey() {
@@ -27457,7 +27270,6 @@ export function injectPostApiAtlasV2GroupsGroupIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27470,7 +27282,7 @@ export function injectPostApiAtlasV2GroupsGroupIdInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdInvitesMutationKey() {
@@ -27526,7 +27338,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27539,7 +27350,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdInvitesInvitationIdQueryKey(
@@ -27636,7 +27447,6 @@ export function injectApiAtlasV2GroupsGroupIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27647,7 +27457,7 @@ export function injectApiAtlasV2GroupsGroupIdInvitesInvitationId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdInvitesInvitationIdMutationKey() {
@@ -27719,7 +27529,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27732,7 +27541,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdInvitesInvitationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdInvitesInvitationIdMutationKey() {
@@ -27802,7 +27611,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27815,7 +27623,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdInvitesInvitationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdIpAddressesQueryKey(
@@ -27896,7 +27704,6 @@ export function injectApiAtlasV2GroupsGroupIdIpAddresses<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27904,7 +27711,7 @@ export function injectApiAtlasV2GroupsGroupIdIpAddresses<
       ...getApiAtlasV2GroupsGroupIdIpAddressesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLimitsQueryKey(
@@ -27979,7 +27786,6 @@ export function injectApiAtlasV2GroupsGroupIdLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27987,7 +27793,7 @@ export function injectApiAtlasV2GroupsGroupIdLimits<
       ...getApiAtlasV2GroupsGroupIdLimitsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLimitsLimitNameQueryKey(
@@ -28084,7 +27890,6 @@ export function injectApiAtlasV2GroupsGroupIdLimitsLimitName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28095,7 +27900,7 @@ export function injectApiAtlasV2GroupsGroupIdLimitsLimitName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdLimitsLimitNameMutationKey() {
@@ -28167,7 +27972,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdLimitsLimitName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28180,7 +27984,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdLimitsLimitName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdLimitsLimitNameMutationKey() {
@@ -28250,7 +28054,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdLimitsLimitName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28263,7 +28066,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdLimitsLimitName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdLiveMigrationsMutationKey() {
@@ -28329,7 +28132,6 @@ export function injectPostApiAtlasV2GroupsGroupIdLiveMigrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28342,7 +28144,7 @@ export function injectPostApiAtlasV2GroupsGroupIdLiveMigrations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationIdQueryKey(
@@ -28439,7 +28241,6 @@ export function injectApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28450,7 +28251,7 @@ export function injectApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationIdCutoverMutationKey() {
@@ -28527,7 +28328,6 @@ export function injectPutApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationIdCut
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28541,7 +28341,7 @@ export function injectPutApiAtlasV2GroupsGroupIdLiveMigrationsLiveMigrationIdCut
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdLiveMigrationsValidateMutationKey() {
@@ -28611,7 +28411,6 @@ export function injectPostApiAtlasV2GroupsGroupIdLiveMigrationsValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28624,7 +28423,7 @@ export function injectPostApiAtlasV2GroupsGroupIdLiveMigrationsValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLiveMigrationsValidateValidationIdQueryKey(
@@ -28725,7 +28524,6 @@ export function injectApiAtlasV2GroupsGroupIdLiveMigrationsValidateValidationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28736,7 +28534,7 @@ export function injectApiAtlasV2GroupsGroupIdLiveMigrationsValidateValidationId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLogIntegrationsQueryKey(
@@ -28827,7 +28625,6 @@ export function injectApiAtlasV2GroupsGroupIdLogIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28838,7 +28635,7 @@ export function injectApiAtlasV2GroupsGroupIdLogIntegrations<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdLogIntegrationsMutationKey() {
@@ -28904,7 +28701,6 @@ export function injectPostApiAtlasV2GroupsGroupIdLogIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28917,7 +28713,7 @@ export function injectPostApiAtlasV2GroupsGroupIdLogIntegrations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdLogIntegrationsIdQueryKey(
@@ -29014,7 +28810,6 @@ export function injectApiAtlasV2GroupsGroupIdLogIntegrationsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29025,7 +28820,7 @@ export function injectApiAtlasV2GroupsGroupIdLogIntegrationsId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdLogIntegrationsIdMutationKey() {
@@ -29095,7 +28890,6 @@ export function injectPutApiAtlasV2GroupsGroupIdLogIntegrationsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29108,7 +28902,7 @@ export function injectPutApiAtlasV2GroupsGroupIdLogIntegrationsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdLogIntegrationsIdMutationKey() {
@@ -29180,7 +28974,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdLogIntegrationsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29193,7 +28986,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdLogIntegrationsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMaintenanceWindowQueryKey(
@@ -29284,7 +29077,6 @@ export function injectApiAtlasV2GroupsGroupIdMaintenanceWindow<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29295,7 +29087,7 @@ export function injectApiAtlasV2GroupsGroupIdMaintenanceWindow<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMaintenanceWindowMutationKey() {
@@ -29367,7 +29159,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMaintenanceWindow<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29380,7 +29171,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMaintenanceWindow<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdMaintenanceWindowMutationKey() {
@@ -29450,7 +29241,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdMaintenanceWindow<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29463,7 +29253,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdMaintenanceWindow<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMaintenanceWindowAutoDeferMutationKey() {
@@ -29533,7 +29323,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMaintenanceWindowAutoDefer<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29547,7 +29336,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMaintenanceWindowAutoDefer<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMaintenanceWindowDeferMutationKey() {
@@ -29617,7 +29406,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMaintenanceWindowDefer<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29630,7 +29418,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMaintenanceWindowDefer<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdManagedSlowMsQueryKey(
@@ -29715,7 +29503,6 @@ export function injectApiAtlasV2GroupsGroupIdManagedSlowMs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29723,7 +29510,7 @@ export function injectApiAtlasV2GroupsGroupIdManagedSlowMs<
       ...getApiAtlasV2GroupsGroupIdManagedSlowMsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdManagedSlowMsDisableMutationKey() {
@@ -29795,7 +29582,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdManagedSlowMsDisable<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29808,7 +29594,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdManagedSlowMsDisable<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdManagedSlowMsEnableMutationKey() {
@@ -29880,7 +29666,6 @@ export function injectPostApiAtlasV2GroupsGroupIdManagedSlowMsEnable<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29893,7 +29678,7 @@ export function injectPostApiAtlasV2GroupsGroupIdManagedSlowMsEnable<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMcpConfigsQueryKey(
@@ -29972,7 +29757,6 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29980,7 +29764,7 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigs<
       ...getApiAtlasV2GroupsGroupIdMcpConfigsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMcpConfigsMutationKey() {
@@ -30040,7 +29824,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMcpConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30053,7 +29836,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMcpConfigs<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdQueryKey(
@@ -30150,7 +29933,6 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30161,7 +29943,7 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdMutationKey() {
@@ -30233,7 +30015,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30246,7 +30027,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdMutationKey() {
@@ -30316,7 +30097,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30329,7 +30109,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsQueryKey(
@@ -30426,7 +30206,6 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30437,7 +30216,7 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecrets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsMutationKey() {
@@ -30510,7 +30289,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30524,7 +30302,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecrets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsSecretIdQueryKey(
@@ -30625,7 +30403,6 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsSecretI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30636,7 +30413,7 @@ export function injectApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsSecretI
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsSecretIdMutationKey() {
@@ -30714,7 +30491,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30728,7 +30504,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMcpConfigsMcpConfigIdSecretsS
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMetricIntegrationsQueryKey(
@@ -30821,7 +30597,6 @@ export function injectApiAtlasV2GroupsGroupIdMetricIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30832,7 +30607,7 @@ export function injectApiAtlasV2GroupsGroupIdMetricIntegrations<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMetricIntegrationsMutationKey() {
@@ -30902,7 +30677,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMetricIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30915,7 +30689,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMetricIntegrations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegrationIdQueryKey(
@@ -31016,7 +30790,6 @@ export function injectApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegration
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31027,7 +30800,7 @@ export function injectApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegration
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegrationIdMutationKey() {
@@ -31104,7 +30877,6 @@ export function injectPutApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegrat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31118,7 +30890,7 @@ export function injectPutApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegrat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMetricIntegrationsMetricIntegrationIdMutationKey() {
@@ -31197,7 +30969,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMetricIntegrationsMetricInteg
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31211,7 +30982,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMetricIntegrationsMetricInteg
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMongoDBVersionsQueryKey(
@@ -31302,7 +31073,6 @@ export function injectApiAtlasV2GroupsGroupIdMongoDBVersions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31313,7 +31083,7 @@ export function injectApiAtlasV2GroupsGroupIdMongoDBVersions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMongosTopologiesQueryKey(
@@ -31404,7 +31174,6 @@ export function injectApiAtlasV2GroupsGroupIdMongosTopologies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31415,7 +31184,7 @@ export function injectApiAtlasV2GroupsGroupIdMongosTopologies<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMongosTopologiesMutationKey() {
@@ -31481,7 +31250,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMongosTopologies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31494,7 +31262,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMongosTopologies<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdMongosTopologiesClusterNameQueryKey(
@@ -31591,7 +31359,6 @@ export function injectApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31602,7 +31369,7 @@ export function injectApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdMongosTopologiesClusterNameMutationKey() {
@@ -31677,7 +31444,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31691,7 +31457,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdMongosTopologiesClusterNameMutationKey() {
@@ -31764,7 +31530,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31778,7 +31543,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdMongosTopologiesClusterName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPeersQueryKey(
@@ -31853,7 +31618,6 @@ export function injectApiAtlasV2GroupsGroupIdPeers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31861,7 +31625,7 @@ export function injectApiAtlasV2GroupsGroupIdPeers<
       ...getApiAtlasV2GroupsGroupIdPeersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPeersMutationKey() {
@@ -31915,7 +31679,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPeers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31928,7 +31691,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPeers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPeersPeerIdQueryKey(
@@ -32019,7 +31782,6 @@ export function injectApiAtlasV2GroupsGroupIdPeersPeerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32027,7 +31789,7 @@ export function injectApiAtlasV2GroupsGroupIdPeersPeerId<
       ...getApiAtlasV2GroupsGroupIdPeersPeerIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPeersPeerIdMutationKey() {
@@ -32097,7 +31859,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPeersPeerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32110,7 +31871,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPeersPeerId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPeersPeerIdMutationKey() {
@@ -32178,7 +31939,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPeersPeerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32191,7 +31951,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPeersPeerId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceQueryKey(
@@ -32293,7 +32053,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32304,7 +32063,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceEndpointServiceIdQueryKey(
@@ -32411,7 +32170,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32422,7 +32180,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceEndpointServiceIdMutationKey() {
@@ -32501,7 +32259,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderE
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32515,7 +32272,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderE
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceEndpointServiceIdEndpointMutationKey() {
@@ -32592,7 +32349,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEnd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32606,7 +32362,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEnd
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceEndpointServiceIdEndpointEndpointIdQueryKey(
@@ -32713,7 +32469,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32724,7 +32479,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpoin
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderEndpointServiceEndpointServiceIdEndpointEndpointIdMutationKey() {
@@ -32803,7 +32558,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderE
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32817,7 +32571,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointCloudProviderE
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPrivateEndpointEndpointServiceMutationKey() {
@@ -32887,7 +32641,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointEndpointService<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32901,7 +32654,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointEndpointService<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPrivateEndpointEndpointServiceEndpointServiceIdMutationKey() {
@@ -32978,7 +32731,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointEndpointService
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32992,7 +32744,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointEndpointService
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointRegionalModeQueryKey(
@@ -33089,7 +32841,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointRegionalMode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33100,7 +32851,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointRegionalMode<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPrivateEndpointRegionalModeMutationKey() {
@@ -33170,7 +32921,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointRegionalMode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33184,7 +32934,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointRegionalMode<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceInstanceNameEndpointQueryKey(
@@ -33289,7 +33039,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33300,7 +33049,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceInstanceNameEndpointMutationKey() {
@@ -33377,7 +33126,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstan
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33391,7 +33139,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstan
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceInstanceNameEndpointEndpointIdQueryKey(
@@ -33498,7 +33246,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33509,7 +33256,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceInstanceNameEndpointEndpointIdMutationKey() {
@@ -33588,7 +33335,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInst
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33602,7 +33348,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInst
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInstanceInstanceNameEndpointEndpointIdMutationKey() {
@@ -33679,7 +33425,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInsta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33693,7 +33438,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateEndpointServerlessInsta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateIpModeQueryKey(
@@ -33778,7 +33523,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateIpMode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33786,7 +33530,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateIpMode<
       ...getApiAtlasV2GroupsGroupIdPrivateIpModeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPrivateIpModeMutationKey() {
@@ -33852,7 +33596,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateIpMode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33865,7 +33608,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPrivateIpMode<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsQueryKey(
@@ -33962,7 +33705,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33973,7 +33715,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIds<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsMutationKey() {
@@ -34050,7 +33792,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34064,7 +33805,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsEndpointIdQueryKey(
@@ -34166,7 +33907,6 @@ export function injectApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsEn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34177,7 +33917,7 @@ export function injectApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsEn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpointIdsEndpointIdMutationKey() {
@@ -34256,7 +33996,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpoin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34270,7 +34009,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPrivateNetworkSettingsEndpoin
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesQueryKey(
@@ -34349,7 +34088,6 @@ export function injectApiAtlasV2GroupsGroupIdProcesses<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34357,7 +34095,7 @@ export function injectApiAtlasV2GroupsGroupIdProcesses<
       ...getApiAtlasV2GroupsGroupIdProcessesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdQueryKey(
@@ -34454,7 +34192,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34465,7 +34202,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDatabaseNameCollectionNameCollStatsMeasurementsQueryKey(
@@ -34572,7 +34309,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabaseNameColle
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34583,7 +34319,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabaseNameColle
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdCollStatsNamespacesQueryKey(
@@ -34684,7 +34420,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdCollStatsNamespac
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34695,7 +34430,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdCollStatsNamespac
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesQueryKey(
@@ -34792,7 +34527,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabases<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34803,7 +34537,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabases<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabaseNameQueryKey(
@@ -34903,7 +34637,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabase
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34914,7 +34647,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabase
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabaseNameMeasurementsQueryKey(
@@ -35019,7 +34752,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabase
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35030,7 +34762,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDatabasesDatabase
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDisksQueryKey(
@@ -35127,7 +34859,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35138,7 +34869,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNameQueryKey(
@@ -35239,7 +34970,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35250,7 +34980,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNam
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNameMeasurementsQueryKey(
@@ -35355,7 +35085,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35366,7 +35095,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdDisksPartitionNam
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdMeasurementsQueryKey(
@@ -35463,7 +35192,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdMeasurements<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35474,7 +35202,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdMeasurements<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdvisorNamespacesQueryKey(
@@ -35582,7 +35310,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35593,7 +35320,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdvisorSlowQueryLogsQueryKey(
@@ -35701,7 +35428,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35712,7 +35438,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdvisorSuggestedIndexesQueryKey(
@@ -35820,7 +35546,6 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35831,7 +35556,7 @@ export function injectApiAtlasV2GroupsGroupIdProcessesProcessIdPerformanceAdviso
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdPushBasedLogExportQueryKey(
@@ -35924,7 +35649,6 @@ export function injectApiAtlasV2GroupsGroupIdPushBasedLogExport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35935,7 +35659,7 @@ export function injectApiAtlasV2GroupsGroupIdPushBasedLogExport<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdPushBasedLogExportMutationKey() {
@@ -36005,7 +35729,6 @@ export function injectPostApiAtlasV2GroupsGroupIdPushBasedLogExport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36018,7 +35741,7 @@ export function injectPostApiAtlasV2GroupsGroupIdPushBasedLogExport<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdPushBasedLogExportMutationKey() {
@@ -36088,7 +35811,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPushBasedLogExport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36101,7 +35823,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdPushBasedLogExport<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdPushBasedLogExportMutationKey() {
@@ -36171,7 +35893,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdPushBasedLogExport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36184,7 +35905,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdPushBasedLogExport<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdSampleDatasetLoadNameMutationKey() {
@@ -36254,7 +35975,6 @@ export function injectPostApiAtlasV2GroupsGroupIdSampleDatasetLoadName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36267,7 +35987,7 @@ export function injectPostApiAtlasV2GroupsGroupIdSampleDatasetLoadName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdSampleDatasetLoadSampleDatasetIdQueryKey(
@@ -36364,7 +36084,6 @@ export function injectApiAtlasV2GroupsGroupIdSampleDatasetLoadSampleDatasetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36375,7 +36094,7 @@ export function injectApiAtlasV2GroupsGroupIdSampleDatasetLoadSampleDatasetId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdSandboxSandboxConfigIdGenerateClusterDescriptionQueryKey(
@@ -36480,7 +36199,6 @@ export function injectApiAtlasV2GroupsGroupIdSandboxSandboxConfigIdGenerateClust
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36491,7 +36209,7 @@ export function injectApiAtlasV2GroupsGroupIdSandboxSandboxConfigIdGenerateClust
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServerlessQueryKey(
@@ -36570,7 +36288,6 @@ export function injectApiAtlasV2GroupsGroupIdServerless<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36578,7 +36295,7 @@ export function injectApiAtlasV2GroupsGroupIdServerless<
       ...getApiAtlasV2GroupsGroupIdServerlessQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanceAdvisorAutoIndexingQueryKey(
@@ -36686,7 +36403,6 @@ export function injectApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanceAdv
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36697,7 +36413,7 @@ export function injectApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanceAdv
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanceAdvisorAutoIndexingMutationKey() {
@@ -36774,7 +36490,6 @@ export function injectPostApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36788,7 +36503,7 @@ export function injectPostApiAtlasV2GroupsGroupIdServerlessClusterNamePerformanc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServerlessNameQueryKey(
@@ -36881,7 +36596,6 @@ export function injectApiAtlasV2GroupsGroupIdServerlessName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36889,7 +36603,7 @@ export function injectApiAtlasV2GroupsGroupIdServerlessName<
       ...getApiAtlasV2GroupsGroupIdServerlessNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServiceAccountsQueryKey(
@@ -36980,7 +36694,6 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccounts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36991,7 +36704,7 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccounts<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdServiceAccountsMutationKey() {
@@ -37057,7 +36770,6 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccounts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37070,7 +36782,7 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccounts<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServiceAccountsClientIdQueryKey(
@@ -37167,7 +36879,6 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37178,7 +36889,7 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccountsClientId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdMutationKey() {
@@ -37250,7 +36961,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37263,7 +36973,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdServiceAccountsClientIdMutationKey() {
@@ -37333,7 +37043,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37346,7 +37055,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdServiceAccountsClientId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessListQueryKey(
@@ -37447,7 +37156,6 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37458,7 +37166,7 @@ export function injectApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessList<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessListMutationKey() {
@@ -37535,7 +37243,6 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessLi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37549,7 +37256,7 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessLi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccessListIpAddressMutationKey() {
@@ -37628,7 +37335,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccess
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37642,7 +37348,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdAccess
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecretsMutationKey() {
@@ -37715,7 +37421,6 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37729,7 +37434,7 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecrets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecretsSecretIdMutationKey() {
@@ -37808,7 +37513,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecret
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37822,7 +37526,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdServiceAccountsClientIdSecret
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdInviteMutationKey() {
@@ -37895,7 +37599,6 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdInvite<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37909,7 +37612,7 @@ export function injectPostApiAtlasV2GroupsGroupIdServiceAccountsClientIdInvite<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdSettingsQueryKey(
@@ -37986,7 +37689,6 @@ export function injectApiAtlasV2GroupsGroupIdSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37994,7 +37696,7 @@ export function injectApiAtlasV2GroupsGroupIdSettings<
       ...getApiAtlasV2GroupsGroupIdSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdSettingsMutationKey() {
@@ -38050,7 +37752,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38063,7 +37764,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdSettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStandbyLinksQueryKey(
@@ -38144,7 +37845,6 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38152,7 +37852,7 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinks<
       ...getApiAtlasV2GroupsGroupIdStandbyLinksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStandbyLinksMutationKey() {
@@ -38212,7 +37912,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStandbyLinks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38225,7 +37924,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStandbyLinks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdQueryKey(
@@ -38322,7 +38021,6 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38333,7 +38031,7 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdMutationKey() {
@@ -38408,7 +38106,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38422,7 +38119,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailoversQueryKey(
@@ -38523,7 +38220,6 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailovers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38534,7 +38230,7 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailovers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailoversMutationKey() {
@@ -38611,7 +38307,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailov
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38625,7 +38320,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailov
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailoversFailoverIdQueryKey(
@@ -38729,7 +38424,6 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailoversF
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38740,7 +38434,7 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdFailoversF
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdInspectFailoverReadinessQueryKey(
@@ -38845,7 +38539,6 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdInspectFai
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38856,7 +38549,7 @@ export function injectApiAtlasV2GroupsGroupIdStandbyLinksStandbyLinkIdInspectFai
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsQueryKey(
@@ -38933,7 +38626,6 @@ export function injectApiAtlasV2GroupsGroupIdStreams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38941,7 +38633,7 @@ export function injectApiAtlasV2GroupsGroupIdStreams<
       ...getApiAtlasV2GroupsGroupIdStreamsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsMutationKey() {
@@ -38997,7 +38689,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39010,7 +38701,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreams<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameQueryKey(
@@ -39107,7 +38798,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39118,7 +38808,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameMutationKey() {
@@ -39188,7 +38878,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39201,7 +38890,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdStreamsTenantNameMutationKey() {
@@ -39271,7 +38960,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39284,7 +38972,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameAuditLogsQueryKey(
@@ -39381,7 +39069,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameAuditLogs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39392,7 +39079,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameAuditLogs<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsQueryKey(
@@ -39489,7 +39176,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39500,7 +39186,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnections<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsMutationKey() {
@@ -39573,7 +39259,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39587,7 +39272,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnections<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameQueryKey(
@@ -39689,7 +39374,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39700,7 +39384,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameMutationKey() {
@@ -39777,7 +39461,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39791,7 +39474,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameMutationKey() {
@@ -39868,7 +39551,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39882,7 +39564,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameFailoverConnectionsQueryKey(
@@ -39989,7 +39671,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40000,7 +39681,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameFailoverConnectionsMutationKey() {
@@ -40077,7 +39758,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCon
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40091,7 +39771,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCon
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameFailoverConnectionsFailoverConnectionIdQueryKey(
@@ -40201,7 +39881,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40212,7 +39891,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnect
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameFailoverConnectionsFailoverConnectionIdMutationKey() {
@@ -40291,7 +39970,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40305,7 +39983,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsConnectionNameFailoverConnectionsFailoverConnectionIdMutationKey() {
@@ -40382,7 +40060,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40396,7 +40073,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameConnectionsCo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorMutationKey() {
@@ -40469,7 +40146,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessor<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40483,7 +40159,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessor<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameQueryKey(
@@ -40583,7 +40259,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessor
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40594,7 +40269,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessor
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameMutationKey() {
@@ -40673,7 +40348,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorPro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40687,7 +40361,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorPro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameMutationKey() {
@@ -40764,7 +40438,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40778,7 +40451,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameStartMutationKey() {
@@ -40855,7 +40528,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40869,7 +40541,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameStartWithMutationKey() {
@@ -40946,7 +40618,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40960,7 +40631,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProcessorNameStopMutationKey() {
@@ -41037,7 +40708,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41051,7 +40721,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorProce
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameProcessorsQueryKey(
@@ -41148,7 +40818,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameProcessors<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41159,7 +40828,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameProcessors<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsTenantNameDownloadOperationalLogsQueryKey(
@@ -41262,7 +40931,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameDownloadOperationa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41273,7 +40941,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsTenantNameDownloadOperationa
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsAccountDetailsQueryKey(
@@ -41370,7 +41038,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsAccountDetails<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41381,7 +41048,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsAccountDetails<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsActiveVpcPeeringConnectionsQueryKey(
@@ -41478,7 +41145,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsActiveVpcPeeringConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41489,7 +41155,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsActiveVpcPeeringConnections<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsQueryKey(
@@ -41586,7 +41252,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41597,7 +41262,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsMutationKey() {
@@ -41667,7 +41332,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41681,7 +41345,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsConnectionIdQueryKey(
@@ -41784,7 +41448,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsConnec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41795,7 +41458,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsConnec
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsConnectionIdMutationKey() {
@@ -41872,7 +41535,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41886,7 +41548,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnections
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsConnectionIdMutationKey() {
@@ -41963,7 +41625,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41977,7 +41638,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdStreamsPrivateLinkConnectionsC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsQueryKey(
@@ -42074,7 +41735,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42085,7 +41745,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnections<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdMutationKey() {
@@ -42162,7 +41822,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42176,7 +41835,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdAcceptMutationKey() {
@@ -42253,7 +41912,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdA
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42267,7 +41925,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdA
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdRejectMutationKey() {
@@ -42344,7 +42002,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42358,7 +42015,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsVpcPeeringConnectionsIdR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsWithSampleConnectionsMutationKey() {
@@ -42431,7 +42088,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsWithSampleConnections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42445,7 +42101,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsWithSampleConnections<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsQueryKey(
@@ -42542,7 +42198,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoints<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42553,7 +42208,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoints<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsMutationKey() {
@@ -42626,7 +42281,6 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoint
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42640,7 +42294,7 @@ export function injectPostApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoint
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsEndpointIdQueryKey(
@@ -42743,7 +42397,6 @@ export function injectApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsEnd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42754,7 +42407,7 @@ export function injectApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsEnd
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpointsEndpointIdMutationKey() {
@@ -42833,7 +42486,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42847,7 +42499,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdStreamsWorkspacePrivateEndpoi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdTeamsQueryKey(
@@ -42922,7 +42574,6 @@ export function injectApiAtlasV2GroupsGroupIdTeams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42930,7 +42581,7 @@ export function injectApiAtlasV2GroupsGroupIdTeams<
       ...getApiAtlasV2GroupsGroupIdTeamsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdTeamsMutationKey() {
@@ -42984,7 +42635,6 @@ export function injectPostApiAtlasV2GroupsGroupIdTeams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42997,7 +42647,7 @@ export function injectPostApiAtlasV2GroupsGroupIdTeams<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdTeamsTeamIdQueryKey(
@@ -43088,7 +42738,6 @@ export function injectApiAtlasV2GroupsGroupIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43096,7 +42745,7 @@ export function injectApiAtlasV2GroupsGroupIdTeamsTeamId<
       ...getApiAtlasV2GroupsGroupIdTeamsTeamIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdTeamsTeamIdMutationKey() {
@@ -43168,7 +42817,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43181,7 +42829,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdTeamsTeamId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdTeamsTeamIdMutationKey() {
@@ -43249,7 +42897,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43262,7 +42909,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdTeamsTeamId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdUserSecurityQueryKey(
@@ -43343,7 +42990,6 @@ export function injectApiAtlasV2GroupsGroupIdUserSecurity<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43351,7 +42997,7 @@ export function injectApiAtlasV2GroupsGroupIdUserSecurity<
       ...getApiAtlasV2GroupsGroupIdUserSecurityQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2GroupsGroupIdUserSecurityMutationKey() {
@@ -43415,7 +43061,6 @@ export function injectPatchApiAtlasV2GroupsGroupIdUserSecurity<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43428,7 +43073,7 @@ export function injectPatchApiAtlasV2GroupsGroupIdUserSecurity<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdUserSecurityCustomerX509MutationKey() {
@@ -43498,7 +43143,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUserSecurityCustomerX509<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43512,7 +43156,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUserSecurityCustomerX509<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdUserSecurityLdapUserToDNMappingMutationKey() {
@@ -43589,7 +43233,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUserSecurityLdapUserToDNMappi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43603,7 +43246,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUserSecurityLdapUserToDNMappi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdUserSecurityLdapVerifyMutationKey() {
@@ -43673,7 +43316,6 @@ export function injectPostApiAtlasV2GroupsGroupIdUserSecurityLdapVerify<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43686,7 +43328,7 @@ export function injectPostApiAtlasV2GroupsGroupIdUserSecurityLdapVerify<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdUserSecurityLdapVerifyRequestIdQueryKey(
@@ -43783,7 +43425,6 @@ export function injectApiAtlasV2GroupsGroupIdUserSecurityLdapVerifyRequestId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43794,7 +43435,7 @@ export function injectApiAtlasV2GroupsGroupIdUserSecurityLdapVerifyRequestId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdUsersQueryKey(
@@ -43869,7 +43510,6 @@ export function injectApiAtlasV2GroupsGroupIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43877,7 +43517,7 @@ export function injectApiAtlasV2GroupsGroupIdUsers<
       ...getApiAtlasV2GroupsGroupIdUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdUsersMutationKey() {
@@ -43931,7 +43571,6 @@ export function injectPostApiAtlasV2GroupsGroupIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43944,7 +43583,7 @@ export function injectPostApiAtlasV2GroupsGroupIdUsers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsGroupIdUsersUserIdQueryKey(
@@ -44035,7 +43674,6 @@ export function injectApiAtlasV2GroupsGroupIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44043,7 +43681,7 @@ export function injectApiAtlasV2GroupsGroupIdUsersUserId<
       ...getApiAtlasV2GroupsGroupIdUsersUserIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2GroupsGroupIdUsersUserIdMutationKey() {
@@ -44115,7 +43753,6 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44128,7 +43765,7 @@ export function injectDeleteApiAtlasV2GroupsGroupIdUsersUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2GroupsGroupIdUsersUserIdRolesMutationKey() {
@@ -44198,7 +43835,6 @@ export function injectPutApiAtlasV2GroupsGroupIdUsersUserIdRoles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44211,7 +43847,7 @@ export function injectPutApiAtlasV2GroupsGroupIdUsersUserIdRoles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdUsersUserIdAddRoleMutationKey() {
@@ -44281,7 +43917,6 @@ export function injectPostApiAtlasV2GroupsGroupIdUsersUserIdAddRole<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44294,7 +43929,7 @@ export function injectPostApiAtlasV2GroupsGroupIdUsersUserIdAddRole<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdUsersUserIdRemoveRoleMutationKey() {
@@ -44364,7 +43999,6 @@ export function injectPostApiAtlasV2GroupsGroupIdUsersUserIdRemoveRole<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44377,7 +44011,7 @@ export function injectPostApiAtlasV2GroupsGroupIdUsersUserIdRemoveRole<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2GroupsGroupIdMigrateMutationKey() {
@@ -44431,7 +44065,6 @@ export function injectPostApiAtlasV2GroupsGroupIdMigrate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44444,7 +44077,7 @@ export function injectPostApiAtlasV2GroupsGroupIdMigrate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2GroupsByNameGroupNameQueryKey(
@@ -44519,7 +44152,6 @@ export function injectApiAtlasV2GroupsByNameGroupName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44527,7 +44159,7 @@ export function injectApiAtlasV2GroupsByNameGroupName<
       ...getApiAtlasV2GroupsByNameGroupNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsQueryKey(
@@ -44582,12 +44214,11 @@ export function injectApiAtlasV2Orgs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2OrgsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsMutationKey() {
@@ -44630,7 +44261,6 @@ export function injectPostApiAtlasV2Orgs<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44642,7 +44272,7 @@ export function injectPostApiAtlasV2Orgs<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdQueryKey(
@@ -44713,12 +44343,11 @@ export function injectApiAtlasV2OrgsOrgId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2OrgsOrgIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdMutationKey() {
@@ -44771,7 +44400,6 @@ export function injectDeleteApiAtlasV2OrgsOrgId<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44783,7 +44411,7 @@ export function injectDeleteApiAtlasV2OrgsOrgId<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdMutationKey() {
@@ -44834,7 +44462,6 @@ export function injectPatchApiAtlasV2OrgsOrgId<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44846,7 +44473,7 @@ export function injectPatchApiAtlasV2OrgsOrgId<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdActivityFeedQueryKey(
@@ -44923,7 +44550,6 @@ export function injectApiAtlasV2OrgsOrgIdActivityFeed<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44931,7 +44557,7 @@ export function injectApiAtlasV2OrgsOrgIdActivityFeed<
       ...getApiAtlasV2OrgsOrgIdActivityFeedQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdAiModelApiCloudsCloudGeographiesGeographyModelGroupNamesModelGroupNameRateLimitsQueryKey(
@@ -45041,7 +44667,6 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiCloudsCloudGeographiesGeograp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45052,7 +44677,7 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiCloudsCloudGeographiesGeograp
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdAiModelApiKeysQueryKey(
@@ -45131,7 +44756,6 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45139,7 +44763,7 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiKeys<
       ...getApiAtlasV2OrgsOrgIdAiModelApiKeysQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdAiModelApiKeysApiKeyIdQueryKey(
@@ -45236,7 +44860,6 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiKeysApiKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45247,7 +44870,7 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiKeysApiKeyId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdAiModelApiRateLimitsQueryKey(
@@ -45338,7 +44961,6 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiRateLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45349,7 +44971,7 @@ export function injectApiAtlasV2OrgsOrgIdAiModelApiRateLimits<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdApiKeysQueryKey(
@@ -45424,7 +45046,6 @@ export function injectApiAtlasV2OrgsOrgIdApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45432,7 +45053,7 @@ export function injectApiAtlasV2OrgsOrgIdApiKeys<
       ...getApiAtlasV2OrgsOrgIdApiKeysQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdApiKeysMutationKey() {
@@ -45486,7 +45107,6 @@ export function injectPostApiAtlasV2OrgsOrgIdApiKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45499,7 +45119,7 @@ export function injectPostApiAtlasV2OrgsOrgIdApiKeys<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdApiKeysApiUserIdQueryKey(
@@ -45590,7 +45210,6 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45598,7 +45217,7 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserId<
       ...getApiAtlasV2OrgsOrgIdApiKeysApiUserIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserIdMutationKey() {
@@ -45670,7 +45289,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45683,7 +45301,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdApiKeysApiUserIdMutationKey() {
@@ -45753,7 +45371,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdApiKeysApiUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45766,7 +45383,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdApiKeysApiUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListQueryKey(
@@ -45863,7 +45480,6 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45874,7 +45490,7 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessList<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListMutationKey() {
@@ -45944,7 +45560,6 @@ export function injectPostApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45957,7 +45572,7 @@ export function injectPostApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessList<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddressQueryKey(
@@ -46058,7 +45673,6 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46069,7 +45683,7 @@ export function injectApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddress<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddressMutationKey() {
@@ -46148,7 +45762,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddre
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46162,7 +45775,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdApiKeysApiUserIdAccessListIpAddre
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdAssociatedInvoicesQueryKey(
@@ -46249,7 +45862,6 @@ export function injectApiAtlasV2OrgsOrgIdAssociatedInvoices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46257,7 +45869,101 @@ export function injectApiAtlasV2OrgsOrgIdAssociatedInvoices<
       ...getApiAtlasV2OrgsOrgIdAssociatedInvoicesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+) {
+  return ['api', '/api/atlas/v2/orgs/:orgId/backup/schedule', args] as const
+}
+
+export function getApiAtlasV2OrgsOrgIdBackupScheduleQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+  >({
+    queryKey: getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectApiAtlasV2OrgsOrgIdBackupSchedule<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiAtlasV2OrgsOrgIdBackupScheduleQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiAtlasV2OrgsOrgIdBackupScheduleQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdBillingCostExplorerUsageMutationKey() {
@@ -46327,7 +46033,6 @@ export function injectPostApiAtlasV2OrgsOrgIdBillingCostExplorerUsage<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46340,7 +46045,7 @@ export function injectPostApiAtlasV2OrgsOrgIdBillingCostExplorerUsage<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdBillingCostExplorerUsageTokenQueryKey(
@@ -46437,7 +46142,6 @@ export function injectApiAtlasV2OrgsOrgIdBillingCostExplorerUsageToken<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46448,7 +46152,7 @@ export function injectApiAtlasV2OrgsOrgIdBillingCostExplorerUsageToken<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdDelegationSettingsQueryKey(
@@ -46535,7 +46239,6 @@ export function injectApiAtlasV2OrgsOrgIdDelegationSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46543,7 +46246,7 @@ export function injectApiAtlasV2OrgsOrgIdDelegationSettings<
       ...getApiAtlasV2OrgsOrgIdDelegationSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdDelegationSettingsMutationKey() {
@@ -46609,7 +46312,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdDelegationSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46622,7 +46324,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdDelegationSettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdEventsQueryKey(
@@ -46697,7 +46399,6 @@ export function injectApiAtlasV2OrgsOrgIdEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46705,7 +46406,7 @@ export function injectApiAtlasV2OrgsOrgIdEvents<
       ...getApiAtlasV2OrgsOrgIdEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdEventsEventIdQueryKey(
@@ -46792,7 +46493,6 @@ export function injectApiAtlasV2OrgsOrgIdEventsEventId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46800,7 +46500,7 @@ export function injectApiAtlasV2OrgsOrgIdEventsEventId<
       ...getApiAtlasV2OrgsOrgIdEventsEventIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdFederationSettingsQueryKey(
@@ -46887,7 +46587,6 @@ export function injectApiAtlasV2OrgsOrgIdFederationSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46895,7 +46594,7 @@ export function injectApiAtlasV2OrgsOrgIdFederationSettings<
       ...getApiAtlasV2OrgsOrgIdFederationSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdGroupsQueryKey(
@@ -46970,7 +46669,6 @@ export function injectApiAtlasV2OrgsOrgIdGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46978,7 +46676,7 @@ export function injectApiAtlasV2OrgsOrgIdGroups<
       ...getApiAtlasV2OrgsOrgIdGroupsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvitesQueryKey(
@@ -47053,7 +46751,6 @@ export function injectApiAtlasV2OrgsOrgIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47061,7 +46758,7 @@ export function injectApiAtlasV2OrgsOrgIdInvites<
       ...getApiAtlasV2OrgsOrgIdInvitesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdInvitesMutationKey() {
@@ -47115,7 +46812,6 @@ export function injectPostApiAtlasV2OrgsOrgIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47128,7 +46824,7 @@ export function injectPostApiAtlasV2OrgsOrgIdInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdInvitesMutationKey() {
@@ -47182,7 +46878,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47195,7 +46890,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvitesInvitationIdQueryKey(
@@ -47292,7 +46987,6 @@ export function injectApiAtlasV2OrgsOrgIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47303,7 +46997,7 @@ export function injectApiAtlasV2OrgsOrgIdInvitesInvitationId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdInvitesInvitationIdMutationKey() {
@@ -47375,7 +47069,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47388,7 +47081,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdInvitesInvitationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdInvitesInvitationIdMutationKey() {
@@ -47458,7 +47151,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdInvitesInvitationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47471,7 +47163,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdInvitesInvitationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesQueryKey(
@@ -47546,7 +47238,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47554,7 +47245,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoices<
       ...getApiAtlasV2OrgsOrgIdInvoicesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdQueryKey(
@@ -47647,7 +47338,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47655,7 +47345,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceId<
       ...getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdCsvQueryKey(
@@ -47752,7 +47442,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdCsv<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47763,7 +47452,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdCsv<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdLineItemsSearchQueryKey(
@@ -47860,7 +47549,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdLineItemsSearch<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47871,7 +47559,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdLineItemsSearch<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReportsQueryKey(
@@ -47968,7 +47656,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47979,7 +47666,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReports<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReportsMutationKey() {
@@ -48049,7 +47736,6 @@ export function injectPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48062,7 +47748,7 @@ export function injectPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReports<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReportsReportIdQueryKey(
@@ -48159,7 +47845,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReportsReportId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48170,7 +47855,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesInvoiceIdReportsReportId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdGenerateAndDownloadReportMutationKey() {
@@ -48247,7 +47932,6 @@ export function injectPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdGenerateAndDownloa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48261,7 +47945,7 @@ export function injectPostApiAtlasV2OrgsOrgIdInvoicesInvoiceIdGenerateAndDownloa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdInvoicesPendingQueryKey(
@@ -48352,7 +48036,6 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesPending<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48360,7 +48043,7 @@ export function injectApiAtlasV2OrgsOrgIdInvoicesPending<
       ...getApiAtlasV2OrgsOrgIdInvoicesPendingQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdLiveMigrationsAvailableProjectsQueryKey(
@@ -48457,7 +48140,6 @@ export function injectApiAtlasV2OrgsOrgIdLiveMigrationsAvailableProjects<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48468,7 +48150,7 @@ export function injectApiAtlasV2OrgsOrgIdLiveMigrationsAvailableProjects<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokensMutationKey() {
@@ -48538,7 +48220,6 @@ export function injectPostApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokens<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48551,7 +48232,7 @@ export function injectPostApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokens<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokensMutationKey() {
@@ -48623,7 +48304,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokens<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48636,7 +48316,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdLiveMigrationsLinkTokens<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdLogIntegrationsQueryKey(
@@ -48717,7 +48397,6 @@ export function injectApiAtlasV2OrgsOrgIdLogIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48725,7 +48404,7 @@ export function injectApiAtlasV2OrgsOrgIdLogIntegrations<
       ...getApiAtlasV2OrgsOrgIdLogIntegrationsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdLogIntegrationsMutationKey() {
@@ -48785,7 +48464,6 @@ export function injectPostApiAtlasV2OrgsOrgIdLogIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48798,7 +48476,7 @@ export function injectPostApiAtlasV2OrgsOrgIdLogIntegrations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationIdQueryKey(
@@ -48895,7 +48573,6 @@ export function injectApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48906,7 +48583,7 @@ export function injectApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationIdMutationKey() {
@@ -48976,7 +48653,6 @@ export function injectPutApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48990,7 +48666,7 @@ export function injectPutApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationIdMutationKey() {
@@ -49065,7 +48741,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49079,7 +48754,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdLogIntegrationsLogIntegrationId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdMaintenanceSettingsQueryKey(
@@ -49170,7 +48845,6 @@ export function injectApiAtlasV2OrgsOrgIdMaintenanceSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49181,7 +48855,7 @@ export function injectApiAtlasV2OrgsOrgIdMaintenanceSettings<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdMaintenanceSettingsMutationKey() {
@@ -49247,7 +48921,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdMaintenanceSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49260,7 +48933,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdMaintenanceSettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdMaintenanceSettingsResetMutationKey() {
@@ -49330,7 +49003,6 @@ export function injectPostApiAtlasV2OrgsOrgIdMaintenanceSettingsReset<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49343,7 +49015,7 @@ export function injectPostApiAtlasV2OrgsOrgIdMaintenanceSettingsReset<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdMcpConfigsQueryKey(
@@ -49418,7 +49090,6 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49426,7 +49097,7 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigs<
       ...getApiAtlasV2OrgsOrgIdMcpConfigsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdMcpConfigsMutationKey() {
@@ -49482,7 +49153,6 @@ export function injectPostApiAtlasV2OrgsOrgIdMcpConfigs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49495,7 +49165,7 @@ export function injectPostApiAtlasV2OrgsOrgIdMcpConfigs<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdQueryKey(
@@ -49592,7 +49262,6 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49603,7 +49272,7 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdMutationKey() {
@@ -49675,7 +49344,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49688,7 +49356,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdMutationKey() {
@@ -49758,7 +49426,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49771,7 +49438,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsQueryKey(
@@ -49868,7 +49535,6 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49879,7 +49545,7 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecrets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsMutationKey() {
@@ -49949,7 +49615,6 @@ export function injectPostApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49962,7 +49627,7 @@ export function injectPostApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecrets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecretIdQueryKey(
@@ -50063,7 +49728,6 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecretId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50074,7 +49738,7 @@ export function injectApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecretId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecretIdMutationKey() {
@@ -50153,7 +49817,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecre
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50167,7 +49830,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdMcpConfigsMcpConfigIdSecretsSecre
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdNonCompliantResourcesQueryKey(
@@ -50258,7 +49921,6 @@ export function injectApiAtlasV2OrgsOrgIdNonCompliantResources<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50269,7 +49931,7 @@ export function injectApiAtlasV2OrgsOrgIdNonCompliantResources<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdResourcePoliciesQueryKey(
@@ -50350,7 +50012,6 @@ export function injectApiAtlasV2OrgsOrgIdResourcePolicies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50358,7 +50019,7 @@ export function injectApiAtlasV2OrgsOrgIdResourcePolicies<
       ...getApiAtlasV2OrgsOrgIdResourcePoliciesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdResourcePoliciesMutationKey() {
@@ -50418,7 +50079,6 @@ export function injectPostApiAtlasV2OrgsOrgIdResourcePolicies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50431,7 +50091,7 @@ export function injectPostApiAtlasV2OrgsOrgIdResourcePolicies<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyIdQueryKey(
@@ -50528,7 +50188,6 @@ export function injectApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50539,7 +50198,7 @@ export function injectApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyIdMutationKey() {
@@ -50612,7 +50271,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50626,7 +50284,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyIdMutationKey() {
@@ -50699,7 +50357,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50713,7 +50370,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdResourcePoliciesResourcePolicyId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdResourcePoliciesValidateMutationKey() {
@@ -50783,7 +50440,6 @@ export function injectPostApiAtlasV2OrgsOrgIdResourcePoliciesValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50796,7 +50452,7 @@ export function injectPostApiAtlasV2OrgsOrgIdResourcePoliciesValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdSandboxConfigQueryKey(
@@ -50875,7 +50531,6 @@ export function injectApiAtlasV2OrgsOrgIdSandboxConfig<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50883,7 +50538,7 @@ export function injectApiAtlasV2OrgsOrgIdSandboxConfig<
       ...getApiAtlasV2OrgsOrgIdSandboxConfigQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdSandboxConfigMutationKey() {
@@ -50939,7 +50594,6 @@ export function injectPostApiAtlasV2OrgsOrgIdSandboxConfig<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50952,7 +50606,7 @@ export function injectPostApiAtlasV2OrgsOrgIdSandboxConfig<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigIdQueryKey(
@@ -51049,7 +50703,6 @@ export function injectApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -51060,7 +50713,7 @@ export function injectApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigIdMutationKey() {
@@ -51132,7 +50785,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51146,7 +50798,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigIdMutationKey() {
@@ -51216,7 +50868,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51229,7 +50880,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdSandboxConfigSandboxConfigId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdServiceAccountsQueryKey(
@@ -51310,7 +50961,6 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccounts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -51318,7 +50968,7 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccounts<
       ...getApiAtlasV2OrgsOrgIdServiceAccountsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdServiceAccountsMutationKey() {
@@ -51378,7 +51028,6 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccounts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51391,7 +51040,7 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccounts<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdServiceAccountsClientIdQueryKey(
@@ -51488,7 +51137,6 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -51499,7 +51147,7 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdMutationKey() {
@@ -51571,7 +51219,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51584,7 +51231,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdServiceAccountsClientIdMutationKey() {
@@ -51654,7 +51301,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdServiceAccountsClientId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51667,7 +51313,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdServiceAccountsClientId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessListQueryKey(
@@ -51764,7 +51410,6 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -51775,7 +51420,7 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessListMutationKey() {
@@ -51848,7 +51493,6 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51862,7 +51506,7 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessListIpAddressMutationKey() {
@@ -51941,7 +51585,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -51955,7 +51598,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdAccessList
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdServiceAccountsClientIdGroupsQueryKey(
@@ -52052,7 +51695,6 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientIdGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -52063,7 +51705,7 @@ export function injectApiAtlasV2OrgsOrgIdServiceAccountsClientIdGroups<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecretsMutationKey() {
@@ -52136,7 +51778,6 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecrets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52150,7 +51791,7 @@ export function injectPostApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecrets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecretsSecretIdMutationKey() {
@@ -52228,7 +51869,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecretsSec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52242,7 +51882,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdServiceAccountsClientIdSecretsSec
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdSettingsQueryKey(
@@ -52317,7 +51957,6 @@ export function injectApiAtlasV2OrgsOrgIdSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -52325,7 +51964,7 @@ export function injectApiAtlasV2OrgsOrgIdSettings<
       ...getApiAtlasV2OrgsOrgIdSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdSettingsMutationKey() {
@@ -52379,7 +52018,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52392,7 +52030,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdSettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdTeamsQueryKey(
@@ -52467,7 +52105,6 @@ export function injectApiAtlasV2OrgsOrgIdTeams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -52475,7 +52112,7 @@ export function injectApiAtlasV2OrgsOrgIdTeams<
       ...getApiAtlasV2OrgsOrgIdTeamsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdTeamsMutationKey() {
@@ -52529,7 +52166,6 @@ export function injectPostApiAtlasV2OrgsOrgIdTeams<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52542,7 +52178,7 @@ export function injectPostApiAtlasV2OrgsOrgIdTeams<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdTeamsTeamIdQueryKey(
@@ -52623,7 +52259,6 @@ export function injectApiAtlasV2OrgsOrgIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -52631,7 +52266,7 @@ export function injectApiAtlasV2OrgsOrgIdTeamsTeamId<
       ...getApiAtlasV2OrgsOrgIdTeamsTeamIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdTeamsTeamIdMutationKey() {
@@ -52699,7 +52334,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52712,7 +52346,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdTeamsTeamId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdTeamsTeamIdMutationKey() {
@@ -52776,7 +52410,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdTeamsTeamId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52789,7 +52422,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdTeamsTeamId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdTeamsTeamIdUsersQueryKey(
@@ -52886,7 +52519,6 @@ export function injectApiAtlasV2OrgsOrgIdTeamsTeamIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -52894,7 +52526,7 @@ export function injectApiAtlasV2OrgsOrgIdTeamsTeamIdUsers<
       ...getApiAtlasV2OrgsOrgIdTeamsTeamIdUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdTeamsTeamIdUsersMutationKey() {
@@ -52964,7 +52596,6 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -52977,7 +52608,7 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdUsers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdTeamsTeamIdUsersUserIdMutationKey() {
@@ -53049,7 +52680,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdTeamsTeamIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53062,7 +52692,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdTeamsTeamIdUsersUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdTeamsTeamIdAddUserMutationKey() {
@@ -53132,7 +52762,6 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdAddUser<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53145,7 +52774,7 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdAddUser<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdTeamsTeamIdRemoveUserMutationKey() {
@@ -53215,7 +52844,6 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdRemoveUser<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53228,7 +52856,7 @@ export function injectPostApiAtlasV2OrgsOrgIdTeamsTeamIdRemoveUser<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdTeamsByNameTeamNameQueryKey(
@@ -53325,7 +52953,6 @@ export function injectApiAtlasV2OrgsOrgIdTeamsByNameTeamName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -53336,7 +52963,7 @@ export function injectApiAtlasV2OrgsOrgIdTeamsByNameTeamName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdUsersQueryKey(
@@ -53411,7 +53038,6 @@ export function injectApiAtlasV2OrgsOrgIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -53419,7 +53045,7 @@ export function injectApiAtlasV2OrgsOrgIdUsers<
       ...getApiAtlasV2OrgsOrgIdUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdUsersMutationKey() {
@@ -53473,7 +53099,6 @@ export function injectPostApiAtlasV2OrgsOrgIdUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53486,7 +53111,7 @@ export function injectPostApiAtlasV2OrgsOrgIdUsers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2OrgsOrgIdUsersUserIdQueryKey(
@@ -53567,7 +53192,6 @@ export function injectApiAtlasV2OrgsOrgIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -53575,7 +53199,7 @@ export function injectApiAtlasV2OrgsOrgIdUsersUserId<
       ...getApiAtlasV2OrgsOrgIdUsersUserIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiAtlasV2OrgsOrgIdUsersUserIdMutationKey() {
@@ -53643,7 +53267,6 @@ export function injectDeleteApiAtlasV2OrgsOrgIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53656,7 +53279,7 @@ export function injectDeleteApiAtlasV2OrgsOrgIdUsersUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiAtlasV2OrgsOrgIdUsersUserIdMutationKey() {
@@ -53720,7 +53343,6 @@ export function injectPatchApiAtlasV2OrgsOrgIdUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53733,7 +53355,7 @@ export function injectPatchApiAtlasV2OrgsOrgIdUsersUserId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiAtlasV2OrgsOrgIdUsersUserIdRolesMutationKey() {
@@ -53803,7 +53425,6 @@ export function injectPutApiAtlasV2OrgsOrgIdUsersUserIdRoles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53816,7 +53437,7 @@ export function injectPutApiAtlasV2OrgsOrgIdUsersUserIdRoles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdUsersUserIdAddRoleMutationKey() {
@@ -53886,7 +53507,6 @@ export function injectPostApiAtlasV2OrgsOrgIdUsersUserIdAddRole<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53899,7 +53519,7 @@ export function injectPostApiAtlasV2OrgsOrgIdUsersUserIdAddRole<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2OrgsOrgIdUsersUserIdRemoveRoleMutationKey() {
@@ -53969,7 +53589,6 @@ export function injectPostApiAtlasV2OrgsOrgIdUsersUserIdRemoveRole<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -53982,7 +53601,7 @@ export function injectPostApiAtlasV2OrgsOrgIdUsersUserIdRemoveRole<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2RateLimitsQueryKey(
@@ -54049,7 +53668,6 @@ export function injectApiAtlasV2RateLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54057,7 +53675,7 @@ export function injectApiAtlasV2RateLimits<
       ...getApiAtlasV2RateLimitsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2RateLimitsEndpointSetIdQueryKey(
@@ -54132,7 +53750,6 @@ export function injectApiAtlasV2RateLimitsEndpointSetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54140,7 +53757,7 @@ export function injectApiAtlasV2RateLimitsEndpointSetId<
       ...getApiAtlasV2RateLimitsEndpointSetIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2SkuServicesQueryKey(
@@ -54207,7 +53824,6 @@ export function injectApiAtlasV2SkuServices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54215,7 +53831,7 @@ export function injectApiAtlasV2SkuServices<
       ...getApiAtlasV2SkuServicesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2SkusQueryKey(
@@ -54270,12 +53886,11 @@ export function injectApiAtlasV2Skus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2SkusQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2SkusSkuIdQueryKey(
@@ -54346,12 +53961,11 @@ export function injectApiAtlasV2SkusSkuId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiAtlasV2SkusSkuIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2UnauthControlPlaneIPAddressesQueryKey(
@@ -54426,7 +54040,6 @@ export function injectApiAtlasV2UnauthControlPlaneIPAddresses<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54437,7 +54050,7 @@ export function injectApiAtlasV2UnauthControlPlaneIPAddresses<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2UnauthEphemeralClustersClusterIdQueryKey(
@@ -54528,7 +54141,6 @@ export function injectApiAtlasV2UnauthEphemeralClustersClusterId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54539,7 +54151,7 @@ export function injectApiAtlasV2UnauthEphemeralClustersClusterId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2UnauthEphemeralClustersCreateMutationKey() {
@@ -54601,7 +54213,6 @@ export function injectPostApiAtlasV2UnauthEphemeralClustersCreate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -54614,7 +54225,7 @@ export function injectPostApiAtlasV2UnauthEphemeralClustersCreate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiAtlasV2UsersMutationKey() {
@@ -54657,7 +54268,6 @@ export function injectPostApiAtlasV2Users<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -54669,7 +54279,7 @@ export function injectPostApiAtlasV2Users<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2UsersUserIdQueryKey(
@@ -54744,7 +54354,6 @@ export function injectApiAtlasV2UsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54752,7 +54361,7 @@ export function injectApiAtlasV2UsersUserId<
       ...getApiAtlasV2UsersUserIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiAtlasV2UsersByNameUserNameQueryKey(
@@ -54827,7 +54436,6 @@ export function injectApiAtlasV2UsersByNameUserName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -54835,5 +54443,5 @@ export function injectApiAtlasV2UsersByNameUserName<
       ...getApiAtlasV2UsersByNameUserNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

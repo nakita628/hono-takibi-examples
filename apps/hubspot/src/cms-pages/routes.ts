@@ -467,6 +467,7 @@ type PageType = {
     | 'en-au'
     | 'en-bb'
     | 'en-be'
+    | 'en-bg'
     | 'en-bi'
     | 'en-bm'
     | 'en-bs'
@@ -1609,6 +1610,7 @@ const PageSchema: z.ZodType<PageType> = z
         'en-au',
         'en-bb',
         'en-be',
+        'en-bg',
         'en-bi',
         'en-bm',
         'en-bs',
@@ -3237,6 +3239,7 @@ const AttachToLangPrimaryRequestVNextSchema = z
         'en-au',
         'en-bb',
         'en-be',
+        'en-bg',
         'en-bi',
         'en-bm',
         'en-bs',
@@ -3494,7 +3497,6 @@ const AttachToLangPrimaryRequestVNextSchema = z
         'haw',
         'haw-us',
         'he',
-        'he-il',
         'he-il',
         'hi',
         'hi-in',
@@ -3935,7 +3937,6 @@ const AttachToLangPrimaryRequestVNextSchema = z
         'yav',
         'yav-cm',
         'yi',
-        'yi',
         'yi-001',
         'yi-ua',
         'yo',
@@ -4143,6 +4144,7 @@ const AttachToLangPrimaryRequestVNextSchema = z
         'en-au',
         'en-bb',
         'en-be',
+        'en-bg',
         'en-bi',
         'en-bm',
         'en-bs',
@@ -5468,6 +5470,7 @@ const UpdateLanguagesRequestVNextSchema = z
             'en-au',
             'en-bb',
             'en-be',
+            'en-bg',
             'en-bi',
             'en-bm',
             'en-bs',
@@ -6225,17 +6228,35 @@ const Oauth2SecurityScheme = {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
+        'cms.pages.landing_pages.publish': '',
         'cms.pages.landing_pages.read': '',
+        'cms.pages.landing_pages.write': '',
+        'cms.pages.site_pages.publish': '',
         'cms.pages.site_pages.read': '',
-        content: '',
+        'cms.pages.site_pages.write': '',
+        'content.landing_pages.write': '',
+        'content.site_pages.write': '',
         marketplace_validation: '',
       },
     },
   },
   'x-hubspot-app-availability': {
-    'cms.pages.landing_pages.read': { user: ['public', 'private'], developer: true },
-    'cms.pages.site_pages.read': { user: ['public', 'private'], developer: true },
-    content: { portal: ['public', 'private'], developer: false },
+    'cms.pages.landing_pages.publish': { portal: ['public', 'private'], developer: false },
+    'cms.pages.landing_pages.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'cms.pages.landing_pages.write': { portal: ['public', 'private'], developer: false },
+    'cms.pages.site_pages.publish': { portal: ['public', 'private'], developer: false },
+    'cms.pages.site_pages.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'cms.pages.site_pages.write': { portal: ['public', 'private'], developer: false },
+    'content.landing_pages.write': { portal: ['public', 'private'], developer: false },
+    'content.site_pages.write': { portal: ['public', 'private'], developer: false },
     marketplace_validation: { developer: true },
   },
 }
@@ -6449,7 +6470,7 @@ export const getCmsPages202609LandingPagesRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesRoute = createRoute({
@@ -6482,7 +6503,11 @@ export const postCmsPages202609LandingPagesRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesAbTestCreateVariationRoute = createRoute({
@@ -6517,7 +6542,11 @@ export const postCmsPages202609LandingPagesAbTestCreateVariationRoute = createRo
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesAbTestEndRoute = createRoute({
@@ -6534,7 +6563,11 @@ export const postCmsPages202609LandingPagesAbTestEndRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesAbTestRerunRoute = createRoute({
@@ -6551,7 +6584,11 @@ export const postCmsPages202609LandingPagesAbTestRerunRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesBatchArchiveRoute = createRoute({
@@ -6576,7 +6613,10 @@ export const postCmsPages202609LandingPagesBatchArchiveRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesBatchCreateRoute = createRoute({
@@ -6603,7 +6643,11 @@ export const postCmsPages202609LandingPagesBatchCreateRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesBatchReadRoute = createRoute({
@@ -6647,7 +6691,7 @@ export const postCmsPages202609LandingPagesBatchReadRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesBatchUpdateRoute = createRoute({
@@ -6691,7 +6735,11 @@ export const postCmsPages202609LandingPagesBatchUpdateRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesCloneRoute = createRoute({
@@ -6714,7 +6762,11 @@ export const postCmsPages202609LandingPagesCloneRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesFoldersRoute = createRoute({
@@ -6918,7 +6970,7 @@ export const getCmsPages202609LandingPagesFoldersRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesFoldersRoute = createRoute({
@@ -6951,7 +7003,11 @@ export const postCmsPages202609LandingPagesFoldersRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesFoldersBatchArchiveRoute = createRoute({
@@ -6977,7 +7033,10 @@ export const postCmsPages202609LandingPagesFoldersBatchArchiveRoute = createRout
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesFoldersBatchCreateRoute = createRoute({
@@ -7006,7 +7065,11 @@ export const postCmsPages202609LandingPagesFoldersBatchCreateRoute = createRoute
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesFoldersBatchReadRoute = createRoute({
@@ -7052,7 +7115,7 @@ export const postCmsPages202609LandingPagesFoldersBatchReadRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesFoldersBatchUpdateRoute = createRoute({
@@ -7098,7 +7161,11 @@ export const postCmsPages202609LandingPagesFoldersBatchUpdateRoute = createRoute
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute({
@@ -7166,7 +7233,7 @@ export const getCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const deleteCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute({
@@ -7212,7 +7279,10 @@ export const deleteCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute(
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const patchCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute({
@@ -7269,7 +7339,11 @@ export const patchCmsPages202609LandingPagesFoldersObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesFoldersObjectIdRevisionsRoute = createRoute({
@@ -7367,7 +7441,7 @@ export const getCmsPages202609LandingPagesFoldersObjectIdRevisionsRoute = create
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const getCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdRoute = createRoute({
@@ -7418,7 +7492,7 @@ export const getCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdRout
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdRestoreRoute =
@@ -7469,7 +7543,11 @@ export const postCmsPages202609LandingPagesFoldersObjectIdRevisionsRevisionIdRes
       },
       default: ErrorResponse,
     },
-    security: [{ oauth2: ['content'] }],
+    security: [
+      { oauth2: ['cms.pages.landing_pages.write'] },
+      { oauth2: ['content.landing_pages.write'] },
+      { oauth2: ['cms.pages.landing_pages.publish'] },
+    ],
   })
 
 export const postCmsPages202609LandingPagesMultiLanguageAttachToLangGroupRoute = createRoute({
@@ -7489,7 +7567,7 @@ export const postCmsPages202609LandingPagesMultiLanguageAttachToLangGroupRoute =
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.landing_pages.write'] }],
 })
 
 export const postCmsPages202609LandingPagesMultiLanguageCreateLanguageVariationRoute = createRoute({
@@ -7516,7 +7594,7 @@ export const postCmsPages202609LandingPagesMultiLanguageCreateLanguageVariationR
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.landing_pages.write'] }],
 })
 
 export const postCmsPages202609LandingPagesMultiLanguageDetachFromLangGroupRoute = createRoute({
@@ -7536,7 +7614,7 @@ export const postCmsPages202609LandingPagesMultiLanguageDetachFromLangGroupRoute
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.landing_pages.write'] }],
 })
 
 export const putCmsPages202609LandingPagesMultiLanguageSetNewLangPrimaryRoute = createRoute({
@@ -7556,7 +7634,7 @@ export const putCmsPages202609LandingPagesMultiLanguageSetNewLangPrimaryRoute = 
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.landing_pages.write'] }],
 })
 
 export const postCmsPages202609LandingPagesMultiLanguageUpdateLanguagesRoute = createRoute({
@@ -7573,7 +7651,7 @@ export const postCmsPages202609LandingPagesMultiLanguageUpdateLanguagesRoute = c
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.landing_pages.write'] }],
 })
 
 export const postCmsPages202609LandingPagesScheduleRoute = createRoute({
@@ -7590,7 +7668,10 @@ export const postCmsPages202609LandingPagesScheduleRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesObjectIdRoute = createRoute({
@@ -7657,7 +7738,7 @@ export const getCmsPages202609LandingPagesObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const deleteCmsPages202609LandingPagesObjectIdRoute = createRoute({
@@ -7703,7 +7784,10 @@ export const deleteCmsPages202609LandingPagesObjectIdRoute = createRoute({
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const patchCmsPages202609LandingPagesObjectIdRoute = createRoute({
@@ -7760,7 +7844,11 @@ export const patchCmsPages202609LandingPagesObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesObjectIdDraftRoute = createRoute({
@@ -7796,7 +7884,7 @@ export const getCmsPages202609LandingPagesObjectIdDraftRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const patchCmsPages202609LandingPagesObjectIdDraftRoute = createRoute({
@@ -7836,7 +7924,11 @@ export const patchCmsPages202609LandingPagesObjectIdDraftRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesObjectIdDraftPushLiveRoute = createRoute({
@@ -7866,7 +7958,10 @@ export const postCmsPages202609LandingPagesObjectIdDraftPushLiveRoute = createRo
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesObjectIdDraftResetRoute = createRoute({
@@ -7895,7 +7990,11 @@ export const postCmsPages202609LandingPagesObjectIdDraftResetRoute = createRoute
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609LandingPagesObjectIdRevisionsRoute = createRoute({
@@ -7990,7 +8089,7 @@ export const getCmsPages202609LandingPagesObjectIdRevisionsRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const getCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRoute = createRoute({
@@ -8042,7 +8141,7 @@ export const getCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRoute = cre
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['cms.pages.landing_pages.read'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['cms.pages.landing_pages.read'] }],
 })
 
 export const postCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreRoute = createRoute({
@@ -8094,7 +8193,11 @@ export const postCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreRou
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.landing_pages.write'] },
+    { oauth2: ['content.landing_pages.write'] },
+    { oauth2: ['cms.pages.landing_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreToDraftRoute =
@@ -8151,7 +8254,11 @@ export const postCmsPages202609LandingPagesObjectIdRevisionsRevisionIdRestoreToD
       },
       default: ErrorResponse,
     },
-    security: [{ oauth2: ['content'] }],
+    security: [
+      { oauth2: ['cms.pages.landing_pages.write'] },
+      { oauth2: ['content.landing_pages.write'] },
+      { oauth2: ['cms.pages.landing_pages.publish'] },
+    ],
   })
 
 export const getCmsPages202609SitePagesRoute = createRoute({
@@ -8357,11 +8464,7 @@ export const getCmsPages202609SitePagesRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const postCmsPages202609SitePagesRoute = createRoute({
@@ -8394,7 +8497,11 @@ export const postCmsPages202609SitePagesRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesAbTestCreateVariationRoute = createRoute({
@@ -8428,7 +8535,11 @@ export const postCmsPages202609SitePagesAbTestCreateVariationRoute = createRoute
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesAbTestEndRoute = createRoute({
@@ -8445,7 +8556,11 @@ export const postCmsPages202609SitePagesAbTestEndRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesAbTestRerunRoute = createRoute({
@@ -8462,7 +8577,11 @@ export const postCmsPages202609SitePagesAbTestRerunRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesBatchArchiveRoute = createRoute({
@@ -8487,7 +8606,7 @@ export const postCmsPages202609SitePagesBatchArchiveRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['cms.pages.site_pages.publish'] }],
 })
 
 export const postCmsPages202609SitePagesBatchCreateRoute = createRoute({
@@ -8514,7 +8633,11 @@ export const postCmsPages202609SitePagesBatchCreateRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesBatchReadRoute = createRoute({
@@ -8558,11 +8681,7 @@ export const postCmsPages202609SitePagesBatchReadRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const postCmsPages202609SitePagesBatchUpdateRoute = createRoute({
@@ -8606,7 +8725,11 @@ export const postCmsPages202609SitePagesBatchUpdateRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesCloneRoute = createRoute({
@@ -8629,7 +8752,11 @@ export const postCmsPages202609SitePagesCloneRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesMultiLanguageAttachToLangGroupRoute = createRoute({
@@ -8649,7 +8776,7 @@ export const postCmsPages202609SitePagesMultiLanguageAttachToLangGroupRoute = cr
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.site_pages.write'] }],
 })
 
 export const postCmsPages202609SitePagesMultiLanguageCreateLanguageVariationRoute = createRoute({
@@ -8676,7 +8803,7 @@ export const postCmsPages202609SitePagesMultiLanguageCreateLanguageVariationRout
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.site_pages.write'] }],
 })
 
 export const postCmsPages202609SitePagesMultiLanguageDetachFromLangGroupRoute = createRoute({
@@ -8696,7 +8823,7 @@ export const postCmsPages202609SitePagesMultiLanguageDetachFromLangGroupRoute = 
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.site_pages.write'] }],
 })
 
 export const putCmsPages202609SitePagesMultiLanguageSetNewLangPrimaryRoute = createRoute({
@@ -8716,7 +8843,7 @@ export const putCmsPages202609SitePagesMultiLanguageSetNewLangPrimaryRoute = cre
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.site_pages.write'] }],
 })
 
 export const postCmsPages202609SitePagesMultiLanguageUpdateLanguagesRoute = createRoute({
@@ -8733,7 +8860,7 @@ export const postCmsPages202609SitePagesMultiLanguageUpdateLanguagesRoute = crea
     },
   },
   responses: { default: ErrorResponse },
-  security: [{ oauth2: ['content'] }],
+  security: [{ oauth2: ['content.site_pages.write'] }],
 })
 
 export const postCmsPages202609SitePagesScheduleRoute = createRoute({
@@ -8750,7 +8877,7 @@ export const postCmsPages202609SitePagesScheduleRoute = createRoute({
     },
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['cms.pages.site_pages.publish'] }],
 })
 
 export const getCmsPages202609SitePagesObjectIdRoute = createRoute({
@@ -8818,11 +8945,7 @@ export const getCmsPages202609SitePagesObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const deleteCmsPages202609SitePagesObjectIdRoute = createRoute({
@@ -8868,7 +8991,7 @@ export const deleteCmsPages202609SitePagesObjectIdRoute = createRoute({
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['cms.pages.site_pages.publish'] }],
 })
 
 export const patchCmsPages202609SitePagesObjectIdRoute = createRoute({
@@ -8925,7 +9048,11 @@ export const patchCmsPages202609SitePagesObjectIdRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609SitePagesObjectIdDraftRoute = createRoute({
@@ -8961,11 +9088,7 @@ export const getCmsPages202609SitePagesObjectIdDraftRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const patchCmsPages202609SitePagesObjectIdDraftRoute = createRoute({
@@ -9005,7 +9128,11 @@ export const patchCmsPages202609SitePagesObjectIdDraftRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesObjectIdDraftPushLiveRoute = createRoute({
@@ -9036,7 +9163,7 @@ export const postCmsPages202609SitePagesObjectIdDraftPushLiveRoute = createRoute
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['cms.pages.site_pages.publish'] }],
 })
 
 export const postCmsPages202609SitePagesObjectIdDraftResetRoute = createRoute({
@@ -9065,7 +9192,11 @@ export const postCmsPages202609SitePagesObjectIdDraftResetRoute = createRoute({
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const getCmsPages202609SitePagesObjectIdRevisionsRoute = createRoute({
@@ -9158,11 +9289,7 @@ export const getCmsPages202609SitePagesObjectIdRevisionsRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const getCmsPages202609SitePagesObjectIdRevisionsRevisionIdRoute = createRoute({
@@ -9214,11 +9341,7 @@ export const getCmsPages202609SitePagesObjectIdRevisionsRevisionIdRoute = create
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.pages.site_pages.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.pages.site_pages.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const postCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreRoute = createRoute({
@@ -9269,7 +9392,11 @@ export const postCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreRoute 
     },
     default: ErrorResponse,
   },
-  security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+  security: [
+    { oauth2: ['cms.pages.site_pages.write'] },
+    { oauth2: ['marketplace_validation'] },
+    { oauth2: ['cms.pages.site_pages.publish'] },
+  ],
 })
 
 export const postCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreToDraftRoute =
@@ -9328,5 +9455,9 @@ export const postCmsPages202609SitePagesObjectIdRevisionsRevisionIdRestoreToDraf
       },
       default: ErrorResponse,
     },
-    security: [{ oauth2: ['marketplace_validation'] }, { oauth2: ['content'] }],
+    security: [
+      { oauth2: ['cms.pages.site_pages.write'] },
+      { oauth2: ['marketplace_validation'] },
+      { oauth2: ['cms.pages.site_pages.publish'] },
+    ],
   })

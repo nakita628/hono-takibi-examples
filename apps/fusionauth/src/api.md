@@ -1,4 +1,4 @@
-<h1 id="fusionauth-api">FusionAuth API v1.70.0</h1>
+<h1 id="fusionauth-api">FusionAuth API v1.72.0</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -48059,6 +48059,11 @@ Retrieves all the tenants.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -48137,6 +48142,9 @@ Retrieves all the tenants.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -48493,6 +48501,11 @@ Retrieves all the tenants.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -48571,6 +48584,9 @@ Retrieves all the tenants.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -48956,6 +48972,11 @@ curl https://sandbox.fusionauth.io/api/tenant \
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -49034,6 +49055,9 @@ curl https://sandbox.fusionauth.io/api/tenant \
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -49425,6 +49449,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -49503,6 +49532,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -49902,6 +49934,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -49980,6 +50017,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -50336,6 +50376,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -50414,6 +50459,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -51925,6 +51973,11 @@ Searches tenants with the specified criteria and pagination.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -52003,6 +52056,9 @@ Searches tenants with the specified criteria and pagination.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -52443,6 +52499,11 @@ Retrieves the tenant for the given Id.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -52521,6 +52582,9 @@ Retrieves the tenant for the given Id.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -52877,6 +52941,11 @@ Retrieves the tenant for the given Id.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -52955,6 +53024,9 @@ Retrieves the tenant for the given Id.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -53379,6 +53451,11 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -53457,6 +53534,9 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -53848,6 +53928,11 @@ Updates the tenant with the given Id.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -53926,6 +54011,9 @@ Updates the tenant with the given Id.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -54326,6 +54414,11 @@ Updates the tenant with the given Id.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -54404,6 +54497,9 @@ Updates the tenant with the given Id.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -54760,6 +54856,11 @@ Updates the tenant with the given Id.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -54838,6 +54939,9 @@ Updates the tenant with the given Id.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -55262,6 +55366,11 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -55340,6 +55449,9 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -55731,6 +55843,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -55809,6 +55926,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -56209,6 +56329,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -56287,6 +56412,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -56643,6 +56771,11 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -56721,6 +56854,9 @@ Creates a tenant. You can optionally specify an Id for the tenant, if not provid
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -57280,6 +57416,11 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -57358,6 +57499,9 @@ curl https://sandbox.fusionauth.io/api/tenant/string \
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -57749,6 +57893,11 @@ Updates, via PATCH, the tenant with the given Id.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -57827,6 +57976,9 @@ Updates, via PATCH, the tenant with the given Id.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -58227,6 +58379,11 @@ Updates, via PATCH, the tenant with the given Id.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -58305,6 +58462,9 @@ Updates, via PATCH, the tenant with the given Id.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -58661,6 +58821,11 @@ Updates, via PATCH, the tenant with the given Id.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -58739,6 +58904,9 @@ Updates, via PATCH, the tenant with the given Id.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -107466,6 +107634,11 @@ Response for the system configuration API.
       "timePeriodInSeconds": 0,
       "enabled": true
     },
+    "passwordlessLogin": {
+      "limit": 0,
+      "timePeriodInSeconds": 0,
+      "enabled": true
+    },
     "sendEmailVerification": {
       "limit": 0,
       "timePeriodInSeconds": 0,
@@ -107544,6 +107717,9 @@ Response for the system configuration API.
     }
   },
   "webAuthnConfiguration": {
+    "allowedOrigins": [
+      "string"
+    ],
     "bootstrapWorkflow": {
       "authenticatorAttachmentPreference": "any",
       "userVerificationRequirement": "required",
@@ -108265,6 +108441,11 @@ Hold tenant phone configuration for passwordless and verification cases.
     "timePeriodInSeconds": 0,
     "enabled": true
   },
+  "passwordlessLogin": {
+    "limit": 0,
+    "timePeriodInSeconds": 0,
+    "enabled": true
+  },
   "sendEmailVerification": {
     "limit": 0,
     "timePeriodInSeconds": 0,
@@ -108305,6 +108486,7 @@ Hold tenant phone configuration for passwordless and verification cases.
 |cimdClientRegistration|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
 |failedLogin|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
 |forgotPassword|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
+|passwordlessLogin|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
 |sendEmailVerification|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
 |sendPasswordless|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
 |sendPasswordlessPhone|[RateLimitedRequestConfiguration](#schemaratelimitedrequestconfiguration)|false|none|none|
@@ -108682,6 +108864,11 @@ Hold tenant phone configuration for passwordless and verification cases.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -108760,6 +108947,9 @@ Hold tenant phone configuration for passwordless and verification cases.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -109160,6 +109350,11 @@ Hold tenant phone configuration for passwordless and verification cases.
         "timePeriodInSeconds": 0,
         "enabled": true
       },
+      "passwordlessLogin": {
+        "limit": 0,
+        "timePeriodInSeconds": 0,
+        "enabled": true
+      },
       "sendEmailVerification": {
         "limit": 0,
         "timePeriodInSeconds": 0,
@@ -109238,6 +109433,9 @@ Hold tenant phone configuration for passwordless and verification cases.
       }
     },
     "webAuthnConfiguration": {
+      "allowedOrigins": [
+        "string"
+      ],
       "bootstrapWorkflow": {
         "authenticatorAttachmentPreference": "any",
         "userVerificationRequirement": "required",
@@ -109594,6 +109792,11 @@ Hold tenant phone configuration for passwordless and verification cases.
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -109672,6 +109875,9 @@ Hold tenant phone configuration for passwordless and verification cases.
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -110150,6 +110356,11 @@ Search request for Tenants
           "timePeriodInSeconds": 0,
           "enabled": true
         },
+        "passwordlessLogin": {
+          "limit": 0,
+          "timePeriodInSeconds": 0,
+          "enabled": true
+        },
         "sendEmailVerification": {
           "limit": 0,
           "timePeriodInSeconds": 0,
@@ -110228,6 +110439,9 @@ Search request for Tenants
         }
       },
       "webAuthnConfiguration": {
+        "allowedOrigins": [
+          "string"
+        ],
         "bootstrapWorkflow": {
           "authenticatorAttachmentPreference": "any",
           "userVerificationRequirement": "required",
@@ -110388,6 +110602,9 @@ A Tenant-level policy for deleting Users.
 
 ```json
 {
+  "allowedOrigins": [
+    "string"
+  ],
   "bootstrapWorkflow": {
     "authenticatorAttachmentPreference": "any",
     "userVerificationRequirement": "required",
@@ -110411,6 +110628,7 @@ Tenant-level configuration for WebAuthn
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|allowedOrigins|[string]|false|none|none|
 |bootstrapWorkflow|[TenantWebAuthnWorkflowConfiguration](#schematenantwebauthnworkflowconfiguration)|false|none|none|
 |debug|boolean|false|none|none|
 |reauthenticationWorkflow|[TenantWebAuthnWorkflowConfiguration](#schematenantwebauthnworkflowconfiguration)|false|none|none|

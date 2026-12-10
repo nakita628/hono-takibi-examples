@@ -63,21 +63,26 @@ export function useImmutableGet<TError = unknown>(
   }
 }
 
-export function getGetConformanceKey() {
-  return ['conformance', '/conformance'] as const
+export function getGetConformanceKey(args: InferRequestType<typeof client.conformance.$get>) {
+  return ['conformance', '/conformance', args] as const
 }
 
-export function useGetConformance<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>>,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useGetConformance<TError = unknown>(
+  args: InferRequestType<typeof client.conformance.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetConformanceKey() : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetConformanceKey(args) : customKey) : null
   return {
     swrKey,
     ...useSWR<
@@ -87,23 +92,28 @@ export function useGetConformance<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.conformance.$get(undefined, clientOptions)),
+      async () => parseResponse(client.conformance.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetConformance<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>>,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useImmutableGetConformance<TError = unknown>(
+  args: InferRequestType<typeof client.conformance.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetConformanceKey() : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetConformanceKey(args) : customKey) : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -113,7 +123,7 @@ export function useImmutableGetConformance<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.conformance.$get(undefined, clientOptions)),
+      async () => parseResponse(client.conformance.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }

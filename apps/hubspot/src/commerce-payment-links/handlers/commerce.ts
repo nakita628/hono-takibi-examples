@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
-  getCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
   getCommercePaymentLinks202609PaymentLinksRoute,
-  patchCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
   postCommercePaymentLinks202609PaymentLinksRoute,
+  getCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
+  deleteCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
+  patchCommercePaymentLinks202609PaymentLinksPaymentLinkIdRoute,
 } from '../routes'
 
 export const getCommercePaymentLinks202609PaymentLinksRouteHandler: RouteHandler<

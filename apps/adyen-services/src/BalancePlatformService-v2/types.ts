@@ -1,204 +1,195 @@
 type Amount = { currency: string; value: bigint }
 type CapabilitySettings = {
-  amountPerIndustry?: { [x: string]: Amount } | undefined
-  authorizedCardUsers?: boolean | undefined
-  fundingSource?: ('credit' | 'debit' | 'prepaid')[] | undefined
-  interval?: 'daily' | 'monthly' | 'weekly' | undefined
-  maxAmount?: Amount | undefined
+  amountPerIndustry?: { [key: string]: Amount }
+  authorizedCardUsers?: boolean
+  fundingSource?: ('credit' | 'debit' | 'prepaid')[]
+  interval?: 'daily' | 'monthly' | 'weekly'
+  maxAmount?: Amount
 }
 type CapabilityProblemEntityRecursive = {
-  documents?: string[] | undefined
-  id?: string | undefined
-  type?: 'BankAccount' | 'Document' | 'LegalEntity' | undefined
+  documents?: string[]
+  id?: string
+  type?: 'BankAccount' | 'Document' | 'LegalEntity'
 }
 type CapabilityProblemEntity = {
-  documents?: string[] | undefined
-  id?: string | undefined
-  owner?: CapabilityProblemEntityRecursive | undefined
-  type?: 'BankAccount' | 'Document' | 'LegalEntity' | undefined
+  documents?: string[]
+  id?: string
+  owner?: CapabilityProblemEntityRecursive
+  type?: 'BankAccount' | 'Document' | 'LegalEntity'
 }
-type RemediatingAction = { code?: string | undefined; message?: string | undefined }
+type RemediatingAction = { code?: string; message?: string }
 type VerificationErrorRecursive = {
-  capabilities?:
-    | (
-        | 'acceptExternalFunding'
-        | 'acceptPspFunding'
-        | 'acceptTransactionInRestrictedCountries'
-        | 'acceptTransactionInRestrictedCountriesCommercial'
-        | 'acceptTransactionInRestrictedCountriesConsumer'
-        | 'acceptTransactionInRestrictedIndustries'
-        | 'acceptTransactionInRestrictedIndustriesCommercial'
-        | 'acceptTransactionInRestrictedIndustriesConsumer'
-        | 'acquiring'
-        | 'atmWithdrawal'
-        | 'atmWithdrawalCommercial'
-        | 'atmWithdrawalConsumer'
-        | 'atmWithdrawalInRestrictedCountries'
-        | 'atmWithdrawalInRestrictedCountriesCommercial'
-        | 'atmWithdrawalInRestrictedCountriesConsumer'
-        | 'authorisedPaymentInstrumentUser'
-        | 'getGrantOffers'
-        | 'issueBankAccount'
-        | 'issueCard'
-        | 'issueCardCommercial'
-        | 'issueCardConsumer'
-        | 'issueChargeCard'
-        | 'issueChargeCardCommercial'
-        | 'issueCreditLimit'
-        | 'localAcceptance'
-        | 'payout'
-        | 'payoutToTransferInstrument'
-        | 'processing'
-        | 'receiveFromBalanceAccount'
-        | 'receiveFromPlatformPayments'
-        | 'receiveFromThirdParty'
-        | 'receiveFromTransferInstrument'
-        | 'receiveGrants'
-        | 'receivePayments'
-        | 'sendToBalanceAccount'
-        | 'sendToThirdParty'
-        | 'sendToTransferInstrument'
-        | 'thirdPartyFunding'
-        | 'useCard'
-        | 'useCardCommercial'
-        | 'useCardConsumer'
-        | 'useCardInRestrictedCountries'
-        | 'useCardInRestrictedCountriesCommercial'
-        | 'useCardInRestrictedCountriesConsumer'
-        | 'useCardInRestrictedIndustries'
-        | 'useCardInRestrictedIndustriesCommercial'
-        | 'useCardInRestrictedIndustriesConsumer'
-        | 'useChargeCard'
-        | 'useChargeCardCommercial'
-        | 'withdrawFromAtm'
-        | 'withdrawFromAtmCommercial'
-        | 'withdrawFromAtmConsumer'
-        | 'withdrawFromAtmInRestrictedCountries'
-        | 'withdrawFromAtmInRestrictedCountriesCommercial'
-        | 'withdrawFromAtmInRestrictedCountriesConsumer'
-      )[]
-    | undefined
-  code?: string | undefined
-  message?: string | undefined
-  type?: 'dataMissing' | 'dataReview' | 'invalidInput' | 'pendingStatus' | undefined
-  remediatingActions?: RemediatingAction[] | undefined
+  capabilities?: (
+    | 'acceptExternalFunding'
+    | 'acceptPspFunding'
+    | 'acceptTransactionInRestrictedCountries'
+    | 'acceptTransactionInRestrictedCountriesCommercial'
+    | 'acceptTransactionInRestrictedCountriesConsumer'
+    | 'acceptTransactionInRestrictedIndustries'
+    | 'acceptTransactionInRestrictedIndustriesCommercial'
+    | 'acceptTransactionInRestrictedIndustriesConsumer'
+    | 'acquiring'
+    | 'atmWithdrawal'
+    | 'atmWithdrawalCommercial'
+    | 'atmWithdrawalConsumer'
+    | 'atmWithdrawalInRestrictedCountries'
+    | 'atmWithdrawalInRestrictedCountriesCommercial'
+    | 'atmWithdrawalInRestrictedCountriesConsumer'
+    | 'authorisedPaymentInstrumentUser'
+    | 'getGrantOffers'
+    | 'issueBankAccount'
+    | 'issueCard'
+    | 'issueCardCommercial'
+    | 'issueCardConsumer'
+    | 'issueChargeCard'
+    | 'issueChargeCardCommercial'
+    | 'issueCreditLimit'
+    | 'localAcceptance'
+    | 'payout'
+    | 'payoutToTransferInstrument'
+    | 'processing'
+    | 'receiveFromBalanceAccount'
+    | 'receiveFromPlatformPayments'
+    | 'receiveFromThirdParty'
+    | 'receiveFromTransferInstrument'
+    | 'receiveGrants'
+    | 'receivePayments'
+    | 'sendToBalanceAccount'
+    | 'sendToThirdParty'
+    | 'sendToTransferInstrument'
+    | 'thirdPartyFunding'
+    | 'useCard'
+    | 'useCardCommercial'
+    | 'useCardConsumer'
+    | 'useCardInRestrictedCountries'
+    | 'useCardInRestrictedCountriesCommercial'
+    | 'useCardInRestrictedCountriesConsumer'
+    | 'useCardInRestrictedIndustries'
+    | 'useCardInRestrictedIndustriesCommercial'
+    | 'useCardInRestrictedIndustriesConsumer'
+    | 'useChargeCard'
+    | 'useChargeCardCommercial'
+    | 'withdrawFromAtm'
+    | 'withdrawFromAtmCommercial'
+    | 'withdrawFromAtmConsumer'
+    | 'withdrawFromAtmInRestrictedCountries'
+    | 'withdrawFromAtmInRestrictedCountriesCommercial'
+    | 'withdrawFromAtmInRestrictedCountriesConsumer'
+  )[]
+  code?: string
+  message?: string
+  type?: 'dataMissing' | 'dataReview' | 'invalidInput' | 'pendingStatus'
+  remediatingActions?: RemediatingAction[]
 }
 type VerificationError = {
-  capabilities?:
-    | (
-        | 'acceptExternalFunding'
-        | 'acceptPspFunding'
-        | 'acceptTransactionInRestrictedCountries'
-        | 'acceptTransactionInRestrictedCountriesCommercial'
-        | 'acceptTransactionInRestrictedCountriesConsumer'
-        | 'acceptTransactionInRestrictedIndustries'
-        | 'acceptTransactionInRestrictedIndustriesCommercial'
-        | 'acceptTransactionInRestrictedIndustriesConsumer'
-        | 'acquiring'
-        | 'atmWithdrawal'
-        | 'atmWithdrawalCommercial'
-        | 'atmWithdrawalConsumer'
-        | 'atmWithdrawalInRestrictedCountries'
-        | 'atmWithdrawalInRestrictedCountriesCommercial'
-        | 'atmWithdrawalInRestrictedCountriesConsumer'
-        | 'authorisedPaymentInstrumentUser'
-        | 'getGrantOffers'
-        | 'issueBankAccount'
-        | 'issueCard'
-        | 'issueCardCommercial'
-        | 'issueCardConsumer'
-        | 'issueChargeCard'
-        | 'issueChargeCardCommercial'
-        | 'issueCreditLimit'
-        | 'localAcceptance'
-        | 'payout'
-        | 'payoutToTransferInstrument'
-        | 'processing'
-        | 'receiveFromBalanceAccount'
-        | 'receiveFromPlatformPayments'
-        | 'receiveFromThirdParty'
-        | 'receiveFromTransferInstrument'
-        | 'receiveGrants'
-        | 'receivePayments'
-        | 'sendToBalanceAccount'
-        | 'sendToThirdParty'
-        | 'sendToTransferInstrument'
-        | 'thirdPartyFunding'
-        | 'useCard'
-        | 'useCardCommercial'
-        | 'useCardConsumer'
-        | 'useCardInRestrictedCountries'
-        | 'useCardInRestrictedCountriesCommercial'
-        | 'useCardInRestrictedCountriesConsumer'
-        | 'useCardInRestrictedIndustries'
-        | 'useCardInRestrictedIndustriesCommercial'
-        | 'useCardInRestrictedIndustriesConsumer'
-        | 'useChargeCard'
-        | 'useChargeCardCommercial'
-        | 'withdrawFromAtm'
-        | 'withdrawFromAtmCommercial'
-        | 'withdrawFromAtmConsumer'
-        | 'withdrawFromAtmInRestrictedCountries'
-        | 'withdrawFromAtmInRestrictedCountriesCommercial'
-        | 'withdrawFromAtmInRestrictedCountriesConsumer'
-      )[]
-    | undefined
-  code?: string | undefined
-  message?: string | undefined
-  remediatingActions?: RemediatingAction[] | undefined
-  subErrors?: VerificationErrorRecursive[] | undefined
-  type?: 'dataMissing' | 'dataReview' | 'invalidInput' | 'pendingStatus' | undefined
+  capabilities?: (
+    | 'acceptExternalFunding'
+    | 'acceptPspFunding'
+    | 'acceptTransactionInRestrictedCountries'
+    | 'acceptTransactionInRestrictedCountriesCommercial'
+    | 'acceptTransactionInRestrictedCountriesConsumer'
+    | 'acceptTransactionInRestrictedIndustries'
+    | 'acceptTransactionInRestrictedIndustriesCommercial'
+    | 'acceptTransactionInRestrictedIndustriesConsumer'
+    | 'acquiring'
+    | 'atmWithdrawal'
+    | 'atmWithdrawalCommercial'
+    | 'atmWithdrawalConsumer'
+    | 'atmWithdrawalInRestrictedCountries'
+    | 'atmWithdrawalInRestrictedCountriesCommercial'
+    | 'atmWithdrawalInRestrictedCountriesConsumer'
+    | 'authorisedPaymentInstrumentUser'
+    | 'getGrantOffers'
+    | 'issueBankAccount'
+    | 'issueCard'
+    | 'issueCardCommercial'
+    | 'issueCardConsumer'
+    | 'issueChargeCard'
+    | 'issueChargeCardCommercial'
+    | 'issueCreditLimit'
+    | 'localAcceptance'
+    | 'payout'
+    | 'payoutToTransferInstrument'
+    | 'processing'
+    | 'receiveFromBalanceAccount'
+    | 'receiveFromPlatformPayments'
+    | 'receiveFromThirdParty'
+    | 'receiveFromTransferInstrument'
+    | 'receiveGrants'
+    | 'receivePayments'
+    | 'sendToBalanceAccount'
+    | 'sendToThirdParty'
+    | 'sendToTransferInstrument'
+    | 'thirdPartyFunding'
+    | 'useCard'
+    | 'useCardCommercial'
+    | 'useCardConsumer'
+    | 'useCardInRestrictedCountries'
+    | 'useCardInRestrictedCountriesCommercial'
+    | 'useCardInRestrictedCountriesConsumer'
+    | 'useCardInRestrictedIndustries'
+    | 'useCardInRestrictedIndustriesCommercial'
+    | 'useCardInRestrictedIndustriesConsumer'
+    | 'useChargeCard'
+    | 'useChargeCardCommercial'
+    | 'withdrawFromAtm'
+    | 'withdrawFromAtmCommercial'
+    | 'withdrawFromAtmConsumer'
+    | 'withdrawFromAtmInRestrictedCountries'
+    | 'withdrawFromAtmInRestrictedCountriesCommercial'
+    | 'withdrawFromAtmInRestrictedCountriesConsumer'
+  )[]
+  code?: string
+  message?: string
+  remediatingActions?: RemediatingAction[]
+  subErrors?: VerificationErrorRecursive[]
+  type?: 'dataMissing' | 'dataReview' | 'invalidInput' | 'pendingStatus'
 }
 type CapabilityProblem = {
-  entity?: CapabilityProblemEntity | undefined
-  verificationErrors?: VerificationError[] | undefined
+  entity?: CapabilityProblemEntity
+  verificationErrors?: VerificationError[]
 }
 type AccountSupportingEntityCapability = {
-  allowed?: boolean | undefined
-  allowedLevel?: 'high' | 'low' | 'medium' | 'notApplicable' | undefined
-  enabled?: boolean | undefined
-  id?: string | undefined
-  requested?: boolean | undefined
-  requestedLevel?: 'high' | 'low' | 'medium' | 'notApplicable' | undefined
-  verificationStatus?: 'invalid' | 'pending' | 'rejected' | 'valid' | undefined
+  allowed?: boolean
+  allowedLevel?: 'high' | 'low' | 'medium' | 'notApplicable'
+  enabled?: boolean
+  id?: string
+  requested?: boolean
+  requestedLevel?: 'high' | 'low' | 'medium' | 'notApplicable'
+  verificationStatus?: 'invalid' | 'pending' | 'rejected' | 'valid'
 }
 type AccountHolderCapability = {
-  allowed?: boolean | undefined
-  allowedLevel?: 'high' | 'low' | 'medium' | 'notApplicable' | undefined
-  allowedSettings?: CapabilitySettings | undefined
-  enabled?: boolean | undefined
-  problems?: CapabilityProblem[] | undefined
-  requested?: boolean | undefined
-  requestedLevel?: 'high' | 'low' | 'medium' | 'notApplicable' | undefined
-  requestedSettings?: CapabilitySettings | undefined
-  transferInstruments?: AccountSupportingEntityCapability[] | undefined
-  verificationStatus?: 'invalid' | 'pending' | 'rejected' | 'valid' | undefined
+  allowed?: boolean
+  allowedLevel?: 'high' | 'low' | 'medium' | 'notApplicable'
+  allowedSettings?: CapabilitySettings
+  enabled?: boolean
+  problems?: CapabilityProblem[]
+  requested?: boolean
+  requestedLevel?: 'high' | 'low' | 'medium' | 'notApplicable'
+  requestedSettings?: CapabilitySettings
+  transferInstruments?: AccountSupportingEntityCapability[]
+  verificationStatus?: 'invalid' | 'pending' | 'rejected' | 'valid'
 }
 type Address = {
   city: string
   country: string
   houseNumberOrName: string
   postalCode: string
-  stateOrProvince?: string | undefined
+  stateOrProvince?: string
   street: string
 }
 type Phone = { number: string; type: 'landline' | 'mobile' }
-type ContactDetails = {
-  address: Address
-  email: string
-  phone: Phone
-  webAddress?: string | undefined
-}
+type ContactDetails = { address: Address; email: string; phone: Phone; webAddress?: string }
 type AccountHolderInfo = {
-  balancePlatform?: string | undefined
-  capabilities?: { [x: string]: AccountHolderCapability } | undefined
-  contactDetails?: ContactDetails | undefined
-  description?: string | undefined
+  balancePlatform?: string
+  capabilities?: { [key: string]: AccountHolderCapability }
+  contactDetails?: ContactDetails
+  description?: string
   legalEntityId: string
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountHolderCode?: string | undefined
-  reference?: string | undefined
-  timeZone?: string | undefined
+  metadata?: { [key: string]: string }
+  migratedAccountHolderCode?: string
+  reference?: string
+  timeZone?: string
 }
 type VerificationDeadline = {
   capabilities: (
@@ -258,283 +249,258 @@ type VerificationDeadline = {
     | 'withdrawFromAtmInRestrictedCountriesCommercial'
     | 'withdrawFromAtmInRestrictedCountriesConsumer'
   )[]
-  entityIds?: string[] | undefined
+  entityIds?: string[]
   expiresAt: string
 }
 type AccountHolder = {
-  balancePlatform?: string | undefined
-  capabilities?: { [x: string]: AccountHolderCapability } | undefined
-  contactDetails?: ContactDetails | undefined
-  description?: string | undefined
+  balancePlatform?: string
+  capabilities?: { [key: string]: AccountHolderCapability }
+  contactDetails?: ContactDetails
+  description?: string
   id: string
   legalEntityId: string
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountHolderCode?: string | undefined
-  primaryBalanceAccount?: string | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'suspended' | undefined
-  timeZone?: string | undefined
-  verificationDeadlines?: VerificationDeadline[] | undefined
+  metadata?: { [key: string]: string }
+  migratedAccountHolderCode?: string
+  primaryBalanceAccount?: string
+  reference?: string
+  status?: 'active' | 'closed' | 'suspended'
+  timeZone?: string
+  verificationDeadlines?: VerificationDeadline[]
 }
 type InvalidField = { message: string; name: string; value: string }
-type JSONObject = { [x: string]: unknown }
+type JSONObject = { [key: string]: unknown }
 type RestServiceError = {
   detail: string
   errorCode: string
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  response?: JSONObject | undefined
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  response?: JSONObject
   status: number
   title: string
   type: string
 }
 type AccountHolderUpdateRequest = {
-  balancePlatform?: string | undefined
-  capabilities?: { [x: string]: AccountHolderCapability } | undefined
-  contactDetails?: ContactDetails | undefined
-  description?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountHolderCode?: string | undefined
-  primaryBalanceAccount?: string | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'suspended' | undefined
-  timeZone?: string | undefined
-  verificationDeadlines?: VerificationDeadline[] | undefined
+  balancePlatform?: string
+  capabilities?: { [key: string]: AccountHolderCapability }
+  contactDetails?: ContactDetails
+  description?: string
+  metadata?: { [key: string]: string }
+  migratedAccountHolderCode?: string
+  primaryBalanceAccount?: string
+  reference?: string
+  status?: 'active' | 'closed' | 'suspended'
+  timeZone?: string
+  verificationDeadlines?: VerificationDeadline[]
 }
-type PlatformPaymentConfiguration = {
-  salesDayClosingTime?: string | undefined
-  settlementDelayDays?: number | undefined
-}
+type PlatformPaymentConfiguration = { salesDayClosingTime?: string; settlementDelayDays?: number }
 type BalanceAccountBase = {
   accountHolderId: string
-  defaultCurrencyCode?: string | undefined
-  description?: string | undefined
+  defaultCurrencyCode?: string
+  description?: string
   id: string
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountCode?: string | undefined
-  platformPaymentConfiguration?: PlatformPaymentConfiguration | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  timeZone?: string | undefined
+  metadata?: { [key: string]: string }
+  migratedAccountCode?: string
+  platformPaymentConfiguration?: PlatformPaymentConfiguration
+  reference?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  timeZone?: string
 }
 type PaginatedBalanceAccountsResponse = {
   balanceAccounts: BalanceAccountBase[]
   hasNext: boolean
   hasPrevious: boolean
 }
-type GetTaxFormResponse = { content: string; contentType?: 'application/pdf' | undefined }
-type TransactionRuleEntityKey = {
-  entityReference?: string | undefined
-  entityType?: string | undefined
-}
-type Duration = {
-  unit?: 'days' | 'hours' | 'minutes' | 'months' | 'weeks' | undefined
-  value?: number | undefined
-}
+type GetTaxFormResponse = { content: string; contentType?: 'application/pdf' }
+type TransactionRuleEntityKey = { entityReference?: string; entityType?: string }
+type Duration = { unit?: 'days' | 'hours' | 'minutes' | 'months' | 'weeks'; value?: number }
 type TransactionRuleInterval = {
-  dayOfMonth?: number | undefined
-  dayOfWeek?:
-    | 'friday'
-    | 'monday'
-    | 'saturday'
-    | 'sunday'
-    | 'thursday'
-    | 'tuesday'
-    | 'wednesday'
-    | undefined
-  duration?: Duration | undefined
-  timeOfDay?: string | undefined
-  timeZone?: string | undefined
+  dayOfMonth?: number
+  dayOfWeek?: 'friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday'
+  duration?: Duration
+  timeOfDay?: string
+  timeZone?: string
   type: 'daily' | 'lifetime' | 'monthly' | 'perTransaction' | 'rolling' | 'sliding' | 'weekly'
 }
-type ActiveNetworkTokensRestriction = { operation: string; value?: number | undefined }
-type BrandVariantsRestriction = { operation: string; value?: string[] | undefined }
+type ActiveNetworkTokensRestriction = { operation: string; value?: number }
+type BrandVariantsRestriction = { operation: string; value?: string[] }
 type BankIdentification = {
-  country?: string | undefined
-  identification?: string | undefined
-  identificationType?: 'bic' | 'iban' | 'routingNumber' | 'sortCode' | undefined
+  country?: string
+  identification?: string
+  identificationType?: 'bic' | 'iban' | 'routingNumber' | 'sortCode'
 }
-type CounterpartyBankRestriction = { operation: string; value?: BankIdentification[] | undefined }
+type CounterpartyBankRestriction = { operation: string; value?: BankIdentification[] }
 type CounterpartyTypesRestriction = {
   operation: string
-  value?: ('balanceAccount' | 'bankAccount' | 'card' | 'transferInstrument')[] | undefined
+  value?: ('balanceAccount' | 'bankAccount' | 'card' | 'transferInstrument')[]
 }
-type CountriesRestriction = { operation: string; value?: string[] | undefined }
+type CountriesRestriction = { operation: string; value?: string[] }
 type DayOfWeekRestriction = {
   operation: string
-  value?:
-    | ('friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday')[]
-    | undefined
+  value?: ('friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday')[]
 }
-type DifferentCurrenciesRestriction = { operation: string; value?: boolean | undefined }
+type DifferentCurrenciesRestriction = { operation: string; value?: boolean }
 type EntryModesRestriction = {
   operation: string
-  value?:
-    | (
-        | 'barcode'
-        | 'chip'
-        | 'cof'
-        | 'contactless'
-        | 'magstripe'
-        | 'manual'
-        | 'ocr'
-        | 'server'
-        | 'unknown'
-      )[]
-    | undefined
+  value?: (
+    | 'barcode'
+    | 'chip'
+    | 'cof'
+    | 'contactless'
+    | 'magstripe'
+    | 'manual'
+    | 'ocr'
+    | 'server'
+    | 'unknown'
+  )[]
 }
-type InternationalTransactionRestriction = { operation: string; value?: boolean | undefined }
-type MatchingTransactionsRestriction = { operation: string; value?: number | undefined }
+type InternationalTransactionRestriction = { operation: string; value?: boolean }
+type MatchingTransactionsRestriction = { operation: string; value?: number }
 type MatchingValuesRestriction = {
   operation: string
-  value?: ('acquirerId' | 'amount' | 'currency' | 'merchantId' | 'merchantName')[] | undefined
+  value?: ('acquirerId' | 'amount' | 'currency' | 'merchantId' | 'merchantName')[]
 }
-type MccsRestriction = { operation: string; value?: string[] | undefined }
+type MccsRestriction = { operation: string; value?: string[] }
 type StringMatch = {
-  operation?: 'contains' | 'endsWith' | 'isEqualTo' | 'startsWith' | undefined
-  value?: string | undefined
+  operation?: 'contains' | 'endsWith' | 'isEqualTo' | 'startsWith'
+  value?: string
 }
-type MerchantNamesRestriction = { operation: string; value?: StringMatch[] | undefined }
-type MerchantAcquirerPair = { acquirerId?: string | undefined; merchantId?: string | undefined }
-type MerchantsRestriction = { operation: string; value?: MerchantAcquirerPair[] | undefined }
+type MerchantNamesRestriction = { operation: string; value?: StringMatch[] }
+type MerchantAcquirerPair = { acquirerId?: string; merchantId?: string }
+type MerchantsRestriction = { operation: string; value?: MerchantAcquirerPair[] }
 type ProcessingTypesRestriction = {
   operation: string
-  value?:
-    | (
-        | 'atmWithdraw'
-        | 'balanceInquiry'
-        | 'ecommerce'
-        | 'moto'
-        | 'pos'
-        | 'recurring'
-        | 'token'
-        | 'unknown'
-      )[]
-    | undefined
+  value?: (
+    | 'atmWithdraw'
+    | 'balanceInquiry'
+    | 'ecommerce'
+    | 'moto'
+    | 'pos'
+    | 'recurring'
+    | 'token'
+    | 'unknown'
+  )[]
 }
-type RiskScores = { mastercard?: number | undefined; visa?: number | undefined }
-type RiskScoresRestriction = { operation: string; value?: RiskScores | undefined }
-type SameAmountRestriction = { operation: string; value?: boolean | undefined }
-type SameCounterpartyRestriction = { operation: string; value?: boolean | undefined }
+type RiskScores = { mastercard?: number; visa?: number }
+type RiskScoresRestriction = { operation: string; value?: RiskScores }
+type SameAmountRestriction = { operation: string; value?: boolean }
+type SameCounterpartyRestriction = { operation: string; value?: boolean }
 type SourceAccountTypesRestriction = {
   operation: string
-  value?: ('balanceAccount' | 'businessAccount')[] | undefined
+  value?: ('balanceAccount' | 'businessAccount')[]
 }
-type TimeOfDay = { endTime?: string | undefined; startTime?: string | undefined }
-type TimeOfDayRestriction = { operation: string; value?: TimeOfDay | undefined }
-type TokenRequestorsRestriction = { operation: string; value?: string[] | undefined }
-type TotalAmountRestriction = { operation: string; value?: Amount | undefined }
-type WalletProviderAccountScoreRestriction = { operation: string; value?: number | undefined }
-type WalletProviderDeviceScore = { operation: string; value?: number | undefined }
+type TimeOfDay = { endTime?: string; startTime?: string }
+type TimeOfDayRestriction = { operation: string; value?: TimeOfDay }
+type TokenRequestorsRestriction = { operation: string; value?: string[] }
+type TotalAmountRestriction = { operation: string; value?: Amount }
+type WalletProviderAccountScoreRestriction = { operation: string; value?: number }
+type WalletProviderDeviceScore = { operation: string; value?: number }
 type WalletProviderDeviceType = {
   operation: string
-  value?:
-    | (
-        | 'CARD'
-        | 'MOBILE_PHONE'
-        | 'OTHER'
-        | 'PC'
-        | 'TABLET_OR_EREADER'
-        | 'UNKNOWN'
-        | 'WATCH_OR_WRISTBAND'
-        | 'WEARABLE'
-      )[]
-    | undefined
+  value?: (
+    | 'CARD'
+    | 'MOBILE_PHONE'
+    | 'OTHER'
+    | 'PC'
+    | 'TABLET_OR_EREADER'
+    | 'UNKNOWN'
+    | 'WATCH_OR_WRISTBAND'
+    | 'WEARABLE'
+  )[]
 }
 type TransactionRuleRestrictions = {
-  activeNetworkTokens?: ActiveNetworkTokensRestriction | undefined
-  brandVariants?: BrandVariantsRestriction | undefined
-  counterpartyBank?: CounterpartyBankRestriction | undefined
-  counterpartyTypes?: CounterpartyTypesRestriction | undefined
-  countries?: CountriesRestriction | undefined
-  dayOfWeek?: DayOfWeekRestriction | undefined
-  differentCurrencies?: DifferentCurrenciesRestriction | undefined
-  entryModes?: EntryModesRestriction | undefined
-  internationalTransaction?: InternationalTransactionRestriction | undefined
-  matchingTransactions?: MatchingTransactionsRestriction | undefined
-  matchingValues?: MatchingValuesRestriction | undefined
-  mccs?: MccsRestriction | undefined
-  merchantNames?: MerchantNamesRestriction | undefined
-  merchants?: MerchantsRestriction | undefined
-  processingTypes?: ProcessingTypesRestriction | undefined
-  riskScores?: RiskScoresRestriction | undefined
-  sameAmountRestriction?: SameAmountRestriction | undefined
-  sameCounterpartyRestriction?: SameCounterpartyRestriction | undefined
-  sourceAccountTypes?: SourceAccountTypesRestriction | undefined
-  timeOfDay?: TimeOfDayRestriction | undefined
-  tokenRequestors?: TokenRequestorsRestriction | undefined
-  totalAmount?: TotalAmountRestriction | undefined
-  walletProviderAccountScore?: WalletProviderAccountScoreRestriction | undefined
-  walletProviderDeviceScore?: WalletProviderDeviceScore | undefined
-  walletProviderDeviceType?: WalletProviderDeviceType | undefined
+  activeNetworkTokens?: ActiveNetworkTokensRestriction
+  brandVariants?: BrandVariantsRestriction
+  counterpartyBank?: CounterpartyBankRestriction
+  counterpartyTypes?: CounterpartyTypesRestriction
+  countries?: CountriesRestriction
+  dayOfWeek?: DayOfWeekRestriction
+  differentCurrencies?: DifferentCurrenciesRestriction
+  entryModes?: EntryModesRestriction
+  internationalTransaction?: InternationalTransactionRestriction
+  matchingTransactions?: MatchingTransactionsRestriction
+  matchingValues?: MatchingValuesRestriction
+  mccs?: MccsRestriction
+  merchantNames?: MerchantNamesRestriction
+  merchants?: MerchantsRestriction
+  processingTypes?: ProcessingTypesRestriction
+  riskScores?: RiskScoresRestriction
+  sameAmountRestriction?: SameAmountRestriction
+  sameCounterpartyRestriction?: SameCounterpartyRestriction
+  sourceAccountTypes?: SourceAccountTypesRestriction
+  timeOfDay?: TimeOfDayRestriction
+  tokenRequestors?: TokenRequestorsRestriction
+  totalAmount?: TotalAmountRestriction
+  walletProviderAccountScore?: WalletProviderAccountScoreRestriction
+  walletProviderDeviceScore?: WalletProviderDeviceScore
+  walletProviderDeviceType?: WalletProviderDeviceType
 }
 type TransactionRule = {
-  aggregationLevel?: string | undefined
+  aggregationLevel?: string
   description: string
-  endDate?: string | undefined
+  endDate?: string
   entityKey: TransactionRuleEntityKey
-  id?: string | undefined
+  id?: string
   interval: TransactionRuleInterval
-  outcomeType?: 'enforceSCA' | 'hardBlock' | 'scoreBased' | 'timedBlock' | undefined
-  overridesRule?: string | undefined
-  purpose?: 'compliance' | 'fraud' | 'internalPolicy' | 'policy' | 'system' | undefined
+  outcomeType?: 'enforceSCA' | 'hardBlock' | 'scoreBased' | 'timedBlock'
+  overridesRule?: string
+  purpose?: 'compliance' | 'fraud' | 'internalPolicy' | 'policy' | 'system'
   reference: string
-  requestType?: 'authentication' | 'authorization' | 'bankTransfer' | 'tokenization' | undefined
+  requestType?: 'authentication' | 'authorization' | 'bankTransfer' | 'tokenization'
   ruleRestrictions: TransactionRuleRestrictions
-  score?: number | undefined
-  startDate?: string | undefined
-  status?: 'active' | 'inactive' | undefined
-  type: 'allowList' | 'blockList' | 'bypass' | 'maxUsage' | 'velocity'
+  score?: number
+  startDate?: string
+  status?: 'active' | 'inactive'
+  type: 'allowList' | 'blockList' | 'bypass' | 'limitUsage' | 'maxUsage' | 'velocity'
 }
-type TransactionRulesResponse = { transactionRules?: TransactionRule[] | undefined }
+type TransactionRulesResponse = { transactionRules?: TransactionRule[] }
 type BalanceAccountInfo = {
   accountHolderId: string
-  defaultCurrencyCode?: string | undefined
-  description?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountCode?: string | undefined
-  platformPaymentConfiguration?: PlatformPaymentConfiguration | undefined
-  reference?: string | undefined
-  timeZone?: string | undefined
+  defaultCurrencyCode?: string
+  description?: string
+  metadata?: { [key: string]: string }
+  migratedAccountCode?: string
+  platformPaymentConfiguration?: PlatformPaymentConfiguration
+  reference?: string
+  timeZone?: string
 }
 type Balance = {
   available: bigint
   balance: bigint
   currency: string
-  pending?: bigint | undefined
-  pendingAvailable?: bigint | undefined
+  pending?: bigint
+  pendingAvailable?: bigint
   reserved: bigint
 }
 type BalanceAccount = {
   accountHolderId: string
-  balances?: Balance[] | undefined
-  defaultCurrencyCode?: string | undefined
-  description?: string | undefined
+  balances?: Balance[]
+  defaultCurrencyCode?: string
+  description?: string
   id: string
-  metadata?: { [x: string]: string } | undefined
-  migratedAccountCode?: string | undefined
-  platformPaymentConfiguration?: PlatformPaymentConfiguration | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  timeZone?: string | undefined
+  metadata?: { [key: string]: string }
+  migratedAccountCode?: string
+  platformPaymentConfiguration?: PlatformPaymentConfiguration
+  reference?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  timeZone?: string
 }
 type SweepCounterparty = {
-  balanceAccountId?: string | undefined
-  merchantAccount?: string | undefined
-  transferInstrumentId?: string | undefined
+  balanceAccountId?: string
+  merchantAccount?: string
+  transferInstrumentId?: string
 }
 type SweepSchedule = {
-  cronExpression?: string | undefined
+  cronExpression?: string
   type: 'daily' | 'weekly' | 'monthly' | 'balance' | 'cron'
 }
 type SweepConfigurationV2 = {
-  category?: 'bank' | 'internal' | 'platformPayment' | undefined
+  category?: 'bank' | 'internal' | 'platformPayment'
   counterparty: SweepCounterparty
   currency: string
-  description?: string | undefined
+  description?: string
   id: string
-  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[] | undefined
+  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[]
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -552,16 +518,15 @@ type SweepConfigurationV2 = {
     | 'routeNotFound'
     | 'transferInstrumentDoesNotExist'
     | 'unknown'
-    | undefined
-  reasonDetail?: string | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
+  reasonDetail?: string
+  reference?: string
+  referenceForBeneficiary?: string
   schedule: SweepSchedule
-  status?: 'active' | 'inactive' | undefined
-  sweepAmount?: Amount | undefined
-  targetAmount?: Amount | undefined
-  triggerAmount?: Amount | undefined
-  type?: 'pull' | 'push' | undefined
+  status?: 'active' | 'inactive'
+  sweepAmount?: Amount
+  targetAmount?: Amount
+  triggerAmount?: Amount
+  type?: 'pull' | 'push'
 }
 type BalanceSweepConfigurationsResponse = {
   hasNext: boolean
@@ -569,11 +534,11 @@ type BalanceSweepConfigurationsResponse = {
   sweeps: SweepConfigurationV2[]
 }
 type CreateSweepConfigurationV2 = {
-  category?: 'bank' | 'internal' | 'platformPayment' | undefined
+  category?: 'bank' | 'internal' | 'platformPayment'
   counterparty: SweepCounterparty
   currency: string
-  description?: string | undefined
-  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[] | undefined
+  description?: string
+  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[]
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -591,24 +556,23 @@ type CreateSweepConfigurationV2 = {
     | 'routeNotFound'
     | 'transferInstrumentDoesNotExist'
     | 'unknown'
-    | undefined
-  reasonDetail?: string | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
+  reasonDetail?: string
+  reference?: string
+  referenceForBeneficiary?: string
   schedule: SweepSchedule
-  status?: 'active' | 'inactive' | undefined
-  sweepAmount?: Amount | undefined
-  targetAmount?: Amount | undefined
-  triggerAmount?: Amount | undefined
-  type?: 'pull' | 'push' | undefined
+  status?: 'active' | 'inactive'
+  sweepAmount?: Amount
+  targetAmount?: Amount
+  triggerAmount?: Amount
+  type?: 'pull' | 'push'
 }
 type UpdateSweepConfigurationV2 = {
-  category?: 'bank' | 'internal' | 'platformPayment' | undefined
-  counterparty?: SweepCounterparty | undefined
-  currency?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[] | undefined
+  category?: 'bank' | 'internal' | 'platformPayment'
+  counterparty?: SweepCounterparty
+  currency?: string
+  description?: string
+  id?: string
+  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[]
   reason?:
     | 'accountHierarchyNotActive'
     | 'amountLimitExceeded'
@@ -626,129 +590,124 @@ type UpdateSweepConfigurationV2 = {
     | 'routeNotFound'
     | 'transferInstrumentDoesNotExist'
     | 'unknown'
-    | undefined
-  reasonDetail?: string | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  schedule?: SweepSchedule | undefined
-  status?: 'active' | 'inactive' | undefined
-  sweepAmount?: Amount | undefined
-  targetAmount?: Amount | undefined
-  triggerAmount?: Amount | undefined
-  type?: 'pull' | 'push' | undefined
+  reasonDetail?: string
+  reference?: string
+  referenceForBeneficiary?: string
+  schedule?: SweepSchedule
+  status?: 'active' | 'inactive'
+  sweepAmount?: Amount
+  targetAmount?: Amount
+  triggerAmount?: Amount
+  type?: 'pull' | 'push'
 }
 type BalanceAccountUpdateRequest = {
-  accountHolderId?: string | undefined
-  description?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  platformPaymentConfiguration?: PlatformPaymentConfiguration | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  timeZone?: string | undefined
+  accountHolderId?: string
+  description?: string
+  metadata?: { [key: string]: string }
+  platformPaymentConfiguration?: PlatformPaymentConfiguration
+  reference?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  timeZone?: string
 }
-type IbanAccountIdentification = { bic?: string | undefined; iban: string; type: 'iban' }
+type IbanAccountIdentification = { bic?: string; iban: string; type: 'iban' }
 type BankAccountDetails = {
-  accountNumber?: string | undefined
-  accountType?: string | undefined
-  branchNumber?: string | undefined
-  formFactor?: string | undefined
-  iban?: string | undefined
-  routingNumber?: string | undefined
-  sortCode?: string | undefined
+  accountNumber?: string
+  accountType?: string
+  branchNumber?: string
+  formFactor?: string
+  iban?: string
+  routingNumber?: string
+  sortCode?: string
   type: string
 }
-type Authentication = {
-  email?: string | undefined
-  password?: string | undefined
-  phone?: Phone | undefined
-}
+type Authentication = { email?: string; password?: string; phone?: Phone }
 type BulkAddress = {
-  city?: string | undefined
-  company?: string | undefined
+  city?: string
+  company?: string
   country: string
-  email?: string | undefined
-  houseNumberOrName?: string | undefined
-  line1?: string | undefined
-  line2?: string | undefined
-  line3?: string | undefined
-  mobile?: string | undefined
-  name?: string | undefined
-  postalCode?: string | undefined
-  stateOrProvince?: string | undefined
-  street?: string | undefined
+  email?: string
+  houseNumberOrName?: string
+  line1?: string
+  line2?: string
+  line3?: string
+  mobile?: string
+  name?: string
+  postalCode?: string
+  stateOrProvince?: string
+  street?: string
 }
 type CardConfiguration = {
-  activation?: string | undefined
-  activationUrl?: string | undefined
-  bulkAddress?: BulkAddress | undefined
-  cardImageId?: string | undefined
-  carrier?: string | undefined
-  carrierImageId?: string | undefined
+  activation?: string
+  activationUrl?: string
+  bulkAddress?: BulkAddress
+  cardImageId?: string
+  carrier?: string
+  carrierImageId?: string
   configurationProfileId: string
-  currency?: string | undefined
-  envelope?: string | undefined
-  insert?: string | undefined
-  language?: string | undefined
-  logoImageId?: string | undefined
-  pinMailer?: string | undefined
-  printLine?: string | undefined
-  shipmentMethod?: string | undefined
+  currency?: string
+  envelope?: string
+  insert?: string
+  language?: string
+  logoImageId?: string
+  pinMailer?: string
+  printLine?: string
+  shipmentMethod?: string
 }
 type DeliveryAddress = {
-  city?: string | undefined
+  city?: string
   country: string
-  line1?: string | undefined
-  line2?: string | undefined
-  line3?: string | undefined
-  postalCode?: string | undefined
-  stateOrProvince?: string | undefined
+  line1?: string
+  line2?: string
+  line3?: string
+  postalCode?: string
+  stateOrProvince?: string
 }
 type Name = { firstName: string; lastName: string }
 type PhoneNumber = {
-  phoneCountryCode?: string | undefined
-  phoneNumber?: string | undefined
-  phoneType?: 'Fax' | 'Landline' | 'Mobile' | 'SIP' | undefined
+  phoneCountryCode?: string
+  phoneNumber?: string
+  phoneType?: 'Fax' | 'Landline' | 'Mobile' | 'SIP'
 }
 type DeliveryContact = {
   address: DeliveryAddress
-  company?: string | undefined
-  email?: string | undefined
-  fullPhoneNumber?: string | undefined
+  company?: string
+  email?: string
+  fullPhoneNumber?: string
   name: Name
-  phoneNumber?: PhoneNumber | undefined
-  webAddress?: string | undefined
+  phoneNumber?: PhoneNumber
+  webAddress?: string
 }
-type Expiry = { month?: string | undefined; year?: string | undefined }
+type Expiry = { month?: string; year?: string }
 type Card = {
-  authentication?: Authentication | undefined
-  bin?: string | undefined
+  authentication?: Authentication
+  bin?: string
   brand: string
   brandVariant: string
   cardholderName: string
-  configuration?: CardConfiguration | undefined
-  cvc?: string | undefined
-  deliveryContact?: DeliveryContact | undefined
-  expiration?: Expiry | undefined
+  configuration?: CardConfiguration
+  cvc?: string
+  deliveryContact?: DeliveryContact
+  expiration?: Expiry
   formFactor: 'physical' | 'unknown' | 'virtual'
-  lastFour?: string | undefined
-  number?: string | undefined
-  threeDSecure?: string | undefined
-  usage?: string | undefined
+  lastFour?: string
+  number?: string
+  threeDSecure?: string
+  usage?: string
 }
 type PaymentInstrument = {
-  additionalBankAccountIdentifications?: IbanAccountIdentification[] | undefined
+  additionalBankAccountIdentifications?: IbanAccountIdentification[]
   balanceAccountId: string
-  bankAccount?: BankAccountDetails | undefined
-  card?: Card | undefined
-  description?: string | undefined
+  bankAccount?: BankAccountDetails
+  card?: Card
+  description?: string
   id: string
   issuingCountryCode: string
-  paymentInstrumentGroupId?: string | undefined
-  reference?: string | undefined
-  replacedById?: string | undefined
-  replacementOfId?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  statusComment?: string | undefined
+  paymentInstrumentGroupId?: string
+  reference?: string
+  replacedById?: string
+  replacementOfId?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  statusComment?: string
   statusReason?:
     | 'accountClosure'
     | 'damaged'
@@ -759,7 +718,6 @@ type PaymentInstrument = {
     | 'stolen'
     | 'suspectedFraud'
     | 'transactionRule'
-    | undefined
   type: 'bankAccount' | 'card'
 }
 type PaginatedPaymentInstrumentsResponse = {
@@ -767,29 +725,29 @@ type PaginatedPaymentInstrumentsResponse = {
   hasPrevious: boolean
   paymentInstruments: PaymentInstrument[]
 }
-type BalancePlatform = { description?: string | undefined; id: string; status?: string | undefined }
+type BalancePlatform = { description?: string; id: string; status?: string }
 type PaginatedAccountHoldersResponse = {
   accountHolders: AccountHolder[]
   hasNext: boolean
   hasPrevious: boolean
 }
 type CardOrder = {
-  beginDate?: string | undefined
-  cardManufacturingProfileId?: string | undefined
-  closedDate?: string | undefined
-  endDate?: string | undefined
-  id?: string | undefined
-  lockDate?: string | undefined
-  serviceCenter?: string | undefined
-  status?: 'closed' | 'open' | undefined
+  beginDate?: string
+  cardManufacturingProfileId?: string
+  closedDate?: string
+  endDate?: string
+  id?: string
+  lockDate?: string
+  serviceCenter?: string
+  status?: 'closed' | 'open'
 }
 type PaginatedGetCardOrderResponse = {
-  cardOrders?: CardOrder[] | undefined
+  cardOrders?: CardOrder[]
   hasNext: boolean
   hasPrevious: boolean
 }
 type CardOrderItemDeliveryStatus = {
-  errorMessage?: string | undefined
+  errorMessage?: string
   status?:
     | 'created'
     | 'delivered'
@@ -799,18 +757,17 @@ type CardOrderItemDeliveryStatus = {
     | 'rejected'
     | 'shipped'
     | 'unknown'
-    | undefined
-  trackingNumber?: string | undefined
+  trackingNumber?: string
 }
 type CardOrderItem = {
-  balancePlatform?: string | undefined
-  card?: CardOrderItemDeliveryStatus | undefined
-  cardOrderItemId?: string | undefined
-  creationDate?: string | undefined
-  id?: string | undefined
-  paymentInstrumentId?: string | undefined
-  pin?: CardOrderItemDeliveryStatus | undefined
-  shippingMethod?: string | undefined
+  balancePlatform?: string
+  card?: CardOrderItemDeliveryStatus
+  cardOrderItemId?: string
+  creationDate?: string
+  id?: string
+  paymentInstrumentId?: string
+  pin?: CardOrderItemDeliveryStatus
+  shippingMethod?: string
 }
 type PaginatedGetCardOrderItemResponse = {
   data: CardOrderItem[]
@@ -818,93 +775,81 @@ type PaginatedGetCardOrderItemResponse = {
   hasPrevious: boolean
 }
 type CapitalBalance = { currency: string; fee: bigint; principal: bigint; total: bigint }
-type GrantLimit = { amount?: Amount | undefined }
+type GrantLimit = { amount?: Amount }
 type CapitalGrantAccount = {
-  balances?: CapitalBalance[] | undefined
-  fundingBalanceAccountId?: string | undefined
-  id?: string | undefined
-  limits?: GrantLimit[] | undefined
+  balances?: CapitalBalance[]
+  fundingBalanceAccountId?: string
+  id?: string
+  limits?: GrantLimit[]
 }
 type Fee = { amount: Amount }
-type RepaymentTerm = { estimatedDays: number; maximumDays?: number | undefined }
+type RepaymentTerm = { estimatedDays: number; maximumDays?: number }
 type ThresholdRepayment = { amount: Amount }
-type Repayment = {
-  basisPoints: number
-  term?: RepaymentTerm | undefined
-  threshold?: ThresholdRepayment | undefined
-}
+type Repayment = { basisPoints: number; term?: RepaymentTerm; threshold?: ThresholdRepayment }
 type GrantOffer = {
   accountHolderId: string
-  amount?: Amount | undefined
-  contractType?: 'cashAdvance' | 'loan' | undefined
-  expiresAt?: string | undefined
-  fee?: Fee | undefined
-  id?: string | undefined
-  repayment?: Repayment | undefined
-  startsAt?: string | undefined
+  amount?: Amount
+  contractType?: 'cashAdvance' | 'loan'
+  expiresAt?: string
+  fee?: Fee
+  id?: string
+  repayment?: Repayment
+  startsAt?: string
 }
 type GrantOffers = { grantOffers: GrantOffer[] }
-type PhoneInfo = {
-  hashedNumber?: string | undefined
-  lastFourDigits?: string | undefined
-  number?: string | undefined
-}
-type DeviceInfo = {
-  formFactor?: string | undefined
-  osName?: string | undefined
-  phone?: PhoneInfo | undefined
-}
-type NetworkTokenRequestor = { id?: string | undefined; name?: string | undefined }
+type PhoneInfo = { hashedNumber?: string; lastFourDigits?: string; number?: string }
+type DeviceInfo = { formFactor?: string; osName?: string; phone?: PhoneInfo }
+type NetworkTokenRequestor = { id?: string; name?: string }
 type NetworkToken = {
-  brandVariant?: string | undefined
-  creationDate?: string | undefined
-  device?: DeviceInfo | undefined
-  id?: string | undefined
-  paymentInstrumentId?: string | undefined
-  status?: 'active' | 'inactive' | 'suspended' | 'closed' | undefined
-  tokenLastFour?: string | undefined
-  tokenRequestor?: NetworkTokenRequestor | undefined
-  type?: string | undefined
+  brandVariant?: string
+  creationDate?: string
+  device?: DeviceInfo
+  id?: string
+  paymentInstrumentId?: string
+  status?: 'active' | 'inactive' | 'suspended' | 'closed'
+  tokenLastFour?: string
+  tokenRequestor?: NetworkTokenRequestor
+  type?: string
 }
 type GetNetworkTokenResponse = { token: NetworkToken }
-type UpdateNetworkTokenRequest = { status?: 'active' | 'suspended' | 'closed' | undefined }
+type UpdateNetworkTokenRequest = { status?: 'active' | 'suspended' | 'closed' }
 type PaymentInstrumentGroupInfo = {
   balancePlatform: string
-  description?: string | undefined
-  properties?: { [x: string]: string } | undefined
-  reference?: string | undefined
+  description?: string
+  properties?: { [key: string]: string }
+  reference?: string
   txVariant: string
 }
 type PaymentInstrumentGroup = {
   balancePlatform: string
-  description?: string | undefined
-  id?: string | undefined
-  properties?: { [x: string]: string } | undefined
-  reference?: string | undefined
+  description?: string
+  id?: string
+  properties?: { [key: string]: string }
+  reference?: string
   txVariant: string
 }
-type BankAccountModel = { formFactor?: 'physical' | 'unknown' | 'virtual' | undefined }
+type BankAccountModel = { formFactor?: 'physical' | 'unknown' | 'virtual' | null }
 type CardInfo = {
-  authentication?: Authentication | undefined
+  authentication?: Authentication
   brand: string
   brandVariant: string
   cardholderName: string
-  configuration?: CardConfiguration | undefined
-  deliveryContact?: DeliveryContact | undefined
+  configuration?: CardConfiguration
+  deliveryContact?: DeliveryContact
   formFactor: 'physical' | 'unknown' | 'virtual'
-  threeDSecure?: string | undefined
-  usage?: string | undefined
+  threeDSecure?: string
+  usage?: string
 }
 type PaymentInstrumentInfo = {
   balanceAccountId: string
-  bankAccount?: BankAccountModel | undefined
-  card?: CardInfo | undefined
-  description?: string | undefined
+  bankAccount?: BankAccountModel
+  card?: CardInfo
+  description?: string
   issuingCountryCode: string
-  paymentInstrumentGroupId?: string | undefined
-  reference?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  statusComment?: string | undefined
+  paymentInstrumentGroupId?: string
+  reference?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  statusComment?: string
   statusReason?:
     | 'accountClosure'
     | 'damaged'
@@ -915,16 +860,15 @@ type PaymentInstrumentInfo = {
     | 'stolen'
     | 'suspectedFraud'
     | 'transactionRule'
-    | undefined
   type: 'bankAccount' | 'card'
 }
 type PaymentInstrumentRevealRequest = { encryptedKey: string; paymentInstrumentId: string }
 type PaymentInstrumentRevealResponse = { encryptedData: string }
 type PaymentInstrumentUpdateRequest = {
-  balanceAccountId?: string | undefined
-  card?: CardInfo | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  statusComment?: string | undefined
+  balanceAccountId?: string
+  card?: CardInfo
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  statusComment?: string
   statusReason?:
     | 'accountClosure'
     | 'damaged'
@@ -935,22 +879,21 @@ type PaymentInstrumentUpdateRequest = {
     | 'stolen'
     | 'suspectedFraud'
     | 'transactionRule'
-    | undefined
 }
 type UpdatePaymentInstrument = {
-  additionalBankAccountIdentifications?: IbanAccountIdentification[] | undefined
+  additionalBankAccountIdentifications?: IbanAccountIdentification[]
   balanceAccountId: string
-  bankAccount?: BankAccountDetails | undefined
-  card?: Card | undefined
-  description?: string | undefined
+  bankAccount?: BankAccountDetails
+  card?: Card
+  description?: string
   id: string
   issuingCountryCode: string
-  paymentInstrumentGroupId?: string | undefined
-  reference?: string | undefined
-  replacedById?: string | undefined
-  replacementOfId?: string | undefined
-  status?: 'active' | 'closed' | 'inactive' | 'suspended' | undefined
-  statusComment?: string | undefined
+  paymentInstrumentGroupId?: string
+  reference?: string
+  replacedById?: string
+  replacementOfId?: string
+  status?: 'active' | 'closed' | 'inactive' | 'suspended'
+  statusComment?: string
   statusReason?:
     | 'accountClosure'
     | 'damaged'
@@ -961,12 +904,11 @@ type UpdatePaymentInstrument = {
     | 'stolen'
     | 'suspectedFraud'
     | 'transactionRule'
-    | undefined
   type: 'bankAccount' | 'card'
 }
-type NetworkTokenActivationDataResponse = { sdkInput?: string | undefined }
-type NetworkTokenActivationDataRequest = { sdkOutput?: string | undefined }
-type ListNetworkTokensResponse = { networkTokens?: NetworkToken[] | undefined }
+type NetworkTokenActivationDataResponse = { sdkInput?: string }
+type NetworkTokenActivationDataRequest = { sdkOutput?: string }
+type ListNetworkTokensResponse = { networkTokens?: NetworkToken[] }
 type PaymentInstrumentRevealInfo = { cvc: string; expiration: Expiry; pan: string }
 type PinChangeRequest = {
   encryptedKey: string
@@ -979,80 +921,70 @@ type RevealPinRequest = { encryptedKey: string; paymentInstrumentId: string }
 type RevealPinResponse = { encryptedPinBlock: string; token: string }
 type PublicKeyResponse = { publicKey: string; publicKeyExpiryDate: string }
 type Device = {
-  id?: string | undefined
-  name?: string | undefined
-  paymentInstrumentId?: string | undefined
-  type?: 'ios' | 'android' | 'browser' | undefined
+  id?: string
+  name?: string
+  paymentInstrumentId?: string
+  type?: 'ios' | 'android' | 'browser'
 }
-type Href = { href?: string | undefined }
-type Link = {
-  first?: Href | undefined
-  last?: Href | undefined
-  next?: Href | undefined
-  previous?: Href | undefined
-  self?: Href | undefined
-}
+type Href = { href?: string }
+type Link = { first?: Href; last?: Href; next?: Href; previous?: Href; self?: Href }
 type SearchRegisteredDevicesResponse = {
-  data?: Device[] | undefined
-  itemsTotal?: number | undefined
-  link?: Link | undefined
-  pagesTotal?: number | undefined
+  data?: Device[]
+  itemsTotal?: number
+  link?: Link
+  pagesTotal?: number
 }
 type DelegatedAuthenticationData = { sdkOutput: string }
 type RegisterSCARequest = {
-  name?: string | undefined
+  name?: string
   paymentInstrumentId: string
   strongCustomerAuthentication: DelegatedAuthenticationData
 }
 type RegisterSCAResponse = {
-  id?: string | undefined
-  paymentInstrumentId?: string | undefined
-  sdkInput?: string | undefined
-  success?: boolean | undefined
+  id?: string
+  paymentInstrumentId?: string
+  sdkInput?: string
+  success?: boolean
 }
 type AssociationInitiateRequest = { ids: string[]; type: 'PaymentInstrument' }
-type AssociationInitiateResponse = { sdkInput?: string | undefined }
+type AssociationInitiateResponse = { sdkInput?: string }
 type AssociationDelegatedAuthenticationData = { sdkOutput: string }
 type AssociationFinaliseRequest = {
   ids: string[]
   strongCustomerAuthentication: AssociationDelegatedAuthenticationData
   type: 'PaymentInstrument'
 }
-type AssociationFinaliseResponse = {
-  deviceId?: string | undefined
-  ids?: string[] | undefined
-  type: 'PAYMENT_INSTRUMENT'
-}
-type RegisterSCAFinalResponse = { success?: boolean | undefined }
+type AssociationFinaliseResponse = { deviceId?: string; ids?: string[]; type: 'PAYMENT_INSTRUMENT' }
+type RegisterSCAFinalResponse = { success?: boolean }
 type TransactionRuleInfo = {
-  aggregationLevel?: string | undefined
+  aggregationLevel?: string
   description: string
-  endDate?: string | undefined
+  endDate?: string
   entityKey: TransactionRuleEntityKey
   interval: TransactionRuleInterval
-  outcomeType?: 'enforceSCA' | 'hardBlock' | 'scoreBased' | 'timedBlock' | undefined
-  overridesRule?: string | undefined
-  purpose?: 'compliance' | 'fraud' | 'internalPolicy' | 'policy' | 'system' | undefined
+  outcomeType?: 'enforceSCA' | 'hardBlock' | 'scoreBased' | 'timedBlock'
+  overridesRule?: string
+  purpose?: 'compliance' | 'fraud' | 'internalPolicy' | 'policy' | 'system'
   reference: string
-  requestType?: 'authentication' | 'authorization' | 'bankTransfer' | 'tokenization' | undefined
+  requestType?: 'authentication' | 'authorization' | 'bankTransfer' | 'tokenization'
   ruleRestrictions: TransactionRuleRestrictions
-  score?: number | undefined
-  startDate?: string | undefined
-  status?: 'active' | 'inactive' | undefined
-  type: 'allowList' | 'blockList' | 'bypass' | 'maxUsage' | 'velocity'
+  score?: number
+  startDate?: string
+  status?: 'active' | 'inactive'
+  type: 'allowList' | 'blockList' | 'bypass' | 'limitUsage' | 'maxUsage' | 'velocity'
 }
-type TransactionRuleResponse = { transactionRule?: TransactionRule | undefined }
+type TransactionRuleResponse = { transactionRule?: TransactionRule }
 type AULocalAccountIdentification = { accountNumber: string; bsbCode: string; type: 'auLocal' }
 type BRLocalAccountIdentification = {
   accountNumber: string
   bankCode: string
   branchNumber: string
-  ispb?: string | undefined
+  ispb?: string
   type: 'brLocal'
 }
 type CALocalAccountIdentification = {
   accountNumber: string
-  accountType?: 'checking' | 'savings' | undefined
+  accountType?: 'checking' | 'savings'
   institutionNumber: string
   transitNumber: string
   type: 'caLocal'
@@ -1064,12 +996,12 @@ type HULocalAccountIdentification = { accountNumber: string; type: 'huLocal' }
 type NOLocalAccountIdentification = { accountNumber: string; type: 'noLocal' }
 type NZLocalAccountIdentification = { accountNumber: string; type: 'nzLocal' }
 type AdditionalBankIdentification = {
-  code?: string | undefined
-  type?: 'auBsbCode' | 'caRoutingNumber' | 'gbSortCode' | 'usRoutingNumber' | undefined
+  code?: string
+  type?: 'auBsbCode' | 'caRoutingNumber' | 'gbSortCode' | 'usRoutingNumber'
 }
 type NumberAndBicAccountIdentification = {
   accountNumber: string
-  additionalBankIdentification?: AdditionalBankIdentification | undefined
+  additionalBankIdentification?: AdditionalBankIdentification
   bic: string
   type: 'numberAndBic'
 }
@@ -1079,15 +1011,11 @@ type SELocalAccountIdentification = {
   clearingNumber: string
   type: 'seLocal'
 }
-type SGLocalAccountIdentification = {
-  accountNumber: string
-  bic: string
-  type?: 'sgLocal' | undefined
-}
+type SGLocalAccountIdentification = { accountNumber: string; bic: string; type?: 'sgLocal' }
 type UKLocalAccountIdentification = { accountNumber: string; sortCode: string; type: 'ukLocal' }
 type USLocalAccountIdentification = {
   accountNumber: string
-  accountType?: 'checking' | 'savings' | undefined
+  accountType?: 'checking' | 'savings'
   routingNumber: string
   type: 'usLocal'
 }
@@ -1110,18 +1038,15 @@ type BankAccount = {
     | UKLocalAccountIdentification
     | USLocalAccountIdentification
 }
-type Counterparty = {
-  bankAccount?: BankAccount | undefined
-  transferInstrumentId?: string | undefined
-}
+type Counterparty = { bankAccount?: BankAccount; transferInstrumentId?: string }
 type TransferRouteRequest = {
-  balanceAccountId?: string | undefined
+  balanceAccountId?: string
   balancePlatform: string
   category: 'bank'
-  counterparty?: Counterparty | undefined
-  country?: string | undefined
+  counterparty?: Counterparty
+  country?: string
   currency: string
-  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[] | undefined
+  priorities?: ('crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire')[]
 }
 type AdditionalBankIdentificationRequirement = {
   additionalBankIdentificationType?:
@@ -1129,79 +1054,74 @@ type AdditionalBankIdentificationRequirement = {
     | 'caRoutingNumber'
     | 'gbSortCode'
     | 'usRoutingNumber'
-    | undefined
-  description?: string | undefined
+  description?: string
   type: 'additionalBankIdentificationRequirement'
 }
 type AddressRequirement = {
-  description?: string | undefined
-  requiredAddressFields?:
-    | ('city' | 'country' | 'line1' | 'postalCode' | 'stateOrProvince')[]
-    | undefined
+  description?: string
+  requiredAddressFields?: ('city' | 'country' | 'line1' | 'postalCode' | 'stateOrProvince')[]
   type: 'addressRequirement'
 }
 type AmountMinMaxRequirement = {
-  description?: string | undefined
-  max?: bigint | undefined
-  min?: bigint | undefined
+  description?: string
+  max?: bigint
+  min?: bigint
   type: 'amountMinMaxRequirement'
 }
 type AmountNonZeroDecimalsRequirement = {
-  description?: string | undefined
+  description?: string
   type: 'amountNonZeroDecimalsRequirement'
 }
 type BankAccountIdentificationTypeRequirement = {
-  bankAccountIdentificationTypes?:
-    | (
-        | 'auLocal'
-        | 'brLocal'
-        | 'caLocal'
-        | 'czLocal'
-        | 'dkLocal'
-        | 'hkLocal'
-        | 'huLocal'
-        | 'iban'
-        | 'inLocal'
-        | 'jpLocal'
-        | 'legacy'
-        | 'mxLocal'
-        | 'myLocal'
-        | 'noLocal'
-        | 'numberAndBic'
-        | 'nzLocal'
-        | 'plLocal'
-        | 'seLocal'
-        | 'sgLocal'
-        | 'ukLocal'
-        | 'usLocal'
-      )[]
-    | undefined
-  description?: string | undefined
+  bankAccountIdentificationTypes?: (
+    | 'auLocal'
+    | 'brLocal'
+    | 'caLocal'
+    | 'czLocal'
+    | 'dkLocal'
+    | 'hkLocal'
+    | 'huLocal'
+    | 'iban'
+    | 'inLocal'
+    | 'jpLocal'
+    | 'legacy'
+    | 'mxLocal'
+    | 'myLocal'
+    | 'noLocal'
+    | 'numberAndBic'
+    | 'nzLocal'
+    | 'plLocal'
+    | 'seLocal'
+    | 'sgLocal'
+    | 'ukLocal'
+    | 'usLocal'
+  )[]
+  description?: string
   type: 'bankAccountIdentificationTypeRequirement'
 }
 type IbanAccountIdentificationRequirement = {
-  description?: string | undefined
-  ibanPrefixes?: string[] | undefined
+  description?: string
+  ibanPrefixes?: string[]
   type: 'ibanAccountIdentificationRequirement'
 }
 type PaymentInstrumentRequirement = {
-  description?: string | undefined
-  issuingCountryCode?: string | undefined
-  issuingCountryCodes?: string[] | undefined
-  onlyForCrossBalancePlatform?: boolean | undefined
-  paymentInstrumentType?: 'BankAccount' | 'Card' | undefined
+  description?: string
+  issuingCountryCode?: string
+  issuingCountryCodes?: string[]
+  onlyForCrossBalancePlatform?: boolean
+  paymentInstrumentType?: 'BankAccount' | 'Card'
   type: 'paymentInstrumentRequirement'
 }
 type USInstantPayoutAddressRequirement = {
-  description?: string | undefined
+  description?: string
   type: 'usInstantPayoutAddressRequirement'
 }
 type USInternationalAchAddressRequirement = {
-  description?: string | undefined
+  description?: string
   type: 'usInternationalAchAddressRequirement'
 }
 type USInternationalAchPriorityRequirement = {
-  description?: string | undefined
+  description?: string
   type: 'usInternationalAchPriorityRequirement'
 }
 type TransferRoute = {
@@ -1216,26 +1136,23 @@ type TransferRoute = {
     | 'platformPayment'
     | 'topUp'
     | 'upgrade'
-    | undefined
-  country?: string | undefined
-  currency?: string | undefined
-  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire' | undefined
-  requirements?:
-    | (
-        | AdditionalBankIdentificationRequirement
-        | AddressRequirement
-        | AmountMinMaxRequirement
-        | AmountNonZeroDecimalsRequirement
-        | BankAccountIdentificationTypeRequirement
-        | IbanAccountIdentificationRequirement
-        | PaymentInstrumentRequirement
-        | USInstantPayoutAddressRequirement
-        | USInternationalAchAddressRequirement
-        | USInternationalAchPriorityRequirement
-      )[]
-    | undefined
+  country?: string
+  currency?: string
+  priority?: 'crossBorder' | 'fast' | 'instant' | 'internal' | 'regular' | 'wire'
+  requirements?: (
+    | AdditionalBankIdentificationRequirement
+    | AddressRequirement
+    | AmountMinMaxRequirement
+    | AmountNonZeroDecimalsRequirement
+    | BankAccountIdentificationTypeRequirement
+    | IbanAccountIdentificationRequirement
+    | PaymentInstrumentRequirement
+    | USInstantPayoutAddressRequirement
+    | USInternationalAchAddressRequirement
+    | USInternationalAchPriorityRequirement
+  )[]
 }
-type TransferRouteResponse = { transferRoutes?: TransferRoute[] | undefined }
+type TransferRouteResponse = { transferRoutes?: TransferRoute[] }
 type BankAccountIdentificationValidationRequest = {
   accountIdentification:
     | AULocalAccountIdentification
@@ -1262,88 +1179,84 @@ type BalanceAccountConfiguration = {
   balanceAccountId: string
   balancePlatformPayoutScheduleId: string
   createdAt: string
-  currency?: string | undefined
-  description?: string | undefined
-  enabled?: boolean | undefined
-  frequency?: ScheduledPayoutFrequency | undefined
-  frequencyValue?: number | undefined
-  id?: string | undefined
-  maxPayoutAmount?: bigint | undefined
-  minPayoutAmount?: bigint | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  retainedAmount?: bigint | undefined
-  salesDayClosingTime?: string | undefined
+  currency?: string
+  description?: string
+  enabled?: boolean
+  frequency?: ScheduledPayoutFrequency
+  frequencyValue?: number
+  id?: string
+  maxPayoutAmount?: bigint
+  minPayoutAmount?: bigint
+  reference?: string
+  referenceForBeneficiary?: string
+  retainedAmount?: bigint
+  salesDayClosingTime?: string
   transferInstrumentId: string
-  updatedAt?: string | undefined
+  updatedAt?: string
 }
 type BalanceAccountConfigurations = {
   balanceAccountPayoutSchedules: BalanceAccountConfiguration[]
   link: Link
 }
 type DefaultErrorResponseEntity = {
-  detail?: string | undefined
-  errorCode?: string | undefined
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  status?: number | undefined
-  title?: string | undefined
-  type?: string | undefined
+  detail?: string
+  errorCode?: string
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  status?: number
+  title?: string
+  type?: string
 }
 type BalanceAccountConfigurationRequest = {
   balancePlatformPayoutScheduleId: string
-  currency?: string | undefined
-  description?: string | undefined
-  enabled?: boolean | undefined
-  frequency?: 'daily' | 'weekly' | 'weekdays' | 'monthly' | undefined
-  frequencyValue?: number | undefined
-  maxPayoutAmount?: bigint | undefined
-  minPayoutAmount?: bigint | undefined
-  reference?: string | undefined
-  referenceForBeneficiary?: string | undefined
-  retainedAmount?: bigint | undefined
-  salesDayClosingTime?: string | undefined
+  currency?: string
+  description?: string
+  enabled?: boolean
+  frequency?: 'daily' | 'weekly' | 'weekdays' | 'monthly'
+  frequencyValue?: number
+  maxPayoutAmount?: bigint
+  minPayoutAmount?: bigint
+  reference?: string
+  referenceForBeneficiary?: string
+  retainedAmount?: bigint
+  salesDayClosingTime?: string
   transferInstrumentId: string
 }
 type BalanceAccountConfigurationUpdate = {
-  description?: (string | null) | undefined
-  enabled?: (boolean | null) | undefined
-  frequency?: 'daily' | 'weekly' | 'weekdays' | 'monthly' | undefined
-  frequencyValue?: (number | null) | undefined
-  maxPayoutAmount?: (bigint | null) | undefined
-  minPayoutAmount?: (bigint | null) | undefined
-  reference?: (string | null) | undefined
-  referenceForBeneficiary?: (string | null) | undefined
-  retainedAmount?: (bigint | null) | undefined
-  salesDayClosingTime?: string | undefined
-  transferInstrumentId?: string | undefined
+  description?: string | null
+  enabled?: boolean | null
+  frequency?: 'daily' | 'weekly' | 'weekdays' | 'monthly'
+  frequencyValue?: number | null
+  maxPayoutAmount?: bigint | null
+  minPayoutAmount?: bigint | null
+  reference?: string | null
+  referenceForBeneficiary?: string | null
+  retainedAmount?: bigint | null
+  salesDayClosingTime?: string
+  transferInstrumentId?: string
 }
-type ExecutionResult = 'failed' | 'succeeded' | 'skipped'
-type PayoutScheduleExecutionDetails = {
-  reason?: string | undefined
-  reasonCode?: string | undefined
-  transferId?: string | undefined
-}
+type ExecutionResult = 'failed' | 'succeeded'
+type PayoutScheduleExecutionDetails = { reason?: string; reasonCode?: string; transferId?: string }
 type PayoutScheduleExecution = {
-  id?: string | undefined
-  result?: ExecutionResult | undefined
-  resultDetails?: PayoutScheduleExecutionDetails | undefined
-  triggeredAt?: string | undefined
+  id?: string
+  result?: ExecutionResult
+  resultDetails?: PayoutScheduleExecutionDetails
+  triggeredAt?: string
 }
 type PayoutScheduleExecutions = { payoutScheduleExecutions: PayoutScheduleExecution[] }
 type TopUpCounterparty = { transferInstrumentId: string }
 type AmountDTO = { currency: string; value: bigint }
-type TopUpAmount = { fixed?: AmountDTO | undefined; target?: AmountDTO | undefined }
+type TopUpAmount = { fixed?: AmountDTO; target?: AmountDTO }
 type ScheduleType = 'weekdays' | 'weekly' | 'monthly'
 type Schedule = { type: ScheduleType }
-type Trigger = { schedule?: Schedule | undefined; threshold: AmountDTO }
+type Trigger = { schedule?: Schedule; threshold: AmountDTO }
 type RecurringTopUp = {
   counterparty: TopUpCounterparty
   description: string
   id: string
-  referenceForBeneficiary?: string | undefined
-  status?: 'active' | 'inactive' | undefined
+  referenceForBeneficiary?: string
+  status?: 'active' | 'inactive'
   topUpAmount: TopUpAmount
   trigger: Trigger
 }
@@ -1351,39 +1264,33 @@ type RecurringTopUpsResult = { link: Link; recurringTopUps: RecurringTopUp[] }
 type CreateRecurringTopUp = {
   counterparty: TopUpCounterparty
   description: string
-  referenceForBeneficiary?: string | undefined
-  status?: 'active' | 'inactive' | undefined
+  referenceForBeneficiary?: string
+  status?: 'active' | 'inactive'
   topUpAmount: TopUpAmount
   trigger: Trigger
 }
-type AmountUpdate = { currency?: string | undefined; value?: bigint | undefined }
-type TopUpAmountUpdate = {
-  fixed?: AmountUpdate | ({ [x: string]: unknown } | null) | undefined
-  target?: AmountUpdate | ({ [x: string]: unknown } | null) | undefined
-}
-type ScheduleUpdate = { type?: ScheduleType | undefined }
-type TriggerUpdate = {
-  schedule?: ScheduleUpdate | ({ [x: string]: unknown } | null) | undefined
-  threshold?: AmountUpdate | undefined
-}
+type AmountUpdate = { currency?: string; value?: bigint }
+type TopUpAmountUpdate = { fixed?: AmountUpdate | null; target?: AmountUpdate | null }
+type ScheduleUpdate = { type?: ScheduleType }
+type TriggerUpdate = { schedule?: ScheduleUpdate | null; threshold?: AmountUpdate }
 type RecurringTopUpUpdate = {
-  description?: string | undefined
-  referenceForBeneficiary?: (string | null) | undefined
-  status?: 'active' | 'inactive' | undefined
-  topUpAmount?: TopUpAmountUpdate | undefined
-  trigger?: TriggerUpdate | undefined
+  description?: string
+  referenceForBeneficiary?: string | null
+  status?: 'active' | 'inactive' | null
+  topUpAmount?: TopUpAmountUpdate
+  trigger?: TriggerUpdate
 }
 type PayoutSweepExecutionDetails = {
-  reason?: string | undefined
-  reasonCode?: string | undefined
-  sweepConfigurationDisabled?: boolean | undefined
-  transferId?: string | undefined
+  reason?: string
+  reasonCode?: string
+  sweepConfigurationDisabled?: boolean
+  transferId?: string
 }
 type PayoutSweepExecution = {
-  id?: string | undefined
-  result?: ExecutionResult | undefined
-  resultDetails?: PayoutSweepExecutionDetails | undefined
-  triggeredAt?: string | undefined
+  id?: string
+  result?: ExecutionResult
+  resultDetails?: PayoutSweepExecutionDetails
+  triggeredAt?: string
 }
 type PayoutSweepExecutions = { link: Link; sweepExecutions: PayoutSweepExecution[] }
 type Scope = 'perDay' | 'perTransaction'
@@ -1396,51 +1303,48 @@ type ScaExemption =
   | 'notRegulated'
   | 'alreadyPerformed'
 type ScaStatus = 'notPerformed' | 'pending' | 'performed'
-type ScaInformation = { exemption?: ScaExemption | undefined; status: ScaStatus }
+type ScaInformation = { exemption?: ScaExemption; status: ScaStatus }
 type TransferLimit = {
   amount: Amount
-  endsAt?: string | undefined
+  endsAt?: string
   id: string
   limitStatus: LimitStatus
-  reference?: string | undefined
-  scaInformation?: ScaInformation | undefined
+  reference?: string
+  scaInformation?: ScaInformation
   scope: Scope
   startsAt: string
   transferType: TransferType
 }
 type TransferLimitListResponse = { transferLimits: TransferLimit[] }
-type CreateScaInformation = {
-  exemption?: ScaExemption | undefined
-  scaOnApproval?: boolean | undefined
-}
+type CreateScaInformation = { exemption?: ScaExemption; scaOnApproval?: boolean }
 type CreateTransferLimitRequest = {
   amount: Amount
-  endsAt?: string | undefined
-  reference?: string | undefined
-  scaInformation?: CreateScaInformation | undefined
+  endsAt?: string
+  reference?: string
+  scaInformation?: CreateScaInformation
   scope: Scope
-  startsAt?: string | undefined
+  startsAt?: string
   transferType: TransferType
 }
 type ApproveTransferLimitRequest = { transferLimitIds: string[] }
 type BalancePlatformConfiguration = {
-  automaticApplication?: boolean | undefined
+  automaticApplication?: boolean
   balancePlatformId: string
-  countryCode?: string | undefined
+  countryCode?: string
   createdAt: string
-  currency?: string | undefined
-  defaultDescription?: string | undefined
-  defaultFrequency?: ScheduledPayoutFrequency | undefined
-  defaultFrequencyValue?: number | undefined
-  defaultReference?: string | undefined
-  defaultReferenceForBeneficiary?: string | undefined
-  enabled?: boolean | undefined
-  id?: string | undefined
-  maxPayoutAmount?: bigint | undefined
-  minPayoutAmount?: bigint | undefined
+  currency?: string
+  defaultDescription?: string
+  defaultFrequency?: ScheduledPayoutFrequency
+  defaultFrequencyValue?: number
+  defaultReference?: string
+  defaultReferenceForBeneficiary?: string
+  enabled?: boolean
+  id?: string
+  maxPayoutAmount?: bigint
+  minPayoutAmount?: bigint
   payoutScheduleDescription: string
-  retainedAmount?: bigint | undefined
-  updatedAt?: string | undefined
+  retainedAmount?: bigint
+  updatedAt?: string
   userSettlementDelay: number
   userSettlementTime: string
   userSettlementTimeZone: string
@@ -1458,31 +1362,28 @@ type WebhookSetting = {
   target: Target
   type: SettingType
 }
-type WebhookSettings = { webhookSettings?: WebhookSetting[] | undefined }
+type WebhookSettings = { webhookSettings?: WebhookSetting[] }
 type Condition = {
   balanceType: 'balance' | 'available' | 'pending' | 'reserved'
   conditionType: 'greaterThan' | 'greaterThanOrEqual' | 'lessThan' | 'lessThanOrEqual'
   value: bigint
 }
 type BalanceWebhookSettingInfo = {
-  conditions?: Condition[] | undefined
+  conditions?: Condition[]
   currency: string
   status: 'active' | 'inactive'
   target: Target
   type: 'balance'
 }
-type TargetUpdate = {
-  id?: string | undefined
-  type?: 'balanceAccount' | 'accountHolder' | 'balancePlatform' | undefined
-}
+type TargetUpdate = { id?: string; type?: 'balanceAccount' | 'accountHolder' | 'balancePlatform' }
 type BalanceWebhookSettingInfoUpdate = {
-  conditions?: (Condition[] | null) | undefined
-  currency?: string | undefined
-  status?: 'active' | 'inactive' | undefined
-  target?: TargetUpdate | undefined
-  type?: 'balance' | undefined
+  conditions?: Condition[] | null
+  currency?: string
+  status?: 'active' | 'inactive'
+  target?: TargetUpdate
+  type?: 'balance'
 }
-type MandatePartyIdentification = { fullName?: string | undefined }
+type MandatePartyIdentification = { fullName?: string }
 type MandateAccountIdentification = { type: string }
 type MandateBankAccount = {
   accountHolder: MandatePartyIdentification
@@ -1491,18 +1392,18 @@ type MandateBankAccount = {
 type MandateStatus = 'pending' | 'approved' | 'cancelled'
 type MandateType = 'bacs'
 type Mandate = {
-  balanceAccountId?: string | undefined
-  counterparty?: MandateBankAccount | undefined
-  createdAt?: string | undefined
-  id?: string | undefined
-  paymentInstrumentId?: string | undefined
-  status?: MandateStatus | undefined
-  type?: MandateType | undefined
-  updatedAt?: string | undefined
+  balanceAccountId?: string
+  counterparty?: MandateBankAccount
+  createdAt?: string
+  id?: string
+  paymentInstrumentId?: string
+  status?: MandateStatus
+  type?: MandateType
+  updatedAt?: string
 }
 type ListMandatesResponse = { link: Link; mandates: Mandate[] }
-type MandateUpdate = { paymentInstrumentId?: (string | null) | undefined }
-type AuthorisedCardUsers = { legalEntityIds?: string[] | undefined }
+type MandateUpdate = { paymentInstrumentId?: string | null }
+type AuthorisedCardUsers = { legalEntityIds?: string[] }
 type ScaEntityType = 'accountHolder' | 'legalEntity' | 'paymentInstrument'
 type ScaDeviceType = 'browser' | 'ios' | 'android'
 type AssociationStatus = 'pendingApproval' | 'active'
@@ -1511,7 +1412,7 @@ type AssociationListing = {
   entityId: string
   entityType: ScaEntityType
   scaDeviceId: string
-  scaDeviceName?: string | undefined
+  scaDeviceName?: string
   scaDeviceType: ScaDeviceType
   status: AssociationStatus
 }
@@ -1541,12 +1442,9 @@ type Association = {
 type ApproveAssociationResponse = { scaAssociations: Association[] }
 type BeginScaDeviceRegistrationRequest = { name: string; sdkOutput: string }
 type ScaDevice = { id: string; name: string; type: ScaDeviceType }
-type BeginScaDeviceRegistrationResponse = {
-  scaDevice?: ScaDevice | undefined
-  sdkInput?: string | undefined
-}
+type BeginScaDeviceRegistrationResponse = { scaDevice?: ScaDevice; sdkInput?: string }
 type FinishScaDeviceRegistrationRequest = { sdkOutput: string }
-type FinishScaDeviceRegistrationResponse = { scaDevice?: ScaDevice | undefined }
+type FinishScaDeviceRegistrationResponse = { scaDevice?: ScaDevice }
 type ScaEntity = { id: string; type: ScaEntityType }
 type SubmitScaAssociationRequest = { entities: ScaEntity[] }
 type SubmitScaAssociationResponse = { scaAssociations: Association[] }
@@ -1673,49 +1571,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/accountHolders/:id/balanceAccounts': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: PaginatedBalanceAccountsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
@@ -1726,11 +1612,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: GetTaxFormResponse
             outputFormat: 'json'
@@ -1738,11 +1620,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1750,11 +1628,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1762,11 +1636,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1774,11 +1644,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1786,11 +1652,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1798,11 +1660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                formType: 'US1099k' | 'US1099nec'
-                year: number
-                legalEntityId?: string | undefined
-              }
+              query: { formType: 'US1099k' | 'US1099nec'; year: unknown; legalEntityId?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1894,7 +1752,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: BalanceSweepConfigurationsResponse
             outputFormat: 'json'
@@ -1902,7 +1760,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1910,7 +1768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1918,7 +1776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1926,7 +1784,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -1934,7 +1792,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2186,11 +2044,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: PaginatedPaymentInstrumentsResponse
             outputFormat: 'json'
@@ -2198,11 +2052,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2210,11 +2060,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2222,11 +2068,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2234,11 +2076,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2246,11 +2084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                offset?: number | undefined
-                limit?: number | undefined
-                status?: string | undefined
-              }
+              query: { offset?: unknown; limit?: unknown; status?: string }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -2341,49 +2175,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/balancePlatforms/:id/accountHolders': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: PaginatedAccountHoldersResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
@@ -2435,17 +2257,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: string | undefined
-                cardManufacturingProfileId?: string | undefined
-                status?: string | undefined
-                txVariantCode?: string | undefined
-                createdSince?: string | undefined
-                createdUntil?: string | undefined
-                lockedSince?: string | undefined
-                lockedUntil?: string | undefined
-                serviceCenter?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
+                id?: string
+                cardManufacturingProfileId?: string
+                status?: string
+                txVariantCode?: string
+                createdSince?: string
+                createdUntil?: string
+                lockedSince?: string
+                lockedUntil?: string
+                serviceCenter?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: PaginatedGetCardOrderResponse
@@ -2455,17 +2277,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: string | undefined
-                cardManufacturingProfileId?: string | undefined
-                status?: string | undefined
-                txVariantCode?: string | undefined
-                createdSince?: string | undefined
-                createdUntil?: string | undefined
-                lockedSince?: string | undefined
-                lockedUntil?: string | undefined
-                serviceCenter?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
+                id?: string
+                cardManufacturingProfileId?: string
+                status?: string
+                txVariantCode?: string
+                createdSince?: string
+                createdUntil?: string
+                lockedSince?: string
+                lockedUntil?: string
+                serviceCenter?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -2475,17 +2297,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: string | undefined
-                cardManufacturingProfileId?: string | undefined
-                status?: string | undefined
-                txVariantCode?: string | undefined
-                createdSince?: string | undefined
-                createdUntil?: string | undefined
-                lockedSince?: string | undefined
-                lockedUntil?: string | undefined
-                serviceCenter?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
+                id?: string
+                cardManufacturingProfileId?: string
+                status?: string
+                txVariantCode?: string
+                createdSince?: string
+                createdUntil?: string
+                lockedSince?: string
+                lockedUntil?: string
+                serviceCenter?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -2495,17 +2317,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: string | undefined
-                cardManufacturingProfileId?: string | undefined
-                status?: string | undefined
-                txVariantCode?: string | undefined
-                createdSince?: string | undefined
-                createdUntil?: string | undefined
-                lockedSince?: string | undefined
-                lockedUntil?: string | undefined
-                serviceCenter?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
+                id?: string
+                cardManufacturingProfileId?: string
+                status?: string
+                txVariantCode?: string
+                createdSince?: string
+                createdUntil?: string
+                lockedSince?: string
+                lockedUntil?: string
+                serviceCenter?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -2515,17 +2337,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: string | undefined
-                cardManufacturingProfileId?: string | undefined
-                status?: string | undefined
-                txVariantCode?: string | undefined
-                createdSince?: string | undefined
-                createdUntil?: string | undefined
-                lockedSince?: string | undefined
-                lockedUntil?: string | undefined
-                serviceCenter?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
+                id?: string
+                cardManufacturingProfileId?: string
+                status?: string
+                txVariantCode?: string
+                createdSince?: string
+                createdUntil?: string
+                lockedSince?: string
+                lockedUntil?: string
+                serviceCenter?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: RestServiceError
@@ -2537,41 +2359,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cardorders/:id/items': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: PaginatedGetCardOrderItemResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { offset?: unknown; limit?: unknown } }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
@@ -3308,31 +3120,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/publicKey': {
       $get:
         | {
-            input: { query: { purpose?: string | undefined; format?: string | undefined } }
+            input: { query: { purpose?: string; format?: string } }
             output: PublicKeyResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { purpose?: string | undefined; format?: string | undefined } }
+            input: { query: { purpose?: string; format?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { purpose?: string | undefined; format?: string | undefined } }
+            input: { query: { purpose?: string; format?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { purpose?: string | undefined; format?: string | undefined } }
+            input: { query: { purpose?: string; format?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { purpose?: string | undefined; format?: string | undefined } }
+            input: { query: { purpose?: string; format?: string } }
             output: RestServiceError
             outputFormat: 'json'
             status: 500
@@ -3343,11 +3155,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: SearchRegisteredDevicesResponse
             outputFormat: 'json'
@@ -3355,11 +3163,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -3367,11 +3171,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -3379,11 +3179,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -3391,11 +3187,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -3403,11 +3195,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                paymentInstrumentId: string
-                pageNumber?: number | undefined
-                pageSize?: number | undefined
-              }
+              query: { paymentInstrumentId: string; pageNumber?: unknown; pageSize?: unknown }
             }
             output: RestServiceError
             outputFormat: 'json'
@@ -3841,11 +3629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: {
-                currency?: string | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
-              }
+              query: { currency?: string; cursor?: string; limit?: unknown }
             }
             output: BalanceAccountConfigurations
             outputFormat: 'json'
@@ -3853,11 +3637,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: {
-                currency?: string | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
-              }
+              query: { currency?: string; cursor?: string; limit?: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -3865,11 +3645,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: {
-                currency?: string | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
-              }
+              query: { currency?: string; cursor?: string; limit?: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -3877,11 +3653,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: {
-                currency?: string | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
-              }
+              query: { currency?: string; cursor?: string; limit?: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -3889,11 +3661,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: {
-                currency?: string | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
-              }
+              query: { currency?: string; cursor?: string; limit?: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4052,7 +3820,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balanceAccountId: string; id: string } } & {
-              query: { results?: string | undefined; limit?: number | undefined; offset: number }
+              query: { results?: string; limit?: unknown; offset: unknown }
             }
             output: PayoutScheduleExecutions
             outputFormat: 'json'
@@ -4060,7 +3828,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; id: string } } & {
-              query: { results?: string | undefined; limit?: number | undefined; offset: number }
+              query: { results?: string; limit?: unknown; offset: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4068,7 +3836,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; id: string } } & {
-              query: { results?: string | undefined; limit?: number | undefined; offset: number }
+              query: { results?: string; limit?: unknown; offset: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4076,7 +3844,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; id: string } } & {
-              query: { results?: string | undefined; limit?: number | undefined; offset: number }
+              query: { results?: string; limit?: unknown; offset: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4084,7 +3852,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; id: string } } & {
-              query: { results?: string | undefined; limit?: number | undefined; offset: number }
+              query: { results?: string; limit?: unknown; offset: unknown }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4096,7 +3864,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: RecurringTopUpsResult
             outputFormat: 'json'
@@ -4104,7 +3872,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4112,7 +3880,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4120,7 +3888,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4128,7 +3896,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4258,11 +4026,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balanceAccountId: string; sweepId: string } } & {
-              query: {
-                results?: string | undefined
-                limit?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { results?: string; limit?: unknown; cursor?: string }
             }
             output: PayoutSweepExecutions
             outputFormat: 'json'
@@ -4270,11 +4034,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; sweepId: string } } & {
-              query: {
-                results?: string | undefined
-                limit?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { results?: string; limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4282,11 +4042,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; sweepId: string } } & {
-              query: {
-                results?: string | undefined
-                limit?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { results?: string; limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4294,11 +4050,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; sweepId: string } } & {
-              query: {
-                results?: string | undefined
-                limit?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { results?: string; limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4306,11 +4058,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balanceAccountId: string; sweepId: string } } & {
-              query: {
-                results?: string | undefined
-                limit?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { results?: string; limit?: unknown; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4322,11 +4070,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: TransferLimitListResponse
             outputFormat: 'json'
@@ -4334,11 +4078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4346,11 +4086,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4358,33 +4094,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: CreateTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: CreateTransferLimitRequest
+            }
             output: TransferLimit
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: CreateTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: CreateTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: CreateTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: CreateTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: CreateTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: CreateTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 422
@@ -4394,33 +4130,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/balanceAccounts/:id/transferLimits/approve': {
       $post:
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: ApproveTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransferLimitRequest
+            }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: ApproveTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: ApproveTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'WWW-Authenticate'?: string | undefined }
-            } & { json: ApproveTransferLimitRequest }
+            input: { param: { id: string } } & { header: { 'WWW-Authenticate'?: string } } & {
+              json: ApproveTransferLimitRequest
+            }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
             status: 422
@@ -4431,7 +4167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: { scope?: Scope | undefined; transferType?: TransferType | undefined }
+              query: { scope?: Scope; transferType?: TransferType }
             }
             output: TransferLimitListResponse
             outputFormat: 'json'
@@ -4439,7 +4175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: { scope?: Scope | undefined; transferType?: TransferType | undefined }
+              query: { scope?: Scope; transferType?: TransferType }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4447,7 +4183,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: { scope?: Scope | undefined; transferType?: TransferType | undefined }
+              query: { scope?: Scope; transferType?: TransferType }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4500,7 +4236,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { balancePlatformId: string } } & {
-              query: { countryCode?: string | undefined; currency?: string | undefined }
+              query: { countryCode?: string; currency?: string }
             }
             output: BalancePlatformConfigurations
             outputFormat: 'json'
@@ -4508,7 +4244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balancePlatformId: string } } & {
-              query: { countryCode?: string | undefined; currency?: string | undefined }
+              query: { countryCode?: string; currency?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4516,7 +4252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balancePlatformId: string } } & {
-              query: { countryCode?: string | undefined; currency?: string | undefined }
+              query: { countryCode?: string; currency?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4524,7 +4260,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balancePlatformId: string } } & {
-              query: { countryCode?: string | undefined; currency?: string | undefined }
+              query: { countryCode?: string; currency?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4532,7 +4268,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { balancePlatformId: string } } & {
-              query: { countryCode?: string | undefined; currency?: string | undefined }
+              query: { countryCode?: string; currency?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4827,11 +4563,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: TransferLimitListResponse
             outputFormat: 'json'
@@ -4839,11 +4571,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4851,11 +4579,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                scope?: Scope | undefined
-                transferType?: TransferType | undefined
-                status?: LimitStatus | undefined
-              }
+              query: { scope?: Scope; transferType?: TransferType; status?: LimitStatus }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4927,11 +4651,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                cursor?: string | undefined
-              }
+              query: { balanceAccountId?: string; paymentInstrumentId?: string; cursor?: string }
             }
             output: ListMandatesResponse
             outputFormat: 'json'
@@ -4939,11 +4659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                cursor?: string | undefined
-              }
+              query: { balanceAccountId?: string; paymentInstrumentId?: string; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4951,11 +4667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                cursor?: string | undefined
-              }
+              query: { balanceAccountId?: string; paymentInstrumentId?: string; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4963,11 +4675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                cursor?: string | undefined
-              }
+              query: { balanceAccountId?: string; paymentInstrumentId?: string; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -4975,11 +4683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                balanceAccountId?: string | undefined
-                paymentInstrumentId?: string | undefined
-                cursor?: string | undefined
-              }
+              query: { balanceAccountId?: string; paymentInstrumentId?: string; cursor?: string }
             }
             output: DefaultErrorResponseEntity
             outputFormat: 'json'
@@ -5221,8 +4925,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 entityType: ScaEntityType
                 entityId: string
-                pageSize: number
-                pageNumber: number
+                pageSize: unknown
+                pageNumber: unknown
               }
             }
             output: ListAssociationsResponse
@@ -5234,8 +4938,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 entityType: ScaEntityType
                 entityId: string
-                pageSize: number
-                pageNumber: number
+                pageSize: unknown
+                pageNumber: unknown
               }
             }
             output: DefaultErrorResponseEntity
@@ -5247,8 +4951,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 entityType: ScaEntityType
                 entityId: string
-                pageSize: number
-                pageNumber: number
+                pageSize: unknown
+                pageNumber: unknown
               }
             }
             output: DefaultErrorResponseEntity
@@ -5260,8 +4964,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 entityType: ScaEntityType
                 entityId: string
-                pageSize: number
-                pageNumber: number
+                pageSize: unknown
+                pageNumber: unknown
               }
             }
             output: DefaultErrorResponseEntity
@@ -5273,8 +4977,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 entityType: ScaEntityType
                 entityId: string
-                pageSize: number
-                pageNumber: number
+                pageSize: unknown
+                pageNumber: unknown
               }
             }
             output: DefaultErrorResponseEntity

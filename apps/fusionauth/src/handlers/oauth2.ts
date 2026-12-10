@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getOauth2DeviceValidateRoute,
-  getOauth2UserinfoRoute,
   postOauth2DeviceApproveRoute,
-  postOauth2DeviceAuthorizeRoute,
   postOauth2DeviceUserCodeRoute,
+  getOauth2DeviceValidateRoute,
+  postOauth2DeviceAuthorizeRoute,
   postOauth2IntrospectRoute,
   postOauth2TokenRoute,
+  getOauth2UserinfoRoute,
 } from '../routes'
 
 export const postOauth2DeviceApproveRouteHandler: RouteHandler<

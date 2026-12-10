@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -114,7 +106,6 @@ export function injectCommunicationPreferences202609Definitions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -125,94 +116,7 @@ export function injectCommunicationPreferences202609Definitions<
       ),
       ...query,
     }
-  }, injectOptions)
-}
-
-export function getPostCommunicationPreferences202609LinksGenerateMutationKey() {
-  return [
-    'communication-preferences',
-    '/communication-preferences/2026-09/links/generate',
-    'POST',
-  ] as const
-}
-
-export function getPostCommunicationPreferences202609LinksGenerateMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    InferRequestType<
-      (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getPostCommunicationPreferences202609LinksGenerateMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-      >,
-    ) {
-      return parseResponse(
-        client['communication-preferences']['2026-09'].links.generate.$post(args, options),
-      )
-    },
   })
-}
-
-export function injectPostCommunicationPreferences202609LinksGenerate<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: () => {
-    mutation?: Omit<
-      CreateMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        InferRequestType<
-          (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  injectOptions?: InjectMutationOptions,
-) {
-  return injectMutation(() => {
-    const { mutation, options: clientOptions } = options?.() ?? {}
-    const mutationDefaults = getPostCommunicationPreferences202609LinksGenerateMutationOptions<
-      TError,
-      TOnMutateResult
-    >(clientOptions)
-    return {
-      ...mutation,
-      ...mutationDefaults,
-      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
-    }
-  }, injectOptions)
 }
 
 export function getPostCommunicationPreferences202609StatusesBatchReadMutationKey() {
@@ -286,7 +190,6 @@ export function injectPostCommunicationPreferences202609StatusesBatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -299,7 +202,7 @@ export function injectPostCommunicationPreferences202609StatusesBatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommunicationPreferences202609StatusesBatchUnsubscribeAllMutationKey() {
@@ -376,7 +279,6 @@ export function injectPostCommunicationPreferences202609StatusesBatchUnsubscribe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -390,7 +292,7 @@ export function injectPostCommunicationPreferences202609StatusesBatchUnsubscribe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommunicationPreferences202609StatusesBatchUnsubscribeAllReadMutationKey() {
@@ -467,7 +369,6 @@ export function injectPostCommunicationPreferences202609StatusesBatchUnsubscribe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -481,7 +382,7 @@ export function injectPostCommunicationPreferences202609StatusesBatchUnsubscribe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommunicationPreferences202609StatusesBatchWriteMutationKey() {
@@ -555,7 +456,6 @@ export function injectPostCommunicationPreferences202609StatusesBatchWrite<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -568,7 +468,7 @@ export function injectPostCommunicationPreferences202609StatusesBatchWrite<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommunicationPreferences202609StatusesSubscriberIdStringQueryKey(
@@ -669,7 +569,6 @@ export function injectCommunicationPreferences202609StatusesSubscriberIdString<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -680,7 +579,7 @@ export function injectCommunicationPreferences202609StatusesSubscriberIdString<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommunicationPreferences202609StatusesSubscriberIdStringMutationKey() {
@@ -757,7 +656,6 @@ export function injectPostCommunicationPreferences202609StatusesSubscriberIdStri
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -771,7 +669,7 @@ export function injectPostCommunicationPreferences202609StatusesSubscriberIdStri
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllQueryKey(
@@ -876,7 +774,6 @@ export function injectCommunicationPreferences202609StatusesSubscriberIdStringUn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -887,7 +784,7 @@ export function injectCommunicationPreferences202609StatusesSubscriberIdStringUn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllMutationKey() {
@@ -964,7 +861,6 @@ export function injectPostCommunicationPreferences202609StatusesSubscriberIdStri
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -978,5 +874,5 @@ export function injectPostCommunicationPreferences202609StatusesSubscriberIdStri
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

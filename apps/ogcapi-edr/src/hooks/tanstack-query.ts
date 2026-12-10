@@ -99,8 +99,8 @@ export function useSuspenseGet<
   )
 }
 
-export function getConformanceQueryKey() {
-  return ['conformance', '/conformance'] as const
+export function getConformanceQueryKey(args: InferRequestType<typeof client.conformance.$get>) {
+  return ['conformance', '/conformance', args] as const
 }
 
 export function getConformanceQueryOptions<
@@ -108,17 +108,17 @@ export function getConformanceQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(args: InferRequestType<typeof client.conformance.$get>, options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>>,
     TError,
     TData,
     ReturnType<typeof getConformanceQueryKey>
   >({
-    queryKey: getConformanceQueryKey(),
+    queryKey: getConformanceQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.conformance.$get(undefined, { ...options, init: { ...options?.init, signal } }),
+        client.conformance.$get(args, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -130,6 +130,7 @@ export function useConformance<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.conformance.$get>,
   options?: {
     query?: Omit<
       UseQueryOptions<
@@ -148,7 +149,7 @@ export function useConformance<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useQuery(
-    { ...getConformanceQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getConformanceQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }
@@ -159,6 +160,7 @@ export function useSuspenseConformance<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.conformance.$get>,
   options?: {
     query?: Omit<
       UseSuspenseQueryOptions<
@@ -177,7 +179,7 @@ export function useSuspenseConformance<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
-    { ...getConformanceQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getConformanceQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }

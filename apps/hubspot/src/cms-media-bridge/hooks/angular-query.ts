@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -87,7 +79,6 @@ export function injectPostMediaBridge202609EventsAttentionSpan<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -100,7 +91,7 @@ export function injectPostMediaBridge202609EventsAttentionSpan<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609EventsMediaPlayedMutationKey() {
@@ -168,7 +159,6 @@ export function injectPostMediaBridge202609EventsMediaPlayed<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -181,7 +171,7 @@ export function injectPostMediaBridge202609EventsMediaPlayed<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609EventsMediaPlayedPercentMutationKey() {
@@ -251,7 +241,6 @@ export function injectPostMediaBridge202609EventsMediaPlayedPercent<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -264,7 +253,7 @@ export function injectPostMediaBridge202609EventsMediaPlayedPercent<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdPropertiesObjectTypeQueryKey(
@@ -361,7 +350,6 @@ export function injectMediaBridge202609AppIdPropertiesObjectType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -372,7 +360,7 @@ export function injectMediaBridge202609AppIdPropertiesObjectType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdPropertiesObjectTypeMutationKey() {
@@ -442,7 +430,6 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -455,7 +442,7 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdPropertiesObjectTypeBatchArchiveMutationKey() {
@@ -534,7 +521,6 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchArchive
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -548,7 +534,7 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchArchive
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdPropertiesObjectTypeBatchCreateMutationKey() {
@@ -625,7 +611,6 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchCreate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -639,7 +624,7 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchCreate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdPropertiesObjectTypeBatchReadMutationKey() {
@@ -716,7 +701,6 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -730,7 +714,7 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeBatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdPropertiesObjectTypeGroupsQueryKey(
@@ -831,7 +815,6 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypeGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -842,7 +825,7 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypeGroups<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdPropertiesObjectTypeGroupsMutationKey() {
@@ -919,7 +902,6 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -932,7 +914,7 @@ export function injectPostMediaBridge202609AppIdPropertiesObjectTypeGroups<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdPropertiesObjectTypeGroupsGroupNameQueryKey(
@@ -1032,7 +1014,6 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypeGroupsGroupName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1043,7 +1024,7 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypeGroupsGroupName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMediaBridge202609AppIdPropertiesObjectTypeGroupsGroupNameMutationKey() {
@@ -1121,7 +1102,6 @@ export function injectDeleteMediaBridge202609AppIdPropertiesObjectTypeGroupsGrou
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1135,7 +1115,7 @@ export function injectDeleteMediaBridge202609AppIdPropertiesObjectTypeGroupsGrou
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchMediaBridge202609AppIdPropertiesObjectTypeGroupsGroupNameMutationKey() {
@@ -1211,7 +1191,6 @@ export function injectPatchMediaBridge202609AppIdPropertiesObjectTypeGroupsGroup
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1225,7 +1204,7 @@ export function injectPatchMediaBridge202609AppIdPropertiesObjectTypeGroupsGroup
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdPropertiesObjectTypePropertyNameQueryKey(
@@ -1326,7 +1305,6 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypePropertyName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1337,7 +1315,7 @@ export function injectMediaBridge202609AppIdPropertiesObjectTypePropertyName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMediaBridge202609AppIdPropertiesObjectTypePropertyNameMutationKey() {
@@ -1415,7 +1393,6 @@ export function injectDeleteMediaBridge202609AppIdPropertiesObjectTypePropertyNa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1429,7 +1406,7 @@ export function injectDeleteMediaBridge202609AppIdPropertiesObjectTypePropertyNa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchMediaBridge202609AppIdPropertiesObjectTypePropertyNameMutationKey() {
@@ -1505,7 +1482,6 @@ export function injectPatchMediaBridge202609AppIdPropertiesObjectTypePropertyNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1519,7 +1495,7 @@ export function injectPatchMediaBridge202609AppIdPropertiesObjectTypePropertyNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSchemasQueryKey(
@@ -1600,7 +1576,6 @@ export function injectMediaBridge202609AppIdSchemas<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1608,7 +1583,7 @@ export function injectMediaBridge202609AppIdSchemas<
       ...getMediaBridge202609AppIdSchemasQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSchemasObjectTypeQueryKey(
@@ -1705,7 +1680,6 @@ export function injectMediaBridge202609AppIdSchemasObjectType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1716,7 +1690,7 @@ export function injectMediaBridge202609AppIdSchemasObjectType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchMediaBridge202609AppIdSchemasObjectTypeMutationKey() {
@@ -1786,7 +1760,6 @@ export function injectPatchMediaBridge202609AppIdSchemasObjectType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1799,7 +1772,7 @@ export function injectPatchMediaBridge202609AppIdSchemasObjectType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdSchemasObjectTypeAssociationsMutationKey() {
@@ -1876,7 +1849,6 @@ export function injectPostMediaBridge202609AppIdSchemasObjectTypeAssociations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1890,7 +1862,7 @@ export function injectPostMediaBridge202609AppIdSchemasObjectTypeAssociations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMediaBridge202609AppIdSchemasObjectTypeAssociationsAssociationIdMutationKey() {
@@ -1969,7 +1941,6 @@ export function injectDeleteMediaBridge202609AppIdSchemasObjectTypeAssociationsA
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1983,7 +1954,7 @@ export function injectDeleteMediaBridge202609AppIdSchemasObjectTypeAssociationsA
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMediaBridge202609AppIdSettingsMutationKey() {
@@ -2043,7 +2014,6 @@ export function injectPutMediaBridge202609AppIdSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2056,7 +2026,7 @@ export function injectPutMediaBridge202609AppIdSettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSettingsEventVisibilityQueryKey(
@@ -2153,7 +2123,6 @@ export function injectMediaBridge202609AppIdSettingsEventVisibility<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2164,7 +2133,7 @@ export function injectMediaBridge202609AppIdSettingsEventVisibility<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchMediaBridge202609AppIdSettingsEventVisibilityMutationKey() {
@@ -2241,7 +2210,6 @@ export function injectPatchMediaBridge202609AppIdSettingsEventVisibility<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2254,7 +2222,7 @@ export function injectPatchMediaBridge202609AppIdSettingsEventVisibility<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdSettingsObjectDefinitionsMutationKey() {
@@ -2331,7 +2299,6 @@ export function injectPostMediaBridge202609AppIdSettingsObjectDefinitions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2344,7 +2311,7 @@ export function injectPostMediaBridge202609AppIdSettingsObjectDefinitions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSettingsObjectDefinitionsMediaTypeQueryKey(
@@ -2444,7 +2411,6 @@ export function injectMediaBridge202609AppIdSettingsObjectDefinitionsMediaType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2455,7 +2421,7 @@ export function injectMediaBridge202609AppIdSettingsObjectDefinitionsMediaType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSettingsOembedDomainsQueryKey(
@@ -2552,7 +2518,6 @@ export function injectMediaBridge202609AppIdSettingsOembedDomains<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2563,7 +2528,7 @@ export function injectMediaBridge202609AppIdSettingsOembedDomains<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdSettingsOembedDomainsMutationKey() {
@@ -2633,7 +2598,6 @@ export function injectPostMediaBridge202609AppIdSettingsOembedDomains<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2646,7 +2610,7 @@ export function injectPostMediaBridge202609AppIdSettingsOembedDomains<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMediaBridge202609AppIdSettingsOembedDomainsMutationKey() {
@@ -2721,7 +2685,6 @@ export function injectDeleteMediaBridge202609AppIdSettingsOembedDomains<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2734,7 +2697,7 @@ export function injectDeleteMediaBridge202609AppIdSettingsOembedDomains<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMediaBridge202609AppIdSettingsOembedDomainsOEmbedDomainIdQueryKey(
@@ -2834,7 +2797,6 @@ export function injectMediaBridge202609AppIdSettingsOembedDomainsOEmbedDomainId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2845,7 +2807,7 @@ export function injectMediaBridge202609AppIdSettingsOembedDomainsOEmbedDomainId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchMediaBridge202609AppIdSettingsOembedDomainsOEmbedDomainIdMutationKey() {
@@ -2921,7 +2883,6 @@ export function injectPatchMediaBridge202609AppIdSettingsOembedDomainsOEmbedDoma
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2935,7 +2896,7 @@ export function injectPatchMediaBridge202609AppIdSettingsOembedDomainsOEmbedDoma
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdSettingsRegisterMutationKey() {
@@ -3005,7 +2966,6 @@ export function injectPostMediaBridge202609AppIdSettingsRegister<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3018,7 +2978,7 @@ export function injectPostMediaBridge202609AppIdSettingsRegister<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMediaBridge202609AppIdSettingsVideoAssociationDefinitionMutationKey() {
@@ -3095,7 +3055,6 @@ export function injectPostMediaBridge202609AppIdSettingsVideoAssociationDefiniti
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3109,5 +3068,5 @@ export function injectPostMediaBridge202609AppIdSettingsVideoAssociationDefiniti
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

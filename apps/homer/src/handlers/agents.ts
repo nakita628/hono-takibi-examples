@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAgentsSubscriptionsSubscriptionIdRoute,
   getAgentsSubscriptionsRoute,
+  postAgentsSubscriptionsRoute,
   getAgentsSubscriptionsSubscriptionIdRoute,
+  putAgentsSubscriptionsSubscriptionIdRoute,
+  deleteAgentsSubscriptionsSubscriptionIdRoute,
   getAgentsTypesRoute,
   getAgentsTypesTypeRoute,
   postAgentsSearchRoute,
-  postAgentsSubscriptionsRoute,
-  putAgentsSubscriptionsSubscriptionIdRoute,
 } from '../routes'
 
 export const getAgentsSubscriptionsRouteHandler: RouteHandler<

@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
+  postPaymentInstrumentsRoute,
+  postPaymentInstrumentsRevealRoute,
+  getPaymentInstrumentsIdRoute,
+  patchPaymentInstrumentsIdRoute,
   getPaymentInstrumentsIdNetworkTokenActivationDataRoute,
+  postPaymentInstrumentsIdNetworkTokenActivationDataRoute,
   getPaymentInstrumentsIdNetworkTokensRoute,
   getPaymentInstrumentsIdRevealRoute,
-  getPaymentInstrumentsIdRoute,
   getPaymentInstrumentsIdTransactionRulesRoute,
   getPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
-  patchPaymentInstrumentsIdRoute,
-  patchPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
-  postPaymentInstrumentsIdNetworkTokenActivationDataRoute,
   postPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
-  postPaymentInstrumentsRevealRoute,
-  postPaymentInstrumentsRoute,
+  deletePaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
+  patchPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute,
 } from '../routes'
 
 export const postPaymentInstrumentsRouteHandler: RouteHandler<

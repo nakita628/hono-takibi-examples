@@ -79,14 +79,15 @@
     }
   },
   "configs/automation-sequences.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "8242d5ed2ef10554af574d452acc231eb30b79327fa6ca4c55480d9baac66054",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Automation/Sequences/Rollouts/321890/2026-09/sequences.json": {
-        "etag": "W/\"2a75ad81c0d4c5668724d83c8bd1d99e1fee5cedaf561d6fdd6f9b85d8f25d13\"",
-        "sha256": "e3290c12b98e6afa1fa0dbc82fe2a339cc30c9adc3b5db753872755d16b87f94"
+        "etag": "W/\"9db8d9620ec16cb6c1b499ee12415a112e86760c8e94e7aea09afdb82626fa06\"",
+        "sha256": "3d4cf9edb5cf7f86cfcff2d386b089cabf7741da5d84560cb8b0edd16f91aff1",
+        "canonical": "7586b6f86d2816aa4202f695449ee61016f8e07fbe6d6a15e47bda396d45a4a3"
       }
     },
     "typecheck": {
@@ -188,14 +189,15 @@
     }
   },
   "configs/cms-media-bridge.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "2c7f75a6b03a3938d2f52ccd03b1d1daf4ee5deae851dc9f68f9308cf10944d2",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Media%20Bridge/Rollouts/787/2026-09/mediaBridge.json": {
-        "etag": "W/\"4714d70bf05d84da83b2f783107379f0f40936dc1685704ea5d8324c2abf6d01\"",
-        "sha256": "8df5b0ace45dae5c1fd49ba5396010280742924de1d41824c563cfbdc99e3bfc"
+        "etag": "W/\"fba47c4f5de6205b8b63a7cea270ab9b9c5d5f23995f60f20b1eaf505d3bdeaf\"",
+        "sha256": "38bddfd09f04259d863997d884cc730cb8664148dc9419e229dbefdcd5835120",
+        "canonical": "2705553b6cbdda5e2edfa0adf388f41b7ab526006fa571ebc4c44d0d31a30580"
       }
     },
     "typecheck": {
@@ -203,14 +205,15 @@
     }
   },
   "configs/cms-pages.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "25f79a5fbc100ecc4a418137bdb8f09e130aac39da291db622203f5241207957",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Pages/Rollouts/59888/2026-09/pages.json": {
-        "etag": "W/\"f3932d33037c9a89348fd596d73b11e954cff3e33c6a296385344d3ce6c4f764\"",
-        "sha256": "88022bdb10f444f1ac4a344834e26993084827a574f5e86fe9868b318e129da6"
+        "etag": "W/\"98c5e2387c845d2c2072986ed9467367c50d6f0c56189f493587ed17128b521f\"",
+        "sha256": "99fbb998a8f9b5006cd5f08b06f709bbeffbcfd7f4dac11d691a30f2d56d12ef",
+        "canonical": "670d9dd1948160f8bb70be8b1ea2afc005e6cc4fe25b375b56e8af6b08734352"
       }
     },
     "typecheck": {
@@ -341,14 +344,15 @@
     }
   },
   "configs/commerce-price-books.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "6bcee255d617ccd1918fe8bf7fdf3294751427f12ee73bccff0a433a30819d59",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Commerce/Price%20Books/Rollouts/310989/2026-09/priceBooks.json": {
-        "etag": "W/\"4f91da3c3c482c6bc108a2ab1a377eff1f1ad1d193d3d38c3cdf0b43927481c3\"",
-        "sha256": "a9c3398394f67a9c0fea9215a51a0e7e56bf299c747b6194496c0e286d4cd3ff"
+        "etag": "W/\"c31fdc09fd761284f2c938a85b044cc0e468b9bf479fb496aeb2b50b250c4cef\"",
+        "sha256": "d6f2ab297a0259534c63fee9130a8800b97158167c5d7bd2df02d7369b29cb76",
+        "canonical": "fd2435469ad49f8540c8af029a475cc2b452fa198b89cede9d484c81d136a0c0"
       }
     },
     "typecheck": {
@@ -447,14 +451,15 @@
     }
   },
   "configs/crm-associations-schema.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "f6e1c3789175ad9db1adb0df19c398de826d3718402dc63bf191a802ad44ad39",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Associations%20Schema/Rollouts/130902/2026-09/associationsSchema.json": {
-        "etag": "W/\"7ab50849b20d8315623e0e788ccc46a8a942a8d7b8b0581d96393cb77b825672\"",
-        "sha256": "274ea4a66dbdf29d6cc788ec0036eda76520bbfad552bdaef2bccd79a0a5b0be"
+        "etag": "W/\"525ac0b96ba290e23aa33147d7b5b1b25e5fb2c0165aaffc0c43fcf49d54304f\"",
+        "sha256": "e6b2c3286fb327cf69d8bba3985b792874d6abb32742d8d10f7f1fee69d1d420",
+        "canonical": "e926af23b1148b1b94dea7a7fd5a0403a711010baf720a4805109d563def7b01"
       }
     },
     "typecheck": {
@@ -462,14 +467,15 @@
     }
   },
   "configs/crm-associations.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "f3a46493da950db72699cc3984faddb5b7c1b1525daa53cf7658f880a974ee2c",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Associations/Rollouts/321895/2026-09/associations.json": {
-        "etag": "W/\"df83620d5f09cccd95db6531e24150a927c8617949e5b4c01c41009d9f30fd5a\"",
-        "sha256": "a0f80592eb57e7fa337eec7fa6e809ad4e0d9a6f9c57e3e1f11ba7978daaddde"
+        "etag": "W/\"f22ff5d18ce33191816f6f6e5544ec63a374a793e58beb162d2282959a4557b4\"",
+        "sha256": "7efe526b30b56d5845a4ce49be790dbe9f9d10ffa1ed33c79a937d8820ed697a",
+        "canonical": "0f3e454157c2e9161e3a60e37ced267df3d51a3727864c834eccbf5692ce476b"
       }
     },
     "typecheck": {

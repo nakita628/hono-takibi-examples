@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTransactionRulesTransactionRuleIdRoute,
-  getTransactionRulesTransactionRuleIdRoute,
-  patchTransactionRulesTransactionRuleIdRoute,
   postTransactionRulesRoute,
+  getTransactionRulesTransactionRuleIdRoute,
+  deleteTransactionRulesTransactionRuleIdRoute,
+  patchTransactionRulesTransactionRuleIdRoute,
 } from '../routes'
 
 export const postTransactionRulesRouteHandler: RouteHandler<

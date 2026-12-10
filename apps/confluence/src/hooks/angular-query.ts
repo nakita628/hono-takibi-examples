@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -72,12 +64,11 @@ export function injectWikiRestApiAudit<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiAuditQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiAuditMutationKey() {
@@ -120,7 +111,6 @@ export function injectPostWikiRestApiAudit<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -132,7 +122,7 @@ export function injectPostWikiRestApiAudit<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiAuditExportQueryKey(
@@ -199,7 +189,6 @@ export function injectWikiRestApiAuditExport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -207,7 +196,7 @@ export function injectWikiRestApiAuditExport<
       ...getWikiRestApiAuditExportQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiAuditRetentionQueryKey() {
@@ -270,12 +259,11 @@ export function injectWikiRestApiAuditRetention<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiAuditRetentionQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiAuditRetentionMutationKey() {
@@ -325,7 +313,6 @@ export function injectPutWikiRestApiAuditRetention<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -338,7 +325,7 @@ export function injectPutWikiRestApiAuditRetention<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiAuditSinceQueryKey(
@@ -405,7 +392,6 @@ export function injectWikiRestApiAuditSince<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -413,7 +399,7 @@ export function injectWikiRestApiAuditSince<
       ...getWikiRestApiAuditSinceQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentArchiveMutationKey() {
@@ -463,7 +449,6 @@ export function injectPostWikiRestApiContentArchive<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -476,7 +461,7 @@ export function injectPostWikiRestApiContentArchive<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentBlueprintInstanceDraftIdMutationKey() {
@@ -542,7 +527,6 @@ export function injectPutWikiRestApiContentBlueprintInstanceDraftId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -555,7 +539,7 @@ export function injectPutWikiRestApiContentBlueprintInstanceDraftId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentBlueprintInstanceDraftIdMutationKey() {
@@ -623,7 +607,6 @@ export function injectPostWikiRestApiContentBlueprintInstanceDraftId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -636,7 +619,7 @@ export function injectPostWikiRestApiContentBlueprintInstanceDraftId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentSearchQueryKey(
@@ -705,7 +688,6 @@ export function injectWikiRestApiContentSearch<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -713,7 +695,7 @@ export function injectWikiRestApiContentSearch<
       ...getWikiRestApiContentSearchQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdPageTreeMutationKey() {
@@ -769,7 +751,6 @@ export function injectDeleteWikiRestApiContentIdPageTree<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -782,7 +763,7 @@ export function injectDeleteWikiRestApiContentIdPageTree<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentPageIdMovePositionTargetIdMutationKey() {
@@ -852,7 +833,6 @@ export function injectPutWikiRestApiContentPageIdMovePositionTargetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -865,7 +845,7 @@ export function injectPutWikiRestApiContentPageIdMovePositionTargetId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdChildAttachmentMutationKey() {
@@ -929,7 +909,6 @@ export function injectPutWikiRestApiContentIdChildAttachment<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -942,7 +921,7 @@ export function injectPutWikiRestApiContentIdChildAttachment<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdChildAttachmentMutationKey() {
@@ -1008,7 +987,6 @@ export function injectPostWikiRestApiContentIdChildAttachment<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1021,7 +999,7 @@ export function injectPostWikiRestApiContentIdChildAttachment<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdChildAttachmentAttachmentIdMutationKey() {
@@ -1091,7 +1069,6 @@ export function injectPutWikiRestApiContentIdChildAttachmentAttachmentId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1104,7 +1081,7 @@ export function injectPutWikiRestApiContentIdChildAttachmentAttachmentId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdChildAttachmentAttachmentIdDataMutationKey() {
@@ -1177,7 +1154,6 @@ export function injectPostWikiRestApiContentIdChildAttachmentAttachmentIdData<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1191,7 +1167,7 @@ export function injectPostWikiRestApiContentIdChildAttachmentAttachmentIdData<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdChildAttachmentAttachmentIdDownloadQueryKey(
@@ -1292,7 +1268,6 @@ export function injectWikiRestApiContentIdChildAttachmentAttachmentIdDownload<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1303,7 +1278,7 @@ export function injectWikiRestApiContentIdChildAttachmentAttachmentIdDownload<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdDescendantQueryKey(
@@ -1380,7 +1355,6 @@ export function injectWikiRestApiContentIdDescendant<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1388,7 +1362,7 @@ export function injectWikiRestApiContentIdDescendant<
       ...getWikiRestApiContentIdDescendantQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdDescendantTypeQueryKey(
@@ -1479,7 +1453,6 @@ export function injectWikiRestApiContentIdDescendantType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1487,7 +1460,7 @@ export function injectWikiRestApiContentIdDescendantType<
       ...getWikiRestApiContentIdDescendantTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdHistoryVersionMacroIdMacroIdQueryKey(
@@ -1584,7 +1557,6 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1595,7 +1567,7 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertToQueryKey(
@@ -1695,7 +1667,6 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertTo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1706,7 +1677,7 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertTo<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertAsyncToQueryKey(
@@ -1806,7 +1777,6 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertAsy
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1817,7 +1787,7 @@ export function injectWikiRestApiContentIdHistoryVersionMacroIdMacroIdConvertAsy
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdLabelMutationKey() {
@@ -1871,7 +1841,6 @@ export function injectPostWikiRestApiContentIdLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1884,7 +1853,7 @@ export function injectPostWikiRestApiContentIdLabel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdLabelMutationKey() {
@@ -1942,7 +1911,6 @@ export function injectDeleteWikiRestApiContentIdLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1955,7 +1923,7 @@ export function injectDeleteWikiRestApiContentIdLabel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdLabelLabelMutationKey() {
@@ -2023,7 +1991,6 @@ export function injectDeleteWikiRestApiContentIdLabelLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2036,7 +2003,7 @@ export function injectDeleteWikiRestApiContentIdLabelLabel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdNotificationChildCreatedQueryKey(
@@ -2133,7 +2100,6 @@ export function injectWikiRestApiContentIdNotificationChildCreated<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2144,7 +2110,7 @@ export function injectWikiRestApiContentIdNotificationChildCreated<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdNotificationCreatedQueryKey(
@@ -2241,7 +2207,6 @@ export function injectWikiRestApiContentIdNotificationCreated<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2252,7 +2217,7 @@ export function injectWikiRestApiContentIdNotificationCreated<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdPagehierarchyCopyMutationKey() {
@@ -2322,7 +2287,6 @@ export function injectPostWikiRestApiContentIdPagehierarchyCopy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2335,7 +2299,7 @@ export function injectPostWikiRestApiContentIdPagehierarchyCopy<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdCopyMutationKey() {
@@ -2389,7 +2353,6 @@ export function injectPostWikiRestApiContentIdCopy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2402,7 +2365,7 @@ export function injectPostWikiRestApiContentIdCopy<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdPermissionCheckMutationKey() {
@@ -2468,7 +2431,6 @@ export function injectPostWikiRestApiContentIdPermissionCheck<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2481,7 +2443,7 @@ export function injectPostWikiRestApiContentIdPermissionCheck<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdRestrictionQueryKey(
@@ -2558,7 +2520,6 @@ export function injectWikiRestApiContentIdRestriction<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2566,7 +2527,7 @@ export function injectWikiRestApiContentIdRestriction<
       ...getWikiRestApiContentIdRestrictionQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdRestrictionMutationKey() {
@@ -2622,7 +2583,6 @@ export function injectPutWikiRestApiContentIdRestriction<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2635,7 +2595,7 @@ export function injectPutWikiRestApiContentIdRestriction<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdRestrictionMutationKey() {
@@ -2691,7 +2651,6 @@ export function injectPostWikiRestApiContentIdRestriction<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2704,7 +2663,7 @@ export function injectPostWikiRestApiContentIdRestriction<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdRestrictionMutationKey() {
@@ -2764,7 +2723,6 @@ export function injectDeleteWikiRestApiContentIdRestriction<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2777,7 +2735,7 @@ export function injectDeleteWikiRestApiContentIdRestriction<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdRestrictionByOperationQueryKey(
@@ -2874,7 +2832,6 @@ export function injectWikiRestApiContentIdRestrictionByOperation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2885,7 +2842,7 @@ export function injectWikiRestApiContentIdRestrictionByOperation<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdRestrictionByOperationOperationKeyQueryKey(
@@ -2982,7 +2939,6 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2993,7 +2949,7 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKey<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdRestrictionByOperationOperationKeyByGroupIdGroupIdQueryKey(
@@ -3098,7 +3054,6 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKeyByGr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3109,7 +3064,7 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKeyByGr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdRestrictionByOperationOperationKeyByGroupIdGroupIdMutationKey() {
@@ -3186,7 +3141,6 @@ export function injectPutWikiRestApiContentIdRestrictionByOperationOperationKeyB
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3200,7 +3154,7 @@ export function injectPutWikiRestApiContentIdRestrictionByOperationOperationKeyB
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdRestrictionByOperationOperationKeyByGroupIdGroupIdMutationKey() {
@@ -3277,7 +3231,6 @@ export function injectDeleteWikiRestApiContentIdRestrictionByOperationOperationK
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3291,7 +3244,7 @@ export function injectDeleteWikiRestApiContentIdRestrictionByOperationOperationK
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdRestrictionByOperationOperationKeyUserQueryKey(
@@ -3392,7 +3345,6 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKeyUser
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3403,7 +3355,7 @@ export function injectWikiRestApiContentIdRestrictionByOperationOperationKeyUser
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdRestrictionByOperationOperationKeyUserMutationKey() {
@@ -3480,7 +3432,6 @@ export function injectPutWikiRestApiContentIdRestrictionByOperationOperationKeyU
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3494,7 +3445,7 @@ export function injectPutWikiRestApiContentIdRestrictionByOperationOperationKeyU
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdRestrictionByOperationOperationKeyUserMutationKey() {
@@ -3571,7 +3522,6 @@ export function injectDeleteWikiRestApiContentIdRestrictionByOperationOperationK
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3585,7 +3535,7 @@ export function injectDeleteWikiRestApiContentIdRestrictionByOperationOperationK
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdStateQueryKey(
@@ -3660,7 +3610,6 @@ export function injectWikiRestApiContentIdState<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3668,7 +3617,7 @@ export function injectWikiRestApiContentIdState<
       ...getWikiRestApiContentIdStateQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiContentIdStateMutationKey() {
@@ -3722,7 +3671,6 @@ export function injectPutWikiRestApiContentIdState<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3735,7 +3683,7 @@ export function injectPutWikiRestApiContentIdState<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdStateMutationKey() {
@@ -3789,7 +3737,6 @@ export function injectDeleteWikiRestApiContentIdState<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3802,7 +3749,7 @@ export function injectDeleteWikiRestApiContentIdState<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentIdStateAvailableQueryKey(
@@ -3893,7 +3840,6 @@ export function injectWikiRestApiContentIdStateAvailable<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3901,7 +3847,7 @@ export function injectWikiRestApiContentIdStateAvailable<
       ...getWikiRestApiContentIdStateAvailableQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentIdVersionMutationKey() {
@@ -3955,7 +3901,6 @@ export function injectPostWikiRestApiContentIdVersion<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3968,7 +3913,7 @@ export function injectPostWikiRestApiContentIdVersion<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiContentIdVersionVersionNumberMutationKey() {
@@ -4040,7 +3985,6 @@ export function injectDeleteWikiRestApiContentIdVersionVersionNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4053,7 +3997,7 @@ export function injectDeleteWikiRestApiContentIdVersionVersionNumber<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentStatesQueryKey() {
@@ -4122,12 +4066,11 @@ export function injectWikiRestApiContentStates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiContentStatesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentbodyConvertAsyncToMutationKey() {
@@ -4189,7 +4132,6 @@ export function injectPostWikiRestApiContentbodyConvertAsyncTo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4202,7 +4144,7 @@ export function injectPostWikiRestApiContentbodyConvertAsyncTo<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentbodyConvertAsyncIdQueryKey(
@@ -4283,7 +4225,6 @@ export function injectWikiRestApiContentbodyConvertAsyncId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4291,7 +4232,7 @@ export function injectWikiRestApiContentbodyConvertAsyncId<
       ...getWikiRestApiContentbodyConvertAsyncIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiContentbodyConvertAsyncBulkTasksQueryKey(
@@ -4370,7 +4311,6 @@ export function injectWikiRestApiContentbodyConvertAsyncBulkTasks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4381,7 +4321,7 @@ export function injectWikiRestApiContentbodyConvertAsyncBulkTasks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiContentbodyConvertAsyncBulkTasksMutationKey() {
@@ -4443,7 +4383,6 @@ export function injectPostWikiRestApiContentbodyConvertAsyncBulkTasks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4456,7 +4395,7 @@ export function injectPostWikiRestApiContentbodyConvertAsyncBulkTasks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiLabelQueryKey(
@@ -4511,12 +4450,11 @@ export function injectWikiRestApiLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiLabelQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiGroupQueryKey(
@@ -4571,12 +4509,11 @@ export function injectWikiRestApiGroup<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiGroupQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiGroupMutationKey() {
@@ -4619,7 +4556,6 @@ export function injectPostWikiRestApiGroup<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4631,7 +4567,7 @@ export function injectPostWikiRestApiGroup<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiGroupByIdQueryKey(
@@ -4706,7 +4642,6 @@ export function injectWikiRestApiGroupById<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4714,7 +4649,7 @@ export function injectWikiRestApiGroupById<
       ...getWikiRestApiGroupByIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiGroupByIdMutationKey() {
@@ -4767,7 +4702,6 @@ export function injectDeleteWikiRestApiGroupById<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4779,7 +4713,7 @@ export function injectDeleteWikiRestApiGroupById<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiGroupPickerQueryKey(
@@ -4846,7 +4780,6 @@ export function injectWikiRestApiGroupPicker<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4854,7 +4787,7 @@ export function injectWikiRestApiGroupPicker<
       ...getWikiRestApiGroupPickerQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiGroupGroupIdMembersByGroupIdQueryKey(
@@ -4945,7 +4878,6 @@ export function injectWikiRestApiGroupGroupIdMembersByGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4956,7 +4888,7 @@ export function injectWikiRestApiGroupGroupIdMembersByGroupId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiGroupUserByGroupIdMutationKey() {
@@ -5010,7 +4942,6 @@ export function injectPostWikiRestApiGroupUserByGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5023,7 +4954,7 @@ export function injectPostWikiRestApiGroupUserByGroupId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiGroupUserByGroupIdMutationKey() {
@@ -5079,7 +5010,6 @@ export function injectDeleteWikiRestApiGroupUserByGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5092,7 +5022,7 @@ export function injectDeleteWikiRestApiGroupUserByGroupId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiLongtaskQueryKey(
@@ -5155,12 +5085,11 @@ export function injectWikiRestApiLongtask<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiLongtaskQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiLongtaskIdQueryKey(
@@ -5235,7 +5164,6 @@ export function injectWikiRestApiLongtaskId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5243,7 +5171,7 @@ export function injectWikiRestApiLongtaskId<
       ...getWikiRestApiLongtaskIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTargetTypeQueryKey(
@@ -5345,7 +5273,6 @@ export function injectWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5356,7 +5283,7 @@ export function injectWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTa
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTargetTypeTargetKeyQueryKey(
@@ -5461,7 +5388,6 @@ export function injectWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5472,7 +5398,7 @@ export function injectWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTa
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTargetTypeTargetKeyMutationKey() {
@@ -5549,7 +5475,6 @@ export function injectPutWikiRestApiRelationRelationNameFromSourceTypeSourceKeyT
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5563,7 +5488,7 @@ export function injectPutWikiRestApiRelationRelationNameFromSourceTypeSourceKeyT
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiRelationRelationNameFromSourceTypeSourceKeyToTargetTypeTargetKeyMutationKey() {
@@ -5642,7 +5567,6 @@ export function injectDeleteWikiRestApiRelationRelationNameFromSourceTypeSourceK
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5656,7 +5580,7 @@ export function injectDeleteWikiRestApiRelationRelationNameFromSourceTypeSourceK
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiRelationRelationNameToTargetTypeTargetKeyFromSourceTypeQueryKey(
@@ -5758,7 +5682,6 @@ export function injectWikiRestApiRelationRelationNameToTargetTypeTargetKeyFromSo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5769,7 +5692,7 @@ export function injectWikiRestApiRelationRelationNameToTargetTypeTargetKeyFromSo
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSearchQueryKey(
@@ -5824,12 +5747,11 @@ export function injectWikiRestApiSearch<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiSearchQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSearchUserQueryKey(
@@ -5896,7 +5818,6 @@ export function injectWikiRestApiSearchUser<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5904,7 +5825,7 @@ export function injectWikiRestApiSearchUser<
       ...getWikiRestApiSearchUserQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSettingsLookandfeelQueryKey(
@@ -5979,7 +5900,6 @@ export function injectWikiRestApiSettingsLookandfeel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5987,7 +5907,7 @@ export function injectWikiRestApiSettingsLookandfeel<
       ...getWikiRestApiSettingsLookandfeelQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiSettingsLookandfeelMutationKey() {
@@ -6041,7 +5961,6 @@ export function injectPutWikiRestApiSettingsLookandfeel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6054,7 +5973,7 @@ export function injectPutWikiRestApiSettingsLookandfeel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSettingsLookandfeelCustomMutationKey() {
@@ -6108,7 +6027,6 @@ export function injectPostWikiRestApiSettingsLookandfeelCustom<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6121,7 +6039,7 @@ export function injectPostWikiRestApiSettingsLookandfeelCustom<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiSettingsLookandfeelCustomMutationKey() {
@@ -6177,7 +6095,6 @@ export function injectDeleteWikiRestApiSettingsLookandfeelCustom<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6190,7 +6107,7 @@ export function injectDeleteWikiRestApiSettingsLookandfeelCustom<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSettingsSystemInfoQueryKey() {
@@ -6259,7 +6176,6 @@ export function injectWikiRestApiSettingsSystemInfo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6267,7 +6183,7 @@ export function injectWikiRestApiSettingsSystemInfo<
       ...getWikiRestApiSettingsSystemInfoQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSettingsThemeQueryKey(
@@ -6336,7 +6252,6 @@ export function injectWikiRestApiSettingsTheme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6344,7 +6259,7 @@ export function injectWikiRestApiSettingsTheme<
       ...getWikiRestApiSettingsThemeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSettingsThemeSelectedQueryKey() {
@@ -6413,7 +6328,6 @@ export function injectWikiRestApiSettingsThemeSelected<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6421,7 +6335,7 @@ export function injectWikiRestApiSettingsThemeSelected<
       ...getWikiRestApiSettingsThemeSelectedQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSettingsThemeThemeKeyQueryKey(
@@ -6496,7 +6410,6 @@ export function injectWikiRestApiSettingsThemeThemeKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6504,7 +6417,7 @@ export function injectWikiRestApiSettingsThemeThemeKey<
       ...getWikiRestApiSettingsThemeThemeKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSpaceMutationKey() {
@@ -6547,7 +6460,6 @@ export function injectPostWikiRestApiSpace<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6559,7 +6471,7 @@ export function injectPostWikiRestApiSpace<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSpacePrivateMutationKey() {
@@ -6606,7 +6518,6 @@ export function injectPostWikiRestApiSpacePrivate<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6618,7 +6529,7 @@ export function injectPostWikiRestApiSpacePrivate<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiSpaceSpaceKeyMutationKey() {
@@ -6669,7 +6580,6 @@ export function injectPutWikiRestApiSpaceSpaceKey<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6681,7 +6591,7 @@ export function injectPutWikiRestApiSpaceSpaceKey<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiSpaceSpaceKeyMutationKey() {
@@ -6735,7 +6645,6 @@ export function injectDeleteWikiRestApiSpaceSpaceKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6748,7 +6657,7 @@ export function injectDeleteWikiRestApiSpaceSpaceKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSpaceSpaceKeyPermissionMutationKey() {
@@ -6808,7 +6717,6 @@ export function injectPostWikiRestApiSpaceSpaceKeyPermission<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6821,7 +6729,7 @@ export function injectPostWikiRestApiSpaceSpaceKeyPermission<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSpaceSpaceKeyPermissionCustomContentMutationKey() {
@@ -6891,7 +6799,6 @@ export function injectPostWikiRestApiSpaceSpaceKeyPermissionCustomContent<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6904,7 +6811,7 @@ export function injectPostWikiRestApiSpaceSpaceKeyPermissionCustomContent<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiSpaceSpaceKeyPermissionIdMutationKey() {
@@ -6976,7 +6883,6 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyPermissionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6989,7 +6895,7 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyPermissionId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeySettingsQueryKey(
@@ -7068,7 +6974,6 @@ export function injectWikiRestApiSpaceSpaceKeySettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7076,7 +6981,7 @@ export function injectWikiRestApiSpaceSpaceKeySettings<
       ...getWikiRestApiSpaceSpaceKeySettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiSpaceSpaceKeySettingsMutationKey() {
@@ -7132,7 +7037,6 @@ export function injectPutWikiRestApiSpaceSpaceKeySettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7145,7 +7049,7 @@ export function injectPutWikiRestApiSpaceSpaceKeySettings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyStateQueryKey(
@@ -7220,7 +7124,6 @@ export function injectWikiRestApiSpaceSpaceKeyState<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7228,7 +7131,7 @@ export function injectWikiRestApiSpaceSpaceKeyState<
       ...getWikiRestApiSpaceSpaceKeyStateQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyStateSettingsQueryKey(
@@ -7321,7 +7224,6 @@ export function injectWikiRestApiSpaceSpaceKeyStateSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7329,7 +7231,7 @@ export function injectWikiRestApiSpaceSpaceKeyStateSettings<
       ...getWikiRestApiSpaceSpaceKeyStateSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyStateContentQueryKey(
@@ -7420,7 +7322,6 @@ export function injectWikiRestApiSpaceSpaceKeyStateContent<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7428,7 +7329,7 @@ export function injectWikiRestApiSpaceSpaceKeyStateContent<
       ...getWikiRestApiSpaceSpaceKeyStateContentQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyThemeQueryKey(
@@ -7503,7 +7404,6 @@ export function injectWikiRestApiSpaceSpaceKeyTheme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7511,7 +7411,7 @@ export function injectWikiRestApiSpaceSpaceKeyTheme<
       ...getWikiRestApiSpaceSpaceKeyThemeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiSpaceSpaceKeyThemeMutationKey() {
@@ -7565,7 +7465,6 @@ export function injectPutWikiRestApiSpaceSpaceKeyTheme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7578,7 +7477,7 @@ export function injectPutWikiRestApiSpaceSpaceKeyTheme<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiSpaceSpaceKeyThemeMutationKey() {
@@ -7638,7 +7537,6 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyTheme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7651,7 +7549,7 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyTheme<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyWatchQueryKey(
@@ -7726,7 +7624,6 @@ export function injectWikiRestApiSpaceSpaceKeyWatch<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7734,7 +7631,7 @@ export function injectWikiRestApiSpaceSpaceKeyWatch<
       ...getWikiRestApiSpaceSpaceKeyWatchQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiSpaceSpaceKeyLabelQueryKey(
@@ -7809,7 +7706,6 @@ export function injectWikiRestApiSpaceSpaceKeyLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7817,7 +7713,7 @@ export function injectWikiRestApiSpaceSpaceKeyLabel<
       ...getWikiRestApiSpaceSpaceKeyLabelQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiSpaceSpaceKeyLabelMutationKey() {
@@ -7873,7 +7769,6 @@ export function injectPostWikiRestApiSpaceSpaceKeyLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7886,7 +7781,7 @@ export function injectPostWikiRestApiSpaceSpaceKeyLabel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiSpaceSpaceKeyLabelMutationKey() {
@@ -7946,7 +7841,6 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyLabel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7959,7 +7853,7 @@ export function injectDeleteWikiRestApiSpaceSpaceKeyLabel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiTemplateMutationKey() {
@@ -8004,7 +7898,6 @@ export function injectPutWikiRestApiTemplate<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8016,7 +7909,7 @@ export function injectPutWikiRestApiTemplate<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiTemplateMutationKey() {
@@ -8061,7 +7954,6 @@ export function injectPostWikiRestApiTemplate<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8073,7 +7965,7 @@ export function injectPostWikiRestApiTemplate<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiTemplateBlueprintQueryKey(
@@ -8144,7 +8036,6 @@ export function injectWikiRestApiTemplateBlueprint<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8152,7 +8043,7 @@ export function injectWikiRestApiTemplateBlueprint<
       ...getWikiRestApiTemplateBlueprintQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiTemplatePageQueryKey(
@@ -8221,7 +8112,6 @@ export function injectWikiRestApiTemplatePage<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8229,7 +8119,7 @@ export function injectWikiRestApiTemplatePage<
       ...getWikiRestApiTemplatePageQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiTemplateContentTemplateIdQueryKey(
@@ -8308,7 +8198,6 @@ export function injectWikiRestApiTemplateContentTemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8316,7 +8205,7 @@ export function injectWikiRestApiTemplateContentTemplateId<
       ...getWikiRestApiTemplateContentTemplateIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiTemplateContentTemplateIdMutationKey() {
@@ -8382,7 +8271,6 @@ export function injectDeleteWikiRestApiTemplateContentTemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8395,7 +8283,7 @@ export function injectDeleteWikiRestApiTemplateContentTemplateId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserQueryKey(
@@ -8450,12 +8338,11 @@ export function injectWikiRestApiUser<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiUserQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserAnonymousQueryKey(
@@ -8524,7 +8411,6 @@ export function injectWikiRestApiUserAnonymous<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8532,7 +8418,7 @@ export function injectWikiRestApiUserAnonymous<
       ...getWikiRestApiUserAnonymousQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserCurrentQueryKey(
@@ -8599,7 +8485,6 @@ export function injectWikiRestApiUserCurrent<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8607,7 +8492,7 @@ export function injectWikiRestApiUserCurrent<
       ...getWikiRestApiUserCurrentQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserMemberofQueryKey(
@@ -8676,7 +8561,6 @@ export function injectWikiRestApiUserMemberof<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8684,7 +8568,7 @@ export function injectWikiRestApiUserMemberof<
       ...getWikiRestApiUserMemberofQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserBulkQueryKey(
@@ -8751,12 +8635,11 @@ export function injectWikiRestApiUserBulk<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWikiRestApiUserBulkQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserWatchContentContentIdQueryKey(
@@ -8837,7 +8720,6 @@ export function injectWikiRestApiUserWatchContentContentId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8845,7 +8727,7 @@ export function injectWikiRestApiUserWatchContentContentId<
       ...getWikiRestApiUserWatchContentContentIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiUserWatchContentContentIdMutationKey() {
@@ -8911,7 +8793,6 @@ export function injectPostWikiRestApiUserWatchContentContentId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8924,7 +8805,7 @@ export function injectPostWikiRestApiUserWatchContentContentId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiUserWatchContentContentIdMutationKey() {
@@ -8990,7 +8871,6 @@ export function injectDeleteWikiRestApiUserWatchContentContentId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9003,7 +8883,7 @@ export function injectDeleteWikiRestApiUserWatchContentContentId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserWatchLabelLabelNameQueryKey(
@@ -9082,7 +8962,6 @@ export function injectWikiRestApiUserWatchLabelLabelName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9090,7 +8969,7 @@ export function injectWikiRestApiUserWatchLabelLabelName<
       ...getWikiRestApiUserWatchLabelLabelNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiUserWatchLabelLabelNameMutationKey() {
@@ -9150,7 +9029,6 @@ export function injectPostWikiRestApiUserWatchLabelLabelName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9163,7 +9041,7 @@ export function injectPostWikiRestApiUserWatchLabelLabelName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiUserWatchLabelLabelNameMutationKey() {
@@ -9229,7 +9107,6 @@ export function injectDeleteWikiRestApiUserWatchLabelLabelName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9242,7 +9119,7 @@ export function injectDeleteWikiRestApiUserWatchLabelLabelName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserWatchSpaceSpaceKeyQueryKey(
@@ -9319,7 +9196,6 @@ export function injectWikiRestApiUserWatchSpaceSpaceKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9327,7 +9203,7 @@ export function injectWikiRestApiUserWatchSpaceSpaceKey<
       ...getWikiRestApiUserWatchSpaceSpaceKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiUserWatchSpaceSpaceKeyMutationKey() {
@@ -9387,7 +9263,6 @@ export function injectPostWikiRestApiUserWatchSpaceSpaceKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9400,7 +9275,7 @@ export function injectPostWikiRestApiUserWatchSpaceSpaceKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiUserWatchSpaceSpaceKeyMutationKey() {
@@ -9464,7 +9339,6 @@ export function injectDeleteWikiRestApiUserWatchSpaceSpaceKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9477,7 +9351,7 @@ export function injectDeleteWikiRestApiUserWatchSpaceSpaceKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserEmailQueryKey(
@@ -9544,7 +9418,6 @@ export function injectWikiRestApiUserEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9552,7 +9425,7 @@ export function injectWikiRestApiUserEmail<
       ...getWikiRestApiUserEmailQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserEmailBulkQueryKey(
@@ -9621,7 +9494,6 @@ export function injectWikiRestApiUserEmailBulk<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9629,7 +9501,7 @@ export function injectWikiRestApiUserEmailBulk<
       ...getWikiRestApiUserEmailBulkQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestAtlassianConnect1AppModuleDynamicQueryKey() {
@@ -9714,7 +9586,6 @@ export function injectWikiRestAtlassianConnect1AppModuleDynamic<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9722,7 +9593,7 @@ export function injectWikiRestAtlassianConnect1AppModuleDynamic<
       ...getWikiRestAtlassianConnect1AppModuleDynamicQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestAtlassianConnect1AppModuleDynamicMutationKey() {
@@ -9792,7 +9663,6 @@ export function injectPostWikiRestAtlassianConnect1AppModuleDynamic<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9805,7 +9675,7 @@ export function injectPostWikiRestAtlassianConnect1AppModuleDynamic<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestAtlassianConnect1AppModuleDynamicMutationKey() {
@@ -9877,7 +9747,6 @@ export function injectDeleteWikiRestAtlassianConnect1AppModuleDynamic<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9890,7 +9759,7 @@ export function injectDeleteWikiRestAtlassianConnect1AppModuleDynamic<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiAnalyticsContentContentIdViewsQueryKey(
@@ -9983,7 +9852,6 @@ export function injectWikiRestApiAnalyticsContentContentIdViews<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9994,7 +9862,7 @@ export function injectWikiRestApiAnalyticsContentContentIdViews<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiAnalyticsContentContentIdViewersQueryKey(
@@ -10091,7 +9959,6 @@ export function injectWikiRestApiAnalyticsContentContentIdViewers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10102,7 +9969,7 @@ export function injectWikiRestApiAnalyticsContentContentIdViewers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserUserIdPropertyQueryKey(
@@ -10177,7 +10044,6 @@ export function injectWikiRestApiUserUserIdProperty<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10185,7 +10051,7 @@ export function injectWikiRestApiUserUserIdProperty<
       ...getWikiRestApiUserUserIdPropertyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWikiRestApiUserUserIdPropertyKeyQueryKey(
@@ -10272,7 +10138,6 @@ export function injectWikiRestApiUserUserIdPropertyKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10280,7 +10145,7 @@ export function injectWikiRestApiUserUserIdPropertyKey<
       ...getWikiRestApiUserUserIdPropertyKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWikiRestApiUserUserIdPropertyKeyMutationKey() {
@@ -10346,7 +10211,6 @@ export function injectPutWikiRestApiUserUserIdPropertyKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10359,7 +10223,7 @@ export function injectPutWikiRestApiUserUserIdPropertyKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWikiRestApiUserUserIdPropertyKeyMutationKey() {
@@ -10425,7 +10289,6 @@ export function injectPostWikiRestApiUserUserIdPropertyKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10438,7 +10301,7 @@ export function injectPostWikiRestApiUserUserIdPropertyKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWikiRestApiUserUserIdPropertyKeyMutationKey() {
@@ -10508,7 +10371,6 @@ export function injectDeleteWikiRestApiUserUserIdPropertyKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10521,5 +10383,5 @@ export function injectDeleteWikiRestApiUserUserIdPropertyKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

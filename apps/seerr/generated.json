@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
+    "generated": true,
+    "config": "68b10d6dc1ceddc9a986a194974d84b38e8868d7cd1123ffa990b5c15873352d",
+    "sources": {
+      "https://raw.githubusercontent.com/seerr-team/seerr/develop/seerr-api.yml": {
+        "etag": "W/\"57bdefb97ff9ccd366c27b5cf2d0742a2058b94b3c53aeacc602b4932a0f61ba\"",
+        "sha256": "12a8cbd41d83be4a08a5d1c2fcc320899750daf6698d6aa4762e20e8c8d49b8f"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

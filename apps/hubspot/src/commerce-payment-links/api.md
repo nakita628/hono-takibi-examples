@@ -317,19 +317,19 @@ null
 |» acceptedPaymentMethods|body|[string]|false|An array of strings indicating the accepted payment methods. Valid values include 'CREDIT_OR_DEBIT_CARD', 'ACH', 'SEPA', 'BACS', and 'PADS'.|
 |» additionalFormFields|body|[[PaymentLinkFormField](#schemapaymentlinkformfield)]|false|An array of PaymentLinkFormField objects representing additional form fields for the payment link.|
 |» automatedSalesTaxEnabled|body|boolean|false|A boolean indicating whether automated sales tax is enabled.|
-|» businessUnitId|body|object|true|An object representing the business unit ID associated with the payment link.|
+|» businessUnitId|body|string|false|An object representing the business unit ID associated with the payment link.|
 |» collectFullBillingAddress|body|boolean|false|A boolean indicating whether to collect the full billing address during checkout.|
 |» collectShippingAddress|body|boolean|false|A boolean indicating whether to collect the shipping address during checkout.|
 |» createContractOnPurchase|body|boolean|false|A boolean indicating whether a contract should be created upon purchase.|
 |» currencyCode|body|string|false|The currency code for the payment link, represented as a string.|
-|» dealConfigurations|body|object|true|An object containing deal configuration settings.|
-|» descriptionHtml|body|object|true|An object containing the HTML description of the payment link.|
+|» dealConfigurations|body|[DealConfigurations](#schemadealconfigurations)|true|none|
+|» descriptionHtml|body|string|false|An object containing the HTML description of the payment link.|
 |» discount|body|[DiscountRequest](#schemadiscountrequest)|false|none|
 |» discountCodeEnabled|body|boolean|false|A boolean indicating whether discount codes are enabled for the payment link.|
-|» discountObjectId|body|object|true|An object representing the discount object ID associated with the payment link.|
-|» domainId|body|object|true|An object representing the domain ID associated with the payment link.|
+|» discountObjectId|body|string|false|An object representing the discount object ID associated with the payment link.|
+|» domainId|body|string|false|An object representing the domain ID associated with the payment link.|
 |» enableDefaultCheckoutFees|body|boolean|false|A boolean indicating whether default checkout fees are enabled.|
-|» expirationSettings|body|object|true|An object representing the expiration settings for the payment link.|
+|» expirationSettings|body|[ExpirationSettings](#schemaexpirationsettings)|true|none|
 |» feeObjectIds|body|[string]|false|An array of strings representing the IDs of fee objects associated with the payment link.|
 |» fees|body|[[FeeRequest](#schemafeerequest)]|false|An array of FeeRequest objects representing the fees associated with the payment link.|
 |» includeEmailInSuccessRedirect|body|boolean|false|A boolean indicating whether to include the email in the success redirect.|
@@ -342,7 +342,7 @@ null
 |» paymentLinkName|body|string|false|The name of the payment link, represented as a string.|
 |» state|body|string|false|The state of the payment link, represented as a string. Valid values are 'ON' and 'OFF'.|
 |» storePaymentMethodAtCheckout|body|boolean|false|A boolean indicating whether the payment method should be stored at checkout.|
-|» successUrl|body|object|true|An object representing the success URL where the user is redirected after a successful transaction.|
+|» successUrl|body|string|false|An object representing the success URL where the user is redirected after a successful transaction.|
 |» taxObjectIds|body|[string]|false|An array of strings representing the IDs of tax objects associated with the payment link.|
 |» taxes|body|[[TaxRequest](#schemataxrequest)]|false|An array of TaxRequest objects representing the taxes associated with the payment link.|
 
@@ -763,43 +763,53 @@ null
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|allowBuyerSelectedQuantity|object|true|none|An object indicating whether the buyer can select the quantity of the line item.|
-|billingCycleAnchorDate|object|true|none|An object representing the anchor date for the billing cycle of the line item.|
-|billingStartDelayDays|object|true|none|An object representing the number of days to delay the start of billing for the line item.|
-|billingStartDelayMonths|object|true|none|An object representing the number of months to delay the start of billing for the line item.|
-|buyerSelectedQuantityMax|object|true|none|An object representing the maximum quantity the buyer can select for the line item.|
-|buyerSelectedQuantityMin|object|true|none|An object representing the minimum quantity the buyer can select for the line item.|
-|description|object|true|none|An object representing the description of the line item.|
-|discount|object|true|none|An object representing the discount applied to the line item.|
-|discountPercentage|object|true|none|An object representing the discount percentage applied to the line item.|
-|externalId|object|true|none|An object representing an external identifier for the line item.|
-|images|object|true|none|An object representing the images associated with the line item.|
-|isEditablePrice|object|true|none|An object indicating whether the price of the line item is editable.|
-|isOptional|object|true|none|An object indicating whether the line item is optional.|
-|lineItemCurrencyCode|object|true|none|An object representing the currency code for the line item.|
+|allowBuyerSelectedQuantity|boolean|false|none|An object indicating whether the buyer can select the quantity of the line item.|
+|billingCycleAnchorDate|string(date)|false|none|An object representing the anchor date for the billing cycle of the line item.|
+|billingStartDelayDays|integer(int32)|false|none|An object representing the number of days to delay the start of billing for the line item.|
+|billingStartDelayMonths|integer(int32)|false|none|An object representing the number of months to delay the start of billing for the line item.|
+|buyerSelectedQuantityMax|number|false|none|An object representing the maximum quantity the buyer can select for the line item.|
+|buyerSelectedQuantityMin|number|false|none|An object representing the minimum quantity the buyer can select for the line item.|
+|description|string|false|none|An object representing the description of the line item.|
+|discount|number|false|none|An object representing the discount applied to the line item.|
+|discountPercentage|number|false|none|An object representing the discount percentage applied to the line item.|
+|externalId|string|false|none|An object representing an external identifier for the line item.|
+|images|string|false|none|An object representing the images associated with the line item.|
+|isEditablePrice|boolean|false|none|An object indicating whether the price of the line item is editable.|
+|isOptional|boolean|false|none|An object indicating whether the line item is optional.|
+|lineItemCurrencyCode|string|false|none|An object representing the currency code for the line item.|
 |mode|string|true|none|A string indicating the mode of the line item creation, which is 'CLONE' for this component.|
-|name|object|true|none|An object representing the name of the line item.|
-|positionOnQuote|object|true|none|An object representing the position of the line item on the quote.|
-|priceBookId|object|true|none|An object representing the price book ID associated with the line item.|
-|pricing|object|true|none|An object representing the pricing details of the line item.|
-|productType|object|true|none|An object representing the type of product for the line item.|
-|quantity|object|true|none|An object representing the quantity of the line item.|
-|recurringBillingEndDate|object|true|none|An object representing the end date for recurring billing of the line item.|
-|recurringBillingFrequency|object|true|none|An object representing the frequency of recurring billing for the line item.|
-|recurringBillingPeriod|object|true|none|An object representing the billing period for recurring billing of the line item.|
-|recurringBillingStartDate|object|true|none|An object representing the start date for recurring billing of the line item.|
-|richTextDescription|object|true|none|An object representing the rich text description of the line item.|
-|sku|object|true|none|An object representing the stock keeping unit (SKU) of the line item.|
+|name|string|false|none|An object representing the name of the line item.|
+|positionOnQuote|integer(int32)|false|none|An object representing the position of the line item on the quote.|
+|priceBookId|string|false|none|An object representing the price book ID associated with the line item.|
+|pricing|[PricingFullUpdateRequest](#schemapricingfullupdaterequest)|true|none|none|
+|productType|string|false|none|An object representing the type of product for the line item.|
+|quantity|number|false|none|An object representing the quantity of the line item.|
+|recurringBillingEndDate|string(date)|false|none|An object representing the end date for recurring billing of the line item.|
+|recurringBillingFrequency|string|false|none|An object representing the frequency of recurring billing for the line item.|
+|recurringBillingPeriod|string|false|none|An object representing the billing period for recurring billing of the line item.|
+|recurringBillingStartDate|string(date)|false|none|An object representing the start date for recurring billing of the line item.|
+|richTextDescription|string|false|none|An object representing the rich text description of the line item.|
+|sku|string|false|none|An object representing the stock keeping unit (SKU) of the line item.|
 |sourceLineItemId|string|true|none|A string representing the ID of the source line item being cloned.|
-|taxCategory|object|true|none|An object representing the tax category of the line item.|
-|taxRateGroupId|object|true|none|An object representing the tax rate group ID for the line item.|
-|variantId|object|true|none|An object representing the variant ID of the line item.|
+|taxCategory|string|false|none|An object representing the tax category of the line item.|
+|taxRateGroupId|string|false|none|An object representing the tax rate group ID for the line item.|
+|variantId|string|false|none|An object representing the variant ID of the line item.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |mode|CLONE|
+|recurringBillingFrequency|ANNUALLY|
+|recurringBillingFrequency|BIWEEKLY|
+|recurringBillingFrequency|MONTHLY|
+|recurringBillingFrequency|PER_FIVE_YEARS|
+|recurringBillingFrequency|PER_FOUR_YEARS|
+|recurringBillingFrequency|PER_SIX_MONTHS|
+|recurringBillingFrequency|PER_THREE_YEARS|
+|recurringBillingFrequency|PER_TWO_YEARS|
+|recurringBillingFrequency|QUARTERLY|
+|recurringBillingFrequency|WEEKLY|
 
 <h2 id="tocS_LineItemCustomCreateRequest">LineItemCustomCreateRequest</h2>
 <!-- backwards compatibility -->
@@ -879,43 +889,53 @@ null
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|allowBuyerSelectedQuantity|object|true|none|An object indicating whether the buyer can select the quantity of the product.|
-|billingCycleAnchorDate|object|true|none|An object representing the anchor date for the billing cycle.|
-|billingStartDelayDays|object|true|none|An object representing the number of days to delay the start of billing.|
-|billingStartDelayMonths|object|true|none|An object representing the number of months to delay the start of billing.|
-|buyerSelectedQuantityMax|object|true|none|An object representing the maximum quantity the buyer can select.|
-|buyerSelectedQuantityMin|object|true|none|An object representing the minimum quantity the buyer can select.|
-|description|object|true|none|An object representing the description of the product associated with the line item.|
-|discount|object|true|none|An object representing any discount applied to the line item.|
-|discountPercentage|object|true|none|An object representing the percentage discount applied to the line item.|
-|externalId|object|true|none|An object representing an external identifier for the line item.|
-|images|object|true|none|An object representing images associated with the product.|
-|isEditablePrice|object|true|none|An object indicating whether the price of the line item is editable.|
-|isOptional|object|true|none|An object indicating whether the line item is optional.|
-|lineItemCurrencyCode|object|true|none|An object representing the currency code for the line item.|
+|allowBuyerSelectedQuantity|boolean|false|none|An object indicating whether the buyer can select the quantity of the product.|
+|billingCycleAnchorDate|string(date)|false|none|An object representing the anchor date for the billing cycle.|
+|billingStartDelayDays|integer(int32)|false|none|An object representing the number of days to delay the start of billing.|
+|billingStartDelayMonths|integer(int32)|false|none|An object representing the number of months to delay the start of billing.|
+|buyerSelectedQuantityMax|number|false|none|An object representing the maximum quantity the buyer can select.|
+|buyerSelectedQuantityMin|number|false|none|An object representing the minimum quantity the buyer can select.|
+|description|string|false|none|An object representing the description of the product associated with the line item.|
+|discount|number|false|none|An object representing any discount applied to the line item.|
+|discountPercentage|number|false|none|An object representing the percentage discount applied to the line item.|
+|externalId|string|false|none|An object representing an external identifier for the line item.|
+|images|string|false|none|An object representing images associated with the product.|
+|isEditablePrice|boolean|false|none|An object indicating whether the price of the line item is editable.|
+|isOptional|boolean|false|none|An object indicating whether the line item is optional.|
+|lineItemCurrencyCode|string|false|none|An object representing the currency code for the line item.|
 |mode|string|true|none|A string indicating the mode of the line item creation. The default and only valid value is 'FROM_PRODUCT'.|
-|name|object|true|none|An object representing the name of the product associated with the line item.|
-|positionOnQuote|object|true|none|An object representing the position of the line item on a quote.|
-|priceBookId|object|true|none|An object representing the ID of the price book associated with the product.|
-|pricing|object|true|none|An object representing the pricing details of the line item.|
+|name|string|false|none|An object representing the name of the product associated with the line item.|
+|positionOnQuote|integer(int32)|false|none|An object representing the position of the line item on a quote.|
+|priceBookId|string|false|none|An object representing the ID of the price book associated with the product.|
+|pricing|[PricingFullUpdateRequest](#schemapricingfullupdaterequest)|true|none|none|
 |productId|string|true|none|A string representing the unique identifier of the product.|
-|productType|object|true|none|An object representing the type of product.|
-|quantity|object|true|none|An object representing the quantity of the product to be included in the line item.|
-|recurringBillingEndDate|object|true|none|An object representing the end date of the recurring billing cycle.|
-|recurringBillingFrequency|object|true|none|An object representing the frequency of recurring billing for the line item.|
-|recurringBillingPeriod|object|true|none|An object representing the period of the recurring billing cycle.|
-|recurringBillingStartDate|object|true|none|An object representing the start date of the recurring billing cycle.|
-|richTextDescription|object|true|none|An object representing a rich text description of the product associated with the line item.|
-|sku|object|true|none|An object representing the stock keeping unit (SKU) of the product.|
-|taxCategory|object|true|none|An object representing the tax category of the product.|
-|taxRateGroupId|object|true|none|An object representing the tax rate group ID for the product.|
-|variantId|object|true|none|An object representing the variant ID of the product.|
+|productType|string|false|none|An object representing the type of product.|
+|quantity|number|false|none|An object representing the quantity of the product to be included in the line item.|
+|recurringBillingEndDate|string(date)|false|none|An object representing the end date of the recurring billing cycle.|
+|recurringBillingFrequency|string|false|none|An object representing the frequency of recurring billing for the line item.|
+|recurringBillingPeriod|string|false|none|An object representing the period of the recurring billing cycle.|
+|recurringBillingStartDate|string(date)|false|none|An object representing the start date of the recurring billing cycle.|
+|richTextDescription|string|false|none|An object representing a rich text description of the product associated with the line item.|
+|sku|string|false|none|An object representing the stock keeping unit (SKU) of the product.|
+|taxCategory|string|false|none|An object representing the tax category of the product.|
+|taxRateGroupId|string|false|none|An object representing the tax rate group ID for the product.|
+|variantId|string|false|none|An object representing the variant ID of the product.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |mode|FROM_PRODUCT|
+|recurringBillingFrequency|ANNUALLY|
+|recurringBillingFrequency|BIWEEKLY|
+|recurringBillingFrequency|MONTHLY|
+|recurringBillingFrequency|PER_FIVE_YEARS|
+|recurringBillingFrequency|PER_FOUR_YEARS|
+|recurringBillingFrequency|PER_SIX_MONTHS|
+|recurringBillingFrequency|PER_THREE_YEARS|
+|recurringBillingFrequency|PER_TWO_YEARS|
+|recurringBillingFrequency|QUARTERLY|
+|recurringBillingFrequency|WEEKLY|
 
 <h2 id="tocS_NextPage">NextPage</h2>
 <!-- backwards compatibility -->
@@ -1104,19 +1124,19 @@ null
 |acceptedPaymentMethods|[string]|false|none|An array of strings indicating the accepted payment methods. Valid values include 'CREDIT_OR_DEBIT_CARD', 'ACH', 'SEPA', 'BACS', and 'PADS'.|
 |additionalFormFields|[[PaymentLinkFormField](#schemapaymentlinkformfield)]|false|none|An array of PaymentLinkFormField objects representing additional form fields for the payment link.|
 |automatedSalesTaxEnabled|boolean|false|none|A boolean indicating whether automated sales tax is enabled.|
-|businessUnitId|object|true|none|An object representing the business unit ID associated with the payment link.|
+|businessUnitId|string|false|none|An object representing the business unit ID associated with the payment link.|
 |collectFullBillingAddress|boolean|false|none|A boolean indicating whether to collect the full billing address during checkout.|
 |collectShippingAddress|boolean|false|none|A boolean indicating whether to collect the shipping address during checkout.|
 |createContractOnPurchase|boolean|false|none|A boolean indicating whether a contract should be created upon purchase.|
 |currencyCode|string|false|none|The currency code for the payment link, represented as a string.|
-|dealConfigurations|object|true|none|An object containing deal configuration settings.|
-|descriptionHtml|object|true|none|An object containing the HTML description of the payment link.|
+|dealConfigurations|[DealConfigurations](#schemadealconfigurations)|true|none|none|
+|descriptionHtml|string|false|none|An object containing the HTML description of the payment link.|
 |discount|[DiscountRequest](#schemadiscountrequest)|false|none|none|
 |discountCodeEnabled|boolean|false|none|A boolean indicating whether discount codes are enabled for the payment link.|
-|discountObjectId|object|true|none|An object representing the discount object ID associated with the payment link.|
-|domainId|object|true|none|An object representing the domain ID associated with the payment link.|
+|discountObjectId|string|false|none|An object representing the discount object ID associated with the payment link.|
+|domainId|string|false|none|An object representing the domain ID associated with the payment link.|
 |enableDefaultCheckoutFees|boolean|false|none|A boolean indicating whether default checkout fees are enabled.|
-|expirationSettings|object|true|none|An object representing the expiration settings for the payment link.|
+|expirationSettings|[ExpirationSettings](#schemaexpirationsettings)|true|none|none|
 |feeObjectIds|[string]|false|none|An array of strings representing the IDs of fee objects associated with the payment link.|
 |fees|[[FeeRequest](#schemafeerequest)]|false|none|An array of FeeRequest objects representing the fees associated with the payment link.|
 |includeEmailInSuccessRedirect|boolean|false|none|A boolean indicating whether to include the email in the success redirect.|
@@ -1126,7 +1146,7 @@ null
 |paymentLinkName|string|false|none|The name of the payment link, represented as a string.|
 |state|string|false|none|The state of the payment link, represented as a string. Valid values are 'ON' and 'OFF'.|
 |storePaymentMethodAtCheckout|boolean|false|none|A boolean indicating whether the payment method should be stored at checkout.|
-|successUrl|object|true|none|An object representing the success URL where the user is redirected after a successful transaction.|
+|successUrl|string|false|none|An object representing the success URL where the user is redirected after a successful transaction.|
 |taxObjectIds|[string]|false|none|An array of strings representing the IDs of tax objects associated with the payment link.|
 |taxes|[[TaxRequest](#schemataxrequest)]|false|none|An array of TaxRequest objects representing the taxes associated with the payment link.|
 
@@ -1180,7 +1200,7 @@ null
 |---|---|---|---|---|
 |currencyCode|string|true|none|The currency code in which the price is specified, represented as a string.|
 |maxQuantity|integer(int32)|false|none|The maximum quantity for which this price is applicable, represented as a string.|
-|price|object|true|none|An object representing the price details. The specific structure of this object is not detailed in the specification.|
+|price|number|false|none|An object representing the price details. The specific structure of this object is not detailed in the specification.|
 
 <h2 id="tocS_Pricing">Pricing</h2>
 <!-- backwards compatibility -->

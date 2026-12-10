@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getMandatesMandateIdRoute,
   getMandatesRoute,
+  getMandatesMandateIdRoute,
   patchMandatesMandateIdRoute,
   postMandatesMandateIdCancelRoute,
 } from '../routes'

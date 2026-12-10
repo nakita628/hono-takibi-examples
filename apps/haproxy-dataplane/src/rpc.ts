@@ -252,6 +252,251 @@ export async function deleteServicesHaproxyConfigurationBackendsParentNameAclsIn
   )
 }
 
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_configs[':index'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(args, options),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$put(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+      ':index'
+    ].$delete(args, options),
+  )
+}
+
 export async function getServicesHaproxyConfigurationBackendsParentNameFilters(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.backends)[':parent_name']['filters']['$get']
@@ -1619,6 +1864,251 @@ export async function deleteServicesHaproxyConfigurationDefaultsParentNameAclsIn
   )
 }
 
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[':index'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(args, options),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$put(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+      ':index'
+    ].$delete(args, options),
+  )
+}
+
 export async function getServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRules(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.defaults)[':parent_name']['http_after_response_rules']['$get']
@@ -2882,6 +3372,255 @@ export async function deleteServicesHaproxyConfigurationFrontendsParentNameCaptu
   )
 }
 
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterConfigs(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+      ':index'
+    ].$delete(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterRules(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterSequences(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[':index'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[':index'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+      ':index'
+    ].$post(args, options),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+      ':index'
+    ].$delete(args, options),
+  )
+}
+
 export async function getServicesHaproxyConfigurationFrontendsParentNameFilters(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filters']['$get']
@@ -4040,6 +4779,57 @@ export async function deleteServicesHaproxyConfigurationHttpErrorsSectionsName(
   )
 }
 
+export async function getServicesHaproxyConfigurationHttpHardenings(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.http_hardenings.$get(args, options),
+  )
+}
+
+export async function postServicesHaproxyConfigurationHttpHardenings(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.http_hardenings.$post(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationHttpHardeningsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.http_hardenings[':name'].$get(args, options),
+  )
+}
+
+export async function putServicesHaproxyConfigurationHttpHardeningsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.http_hardenings[':name'].$put(args, options),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationHttpHardeningsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.http_hardenings[':name'].$delete(args, options),
+  )
+}
+
 export async function getServicesHaproxyConfigurationLogForwards(
   args: InferRequestType<typeof client.services.haproxy.configuration.log_forwards.$get>,
   options?: ClientRequestOptions,
@@ -4352,6 +5142,137 @@ export async function deleteServicesHaproxyConfigurationLogProfilesName(
 ) {
   return await parseResponse(
     client.services.haproxy.configuration.log_profiles[':name'].$delete(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationLoggersSections(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections.$get(args, options),
+  )
+}
+
+export async function postServicesHaproxyConfigurationLoggersSections(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections.$post(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationLoggersSectionsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':name'].$get(args, options),
+  )
+}
+
+export async function putServicesHaproxyConfigurationLoggersSectionsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':name'].$put(args, options),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationLoggersSectionsName(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':name'].$delete(args, options),
+  )
+}
+
+export async function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+      ':index'
+    ].$get(args, options),
+  )
+}
+
+export async function putServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+      ':index'
+    ].$put(args, options),
+  )
+}
+
+export async function postServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+      ':index'
+    ].$post(args, options),
+  )
+}
+
+export async function deleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+      ':index'
+    ].$delete(args, options),
   )
 }
 

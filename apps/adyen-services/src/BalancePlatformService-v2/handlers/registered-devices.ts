@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteRegisteredDevicesIdRoute,
   getRegisteredDevicesRoute,
-  patchRegisteredDevicesDeviceIdAssociationsRoute,
-  patchRegisteredDevicesIdRoute,
-  postRegisteredDevicesDeviceIdAssociationsRoute,
   postRegisteredDevicesRoute,
+  postRegisteredDevicesDeviceIdAssociationsRoute,
+  patchRegisteredDevicesDeviceIdAssociationsRoute,
+  deleteRegisteredDevicesIdRoute,
+  patchRegisteredDevicesIdRoute,
 } from '../routes'
 
 export const getRegisteredDevicesRouteHandler: RouteHandler<

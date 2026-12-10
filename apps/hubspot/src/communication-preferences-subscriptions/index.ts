@@ -1,26 +1,24 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
   getCommunicationPreferences202609DefinitionsRoute,
-  getCommunicationPreferences202609StatusesSubscriberIdStringRoute,
-  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
-  postCommunicationPreferences202609LinksGenerateRoute,
   postCommunicationPreferences202609StatusesBatchReadRoute,
-  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRoute,
   postCommunicationPreferences202609StatusesBatchUnsubscribeAllRoute,
+  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRoute,
   postCommunicationPreferences202609StatusesBatchWriteRoute,
+  getCommunicationPreferences202609StatusesSubscriberIdStringRoute,
   postCommunicationPreferences202609StatusesSubscriberIdStringRoute,
+  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
   postCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
 } from './routes'
 import {
   getCommunicationPreferences202609DefinitionsRouteHandler,
-  getCommunicationPreferences202609StatusesSubscriberIdStringRouteHandler,
-  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRouteHandler,
-  postCommunicationPreferences202609LinksGenerateRouteHandler,
   postCommunicationPreferences202609StatusesBatchReadRouteHandler,
-  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRouteHandler,
   postCommunicationPreferences202609StatusesBatchUnsubscribeAllRouteHandler,
+  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRouteHandler,
   postCommunicationPreferences202609StatusesBatchWriteRouteHandler,
+  getCommunicationPreferences202609StatusesSubscriberIdStringRouteHandler,
   postCommunicationPreferences202609StatusesSubscriberIdStringRouteHandler,
+  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRouteHandler,
   postCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRouteHandler,
 } from './handlers'
 
@@ -30,10 +28,6 @@ export const api = app
   .openapi(
     getCommunicationPreferences202609DefinitionsRoute,
     getCommunicationPreferences202609DefinitionsRouteHandler,
-  )
-  .openapi(
-    postCommunicationPreferences202609LinksGenerateRoute,
-    postCommunicationPreferences202609LinksGenerateRouteHandler,
   )
   .openapi(
     postCommunicationPreferences202609StatusesBatchReadRoute,

@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
+    "generated": true,
+    "config": "d44a08f9298dec35b708fdda33b295f27f470b34e0f419a68d1571466eb20dee",
+    "sources": {
+      "https://raw.githubusercontent.com/firefly-iii/api-docs/v6.7.8/dist/firefly-iii-v6.7.8-v1.yaml": {
+        "etag": "W/\"cb34cf707692381ef9471043f6e4f44003262e04d7d2e2ca4b0f0256be069dd1\"",
+        "sha256": "23f36fee176859dfff5c99483d2c913798fdabd44a5b8babdaf48df85e6e9d42"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

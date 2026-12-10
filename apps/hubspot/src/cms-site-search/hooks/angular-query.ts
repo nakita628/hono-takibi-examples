@@ -1,11 +1,5 @@
-import { injectQuery, queryOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -108,7 +102,6 @@ export function injectCmsSiteSearch202609IndexedDataContentId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -119,7 +112,7 @@ export function injectCmsSiteSearch202609IndexedDataContentId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsSiteSearch202609SearchQueryKey(
@@ -194,7 +187,6 @@ export function injectCmsSiteSearch202609Search<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -202,5 +194,5 @@ export function injectCmsSiteSearch202609Search<
       ...getCmsSiteSearch202609SearchQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

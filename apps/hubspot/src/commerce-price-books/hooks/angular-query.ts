@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -104,7 +96,6 @@ export function injectCommercePriceBooks202609PriceBooks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -112,7 +103,7 @@ export function injectCommercePriceBooks202609PriceBooks<
       ...getCommercePriceBooks202609PriceBooksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksMutationKey() {
@@ -178,7 +169,6 @@ export function injectPostCommercePriceBooks202609PriceBooks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -191,7 +181,7 @@ export function injectPostCommercePriceBooks202609PriceBooks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommercePriceBooks202609PriceBooksPriceBookIdQueryKey(
@@ -288,7 +278,6 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -299,7 +288,7 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCommercePriceBooks202609PriceBooksPriceBookIdMutationKey() {
@@ -374,7 +363,6 @@ export function injectDeleteCommercePriceBooks202609PriceBooksPriceBookId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -387,7 +375,7 @@ export function injectDeleteCommercePriceBooks202609PriceBooksPriceBookId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCommercePriceBooks202609PriceBooksPriceBookIdMutationKey() {
@@ -460,7 +448,6 @@ export function injectPatchCommercePriceBooks202609PriceBooksPriceBookId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -473,7 +460,7 @@ export function injectPatchCommercePriceBooks202609PriceBooksPriceBookId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdActivateMutationKey() {
@@ -550,7 +537,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdActivate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -564,7 +550,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdActivate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdDeactivateMutationKey() {
@@ -641,7 +627,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdDeactivat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -655,7 +640,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdDeactivat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommercePriceBooks202609PriceBooksPriceBookIdItemsQueryKey(
@@ -752,7 +737,6 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookIdItems<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -763,7 +747,7 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookIdItems<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdItemsMutationKey() {
@@ -840,7 +824,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItems<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -854,7 +837,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItems<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchArchiveMutationKey() {
@@ -932,7 +915,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -946,7 +928,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchCreateMutationKey() {
@@ -1022,7 +1004,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1036,7 +1017,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchUpdateMutationKey() {
@@ -1112,7 +1093,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1126,7 +1106,7 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdItemsBatc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemIdQueryKey(
@@ -1228,7 +1208,6 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBoo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1239,7 +1218,7 @@ export function injectCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBoo
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemIdMutationKey() {
@@ -1318,7 +1297,6 @@ export function injectDeleteCommercePriceBooks202609PriceBooksPriceBookIdItemsPr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1332,7 +1310,7 @@ export function injectDeleteCommercePriceBooks202609PriceBooksPriceBookIdItemsPr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemIdMutationKey() {
@@ -1409,7 +1387,6 @@ export function injectPatchCommercePriceBooks202609PriceBooksPriceBookIdItemsPri
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1423,7 +1400,7 @@ export function injectPatchCommercePriceBooks202609PriceBooksPriceBookIdItemsPri
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCommercePriceBooks202609PriceBooksPriceBookIdValidateMutationKey() {
@@ -1500,7 +1477,6 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1514,5 +1490,5 @@ export function injectPostCommercePriceBooks202609PriceBooksPriceBookIdValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

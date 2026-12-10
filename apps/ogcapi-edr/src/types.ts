@@ -142,51 +142,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/collections/:collectionId/position': {
       $get:
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string } } & { query: { coords: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 200 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 202 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 308 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 413 }
+        | { input: { query: { coords: string } }; output: {}; outputFormat: string; status: 200 }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -202,7 +167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -218,7 +183,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -234,7 +199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -250,7 +215,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -266,7 +231,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -282,7 +247,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -302,64 +267,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionId/radius': {
       $get:
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { coords: string; within: unknown; 'within-units': string }
-            }
+            input: { query: { coords: string; within: unknown; 'within-units': string } }
             output: {}
             outputFormat: string
             status: 200
           }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -377,7 +328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -395,7 +346,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -413,7 +364,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -431,7 +382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -449,7 +400,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -467,7 +418,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 within: number
@@ -489,7 +440,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionId/area': {
       $get:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -559,7 +510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -619,7 +570,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -635,7 +586,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -651,7 +602,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -667,7 +618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -683,7 +634,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -699,7 +650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -715,7 +666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 z?: string
@@ -732,7 +683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -750,7 +701,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -768,7 +719,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -786,7 +737,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -804,7 +755,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -822,7 +773,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -840,7 +791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -862,64 +813,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionId/cube': {
       $get:
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
-              query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string }
-            }
+            input: { query: { bbox: number[] | number[]; z?: string; 'resolution-z'?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -934,7 +871,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -949,7 +886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -964,7 +901,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -979,7 +916,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -994,7 +931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -1009,7 +946,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 bbox: string
                 z?: string
@@ -1027,51 +964,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/collections/:collectionId/trajectory': {
       $get:
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1086,7 +988,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1101,7 +1003,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1116,7 +1018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1131,7 +1033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1146,7 +1048,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1161,7 +1063,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1180,7 +1082,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionId/corridor': {
       $get:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1194,7 +1096,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1208,7 +1110,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1222,7 +1124,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1236,7 +1138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1250,7 +1152,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1264,7 +1166,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               query: {
                 coords: string
                 'corridor-width': string
@@ -1279,7 +1181,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1300,7 +1202,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1321,7 +1223,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1342,7 +1244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1363,7 +1265,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1384,7 +1286,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1405,7 +1307,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
+            input: {
               json: {
                 coords: string
                 z?: string
@@ -1429,113 +1331,54 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/collections/:collectionId/items': {
       $get:
-        | {
-            input: { param: { collectionId: string } }
-            output: unknown
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: string
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: unknown; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: string; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox: string; datetime?: string }
-            }
+            input: { json: { bbox: string; datetime?: string } }
             output: {}
             outputFormat: string
             status: 200
@@ -1544,746 +1387,232 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/collections/:collectionId/items/:itemId': {
       $get:
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { itemId: string; collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 200 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 202 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 308 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 413 }
+        | { input: { param: { itemId: string } }; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; itemId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances': {
       $get:
         | {
-            input: { param: { collectionId: string } }
+            input: {}
             output: { links: unknown[]; instances: unknown[] }
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/position': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/radius': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/area': {
       $get:
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { instanceId: string; collectionId: string } }
+            input: { param: { instanceId: string } }
             output: {}
             outputFormat: string
             status: 200
           }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/cube': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/trajectory': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/corridor': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/locations': {
       $get:
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { collectionId: string } } & {
-              json: { bbox?: string; datetime?: string; limit?: number }
-            }
+            input: { json: { bbox?: string; datetime?: string; limit?: number } }
             output: {}
             outputFormat: string
             status: 200
@@ -2293,50 +1622,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionId/locations/:locationId': {
       $get:
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 308
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 413
           }
         | {
-            input: { param: { locationId: string; collectionId: string } }
+            input: { param: { locationId: string } }
             output: {}
             outputFormat: string
             status: 200
           }
       $post:
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2350,7 +1679,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2364,7 +1693,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2378,7 +1707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 308
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2392,7 +1721,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2406,7 +1735,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2420,7 +1749,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 413
           }
         | {
-            input: { param: { collectionId: string; locationId: string } } & {
+            input: {
               json: {
                 datetime?: string
                 'parameter-name'?: string[]
@@ -2437,180 +1766,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/collections/:collectionId/instances/:instanceId/locations': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/collections/:collectionId/instances/:instanceId/locations/:locationId': {
       $get:
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
       $post:
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 202
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 308
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 413
-          }
-        | {
-            input: { param: { collectionId: string; instanceId: string; locationId: string } }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 202 }
+        | { input: {}; output: {}; outputFormat: string; status: 308 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 413 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   },
   '/'

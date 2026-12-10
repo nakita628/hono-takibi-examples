@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteIpaliasesAliasIdRoute,
   getIpaliasesRoute,
   postIpaliasesRoute,
   putIpaliasesAliasIdRoute,
+  deleteIpaliasesAliasIdRoute,
 } from '../routes'
 
 export const getIpaliasesRouteHandler: RouteHandler<typeof getIpaliasesRoute> = async (c) => {

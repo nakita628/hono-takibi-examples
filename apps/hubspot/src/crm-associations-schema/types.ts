@@ -1,27 +1,11 @@
 type PublicAssociationDefinitionUserConfiguration = {
   category: 'HUBSPOT_DEFINED' | 'INTEGRATOR_DEFINED' | 'USER_DEFINED' | 'WORK'
-  label?: string | undefined
+  label?: string
   typeId: number
-  userEnforcedMaxToObjectIds?: number | undefined
+  userEnforcedMaxToObjectIds?: number
 }
 type CollectionResponsePublicAssociationDefinitionUserConfigurationNoPaging = {
   results: PublicAssociationDefinitionUserConfiguration[]
-}
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
 }
 type PublicAssociationDefinitionConfigurationCreateRequest = {
   category: 'HUBSPOT_DEFINED' | 'INTEGRATOR_DEFINED' | 'USER_DEFINED' | 'WORK'
@@ -33,28 +17,35 @@ type BatchInputPublicAssociationDefinitionConfigurationCreateRequest = {
 }
 type BatchResponsePublicAssociationDefinitionUserConfiguration = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: PublicAssociationDefinitionUserConfiguration[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
+type ErrorDetail = {
+  code?: string
+  context?: { [key: string]: string[] }
+  in?: string
+  message: string
+  subCategory?: string
+}
 type StandardError = {
   category: string
-  context: { [x: string]: string[] }
+  context: { [key: string]: string[] }
   errors: ErrorDetail[]
-  id?: string | undefined
-  links: { [x: string]: string }
+  id?: string
+  links: { [key: string]: string }
   message: string
   status: string
-  subCategory?: { [x: string]: unknown } | undefined
+  subCategory?: { [key: string]: unknown }
 }
 type BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicAssociationDefinitionUserConfiguration[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -63,11 +54,11 @@ type PublicAssociationSpec = { category: string; typeId: number }
 type BatchInputPublicAssociationSpec = { inputs: PublicAssociationSpec[] }
 type BatchResponse = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
-  results: { [x: string]: unknown }[]
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
+  results: { [key: string]: unknown }[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
@@ -82,41 +73,41 @@ type BatchInputPublicAssociationDefinitionConfigurationUpdateRequest = {
 type PublicAssociationDefinitionConfigurationUpdateResult = {
   category: 'HUBSPOT_DEFINED' | 'INTEGRATOR_DEFINED' | 'USER_DEFINED' | 'WORK'
   typeId: number
-  userEnforcedMaxToObjectIds?: number | undefined
+  userEnforcedMaxToObjectIds?: number
 }
 type BatchResponsePublicAssociationDefinitionConfigurationUpdateResult = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: PublicAssociationDefinitionConfigurationUpdateResult[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type BatchResponsePublicAssociationDefinitionConfigurationUpdateResultWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: PublicAssociationDefinitionConfigurationUpdateResult[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type AssociationSpecWithLabel = {
   category: 'HUBSPOT_DEFINED' | 'INTEGRATOR_DEFINED' | 'USER_DEFINED' | 'WORK'
-  fromObjectTypeId?: string | undefined
-  label?: string | undefined
-  toObjectTypeId?: string | undefined
+  fromObjectTypeId?: string
+  label?: string
+  toObjectTypeId?: string
   typeId: number
 }
 type CollectionResponseAssociationSpecWithLabelNoPaging = { results: AssociationSpecWithLabel[] }
 type PublicAssociationDefinitionUpdateRequest = {
   associationTypeId: number
-  inverseLabel?: string | undefined
+  inverseLabel?: string
   label: string
 }
 type PublicAssociationDefinitionCreateRequest = {
-  inverseLabel?: string | undefined
+  inverseLabel?: string
   label: string
   name: string
 }
@@ -131,7 +122,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/crm/associations/2026-09/definitions/configurations/:fromObjectType/:toObjectType': {
@@ -144,8 +135,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { fromObjectType: string; toObjectType: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -172,8 +163,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { fromObjectType: string; toObjectType: string } } & {
               json: BatchInputPublicAssociationDefinitionConfigurationCreateRequest
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -192,8 +183,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { fromObjectType: string; toObjectType: string } } & {
               json: BatchInputPublicAssociationSpec
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -220,8 +211,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { fromObjectType: string; toObjectType: string } } & {
               json: BatchInputPublicAssociationDefinitionConfigurationUpdateRequest
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -236,8 +227,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { fromObjectType: string; toObjectType: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $put:
@@ -253,8 +244,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { fromObjectType: string; toObjectType: string } } & {
               json: PublicAssociationDefinitionUpdateRequest
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
@@ -270,8 +261,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { fromObjectType: string; toObjectType: string } } & {
               json: PublicAssociationDefinitionCreateRequest
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -280,7 +271,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: {
-              param: { associationTypeId: number; fromObjectType: string; toObjectType: string }
+              param: { associationTypeId: unknown; fromObjectType: string; toObjectType: string }
             }
             output: {}
             outputFormat: string
@@ -288,10 +279,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              param: { associationTypeId: number; fromObjectType: string; toObjectType: string }
+              param: { associationTypeId: unknown; fromObjectType: string; toObjectType: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

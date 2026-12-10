@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -63,7 +55,7 @@ export function getQueryOptions<
   })
 }
 
-export function inject<
+export function injectGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(
@@ -79,12 +71,11 @@ export function inject<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHealthQueryKey() {
@@ -126,12 +117,11 @@ export function injectHealth<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHealthQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getInfoQueryKey() {
@@ -173,12 +163,11 @@ export function injectInfo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getInfoQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServiceDiscoveryAwsQueryKey() {
@@ -235,12 +224,11 @@ export function injectServiceDiscoveryAws<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServiceDiscoveryAwsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostServiceDiscoveryAwsMutationKey() {
@@ -285,7 +273,6 @@ export function injectPostServiceDiscoveryAws<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -297,7 +284,7 @@ export function injectPostServiceDiscoveryAws<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServiceDiscoveryAwsIdQueryKey(
@@ -372,7 +359,6 @@ export function injectServiceDiscoveryAwsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -380,7 +366,7 @@ export function injectServiceDiscoveryAwsId<
       ...getServiceDiscoveryAwsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServiceDiscoveryAwsIdMutationKey() {
@@ -429,7 +415,6 @@ export function injectPutServiceDiscoveryAwsId<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -441,7 +426,7 @@ export function injectPutServiceDiscoveryAwsId<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServiceDiscoveryAwsIdMutationKey() {
@@ -494,7 +479,6 @@ export function injectDeleteServiceDiscoveryAwsId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -506,7 +490,7 @@ export function injectDeleteServiceDiscoveryAwsId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServiceDiscoveryConsulQueryKey() {
@@ -567,12 +551,11 @@ export function injectServiceDiscoveryConsul<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServiceDiscoveryConsulQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostServiceDiscoveryConsulMutationKey() {
@@ -617,7 +600,6 @@ export function injectPostServiceDiscoveryConsul<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -629,7 +611,7 @@ export function injectPostServiceDiscoveryConsul<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServiceDiscoveryConsulIdQueryKey(
@@ -704,7 +686,6 @@ export function injectServiceDiscoveryConsulId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -712,7 +693,7 @@ export function injectServiceDiscoveryConsulId<
       ...getServiceDiscoveryConsulIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServiceDiscoveryConsulIdMutationKey() {
@@ -763,7 +744,6 @@ export function injectPutServiceDiscoveryConsulId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -775,7 +755,7 @@ export function injectPutServiceDiscoveryConsulId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServiceDiscoveryConsulIdMutationKey() {
@@ -831,7 +811,6 @@ export function injectDeleteServiceDiscoveryConsulId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -844,7 +823,7 @@ export function injectDeleteServiceDiscoveryConsulId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesQueryKey() {
@@ -890,12 +869,11 @@ export function injectServices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyQueryKey() {
@@ -945,12 +923,11 @@ export function injectServicesHaproxy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationQueryKey() {
@@ -1013,7 +990,6 @@ export function injectServicesHaproxyConfiguration<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1021,7 +997,7 @@ export function injectServicesHaproxyConfiguration<
       ...getServicesHaproxyConfigurationQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationAcmeQueryKey(
@@ -1096,7 +1072,6 @@ export function injectServicesHaproxyConfigurationAcme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1104,7 +1079,7 @@ export function injectServicesHaproxyConfigurationAcme<
       ...getServicesHaproxyConfigurationAcmeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationAcmeMutationKey() {
@@ -1158,7 +1133,6 @@ export function injectPostServicesHaproxyConfigurationAcme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1171,7 +1145,7 @@ export function injectPostServicesHaproxyConfigurationAcme<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationAcmeNameQueryKey(
@@ -1250,7 +1224,6 @@ export function injectServicesHaproxyConfigurationAcmeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1258,7 +1231,7 @@ export function injectServicesHaproxyConfigurationAcmeName<
       ...getServicesHaproxyConfigurationAcmeNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationAcmeNameMutationKey() {
@@ -1314,7 +1287,6 @@ export function injectPutServicesHaproxyConfigurationAcmeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1327,7 +1299,7 @@ export function injectPutServicesHaproxyConfigurationAcmeName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationAcmeNameMutationKey() {
@@ -1393,7 +1365,6 @@ export function injectDeleteServicesHaproxyConfigurationAcmeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1406,7 +1377,7 @@ export function injectDeleteServicesHaproxyConfigurationAcmeName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsQueryKey(
@@ -1481,7 +1452,6 @@ export function injectServicesHaproxyConfigurationBackends<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1489,7 +1459,7 @@ export function injectServicesHaproxyConfigurationBackends<
       ...getServicesHaproxyConfigurationBackendsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsMutationKey() {
@@ -1543,7 +1513,6 @@ export function injectPostServicesHaproxyConfigurationBackends<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1556,7 +1525,7 @@ export function injectPostServicesHaproxyConfigurationBackends<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsNameQueryKey(
@@ -1641,7 +1610,6 @@ export function injectServicesHaproxyConfigurationBackendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1652,7 +1620,7 @@ export function injectServicesHaproxyConfigurationBackendsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsNameMutationKey() {
@@ -1714,7 +1682,6 @@ export function injectPutServicesHaproxyConfigurationBackendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1727,7 +1694,7 @@ export function injectPutServicesHaproxyConfigurationBackendsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsNameMutationKey() {
@@ -1797,7 +1764,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1810,7 +1776,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameAclsQueryKey(
@@ -1907,7 +1873,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1918,7 +1883,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameAcls<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameAclsMutationKey() {
@@ -1988,7 +1953,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2002,7 +1966,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameAcls<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameAclsIndexQueryKey(
@@ -2103,7 +2067,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameAclsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2114,7 +2077,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameAclsIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameAclsIndexMutationKey() {
@@ -2191,7 +2154,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameAclsIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2205,7 +2167,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameAclsIndex
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameAclsIndexMutationKey() {
@@ -2282,7 +2244,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameAclsInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2296,7 +2257,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameAclsInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameAclsIndexMutationKey() {
@@ -2375,7 +2336,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameAclsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2389,7 +2349,1761 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameAclsIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameFiltersQueryKey(
@@ -2490,7 +4204,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameFilters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2501,7 +4214,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameFilters<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameFiltersMutationKey() {
@@ -2575,7 +4288,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameFilters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2589,7 +4301,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameFilters<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameFiltersIndexQueryKey(
@@ -2690,7 +4402,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameFiltersIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2701,7 +4412,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameFiltersIndex
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameFiltersIndexMutationKey() {
@@ -2778,7 +4489,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameFiltersIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2792,7 +4502,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameFiltersIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameFiltersIndexMutationKey() {
@@ -2869,7 +4579,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameFiltersI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2883,7 +4592,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameFiltersI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameFiltersIndexMutationKey() {
@@ -2962,7 +4671,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameFilter
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2976,7 +4684,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameFilter
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesQueryKey(
@@ -3080,7 +4788,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpAfterRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3091,7 +4798,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpAfterRes
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesMutationKey() {
@@ -3168,7 +4875,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpAfter
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3182,7 +4888,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpAfter
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesIndexQueryKey(
@@ -3287,7 +4993,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpAfterRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3298,7 +5003,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpAfterRes
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -3375,7 +5080,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpAfter
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3389,7 +5093,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpAfter
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -3466,7 +5170,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpAfte
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3480,7 +5183,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpAfte
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -3559,7 +5262,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpAf
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3573,7 +5275,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpAf
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpChecksQueryKey(
@@ -3674,7 +5376,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpChecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3685,7 +5386,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpChecks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpChecksMutationKey() {
@@ -3762,7 +5463,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3776,7 +5476,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpChecksIndexQueryKey(
@@ -3877,7 +5577,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpChecksIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3888,7 +5587,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpChecksIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpChecksIndexMutationKey() {
@@ -3965,7 +5664,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3979,7 +5677,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameHttpChecksIndexMutationKey() {
@@ -4056,7 +5754,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpChec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4070,7 +5767,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpChec
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameHttpChecksIndexMutationKey() {
@@ -4149,7 +5846,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpCh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4163,7 +5859,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpCh
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesQueryKey(
@@ -4264,7 +5960,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpErrorRul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4275,7 +5970,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpErrorRul
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesMutationKey() {
@@ -4352,7 +6047,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpError
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4366,7 +6060,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpError
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesIndexQueryKey(
@@ -4468,7 +6162,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpErrorRul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4479,7 +6172,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpErrorRul
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -4556,7 +6249,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpError
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4570,7 +6262,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpError
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -4647,7 +6339,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpErro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4661,7 +6352,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpErro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -4740,7 +6431,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpEr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4754,7 +6444,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpEr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesQueryKey(
@@ -4855,7 +6545,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4866,7 +6555,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesMutationKey() {
@@ -4943,7 +6632,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4957,7 +6645,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesIndexQueryKey(
@@ -5061,7 +6749,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5072,7 +6759,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -5149,7 +6836,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5163,7 +6849,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -5240,7 +6926,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpRequ
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5254,7 +6939,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpRequ
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -5333,7 +7018,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5347,7 +7031,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesQueryKey(
@@ -5450,7 +7134,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpResponse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5461,7 +7144,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpResponse
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesMutationKey() {
@@ -5538,7 +7221,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5552,7 +7234,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesIndexQueryKey(
@@ -5656,7 +7338,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpResponse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5667,7 +7348,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameHttpResponse
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -5744,7 +7425,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5758,7 +7438,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameHttpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -5835,7 +7515,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpResp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5849,7 +7528,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameHttpResp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -5928,7 +7607,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5942,7 +7620,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameHttpRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameLogTargetsQueryKey(
@@ -6043,7 +7721,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6054,7 +7731,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameLogTargets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameLogTargetsMutationKey() {
@@ -6131,7 +7808,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6145,7 +7821,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameLogTarget
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameLogTargetsIndexQueryKey(
@@ -6246,7 +7922,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameLogTargetsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6257,7 +7932,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameLogTargetsIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameLogTargetsIndexMutationKey() {
@@ -6334,7 +8009,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6348,7 +8022,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameLogTarget
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameLogTargetsIndexMutationKey() {
@@ -6425,7 +8099,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameLogTarge
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6439,7 +8112,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameLogTarge
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameLogTargetsIndexMutationKey() {
@@ -6518,7 +8191,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameLogTar
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6532,7 +8204,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameLogTar
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesQueryKey(
@@ -6635,7 +8307,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerSwitch
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6646,7 +8317,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerSwitch
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesMutationKey() {
@@ -6724,7 +8395,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerSwi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6738,7 +8408,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerSwi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesIndexQueryKey(
@@ -6843,7 +8513,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerSwitch
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6854,7 +8523,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerSwitch
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesIndexMutationKey() {
@@ -6931,7 +8600,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerSwi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6945,7 +8613,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerSwi
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesIndexMutationKey() {
@@ -7022,7 +8690,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServerSw
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7036,7 +8703,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServerSw
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameServerSwitchingRulesIndexMutationKey() {
@@ -7115,7 +8782,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7129,7 +8795,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServerTemplatesQueryKey(
@@ -7230,7 +8896,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerTempla
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7241,7 +8906,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerTempla
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameServerTemplatesMutationKey() {
@@ -7318,7 +8983,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServerTe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7332,7 +8996,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServerTe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServerTemplatesPrefixQueryKey(
@@ -7436,7 +9100,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerTempla
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7447,7 +9110,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServerTempla
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameServerTemplatesPrefixMutationKey() {
@@ -7524,7 +9187,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerTem
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7538,7 +9200,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServerTem
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameServerTemplatesPrefixMutationKey() {
@@ -7617,7 +9279,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7631,7 +9292,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServersQueryKey(
@@ -7732,7 +9393,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7743,7 +9403,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameServersMutationKey() {
@@ -7817,7 +9477,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7831,7 +9490,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameServers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameServersNameQueryKey(
@@ -7932,7 +9591,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7943,7 +9601,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameServersName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameServersNameMutationKey() {
@@ -8020,7 +9678,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServersNa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8034,7 +9691,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameServersNa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameServersNameMutationKey() {
@@ -8113,7 +9770,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8127,7 +9783,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameServer
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameStickRulesQueryKey(
@@ -8228,7 +9884,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameStickRules<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8239,7 +9894,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameStickRules<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameStickRulesMutationKey() {
@@ -8316,7 +9971,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameStickRule
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8330,7 +9984,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameStickRule
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameStickRulesIndexQueryKey(
@@ -8431,7 +10085,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameStickRulesIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8442,7 +10095,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameStickRulesIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameStickRulesIndexMutationKey() {
@@ -8519,7 +10172,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameStickRule
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8533,7 +10185,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameStickRule
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameStickRulesIndexMutationKey() {
@@ -8610,7 +10262,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameStickRul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8624,7 +10275,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameStickRul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameStickRulesIndexMutationKey() {
@@ -8703,7 +10354,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameStickR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8717,7 +10367,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameStickR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpChecksQueryKey(
@@ -8818,7 +10468,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpChecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8829,7 +10478,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpChecks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpChecksMutationKey() {
@@ -8906,7 +10555,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpChecks
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8920,7 +10568,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpChecks
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpChecksIndexQueryKey(
@@ -9021,7 +10669,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpChecksInd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9032,7 +10679,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpChecksInd
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpChecksIndexMutationKey() {
@@ -9109,7 +10756,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpChecks
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9123,7 +10769,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpChecks
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameTcpChecksIndexMutationKey() {
@@ -9200,7 +10846,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9214,7 +10859,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameTcpChecksIndexMutationKey() {
@@ -9293,7 +10938,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpChe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9307,7 +10951,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpChe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesQueryKey(
@@ -9408,7 +11052,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpRequestRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9419,7 +11062,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpRequestRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesMutationKey() {
@@ -9496,7 +11139,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpReques
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9510,7 +11152,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpReques
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesIndexQueryKey(
@@ -9612,7 +11254,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpRequestRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9623,7 +11264,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpRequestRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -9700,7 +11341,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpReques
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9714,7 +11354,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpReques
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -9791,7 +11431,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9805,7 +11444,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -9884,7 +11523,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpReq
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9898,7 +11536,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpReq
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesQueryKey(
@@ -9999,7 +11637,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpResponseR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10010,7 +11647,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpResponseR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesMutationKey() {
@@ -10087,7 +11724,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpRespon
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10101,7 +11737,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpRespon
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesIndexQueryKey(
@@ -10205,7 +11841,6 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpResponseR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10216,7 +11851,7 @@ export function injectServicesHaproxyConfigurationBackendsParentNameTcpResponseR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesIndexMutationKey() {
@@ -10293,7 +11928,6 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpRespon
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10307,7 +11941,7 @@ export function injectPutServicesHaproxyConfigurationBackendsParentNameTcpRespon
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesIndexMutationKey() {
@@ -10384,7 +12018,6 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10398,7 +12031,7 @@ export function injectPostServicesHaproxyConfigurationBackendsParentNameTcpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationBackendsParentNameTcpResponseRulesIndexMutationKey() {
@@ -10477,7 +12110,6 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10491,7 +12123,7 @@ export function injectDeleteServicesHaproxyConfigurationBackendsParentNameTcpRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCachesQueryKey(
@@ -10566,7 +12198,6 @@ export function injectServicesHaproxyConfigurationCaches<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10574,7 +12205,7 @@ export function injectServicesHaproxyConfigurationCaches<
       ...getServicesHaproxyConfigurationCachesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationCachesMutationKey() {
@@ -10628,7 +12259,6 @@ export function injectPostServicesHaproxyConfigurationCaches<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10641,7 +12271,7 @@ export function injectPostServicesHaproxyConfigurationCaches<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCachesNameQueryKey(
@@ -10722,7 +12352,6 @@ export function injectServicesHaproxyConfigurationCachesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10733,7 +12362,7 @@ export function injectServicesHaproxyConfigurationCachesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationCachesNameMutationKey() {
@@ -10795,7 +12424,6 @@ export function injectPutServicesHaproxyConfigurationCachesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10808,7 +12436,7 @@ export function injectPutServicesHaproxyConfigurationCachesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationCachesNameMutationKey() {
@@ -10874,7 +12502,6 @@ export function injectDeleteServicesHaproxyConfigurationCachesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10887,7 +12514,7 @@ export function injectDeleteServicesHaproxyConfigurationCachesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCrtStoresQueryKey(
@@ -10962,7 +12589,6 @@ export function injectServicesHaproxyConfigurationCrtStores<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10970,7 +12596,7 @@ export function injectServicesHaproxyConfigurationCrtStores<
       ...getServicesHaproxyConfigurationCrtStoresQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationCrtStoresMutationKey() {
@@ -11024,7 +12650,6 @@ export function injectPostServicesHaproxyConfigurationCrtStores<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11037,7 +12662,7 @@ export function injectPostServicesHaproxyConfigurationCrtStores<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsQueryKey(
@@ -11138,7 +12763,6 @@ export function injectServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoads<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11149,7 +12773,7 @@ export function injectServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoads<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsMutationKey() {
@@ -11226,7 +12850,6 @@ export function injectPostServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoads<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11240,7 +12863,7 @@ export function injectPostServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoads<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCertificateQueryKey(
@@ -11342,7 +12965,6 @@ export function injectServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCerti
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11353,7 +12975,7 @@ export function injectServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCerti
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCertificateMutationKey() {
@@ -11430,7 +13052,6 @@ export function injectPutServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11444,7 +13065,7 @@ export function injectPutServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoadsCertificateMutationKey() {
@@ -11523,7 +13144,6 @@ export function injectDeleteServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoad
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11537,7 +13157,7 @@ export function injectDeleteServicesHaproxyConfigurationCrtStoresCrtStoreCrtLoad
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationCrtStoresNameQueryKey(
@@ -11628,7 +13248,6 @@ export function injectServicesHaproxyConfigurationCrtStoresName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11639,7 +13258,7 @@ export function injectServicesHaproxyConfigurationCrtStoresName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationCrtStoresNameMutationKey() {
@@ -11705,7 +13324,6 @@ export function injectPutServicesHaproxyConfigurationCrtStoresName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11718,7 +13336,7 @@ export function injectPutServicesHaproxyConfigurationCrtStoresName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationCrtStoresNameMutationKey() {
@@ -11788,7 +13406,6 @@ export function injectDeleteServicesHaproxyConfigurationCrtStoresName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11801,7 +13418,7 @@ export function injectDeleteServicesHaproxyConfigurationCrtStoresName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsQueryKey(
@@ -11876,7 +13493,6 @@ export function injectServicesHaproxyConfigurationDefaults<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11884,7 +13500,7 @@ export function injectServicesHaproxyConfigurationDefaults<
       ...getServicesHaproxyConfigurationDefaultsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsMutationKey() {
@@ -11938,7 +13554,6 @@ export function injectPutServicesHaproxyConfigurationDefaults<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11951,7 +13566,7 @@ export function injectPutServicesHaproxyConfigurationDefaults<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsMutationKey() {
@@ -12005,7 +13620,6 @@ export function injectPostServicesHaproxyConfigurationDefaults<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12018,7 +13632,7 @@ export function injectPostServicesHaproxyConfigurationDefaults<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsNameQueryKey(
@@ -12103,7 +13717,6 @@ export function injectServicesHaproxyConfigurationDefaultsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12114,7 +13727,7 @@ export function injectServicesHaproxyConfigurationDefaultsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsNameMutationKey() {
@@ -12176,7 +13789,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12189,7 +13801,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsNameMutationKey() {
@@ -12259,7 +13871,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12272,7 +13883,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameAclsQueryKey(
@@ -12369,7 +13980,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12380,7 +13990,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameAcls<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameAclsMutationKey() {
@@ -12450,7 +14060,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12464,7 +14073,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameAcls<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameAclsIndexQueryKey(
@@ -12565,7 +14174,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameAclsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12576,7 +14184,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameAclsIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameAclsIndexMutationKey() {
@@ -12653,7 +14261,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameAclsIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12667,7 +14274,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameAclsIndex
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameAclsIndexMutationKey() {
@@ -12744,7 +14351,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameAclsInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12758,7 +14364,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameAclsInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameAclsIndexMutationKey() {
@@ -12837,7 +14443,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameAclsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12851,7 +14456,1761 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameAclsIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesQueryKey(
@@ -12955,7 +16314,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpAfterRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12966,7 +16324,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpAfterRes
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesMutationKey() {
@@ -13043,7 +16401,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpAfter
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13057,7 +16414,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpAfter
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesIndexQueryKey(
@@ -13162,7 +16519,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpAfterRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13173,7 +16529,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpAfterRes
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -13250,7 +16606,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpAfter
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13264,7 +16619,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpAfter
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -13341,7 +16696,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpAfte
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13355,7 +16709,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpAfte
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -13434,7 +16788,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpAf
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13448,7 +16801,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpAf
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpChecksQueryKey(
@@ -13549,7 +16902,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpChecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13560,7 +16912,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpChecks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpChecksMutationKey() {
@@ -13637,7 +16989,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13651,7 +17002,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpChecksIndexQueryKey(
@@ -13752,7 +17103,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpChecksIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13763,7 +17113,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpChecksIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpChecksIndexMutationKey() {
@@ -13840,7 +17190,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13854,7 +17203,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameHttpChecksIndexMutationKey() {
@@ -13931,7 +17280,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpChec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13945,7 +17293,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpChec
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameHttpChecksIndexMutationKey() {
@@ -14024,7 +17372,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpCh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14038,7 +17385,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpCh
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesQueryKey(
@@ -14139,7 +17486,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpErrorRul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14150,7 +17496,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpErrorRul
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesMutationKey() {
@@ -14227,7 +17573,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpError
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14241,7 +17586,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpError
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesIndexQueryKey(
@@ -14343,7 +17688,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpErrorRul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14354,7 +17698,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpErrorRul
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesIndexMutationKey() {
@@ -14431,7 +17775,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpError
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14445,7 +17788,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpError
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesIndexMutationKey() {
@@ -14522,7 +17865,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpErro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14536,7 +17878,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpErro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameHttpErrorRulesIndexMutationKey() {
@@ -14615,7 +17957,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpEr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14629,7 +17970,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpEr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesQueryKey(
@@ -14730,7 +18071,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14741,7 +18081,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesMutationKey() {
@@ -14818,7 +18158,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14832,7 +18171,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesIndexQueryKey(
@@ -14936,7 +18275,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14947,7 +18285,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesIndexMutationKey() {
@@ -15024,7 +18362,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15038,7 +18375,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesIndexMutationKey() {
@@ -15115,7 +18452,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpRequ
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15129,7 +18465,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpRequ
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameHttpRequestRulesIndexMutationKey() {
@@ -15208,7 +18544,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15222,7 +18557,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesQueryKey(
@@ -15325,7 +18660,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpResponse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15336,7 +18670,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpResponse
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesMutationKey() {
@@ -15413,7 +18747,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15427,7 +18760,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesIndexQueryKey(
@@ -15531,7 +18864,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpResponse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15542,7 +18874,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameHttpResponse
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesIndexMutationKey() {
@@ -15619,7 +18951,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15633,7 +18964,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameHttpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesIndexMutationKey() {
@@ -15710,7 +19041,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpResp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15724,7 +19054,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameHttpResp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameHttpResponseRulesIndexMutationKey() {
@@ -15803,7 +19133,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15817,7 +19146,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameHttpRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameLogTargetsQueryKey(
@@ -15918,7 +19247,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15929,7 +19257,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameLogTargets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameLogTargetsMutationKey() {
@@ -16006,7 +19334,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16020,7 +19347,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameLogTarget
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameLogTargetsIndexQueryKey(
@@ -16121,7 +19448,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameLogTargetsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16132,7 +19458,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameLogTargetsIn
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameLogTargetsIndexMutationKey() {
@@ -16209,7 +19535,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16223,7 +19548,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameLogTarget
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameLogTargetsIndexMutationKey() {
@@ -16300,7 +19625,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameLogTarge
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16314,7 +19638,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameLogTarge
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameLogTargetsIndexMutationKey() {
@@ -16393,7 +19717,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameLogTar
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16407,7 +19730,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameLogTar
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesQueryKey(
@@ -16508,7 +19831,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameQuicInitialR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16519,7 +19841,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameQuicInitialR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesMutationKey() {
@@ -16596,7 +19918,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameQuicIniti
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16610,7 +19931,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameQuicIniti
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesIndexQueryKey(
@@ -16714,7 +20035,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameQuicInitialR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -16725,7 +20045,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameQuicInitialR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesIndexMutationKey() {
@@ -16802,7 +20122,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameQuicIniti
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16816,7 +20135,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameQuicIniti
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesIndexMutationKey() {
@@ -16893,7 +20212,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameQuicInit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16907,7 +20225,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameQuicInit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameQuicInitialRulesIndexMutationKey() {
@@ -16986,7 +20304,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameQuicIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17000,7 +20317,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameQuicIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpChecksQueryKey(
@@ -17101,7 +20418,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpChecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17112,7 +20428,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpChecks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpChecksMutationKey() {
@@ -17189,7 +20505,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpChecks
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17203,7 +20518,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpChecks
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpChecksIndexQueryKey(
@@ -17304,7 +20619,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpChecksInd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17315,7 +20629,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpChecksInd
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpChecksIndexMutationKey() {
@@ -17392,7 +20706,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpChecks
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17406,7 +20719,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpChecks
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameTcpChecksIndexMutationKey() {
@@ -17483,7 +20796,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17497,7 +20809,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpCheck
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameTcpChecksIndexMutationKey() {
@@ -17576,7 +20888,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpChe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17590,7 +20901,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpChe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesQueryKey(
@@ -17691,7 +21002,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpRequestRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17702,7 +21012,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpRequestRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesMutationKey() {
@@ -17779,7 +21089,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpReques
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17793,7 +21102,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpReques
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesIndexQueryKey(
@@ -17895,7 +21204,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpRequestRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17906,7 +21214,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpRequestRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesIndexMutationKey() {
@@ -17983,7 +21291,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpReques
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17997,7 +21304,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpReques
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesIndexMutationKey() {
@@ -18074,7 +21381,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18088,7 +21394,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameTcpRequestRulesIndexMutationKey() {
@@ -18167,7 +21473,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpReq
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18181,7 +21486,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpReq
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesQueryKey(
@@ -18282,7 +21587,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpResponseR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18293,7 +21597,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpResponseR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesMutationKey() {
@@ -18370,7 +21674,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpRespon
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18384,7 +21687,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpRespon
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesIndexQueryKey(
@@ -18488,7 +21791,6 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpResponseR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18499,7 +21801,7 @@ export function injectServicesHaproxyConfigurationDefaultsParentNameTcpResponseR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesIndexMutationKey() {
@@ -18576,7 +21878,6 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpRespon
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18590,7 +21891,7 @@ export function injectPutServicesHaproxyConfigurationDefaultsParentNameTcpRespon
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesIndexMutationKey() {
@@ -18667,7 +21968,6 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpRespo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18681,7 +21981,7 @@ export function injectPostServicesHaproxyConfigurationDefaultsParentNameTcpRespo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationDefaultsParentNameTcpResponseRulesIndexMutationKey() {
@@ -18760,7 +22060,6 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18774,7 +22073,7 @@ export function injectDeleteServicesHaproxyConfigurationDefaultsParentNameTcpRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFcgiAppsQueryKey(
@@ -18849,7 +22148,6 @@ export function injectServicesHaproxyConfigurationFcgiApps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18857,7 +22155,7 @@ export function injectServicesHaproxyConfigurationFcgiApps<
       ...getServicesHaproxyConfigurationFcgiAppsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFcgiAppsMutationKey() {
@@ -18911,7 +22209,6 @@ export function injectPostServicesHaproxyConfigurationFcgiApps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18924,7 +22221,7 @@ export function injectPostServicesHaproxyConfigurationFcgiApps<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFcgiAppsNameQueryKey(
@@ -19011,7 +22308,6 @@ export function injectServicesHaproxyConfigurationFcgiAppsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19022,7 +22318,7 @@ export function injectServicesHaproxyConfigurationFcgiAppsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFcgiAppsNameMutationKey() {
@@ -19086,7 +22382,6 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19099,7 +22394,7 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFcgiAppsNameMutationKey() {
@@ -19169,7 +22464,6 @@ export function injectDeleteServicesHaproxyConfigurationFcgiAppsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19182,7 +22476,7 @@ export function injectDeleteServicesHaproxyConfigurationFcgiAppsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFcgiAppsParentNameAclsQueryKey(
@@ -19279,7 +22573,6 @@ export function injectServicesHaproxyConfigurationFcgiAppsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19290,7 +22583,7 @@ export function injectServicesHaproxyConfigurationFcgiAppsParentNameAcls<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFcgiAppsParentNameAclsMutationKey() {
@@ -19360,7 +22653,6 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19374,7 +22666,7 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsParentNameAcls<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFcgiAppsParentNameAclsIndexQueryKey(
@@ -19475,7 +22767,6 @@ export function injectServicesHaproxyConfigurationFcgiAppsParentNameAclsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19486,7 +22777,7 @@ export function injectServicesHaproxyConfigurationFcgiAppsParentNameAclsIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFcgiAppsParentNameAclsIndexMutationKey() {
@@ -19563,7 +22854,6 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsParentNameAclsIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19577,7 +22867,7 @@ export function injectPutServicesHaproxyConfigurationFcgiAppsParentNameAclsIndex
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFcgiAppsParentNameAclsIndexMutationKey() {
@@ -19654,7 +22944,6 @@ export function injectPostServicesHaproxyConfigurationFcgiAppsParentNameAclsInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19668,7 +22957,7 @@ export function injectPostServicesHaproxyConfigurationFcgiAppsParentNameAclsInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFcgiAppsParentNameAclsIndexMutationKey() {
@@ -19747,7 +23036,6 @@ export function injectDeleteServicesHaproxyConfigurationFcgiAppsParentNameAclsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19761,7 +23049,7 @@ export function injectDeleteServicesHaproxyConfigurationFcgiAppsParentNameAclsIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsQueryKey(
@@ -19836,7 +23124,6 @@ export function injectServicesHaproxyConfigurationFrontends<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19844,7 +23131,7 @@ export function injectServicesHaproxyConfigurationFrontends<
       ...getServicesHaproxyConfigurationFrontendsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsMutationKey() {
@@ -19898,7 +23185,6 @@ export function injectPostServicesHaproxyConfigurationFrontends<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19911,7 +23197,7 @@ export function injectPostServicesHaproxyConfigurationFrontends<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsNameQueryKey(
@@ -19998,7 +23284,6 @@ export function injectServicesHaproxyConfigurationFrontendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20009,7 +23294,7 @@ export function injectServicesHaproxyConfigurationFrontendsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsNameMutationKey() {
@@ -20073,7 +23358,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20086,7 +23370,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsNameMutationKey() {
@@ -20156,7 +23440,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20169,7 +23452,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameAclsQueryKey(
@@ -20266,7 +23549,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20277,7 +23559,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameAcls<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameAclsMutationKey() {
@@ -20347,7 +23629,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20361,7 +23642,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameAcls<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameAclsIndexQueryKey(
@@ -20462,7 +23743,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameAclsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20473,7 +23753,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameAclsIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameAclsIndexMutationKey() {
@@ -20550,7 +23830,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameAclsInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20564,7 +23843,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameAclsInde
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameAclsIndexMutationKey() {
@@ -20641,7 +23920,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameAclsInd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20655,7 +23933,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameAclsInd
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameAclsIndexMutationKey() {
@@ -20734,7 +24012,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameAclsI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20748,7 +24025,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameAclsI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesQueryKey(
@@ -20852,7 +24129,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBackendSwit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20863,7 +24139,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBackendSwit
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesMutationKey() {
@@ -20940,7 +24216,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBackendS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -20954,7 +24229,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBackendS
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesIndexQueryKey(
@@ -21059,7 +24334,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBackendSwit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21070,7 +24344,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBackendSwit
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesIndexMutationKey() {
@@ -21147,7 +24421,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBackendS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21161,7 +24434,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBackendS
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesIndexMutationKey() {
@@ -21238,7 +24511,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameBackend
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21252,7 +24524,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameBackend
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameBackendSwitchingRulesIndexMutationKey() {
@@ -21331,7 +24603,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameBacke
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21345,7 +24616,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameBacke
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameBindsQueryKey(
@@ -21442,7 +24713,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBinds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21453,7 +24723,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBinds<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameBindsMutationKey() {
@@ -21527,7 +24797,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameBinds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21541,7 +24810,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameBinds<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameBindsNameQueryKey(
@@ -21642,7 +24911,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBindsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21653,7 +24921,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameBindsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameBindsNameMutationKey() {
@@ -21730,7 +24998,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBindsNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21744,7 +25011,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameBindsNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameBindsNameMutationKey() {
@@ -21823,7 +25090,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameBinds
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -21837,7 +25103,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameBinds
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameCapturesQueryKey(
@@ -21938,7 +25204,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameCaptures<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -21949,7 +25214,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameCaptures<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameCapturesMutationKey() {
@@ -22026,7 +25291,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameCaptures
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22040,7 +25304,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameCaptures
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameCapturesIndexQueryKey(
@@ -22141,7 +25405,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameCapturesInd
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22152,7 +25415,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameCapturesInd
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameCapturesIndexMutationKey() {
@@ -22229,7 +25492,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameCaptures
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22243,7 +25505,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameCaptures
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameCapturesIndexMutationKey() {
@@ -22320,7 +25582,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameCapture
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22334,7 +25595,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameCapture
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameCapturesIndexMutationKey() {
@@ -22413,7 +25674,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameCaptu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22427,7 +25687,1765 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameCaptu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey
+    >
+  >({
+    queryKey: getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameFiltersQueryKey(
@@ -22528,7 +27546,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameFilters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22539,7 +27556,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameFilters<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameFiltersMutationKey() {
@@ -22613,7 +27630,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilters<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22627,7 +27643,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameFilters<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameFiltersIndexQueryKey(
@@ -22728,7 +27744,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameFiltersInde
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -22739,7 +27754,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameFiltersInde
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameFiltersIndexMutationKey() {
@@ -22816,7 +27831,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameFiltersI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22830,7 +27844,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameFiltersI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameFiltersIndexMutationKey() {
@@ -22907,7 +27921,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameFilters
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -22921,7 +27934,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameFilters
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFiltersIndexMutationKey() {
@@ -23000,7 +28013,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameFilte
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23014,7 +28026,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameFilte
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameForceBeSwitchesQueryKey(
@@ -23115,7 +28127,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameForceBeSwit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23126,7 +28137,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameForceBeSwit
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameForceBeSwitchesMutationKey() {
@@ -23203,7 +28214,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameForceBe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23217,7 +28227,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameForceBe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameForceBeSwitchesIndexQueryKey(
@@ -23321,7 +28331,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameForceBeSwit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23332,7 +28341,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameForceBeSwit
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameForceBeSwitchesIndexMutationKey() {
@@ -23409,7 +28418,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameForceBeS
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23423,7 +28431,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameForceBeS
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameForceBeSwitchesIndexMutationKey() {
@@ -23502,7 +28510,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameForce
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23516,7 +28523,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameForce
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesQueryKey(
@@ -23621,7 +28628,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpAfterRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23632,7 +28638,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpAfterRe
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesMutationKey() {
@@ -23709,7 +28715,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpAfte
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23723,7 +28728,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpAfte
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesIndexQueryKey(
@@ -23828,7 +28833,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpAfterRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -23839,7 +28843,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpAfterRe
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -23916,7 +28920,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpAfte
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -23930,7 +28933,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpAfte
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -24007,7 +29010,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpAft
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24021,7 +29023,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpAft
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameHttpAfterResponseRulesIndexMutationKey() {
@@ -24100,7 +29102,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpA
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24114,7 +29115,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpA
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesQueryKey(
@@ -24215,7 +29216,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpErrorRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24226,7 +29226,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpErrorRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesMutationKey() {
@@ -24303,7 +29303,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpErro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24317,7 +29316,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpErro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesIndexQueryKey(
@@ -24419,7 +29418,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpErrorRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24430,7 +29428,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpErrorRu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -24507,7 +29505,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpErro
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24521,7 +29518,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpErro
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -24598,7 +29595,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpErr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24612,7 +29608,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpErr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameHttpErrorRulesIndexMutationKey() {
@@ -24691,7 +29687,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpE
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24705,7 +29700,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpE
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesQueryKey(
@@ -24808,7 +29803,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRequest
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -24819,7 +29813,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRequest
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesMutationKey() {
@@ -24896,7 +29890,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpRequ
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -24910,7 +29903,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpRequ
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesIndexQueryKey(
@@ -25014,7 +30007,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRequest
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25025,7 +30017,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRequest
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -25102,7 +30094,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpRequ
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25116,7 +30107,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpRequ
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -25193,7 +30184,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpReq
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25207,7 +30197,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpReq
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameHttpRequestRulesIndexMutationKey() {
@@ -25286,7 +30276,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25300,7 +30289,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesQueryKey(
@@ -25403,7 +30392,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRespons
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25414,7 +30402,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRespons
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesMutationKey() {
@@ -25492,7 +30480,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpResp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25506,7 +30493,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpResp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesIndexQueryKey(
@@ -25611,7 +30598,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRespons
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -25622,7 +30608,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameHttpRespons
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -25699,7 +30685,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpResp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25713,7 +30698,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameHttpResp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -25790,7 +30775,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25804,7 +30788,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameHttpRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameHttpResponseRulesIndexMutationKey() {
@@ -25883,7 +30867,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -25897,7 +30880,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameHttpR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameLogTargetsQueryKey(
@@ -25998,7 +30981,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26009,7 +30991,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameLogTargets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameLogTargetsMutationKey() {
@@ -26086,7 +31068,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameLogTarge
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26100,7 +31081,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameLogTarge
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameLogTargetsIndexQueryKey(
@@ -26201,7 +31182,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameLogTargetsI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26212,7 +31192,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameLogTargetsI
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameLogTargetsIndexMutationKey() {
@@ -26289,7 +31269,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameLogTarge
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26303,7 +31282,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameLogTarge
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameLogTargetsIndexMutationKey() {
@@ -26380,7 +31359,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameLogTarg
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26394,7 +31372,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameLogTarg
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameLogTargetsIndexMutationKey() {
@@ -26473,7 +31451,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameLogTa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26487,7 +31464,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameLogTa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesQueryKey(
@@ -26590,7 +31567,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameQuicInitial
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26601,7 +31577,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameQuicInitial
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesMutationKey() {
@@ -26678,7 +31654,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameQuicInit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26692,7 +31667,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameQuicInit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesIndexQueryKey(
@@ -26796,7 +31771,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameQuicInitial
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -26807,7 +31781,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameQuicInitial
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesIndexMutationKey() {
@@ -26884,7 +31858,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameQuicInit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26898,7 +31871,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameQuicInit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesIndexMutationKey() {
@@ -26975,7 +31948,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameQuicIni
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -26989,7 +31961,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameQuicIni
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameQuicInitialRulesIndexMutationKey() {
@@ -27068,7 +32040,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameQuicI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27082,7 +32053,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameQuicI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameSslFrontUsesQueryKey(
@@ -27183,7 +32154,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameSslFrontUse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27194,7 +32164,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameSslFrontUse
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameSslFrontUsesMutationKey() {
@@ -27271,7 +32241,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameSslFron
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27285,7 +32254,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameSslFron
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameSslFrontUsesIndexQueryKey(
@@ -27387,7 +32356,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameSslFrontUse
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27398,7 +32366,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameSslFrontUse
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameSslFrontUsesIndexMutationKey() {
@@ -27475,7 +32443,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameSslFront
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27489,7 +32456,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameSslFront
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameSslFrontUsesIndexMutationKey() {
@@ -27568,7 +32535,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameSslFr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27582,7 +32548,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameSslFr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesQueryKey(
@@ -27683,7 +32649,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameTcpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27694,7 +32659,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameTcpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesMutationKey() {
@@ -27771,7 +32736,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameTcpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27785,7 +32749,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameTcpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesIndexQueryKey(
@@ -27889,7 +32853,6 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameTcpRequestR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -27900,7 +32863,7 @@ export function injectServicesHaproxyConfigurationFrontendsParentNameTcpRequestR
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -27977,7 +32940,6 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameTcpReque
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -27991,7 +32953,7 @@ export function injectPutServicesHaproxyConfigurationFrontendsParentNameTcpReque
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -28068,7 +33030,6 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameTcpRequ
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28082,7 +33043,7 @@ export function injectPostServicesHaproxyConfigurationFrontendsParentNameTcpRequ
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationFrontendsParentNameTcpRequestRulesIndexMutationKey() {
@@ -28161,7 +33122,6 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameTcpRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28175,7 +33135,7 @@ export function injectDeleteServicesHaproxyConfigurationFrontendsParentNameTcpRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationGlobalQueryKey(
@@ -28250,7 +33210,6 @@ export function injectServicesHaproxyConfigurationGlobal<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28258,7 +33217,7 @@ export function injectServicesHaproxyConfigurationGlobal<
       ...getServicesHaproxyConfigurationGlobalQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationGlobalMutationKey() {
@@ -28312,7 +33271,6 @@ export function injectPutServicesHaproxyConfigurationGlobal<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28325,7 +33283,7 @@ export function injectPutServicesHaproxyConfigurationGlobal<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationGlobalLogTargetsQueryKey(
@@ -28404,7 +33362,6 @@ export function injectServicesHaproxyConfigurationGlobalLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28415,7 +33372,7 @@ export function injectServicesHaproxyConfigurationGlobalLogTargets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationGlobalLogTargetsMutationKey() {
@@ -28473,7 +33430,6 @@ export function injectPutServicesHaproxyConfigurationGlobalLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28486,7 +33442,7 @@ export function injectPutServicesHaproxyConfigurationGlobalLogTargets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationGlobalLogTargetsIndexQueryKey(
@@ -28583,7 +33539,6 @@ export function injectServicesHaproxyConfigurationGlobalLogTargetsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28594,7 +33549,7 @@ export function injectServicesHaproxyConfigurationGlobalLogTargetsIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationGlobalLogTargetsIndexMutationKey() {
@@ -28664,7 +33619,6 @@ export function injectPutServicesHaproxyConfigurationGlobalLogTargetsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28677,7 +33631,7 @@ export function injectPutServicesHaproxyConfigurationGlobalLogTargetsIndex<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationGlobalLogTargetsIndexMutationKey() {
@@ -28747,7 +33701,6 @@ export function injectPostServicesHaproxyConfigurationGlobalLogTargetsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28761,7 +33714,7 @@ export function injectPostServicesHaproxyConfigurationGlobalLogTargetsIndex<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationGlobalLogTargetsIndexMutationKey() {
@@ -28837,7 +33790,6 @@ export function injectDeleteServicesHaproxyConfigurationGlobalLogTargetsIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -28851,7 +33803,7 @@ export function injectDeleteServicesHaproxyConfigurationGlobalLogTargetsIndex<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationGroupsQueryKey(
@@ -28926,7 +33878,6 @@ export function injectServicesHaproxyConfigurationGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -28934,7 +33885,7 @@ export function injectServicesHaproxyConfigurationGroups<
       ...getServicesHaproxyConfigurationGroupsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationGroupsMutationKey() {
@@ -28988,7 +33939,6 @@ export function injectPostServicesHaproxyConfigurationGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29001,7 +33951,7 @@ export function injectPostServicesHaproxyConfigurationGroups<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationGroupsNameQueryKey(
@@ -29082,7 +34032,6 @@ export function injectServicesHaproxyConfigurationGroupsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29093,7 +34042,7 @@ export function injectServicesHaproxyConfigurationGroupsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationGroupsNameMutationKey() {
@@ -29155,7 +34104,6 @@ export function injectPutServicesHaproxyConfigurationGroupsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29168,7 +34116,7 @@ export function injectPutServicesHaproxyConfigurationGroupsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationGroupsNameMutationKey() {
@@ -29234,7 +34182,6 @@ export function injectDeleteServicesHaproxyConfigurationGroupsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29247,7 +34194,7 @@ export function injectDeleteServicesHaproxyConfigurationGroupsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksQueryKey(
@@ -29322,7 +34269,6 @@ export function injectServicesHaproxyConfigurationHealthchecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29333,7 +34279,7 @@ export function injectServicesHaproxyConfigurationHealthchecks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationHealthchecksMutationKey() {
@@ -29387,7 +34333,6 @@ export function injectPostServicesHaproxyConfigurationHealthchecks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29400,7 +34345,7 @@ export function injectPostServicesHaproxyConfigurationHealthchecks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksNameQueryKey(
@@ -29491,7 +34436,6 @@ export function injectServicesHaproxyConfigurationHealthchecksName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29502,7 +34446,7 @@ export function injectServicesHaproxyConfigurationHealthchecksName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHealthchecksNameMutationKey() {
@@ -29568,7 +34512,6 @@ export function injectPutServicesHaproxyConfigurationHealthchecksName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29581,7 +34524,7 @@ export function injectPutServicesHaproxyConfigurationHealthchecksName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationHealthchecksNameMutationKey() {
@@ -29653,7 +34596,6 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29666,7 +34608,7 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksParentNameHttpChecksQueryKey(
@@ -29767,7 +34709,6 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameHttpChec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29778,7 +34719,7 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameHttpChec
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHealthchecksParentNameHttpChecksMutationKey() {
@@ -29855,7 +34796,6 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameHttpC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -29869,7 +34809,7 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameHttpC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksParentNameHttpChecksIndexQueryKey(
@@ -29971,7 +34911,6 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameHttpChec
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -29982,7 +34921,7 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameHttpChec
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHealthchecksParentNameHttpChecksIndexMutationKey() {
@@ -30059,7 +34998,6 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameHttpC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30073,7 +35011,7 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameHttpC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationHealthchecksParentNameHttpChecksIndexMutationKey() {
@@ -30150,7 +35088,6 @@ export function injectPostServicesHaproxyConfigurationHealthchecksParentNameHttp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30164,7 +35101,7 @@ export function injectPostServicesHaproxyConfigurationHealthchecksParentNameHttp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationHealthchecksParentNameHttpChecksIndexMutationKey() {
@@ -30243,7 +35180,6 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksParentNameHt
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30257,7 +35193,7 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksParentNameHt
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksParentNameTcpChecksQueryKey(
@@ -30358,7 +35294,6 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameTcpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30369,7 +35304,7 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameTcpCheck
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHealthchecksParentNameTcpChecksMutationKey() {
@@ -30446,7 +35381,6 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameTcpCh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30460,7 +35394,7 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameTcpCh
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHealthchecksParentNameTcpChecksIndexQueryKey(
@@ -30562,7 +35496,6 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameTcpCheck
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30573,7 +35506,7 @@ export function injectServicesHaproxyConfigurationHealthchecksParentNameTcpCheck
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHealthchecksParentNameTcpChecksIndexMutationKey() {
@@ -30650,7 +35583,6 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameTcpCh
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30664,7 +35596,7 @@ export function injectPutServicesHaproxyConfigurationHealthchecksParentNameTcpCh
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationHealthchecksParentNameTcpChecksIndexMutationKey() {
@@ -30741,7 +35673,6 @@ export function injectPostServicesHaproxyConfigurationHealthchecksParentNameTcpC
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30755,7 +35686,7 @@ export function injectPostServicesHaproxyConfigurationHealthchecksParentNameTcpC
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationHealthchecksParentNameTcpChecksIndexMutationKey() {
@@ -30834,7 +35765,6 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksParentNameTc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -30848,7 +35778,7 @@ export function injectDeleteServicesHaproxyConfigurationHealthchecksParentNameTc
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHttpErrorsSectionsQueryKey(
@@ -30929,7 +35859,6 @@ export function injectServicesHaproxyConfigurationHttpErrorsSections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -30940,7 +35869,7 @@ export function injectServicesHaproxyConfigurationHttpErrorsSections<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationHttpErrorsSectionsMutationKey() {
@@ -31002,7 +35931,6 @@ export function injectPostServicesHaproxyConfigurationHttpErrorsSections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31015,7 +35943,7 @@ export function injectPostServicesHaproxyConfigurationHttpErrorsSections<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationHttpErrorsSectionsNameQueryKey(
@@ -31112,7 +36040,6 @@ export function injectServicesHaproxyConfigurationHttpErrorsSectionsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31123,7 +36050,7 @@ export function injectServicesHaproxyConfigurationHttpErrorsSectionsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationHttpErrorsSectionsNameMutationKey() {
@@ -31193,7 +36120,6 @@ export function injectPutServicesHaproxyConfigurationHttpErrorsSectionsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31207,7 +36133,7 @@ export function injectPutServicesHaproxyConfigurationHttpErrorsSectionsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationHttpErrorsSectionsNameMutationKey() {
@@ -31283,7 +36209,6 @@ export function injectDeleteServicesHaproxyConfigurationHttpErrorsSectionsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31297,7 +36222,435 @@ export function injectDeleteServicesHaproxyConfigurationHttpErrorsSectionsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsQueryKey(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+) {
+  return ['services', '/services/haproxy/configuration/http_hardenings', args] as const
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationHttpHardeningsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationHttpHardenings<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationHttpHardeningsQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationHttpHardeningsMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings', 'POST'] as const
+}
+
+export function getPostServicesHaproxyConfigurationHttpHardeningsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationHttpHardeningsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings.$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationHttpHardenings<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$post>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostServicesHaproxyConfigurationHttpHardeningsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsNameQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', args] as const
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsNameQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsNameQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationHttpHardeningsNameQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationHttpHardeningsName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsNameQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationHttpHardeningsNameQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationHttpHardeningsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'PUT'] as const
+}
+
+export function getPutServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationHttpHardeningsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationHttpHardeningsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'DELETE'] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationHttpHardeningsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsQueryKey(
@@ -31372,7 +36725,6 @@ export function injectServicesHaproxyConfigurationLogForwards<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31383,7 +36735,7 @@ export function injectServicesHaproxyConfigurationLogForwards<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationLogForwardsMutationKey() {
@@ -31437,7 +36789,6 @@ export function injectPostServicesHaproxyConfigurationLogForwards<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31450,7 +36801,7 @@ export function injectPostServicesHaproxyConfigurationLogForwards<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsNameQueryKey(
@@ -31541,7 +36892,6 @@ export function injectServicesHaproxyConfigurationLogForwardsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31552,7 +36902,7 @@ export function injectServicesHaproxyConfigurationLogForwardsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogForwardsNameMutationKey() {
@@ -31618,7 +36968,6 @@ export function injectPutServicesHaproxyConfigurationLogForwardsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31631,7 +36980,7 @@ export function injectPutServicesHaproxyConfigurationLogForwardsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationLogForwardsNameMutationKey() {
@@ -31703,7 +37052,6 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31716,7 +37064,7 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameBindsQueryKey(
@@ -31817,7 +37165,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameBinds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -31828,7 +37175,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameBinds<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationLogForwardsParentNameBindsMutationKey() {
@@ -31905,7 +37252,6 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameBinds
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -31919,7 +37265,7 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameBinds
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameBindsNameQueryKey(
@@ -32020,7 +37366,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameBindsName
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32031,7 +37376,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameBindsName
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogForwardsParentNameBindsNameMutationKey() {
@@ -32108,7 +37453,6 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameBindsN
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32122,7 +37466,7 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameBindsN
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationLogForwardsParentNameBindsNameMutationKey() {
@@ -32201,7 +37545,6 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameBin
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32215,7 +37558,7 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameBin
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameDgramBindsQueryKey(
@@ -32316,7 +37659,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameDgramBind
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32327,7 +37669,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameDgramBind
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationLogForwardsParentNameDgramBindsMutationKey() {
@@ -32404,7 +37746,6 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameDgram
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32418,7 +37759,7 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameDgram
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameDgramBindsNameQueryKey(
@@ -32520,7 +37861,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameDgramBind
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32531,7 +37871,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameDgramBind
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogForwardsParentNameDgramBindsNameMutationKey() {
@@ -32607,7 +37947,6 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameDgramB
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32621,7 +37960,7 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameDgramB
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationLogForwardsParentNameDgramBindsNameMutationKey() {
@@ -32700,7 +38039,6 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameDgr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32714,7 +38052,7 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameDgr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameLogTargetsQueryKey(
@@ -32815,7 +38153,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -32826,7 +38163,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameLogTarget
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogForwardsParentNameLogTargetsMutationKey() {
@@ -32903,7 +38240,6 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameLogTar
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -32917,7 +38253,7 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameLogTar
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogForwardsParentNameLogTargetsIndexQueryKey(
@@ -33019,7 +38355,6 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33030,7 +38365,7 @@ export function injectServicesHaproxyConfigurationLogForwardsParentNameLogTarget
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogForwardsParentNameLogTargetsIndexMutationKey() {
@@ -33107,7 +38442,6 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameLogTar
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33121,7 +38455,7 @@ export function injectPutServicesHaproxyConfigurationLogForwardsParentNameLogTar
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationLogForwardsParentNameLogTargetsIndexMutationKey() {
@@ -33198,7 +38532,6 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameLogTa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33212,7 +38545,7 @@ export function injectPostServicesHaproxyConfigurationLogForwardsParentNameLogTa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationLogForwardsParentNameLogTargetsIndexMutationKey() {
@@ -33291,7 +38624,6 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameLog
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33305,7 +38637,7 @@ export function injectDeleteServicesHaproxyConfigurationLogForwardsParentNameLog
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogProfilesQueryKey(
@@ -33380,7 +38712,6 @@ export function injectServicesHaproxyConfigurationLogProfiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33391,7 +38722,7 @@ export function injectServicesHaproxyConfigurationLogProfiles<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationLogProfilesMutationKey() {
@@ -33445,7 +38776,6 @@ export function injectPostServicesHaproxyConfigurationLogProfiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33458,7 +38788,7 @@ export function injectPostServicesHaproxyConfigurationLogProfiles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationLogProfilesNameQueryKey(
@@ -33549,7 +38879,6 @@ export function injectServicesHaproxyConfigurationLogProfilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33560,7 +38889,7 @@ export function injectServicesHaproxyConfigurationLogProfilesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationLogProfilesNameMutationKey() {
@@ -33626,7 +38955,6 @@ export function injectPutServicesHaproxyConfigurationLogProfilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33639,7 +38967,7 @@ export function injectPutServicesHaproxyConfigurationLogProfilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationLogProfilesNameMutationKey() {
@@ -33711,7 +39039,6 @@ export function injectDeleteServicesHaproxyConfigurationLogProfilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33724,7 +39051,1027 @@ export function injectDeleteServicesHaproxyConfigurationLogProfilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsQueryKey(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+) {
+  return ['services', '/services/haproxy/configuration/loggers_sections', args] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationLoggersSectionsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationLoggersSections<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationLoggersSectionsQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections', 'POST'] as const
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationLoggersSectionsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections.$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationLoggersSections<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$post>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostServicesHaproxyConfigurationLoggersSectionsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsNameQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', args] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsNameQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsNameQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationLoggersSectionsNameQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationLoggersSectionsName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsNameQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationLoggersSectionsNameQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'PUT'] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationLoggersSectionsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationLoggersSectionsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'DELETE'] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationLoggersSectionsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey>
+  >({
+    queryKey: getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    args,
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey
+    >
+  >({
+    queryKey: getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function injectPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getServicesHaproxyConfigurationMailerEntriesQueryKey(
@@ -33799,7 +40146,6 @@ export function injectServicesHaproxyConfigurationMailerEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33810,7 +40156,7 @@ export function injectServicesHaproxyConfigurationMailerEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationMailerEntriesMutationKey() {
@@ -33866,7 +40212,6 @@ export function injectPostServicesHaproxyConfigurationMailerEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -33879,7 +40224,7 @@ export function injectPostServicesHaproxyConfigurationMailerEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationMailerEntriesNameQueryKey(
@@ -33972,7 +40317,6 @@ export function injectServicesHaproxyConfigurationMailerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -33983,7 +40327,7 @@ export function injectServicesHaproxyConfigurationMailerEntriesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationMailerEntriesNameMutationKey() {
@@ -34053,7 +40397,6 @@ export function injectPutServicesHaproxyConfigurationMailerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34066,7 +40409,7 @@ export function injectPutServicesHaproxyConfigurationMailerEntriesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationMailerEntriesNameMutationKey() {
@@ -34138,7 +40481,6 @@ export function injectDeleteServicesHaproxyConfigurationMailerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34151,7 +40493,7 @@ export function injectDeleteServicesHaproxyConfigurationMailerEntriesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationMailersSectionQueryKey(
@@ -34226,7 +40568,6 @@ export function injectServicesHaproxyConfigurationMailersSection<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34237,7 +40578,7 @@ export function injectServicesHaproxyConfigurationMailersSection<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationMailersSectionMutationKey() {
@@ -34295,7 +40636,6 @@ export function injectPostServicesHaproxyConfigurationMailersSection<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34308,7 +40648,7 @@ export function injectPostServicesHaproxyConfigurationMailersSection<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationMailersSectionNameQueryKey(
@@ -34405,7 +40745,6 @@ export function injectServicesHaproxyConfigurationMailersSectionName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34416,7 +40755,7 @@ export function injectServicesHaproxyConfigurationMailersSectionName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationMailersSectionNameMutationKey() {
@@ -34486,7 +40825,6 @@ export function injectPutServicesHaproxyConfigurationMailersSectionName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34499,7 +40837,7 @@ export function injectPutServicesHaproxyConfigurationMailersSectionName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationMailersSectionNameMutationKey() {
@@ -34571,7 +40909,6 @@ export function injectDeleteServicesHaproxyConfigurationMailersSectionName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34584,7 +40921,7 @@ export function injectDeleteServicesHaproxyConfigurationMailersSectionName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationNameserversQueryKey(
@@ -34659,7 +40996,6 @@ export function injectServicesHaproxyConfigurationNameservers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34670,7 +41006,7 @@ export function injectServicesHaproxyConfigurationNameservers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationNameserversMutationKey() {
@@ -34724,7 +41060,6 @@ export function injectPostServicesHaproxyConfigurationNameservers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34737,7 +41072,7 @@ export function injectPostServicesHaproxyConfigurationNameservers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationNameserversNameQueryKey(
@@ -34828,7 +41163,6 @@ export function injectServicesHaproxyConfigurationNameserversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -34839,7 +41173,7 @@ export function injectServicesHaproxyConfigurationNameserversName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationNameserversNameMutationKey() {
@@ -34905,7 +41239,6 @@ export function injectPutServicesHaproxyConfigurationNameserversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -34918,7 +41251,7 @@ export function injectPutServicesHaproxyConfigurationNameserversName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationNameserversNameMutationKey() {
@@ -34990,7 +41323,6 @@ export function injectDeleteServicesHaproxyConfigurationNameserversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35003,7 +41335,7 @@ export function injectDeleteServicesHaproxyConfigurationNameserversName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeerEntriesQueryKey(
@@ -35078,7 +41410,6 @@ export function injectServicesHaproxyConfigurationPeerEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35089,7 +41420,7 @@ export function injectServicesHaproxyConfigurationPeerEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeerEntriesMutationKey() {
@@ -35143,7 +41474,6 @@ export function injectPostServicesHaproxyConfigurationPeerEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35156,7 +41486,7 @@ export function injectPostServicesHaproxyConfigurationPeerEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeerEntriesNameQueryKey(
@@ -35247,7 +41577,6 @@ export function injectServicesHaproxyConfigurationPeerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35258,7 +41587,7 @@ export function injectServicesHaproxyConfigurationPeerEntriesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeerEntriesNameMutationKey() {
@@ -35324,7 +41653,6 @@ export function injectPutServicesHaproxyConfigurationPeerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35337,7 +41665,7 @@ export function injectPutServicesHaproxyConfigurationPeerEntriesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeerEntriesNameMutationKey() {
@@ -35409,7 +41737,6 @@ export function injectDeleteServicesHaproxyConfigurationPeerEntriesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35422,7 +41749,7 @@ export function injectDeleteServicesHaproxyConfigurationPeerEntriesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeerSectionQueryKey(
@@ -35497,7 +41824,6 @@ export function injectServicesHaproxyConfigurationPeerSection<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35508,7 +41834,7 @@ export function injectServicesHaproxyConfigurationPeerSection<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeerSectionMutationKey() {
@@ -35562,7 +41888,6 @@ export function injectPostServicesHaproxyConfigurationPeerSection<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35575,7 +41900,7 @@ export function injectPostServicesHaproxyConfigurationPeerSection<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeerSectionNameQueryKey(
@@ -35666,7 +41991,6 @@ export function injectServicesHaproxyConfigurationPeerSectionName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35677,7 +42001,7 @@ export function injectServicesHaproxyConfigurationPeerSectionName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeerSectionNameMutationKey() {
@@ -35749,7 +42073,6 @@ export function injectDeleteServicesHaproxyConfigurationPeerSectionName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35762,7 +42085,7 @@ export function injectDeleteServicesHaproxyConfigurationPeerSectionName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameBindsQueryKey(
@@ -35859,7 +42182,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameBinds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -35870,7 +42192,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameBinds<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeersParentNameBindsMutationKey() {
@@ -35940,7 +42262,6 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameBinds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -35953,7 +42274,7 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameBinds<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameBindsNameQueryKey(
@@ -36054,7 +42375,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameBindsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36065,7 +42385,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameBindsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeersParentNameBindsNameMutationKey() {
@@ -36142,7 +42462,6 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameBindsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36156,7 +42475,7 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameBindsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeersParentNameBindsNameMutationKey() {
@@ -36235,7 +42554,6 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameBindsName
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36249,7 +42567,7 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameBindsName
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameLogTargetsQueryKey(
@@ -36350,7 +42668,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36361,7 +42678,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameLogTargets<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeersParentNameLogTargetsMutationKey() {
@@ -36435,7 +42752,6 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameLogTargets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36449,7 +42765,7 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameLogTargets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameLogTargetsIndexQueryKey(
@@ -36550,7 +42866,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameLogTargetsIndex
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36561,7 +42876,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameLogTargetsIndex
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeersParentNameLogTargetsIndexMutationKey() {
@@ -36638,7 +42953,6 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameLogTargetsIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36652,7 +42966,7 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameLogTargetsIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeersParentNameLogTargetsIndexMutationKey() {
@@ -36729,7 +43043,6 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameLogTargetsI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36743,7 +43056,7 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameLogTargetsI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeersParentNameLogTargetsIndexMutationKey() {
@@ -36822,7 +43135,6 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameLogTarget
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -36836,7 +43148,7 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameLogTarget
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameServersQueryKey(
@@ -36933,7 +43245,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -36944,7 +43255,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameServers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeersParentNameServersMutationKey() {
@@ -37014,7 +43325,6 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37028,7 +43338,7 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameServers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameServersNameQueryKey(
@@ -37129,7 +43439,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37140,7 +43449,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameServersName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeersParentNameServersNameMutationKey() {
@@ -37217,7 +43526,6 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37231,7 +43539,7 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameServersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeersParentNameServersNameMutationKey() {
@@ -37310,7 +43618,6 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameServersNa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37324,7 +43631,7 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameServersNa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameTablesQueryKey(
@@ -37421,7 +43728,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameTables<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37432,7 +43738,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameTables<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationPeersParentNameTablesMutationKey() {
@@ -37502,7 +43808,6 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameTables<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37516,7 +43821,7 @@ export function injectPostServicesHaproxyConfigurationPeersParentNameTables<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationPeersParentNameTablesNameQueryKey(
@@ -37617,7 +43922,6 @@ export function injectServicesHaproxyConfigurationPeersParentNameTablesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37628,7 +43932,7 @@ export function injectServicesHaproxyConfigurationPeersParentNameTablesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationPeersParentNameTablesNameMutationKey() {
@@ -37705,7 +44009,6 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameTablesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37719,7 +44022,7 @@ export function injectPutServicesHaproxyConfigurationPeersParentNameTablesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationPeersParentNameTablesNameMutationKey() {
@@ -37798,7 +44101,6 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameTablesNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37812,7 +44114,7 @@ export function injectDeleteServicesHaproxyConfigurationPeersParentNameTablesNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationRawQueryKey(
@@ -37887,7 +44189,6 @@ export function injectServicesHaproxyConfigurationRaw<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -37895,7 +44196,7 @@ export function injectServicesHaproxyConfigurationRaw<
       ...getServicesHaproxyConfigurationRawQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationRawMutationKey() {
@@ -37949,7 +44250,6 @@ export function injectPostServicesHaproxyConfigurationRaw<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -37962,7 +44262,7 @@ export function injectPostServicesHaproxyConfigurationRaw<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationResolversQueryKey(
@@ -38037,7 +44337,6 @@ export function injectServicesHaproxyConfigurationResolvers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38045,7 +44344,7 @@ export function injectServicesHaproxyConfigurationResolvers<
       ...getServicesHaproxyConfigurationResolversQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationResolversMutationKey() {
@@ -38099,7 +44398,6 @@ export function injectPostServicesHaproxyConfigurationResolvers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38112,7 +44410,7 @@ export function injectPostServicesHaproxyConfigurationResolvers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationResolversNameQueryKey(
@@ -38199,7 +44497,6 @@ export function injectServicesHaproxyConfigurationResolversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38210,7 +44507,7 @@ export function injectServicesHaproxyConfigurationResolversName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationResolversNameMutationKey() {
@@ -38274,7 +44571,6 @@ export function injectPutServicesHaproxyConfigurationResolversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38287,7 +44583,7 @@ export function injectPutServicesHaproxyConfigurationResolversName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationResolversNameMutationKey() {
@@ -38357,7 +44653,6 @@ export function injectDeleteServicesHaproxyConfigurationResolversName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38370,7 +44665,7 @@ export function injectDeleteServicesHaproxyConfigurationResolversName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationRingsQueryKey(
@@ -38445,7 +44740,6 @@ export function injectServicesHaproxyConfigurationRings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38453,7 +44747,7 @@ export function injectServicesHaproxyConfigurationRings<
       ...getServicesHaproxyConfigurationRingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationRingsMutationKey() {
@@ -38507,7 +44801,6 @@ export function injectPostServicesHaproxyConfigurationRings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38520,7 +44813,7 @@ export function injectPostServicesHaproxyConfigurationRings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationRingsNameQueryKey(
@@ -38599,7 +44892,6 @@ export function injectServicesHaproxyConfigurationRingsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38607,7 +44899,7 @@ export function injectServicesHaproxyConfigurationRingsName<
       ...getServicesHaproxyConfigurationRingsNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationRingsNameMutationKey() {
@@ -38663,7 +44955,6 @@ export function injectPutServicesHaproxyConfigurationRingsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38676,7 +44967,7 @@ export function injectPutServicesHaproxyConfigurationRingsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationRingsNameMutationKey() {
@@ -38742,7 +45033,6 @@ export function injectDeleteServicesHaproxyConfigurationRingsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38755,7 +45045,7 @@ export function injectDeleteServicesHaproxyConfigurationRingsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationRingsParentNameServersQueryKey(
@@ -38852,7 +45142,6 @@ export function injectServicesHaproxyConfigurationRingsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -38863,7 +45152,7 @@ export function injectServicesHaproxyConfigurationRingsParentNameServers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationRingsParentNameServersMutationKey() {
@@ -38933,7 +45222,6 @@ export function injectPostServicesHaproxyConfigurationRingsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -38947,7 +45235,7 @@ export function injectPostServicesHaproxyConfigurationRingsParentNameServers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationRingsParentNameServersNameQueryKey(
@@ -39048,7 +45336,6 @@ export function injectServicesHaproxyConfigurationRingsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39059,7 +45346,7 @@ export function injectServicesHaproxyConfigurationRingsParentNameServersName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationRingsParentNameServersNameMutationKey() {
@@ -39136,7 +45423,6 @@ export function injectPutServicesHaproxyConfigurationRingsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39150,7 +45436,7 @@ export function injectPutServicesHaproxyConfigurationRingsParentNameServersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationRingsParentNameServersNameMutationKey() {
@@ -39229,7 +45515,6 @@ export function injectDeleteServicesHaproxyConfigurationRingsParentNameServersNa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39243,7 +45528,7 @@ export function injectDeleteServicesHaproxyConfigurationRingsParentNameServersNa
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationTracesQueryKey(
@@ -39318,7 +45603,6 @@ export function injectServicesHaproxyConfigurationTraces<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39326,7 +45610,7 @@ export function injectServicesHaproxyConfigurationTraces<
       ...getServicesHaproxyConfigurationTracesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationTracesMutationKey() {
@@ -39380,7 +45664,6 @@ export function injectPutServicesHaproxyConfigurationTraces<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39393,7 +45676,7 @@ export function injectPutServicesHaproxyConfigurationTraces<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationTracesMutationKey() {
@@ -39447,7 +45730,6 @@ export function injectPostServicesHaproxyConfigurationTraces<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39460,7 +45742,7 @@ export function injectPostServicesHaproxyConfigurationTraces<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationTracesMutationKey() {
@@ -39516,7 +45798,6 @@ export function injectDeleteServicesHaproxyConfigurationTraces<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39529,7 +45810,7 @@ export function injectDeleteServicesHaproxyConfigurationTraces<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationTracesEntriesMutationKey() {
@@ -39585,7 +45866,6 @@ export function injectPostServicesHaproxyConfigurationTracesEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39598,7 +45878,7 @@ export function injectPostServicesHaproxyConfigurationTracesEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationTracesEntriesMutationKey() {
@@ -39658,7 +45938,6 @@ export function injectDeleteServicesHaproxyConfigurationTracesEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39671,7 +45950,7 @@ export function injectDeleteServicesHaproxyConfigurationTracesEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationUserlistsQueryKey(
@@ -39746,7 +46025,6 @@ export function injectServicesHaproxyConfigurationUserlists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39754,7 +46032,7 @@ export function injectServicesHaproxyConfigurationUserlists<
       ...getServicesHaproxyConfigurationUserlistsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationUserlistsMutationKey() {
@@ -39808,7 +46086,6 @@ export function injectPostServicesHaproxyConfigurationUserlists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -39821,7 +46098,7 @@ export function injectPostServicesHaproxyConfigurationUserlists<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationUserlistsNameQueryKey(
@@ -39908,7 +46185,6 @@ export function injectServicesHaproxyConfigurationUserlistsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -39919,7 +46195,7 @@ export function injectServicesHaproxyConfigurationUserlistsName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationUserlistsNameMutationKey() {
@@ -39989,7 +46265,6 @@ export function injectDeleteServicesHaproxyConfigurationUserlistsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40002,7 +46277,7 @@ export function injectDeleteServicesHaproxyConfigurationUserlistsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationUsersQueryKey(
@@ -40077,7 +46352,6 @@ export function injectServicesHaproxyConfigurationUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40085,7 +46359,7 @@ export function injectServicesHaproxyConfigurationUsers<
       ...getServicesHaproxyConfigurationUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyConfigurationUsersMutationKey() {
@@ -40139,7 +46413,6 @@ export function injectPostServicesHaproxyConfigurationUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40152,7 +46425,7 @@ export function injectPostServicesHaproxyConfigurationUsers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationUsersUsernameQueryKey(
@@ -40239,7 +46512,6 @@ export function injectServicesHaproxyConfigurationUsersUsername<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40250,7 +46522,7 @@ export function injectServicesHaproxyConfigurationUsersUsername<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyConfigurationUsersUsernameMutationKey() {
@@ -40314,7 +46586,6 @@ export function injectPutServicesHaproxyConfigurationUsersUsername<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40327,7 +46598,7 @@ export function injectPutServicesHaproxyConfigurationUsersUsername<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyConfigurationUsersUsernameMutationKey() {
@@ -40397,7 +46668,6 @@ export function injectDeleteServicesHaproxyConfigurationUsersUsername<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -40410,7 +46680,7 @@ export function injectDeleteServicesHaproxyConfigurationUsersUsername<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyConfigurationVersionQueryKey(
@@ -40485,7 +46755,6 @@ export function injectServicesHaproxyConfigurationVersion<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40493,7 +46762,7 @@ export function injectServicesHaproxyConfigurationVersion<
       ...getServicesHaproxyConfigurationVersionQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyReloadsQueryKey() {
@@ -40554,12 +46823,11 @@ export function injectServicesHaproxyReloads<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyReloadsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyReloadsIdQueryKey(
@@ -40634,7 +46902,6 @@ export function injectServicesHaproxyReloadsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40642,7 +46909,7 @@ export function injectServicesHaproxyReloadsId<
       ...getServicesHaproxyReloadsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeQueryKey() {
@@ -40703,12 +46970,11 @@ export function injectServicesHaproxyRuntime<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyRuntimeQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeAclsQueryKey() {
@@ -40771,12 +47037,11 @@ export function injectServicesHaproxyRuntimeAcls<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyRuntimeAclsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeAclsIdQueryKey(
@@ -40851,7 +47116,6 @@ export function injectServicesHaproxyRuntimeAclsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40859,7 +47123,7 @@ export function injectServicesHaproxyRuntimeAclsId<
       ...getServicesHaproxyRuntimeAclsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeAclsParentNameEntriesQueryKey(
@@ -40956,7 +47220,6 @@ export function injectServicesHaproxyRuntimeAclsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -40967,7 +47230,7 @@ export function injectServicesHaproxyRuntimeAclsParentNameEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeAclsParentNameEntriesMutationKey() {
@@ -41037,7 +47300,6 @@ export function injectPutServicesHaproxyRuntimeAclsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41050,7 +47312,7 @@ export function injectPutServicesHaproxyRuntimeAclsParentNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeAclsParentNameEntriesMutationKey() {
@@ -41120,7 +47382,6 @@ export function injectPostServicesHaproxyRuntimeAclsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41133,7 +47394,7 @@ export function injectPostServicesHaproxyRuntimeAclsParentNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeAclsParentNameEntriesIdQueryKey(
@@ -41230,7 +47491,6 @@ export function injectServicesHaproxyRuntimeAclsParentNameEntriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41241,7 +47501,7 @@ export function injectServicesHaproxyRuntimeAclsParentNameEntriesId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeAclsParentNameEntriesIdMutationKey() {
@@ -41313,7 +47573,6 @@ export function injectDeleteServicesHaproxyRuntimeAclsParentNameEntriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41326,7 +47585,7 @@ export function injectDeleteServicesHaproxyRuntimeAclsParentNameEntriesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeAcmeQueryKey() {
@@ -41389,12 +47648,11 @@ export function injectServicesHaproxyRuntimeAcme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyRuntimeAcmeQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeAcmeMutationKey() {
@@ -41444,7 +47702,6 @@ export function injectPutServicesHaproxyRuntimeAcme<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41457,7 +47714,7 @@ export function injectPutServicesHaproxyRuntimeAcme<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeBackendsParentNameServersQueryKey(
@@ -41554,7 +47811,6 @@ export function injectServicesHaproxyRuntimeBackendsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41565,7 +47821,7 @@ export function injectServicesHaproxyRuntimeBackendsParentNameServers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeBackendsParentNameServersMutationKey() {
@@ -41635,7 +47891,6 @@ export function injectPostServicesHaproxyRuntimeBackendsParentNameServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41648,7 +47903,7 @@ export function injectPostServicesHaproxyRuntimeBackendsParentNameServers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeBackendsParentNameServersNameQueryKey(
@@ -41749,7 +48004,6 @@ export function injectServicesHaproxyRuntimeBackendsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -41760,7 +48014,7 @@ export function injectServicesHaproxyRuntimeBackendsParentNameServersName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeBackendsParentNameServersNameMutationKey() {
@@ -41837,7 +48091,6 @@ export function injectPutServicesHaproxyRuntimeBackendsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41851,7 +48104,7 @@ export function injectPutServicesHaproxyRuntimeBackendsParentNameServersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeBackendsParentNameServersNameMutationKey() {
@@ -41930,7 +48183,6 @@ export function injectDeleteServicesHaproxyRuntimeBackendsParentNameServersName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -41944,7 +48196,7 @@ export function injectDeleteServicesHaproxyRuntimeBackendsParentNameServersName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeInfoQueryKey() {
@@ -42007,12 +48259,11 @@ export function injectServicesHaproxyRuntimeInfo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyRuntimeInfoQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeMapsQueryKey(
@@ -42081,7 +48332,6 @@ export function injectServicesHaproxyRuntimeMaps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42089,7 +48339,7 @@ export function injectServicesHaproxyRuntimeMaps<
       ...getServicesHaproxyRuntimeMapsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeMapsNameQueryKey(
@@ -42164,7 +48414,6 @@ export function injectServicesHaproxyRuntimeMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42172,7 +48421,7 @@ export function injectServicesHaproxyRuntimeMapsName<
       ...getServicesHaproxyRuntimeMapsNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeMapsNameMutationKey() {
@@ -42226,7 +48475,6 @@ export function injectPutServicesHaproxyRuntimeMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42239,7 +48487,7 @@ export function injectPutServicesHaproxyRuntimeMapsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeMapsNameMutationKey() {
@@ -42297,7 +48545,6 @@ export function injectDeleteServicesHaproxyRuntimeMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42310,7 +48557,7 @@ export function injectDeleteServicesHaproxyRuntimeMapsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeMapsParentNameEntriesQueryKey(
@@ -42407,7 +48654,6 @@ export function injectServicesHaproxyRuntimeMapsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42418,7 +48664,7 @@ export function injectServicesHaproxyRuntimeMapsParentNameEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeMapsParentNameEntriesMutationKey() {
@@ -42488,7 +48734,6 @@ export function injectPutServicesHaproxyRuntimeMapsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42501,7 +48746,7 @@ export function injectPutServicesHaproxyRuntimeMapsParentNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeMapsParentNameEntriesMutationKey() {
@@ -42571,7 +48816,6 @@ export function injectPostServicesHaproxyRuntimeMapsParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42584,7 +48828,7 @@ export function injectPostServicesHaproxyRuntimeMapsParentNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeMapsParentNameEntriesIdQueryKey(
@@ -42681,7 +48925,6 @@ export function injectServicesHaproxyRuntimeMapsParentNameEntriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42692,7 +48935,7 @@ export function injectServicesHaproxyRuntimeMapsParentNameEntriesId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeMapsParentNameEntriesIdMutationKey() {
@@ -42762,7 +49005,6 @@ export function injectPutServicesHaproxyRuntimeMapsParentNameEntriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42775,7 +49017,7 @@ export function injectPutServicesHaproxyRuntimeMapsParentNameEntriesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeMapsParentNameEntriesIdMutationKey() {
@@ -42847,7 +49089,6 @@ export function injectDeleteServicesHaproxyRuntimeMapsParentNameEntriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -42860,7 +49101,7 @@ export function injectDeleteServicesHaproxyRuntimeMapsParentNameEntriesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCaFilesQueryKey() {
@@ -42929,7 +49170,6 @@ export function injectServicesHaproxyRuntimeSslCaFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -42937,7 +49177,7 @@ export function injectServicesHaproxyRuntimeSslCaFiles<
       ...getServicesHaproxyRuntimeSslCaFilesQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeSslCaFilesMutationKey() {
@@ -42991,7 +49231,6 @@ export function injectPostServicesHaproxyRuntimeSslCaFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43004,7 +49243,7 @@ export function injectPostServicesHaproxyRuntimeSslCaFiles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCaFilesNameQueryKey(
@@ -43085,7 +49324,6 @@ export function injectServicesHaproxyRuntimeSslCaFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43093,7 +49331,7 @@ export function injectServicesHaproxyRuntimeSslCaFilesName<
       ...getServicesHaproxyRuntimeSslCaFilesNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeSslCaFilesNameMutationKey() {
@@ -43155,7 +49393,6 @@ export function injectPutServicesHaproxyRuntimeSslCaFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43168,7 +49405,7 @@ export function injectPutServicesHaproxyRuntimeSslCaFilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeSslCaFilesNameMutationKey() {
@@ -43234,7 +49471,6 @@ export function injectDeleteServicesHaproxyRuntimeSslCaFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43247,7 +49483,7 @@ export function injectDeleteServicesHaproxyRuntimeSslCaFilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeSslCaFilesNameEntriesMutationKey() {
@@ -43317,7 +49553,6 @@ export function injectPostServicesHaproxyRuntimeSslCaFilesNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43330,7 +49565,7 @@ export function injectPostServicesHaproxyRuntimeSslCaFilesNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCaFilesNameEntriesIndexQueryKey(
@@ -43427,7 +49662,6 @@ export function injectServicesHaproxyRuntimeSslCaFilesNameEntriesIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43438,7 +49672,7 @@ export function injectServicesHaproxyRuntimeSslCaFilesNameEntriesIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCertsQueryKey() {
@@ -43507,7 +49741,6 @@ export function injectServicesHaproxyRuntimeSslCerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43515,7 +49748,7 @@ export function injectServicesHaproxyRuntimeSslCerts<
       ...getServicesHaproxyRuntimeSslCertsQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeSslCertsMutationKey() {
@@ -43569,7 +49802,6 @@ export function injectPostServicesHaproxyRuntimeSslCerts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43582,7 +49814,7 @@ export function injectPostServicesHaproxyRuntimeSslCerts<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCertsNameQueryKey(
@@ -43659,7 +49891,6 @@ export function injectServicesHaproxyRuntimeSslCertsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43667,7 +49898,7 @@ export function injectServicesHaproxyRuntimeSslCertsName<
       ...getServicesHaproxyRuntimeSslCertsNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeSslCertsNameMutationKey() {
@@ -43723,7 +49954,6 @@ export function injectPutServicesHaproxyRuntimeSslCertsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43736,7 +49966,7 @@ export function injectPutServicesHaproxyRuntimeSslCertsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeSslCertsNameMutationKey() {
@@ -43800,7 +50030,6 @@ export function injectDeleteServicesHaproxyRuntimeSslCertsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43813,7 +50042,7 @@ export function injectDeleteServicesHaproxyRuntimeSslCertsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCrlFilesQueryKey() {
@@ -43882,7 +50111,6 @@ export function injectServicesHaproxyRuntimeSslCrlFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -43890,7 +50118,7 @@ export function injectServicesHaproxyRuntimeSslCrlFiles<
       ...getServicesHaproxyRuntimeSslCrlFilesQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeSslCrlFilesMutationKey() {
@@ -43944,7 +50172,6 @@ export function injectPostServicesHaproxyRuntimeSslCrlFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -43957,7 +50184,7 @@ export function injectPostServicesHaproxyRuntimeSslCrlFiles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCrlFilesNameQueryKey(
@@ -44038,7 +50265,6 @@ export function injectServicesHaproxyRuntimeSslCrlFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44046,7 +50272,7 @@ export function injectServicesHaproxyRuntimeSslCrlFilesName<
       ...getServicesHaproxyRuntimeSslCrlFilesNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyRuntimeSslCrlFilesNameMutationKey() {
@@ -44108,7 +50334,6 @@ export function injectPutServicesHaproxyRuntimeSslCrlFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44121,7 +50346,7 @@ export function injectPutServicesHaproxyRuntimeSslCrlFilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeSslCrlFilesNameMutationKey() {
@@ -44189,7 +50414,6 @@ export function injectDeleteServicesHaproxyRuntimeSslCrlFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44202,7 +50426,7 @@ export function injectDeleteServicesHaproxyRuntimeSslCrlFilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCrtListsQueryKey() {
@@ -44271,7 +50495,6 @@ export function injectServicesHaproxyRuntimeSslCrtLists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44279,7 +50502,7 @@ export function injectServicesHaproxyRuntimeSslCrtLists<
       ...getServicesHaproxyRuntimeSslCrtListsQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeSslCrtListsEntriesQueryKey(
@@ -44354,7 +50577,6 @@ export function injectServicesHaproxyRuntimeSslCrtListsEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44365,7 +50587,7 @@ export function injectServicesHaproxyRuntimeSslCrtListsEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeSslCrtListsEntriesMutationKey() {
@@ -44423,7 +50645,6 @@ export function injectPostServicesHaproxyRuntimeSslCrtListsEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44436,7 +50657,7 @@ export function injectPostServicesHaproxyRuntimeSslCrtListsEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyRuntimeSslCrtListsEntriesMutationKey() {
@@ -44498,7 +50719,6 @@ export function injectDeleteServicesHaproxyRuntimeSslCrtListsEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44511,7 +50731,7 @@ export function injectDeleteServicesHaproxyRuntimeSslCrtListsEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeStickTablesQueryKey() {
@@ -44580,7 +50800,6 @@ export function injectServicesHaproxyRuntimeStickTables<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44588,7 +50807,7 @@ export function injectServicesHaproxyRuntimeStickTables<
       ...getServicesHaproxyRuntimeStickTablesQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeStickTablesNameQueryKey(
@@ -44669,7 +50888,6 @@ export function injectServicesHaproxyRuntimeStickTablesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44677,7 +50895,7 @@ export function injectServicesHaproxyRuntimeStickTablesName<
       ...getServicesHaproxyRuntimeStickTablesNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyRuntimeStickTablesParentNameEntriesQueryKey(
@@ -44774,7 +50992,6 @@ export function injectServicesHaproxyRuntimeStickTablesParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44785,7 +51002,7 @@ export function injectServicesHaproxyRuntimeStickTablesParentNameEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyRuntimeStickTablesParentNameEntriesMutationKey() {
@@ -44861,7 +51078,6 @@ export function injectPostServicesHaproxyRuntimeStickTablesParentNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -44875,7 +51091,7 @@ export function injectPostServicesHaproxyRuntimeStickTablesParentNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySitesQueryKey(
@@ -44938,7 +51154,6 @@ export function injectServicesHaproxySites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -44946,7 +51161,7 @@ export function injectServicesHaproxySites<
       ...getServicesHaproxySitesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySitesMutationKey() {
@@ -44991,7 +51206,6 @@ export function injectPostServicesHaproxySites<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45003,7 +51217,7 @@ export function injectPostServicesHaproxySites<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySitesNameQueryKey(
@@ -45078,7 +51292,6 @@ export function injectServicesHaproxySitesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45086,7 +51299,7 @@ export function injectServicesHaproxySitesName<
       ...getServicesHaproxySitesNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxySitesNameMutationKey() {
@@ -45137,7 +51350,6 @@ export function injectPutServicesHaproxySitesName<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45149,7 +51361,7 @@ export function injectPutServicesHaproxySitesName<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySitesNameMutationKey() {
@@ -45205,7 +51417,6 @@ export function injectDeleteServicesHaproxySitesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45218,7 +51429,7 @@ export function injectDeleteServicesHaproxySitesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeQueryKey() {
@@ -45275,12 +51486,11 @@ export function injectServicesHaproxySpoe<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxySpoeQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeParentNameVersionQueryKey(
@@ -45365,7 +51575,6 @@ export function injectServicesHaproxySpoeParentNameVersion<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45373,7 +51582,7 @@ export function injectServicesHaproxySpoeParentNameVersion<
       ...getServicesHaproxySpoeParentNameVersionQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesQueryKey() {
@@ -45438,7 +51647,6 @@ export function injectServicesHaproxySpoeSpoeFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45446,7 +51654,7 @@ export function injectServicesHaproxySpoeSpoeFiles<
       ...getServicesHaproxySpoeSpoeFilesQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesMutationKey() {
@@ -45498,7 +51706,6 @@ export function injectPostServicesHaproxySpoeSpoeFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45511,7 +51718,7 @@ export function injectPostServicesHaproxySpoeSpoeFiles<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesNameQueryKey(
@@ -45586,7 +51793,6 @@ export function injectServicesHaproxySpoeSpoeFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45594,7 +51800,7 @@ export function injectServicesHaproxySpoeSpoeFilesName<
       ...getServicesHaproxySpoeSpoeFilesNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesNameMutationKey() {
@@ -45654,7 +51860,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45667,7 +51872,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesQueryKey(
@@ -45764,7 +51969,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45775,7 +51979,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopes<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesParentNameScopesMutationKey() {
@@ -45845,7 +52049,6 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -45858,7 +52061,7 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopes<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesNameQueryKey(
@@ -45955,7 +52158,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -45966,7 +52168,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesParentNameScopesNameMutationKey() {
@@ -46045,7 +52247,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46059,7 +52260,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgentsQueryKey(
@@ -46160,7 +52361,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgent
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46171,7 +52371,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgent
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgentsMutationKey() {
@@ -46248,7 +52448,6 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameA
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46262,7 +52461,7 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameA
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgentsNameQueryKey(
@@ -46364,7 +52563,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgent
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46375,7 +52573,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgent
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgentsNameMutationKey() {
@@ -46451,7 +52649,6 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAg
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46465,7 +52662,7 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAg
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameAgentsNameMutationKey() {
@@ -46544,7 +52741,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46558,7 +52754,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroupsQueryKey(
@@ -46659,7 +52855,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroup
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46670,7 +52865,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroup
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroupsMutationKey() {
@@ -46747,7 +52942,6 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameG
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46761,7 +52955,7 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameG
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroupsNameQueryKey(
@@ -46863,7 +53057,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroup
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -46874,7 +53067,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroup
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroupsNameMutationKey() {
@@ -46950,7 +53143,6 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -46964,7 +53156,7 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGr
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameGroupsNameMutationKey() {
@@ -47043,7 +53235,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47057,7 +53248,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessagesQueryKey(
@@ -47158,7 +53349,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47169,7 +53359,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessa
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessagesMutationKey() {
@@ -47245,7 +53435,6 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameM
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47259,7 +53448,7 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameM
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessagesNameQueryKey(
@@ -47361,7 +53550,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessa
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47372,7 +53560,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessa
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessagesNameMutationKey() {
@@ -47449,7 +53637,6 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47463,7 +53650,7 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNameMessagesNameMutationKey() {
@@ -47542,7 +53729,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47556,7 +53742,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameScopesScopeNam
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameTransactionsQueryKey(
@@ -47653,7 +53839,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameTransactions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47664,7 +53849,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameTransactions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxySpoeSpoeFilesParentNameTransactionsMutationKey() {
@@ -47738,7 +53923,6 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameTransactions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47752,7 +53936,7 @@ export function injectPostServicesHaproxySpoeSpoeFilesParentNameTransactions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxySpoeSpoeFilesParentNameTransactionsIdQueryKey(
@@ -47853,7 +54037,6 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameTransactionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -47864,7 +54047,7 @@ export function injectServicesHaproxySpoeSpoeFilesParentNameTransactionsId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxySpoeSpoeFilesParentNameTransactionsIdMutationKey() {
@@ -47941,7 +54124,6 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameTransactionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -47955,7 +54137,7 @@ export function injectPutServicesHaproxySpoeSpoeFilesParentNameTransactionsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxySpoeSpoeFilesParentNameTransactionsIdMutationKey() {
@@ -48034,7 +54216,6 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameTransactionsId
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48048,7 +54229,7 @@ export function injectDeleteServicesHaproxySpoeSpoeFilesParentNameTransactionsId
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStatsQueryKey() {
@@ -48105,12 +54286,11 @@ export function injectServicesHaproxyStats<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyStatsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStatsNativeQueryKey(
@@ -48179,7 +54359,6 @@ export function injectServicesHaproxyStatsNative<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48187,7 +54366,7 @@ export function injectServicesHaproxyStatsNative<
       ...getServicesHaproxyStatsNativeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageQueryKey() {
@@ -48248,12 +54427,11 @@ export function injectServicesHaproxyStorage<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyStorageQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageGeneralQueryKey() {
@@ -48318,7 +54496,6 @@ export function injectServicesHaproxyStorageGeneral<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48326,7 +54503,7 @@ export function injectServicesHaproxyStorageGeneral<
       ...getServicesHaproxyStorageGeneralQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyStorageGeneralMutationKey() {
@@ -48378,7 +54555,6 @@ export function injectPostServicesHaproxyStorageGeneral<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48391,7 +54567,7 @@ export function injectPostServicesHaproxyStorageGeneral<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageGeneralNameQueryKey(
@@ -48466,7 +54642,6 @@ export function injectServicesHaproxyStorageGeneralName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48474,7 +54649,7 @@ export function injectServicesHaproxyStorageGeneralName<
       ...getServicesHaproxyStorageGeneralNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyStorageGeneralNameMutationKey() {
@@ -48532,7 +54707,6 @@ export function injectPutServicesHaproxyStorageGeneralName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48545,7 +54719,7 @@ export function injectPutServicesHaproxyStorageGeneralName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyStorageGeneralNameMutationKey() {
@@ -48605,7 +54779,6 @@ export function injectDeleteServicesHaproxyStorageGeneralName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48618,7 +54791,7 @@ export function injectDeleteServicesHaproxyStorageGeneralName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageMapsQueryKey() {
@@ -48681,12 +54854,11 @@ export function injectServicesHaproxyStorageMaps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getServicesHaproxyStorageMapsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyStorageMapsMutationKey() {
@@ -48736,7 +54908,6 @@ export function injectPostServicesHaproxyStorageMaps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48749,7 +54920,7 @@ export function injectPostServicesHaproxyStorageMaps<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageMapsNameQueryKey(
@@ -48824,7 +54995,6 @@ export function injectServicesHaproxyStorageMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -48832,7 +55002,7 @@ export function injectServicesHaproxyStorageMapsName<
       ...getServicesHaproxyStorageMapsNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyStorageMapsNameMutationKey() {
@@ -48888,7 +55058,6 @@ export function injectPutServicesHaproxyStorageMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48901,7 +55070,7 @@ export function injectPutServicesHaproxyStorageMapsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyStorageMapsNameMutationKey() {
@@ -48959,7 +55128,6 @@ export function injectDeleteServicesHaproxyStorageMapsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -48972,7 +55140,7 @@ export function injectDeleteServicesHaproxyStorageMapsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageSslCertificatesQueryKey() {
@@ -49041,7 +55209,6 @@ export function injectServicesHaproxyStorageSslCertificates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49049,7 +55216,7 @@ export function injectServicesHaproxyStorageSslCertificates<
       ...getServicesHaproxyStorageSslCertificatesQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyStorageSslCertificatesMutationKey() {
@@ -49103,7 +55270,6 @@ export function injectPostServicesHaproxyStorageSslCertificates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49116,7 +55282,7 @@ export function injectPostServicesHaproxyStorageSslCertificates<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageSslCertificatesNameQueryKey(
@@ -49207,7 +55373,6 @@ export function injectServicesHaproxyStorageSslCertificatesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49218,7 +55383,7 @@ export function injectServicesHaproxyStorageSslCertificatesName<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyStorageSslCertificatesNameMutationKey() {
@@ -49284,7 +55449,6 @@ export function injectPutServicesHaproxyStorageSslCertificatesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49297,7 +55461,7 @@ export function injectPutServicesHaproxyStorageSslCertificatesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyStorageSslCertificatesNameMutationKey() {
@@ -49367,7 +55531,6 @@ export function injectDeleteServicesHaproxyStorageSslCertificatesName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49380,7 +55543,7 @@ export function injectDeleteServicesHaproxyStorageSslCertificatesName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageSslCrtListsQueryKey() {
@@ -49449,7 +55612,6 @@ export function injectServicesHaproxyStorageSslCrtLists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49457,7 +55619,7 @@ export function injectServicesHaproxyStorageSslCrtLists<
       ...getServicesHaproxyStorageSslCrtListsQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyStorageSslCrtListsMutationKey() {
@@ -49511,7 +55673,6 @@ export function injectPostServicesHaproxyStorageSslCrtLists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49524,7 +55685,7 @@ export function injectPostServicesHaproxyStorageSslCrtLists<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageSslCrtListsNameQueryKey(
@@ -49605,7 +55766,6 @@ export function injectServicesHaproxyStorageSslCrtListsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49613,7 +55773,7 @@ export function injectServicesHaproxyStorageSslCrtListsName<
       ...getServicesHaproxyStorageSslCrtListsNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyStorageSslCrtListsNameMutationKey() {
@@ -49675,7 +55835,6 @@ export function injectPutServicesHaproxyStorageSslCrtListsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49688,7 +55847,7 @@ export function injectPutServicesHaproxyStorageSslCrtListsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyStorageSslCrtListsNameMutationKey() {
@@ -49756,7 +55915,6 @@ export function injectDeleteServicesHaproxyStorageSslCrtListsName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49769,7 +55927,7 @@ export function injectDeleteServicesHaproxyStorageSslCrtListsName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyStorageSslCrtListsNameEntriesQueryKey(
@@ -49866,7 +56024,6 @@ export function injectServicesHaproxyStorageSslCrtListsNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -49877,7 +56034,7 @@ export function injectServicesHaproxyStorageSslCrtListsNameEntries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyStorageSslCrtListsNameEntriesMutationKey() {
@@ -49947,7 +56104,6 @@ export function injectPostServicesHaproxyStorageSslCrtListsNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -49960,7 +56116,7 @@ export function injectPostServicesHaproxyStorageSslCrtListsNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyStorageSslCrtListsNameEntriesMutationKey() {
@@ -50032,7 +56188,6 @@ export function injectDeleteServicesHaproxyStorageSslCrtListsNameEntries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50045,7 +56200,7 @@ export function injectDeleteServicesHaproxyStorageSslCrtListsNameEntries<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyTransactionsQueryKey(
@@ -50114,7 +56269,6 @@ export function injectServicesHaproxyTransactions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50122,7 +56276,7 @@ export function injectServicesHaproxyTransactions<
       ...getServicesHaproxyTransactionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostServicesHaproxyTransactionsMutationKey() {
@@ -50172,7 +56326,6 @@ export function injectPostServicesHaproxyTransactions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50185,7 +56338,7 @@ export function injectPostServicesHaproxyTransactions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getServicesHaproxyTransactionsIdQueryKey(
@@ -50260,7 +56413,6 @@ export function injectServicesHaproxyTransactionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -50268,7 +56420,7 @@ export function injectServicesHaproxyTransactionsId<
       ...getServicesHaproxyTransactionsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutServicesHaproxyTransactionsIdMutationKey() {
@@ -50322,7 +56474,6 @@ export function injectPutServicesHaproxyTransactionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50335,7 +56486,7 @@ export function injectPutServicesHaproxyTransactionsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteServicesHaproxyTransactionsIdMutationKey() {
@@ -50391,7 +56542,6 @@ export function injectDeleteServicesHaproxyTransactionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -50404,7 +56554,7 @@ export function injectDeleteServicesHaproxyTransactionsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSpecificationQueryKey() {
@@ -50454,12 +56604,11 @@ export function injectSpecification<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSpecificationQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSpecificationOpenapiv3QueryKey() {
@@ -50520,10 +56669,9 @@ export function injectSpecificationOpenapiv3<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSpecificationOpenapiv3QueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }

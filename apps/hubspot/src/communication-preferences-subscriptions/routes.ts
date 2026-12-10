@@ -1062,81 +1062,6 @@ const ErrorSchema = z
   })
   .openapi('Error')
 
-const LinkGenerationRequestSchema = z
-  .object({
-    language: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The language in which the generated link should be presented, represented as a string.',
-        example: null,
-      }),
-    subscriberIdString: z
-      .string()
-      .openapi({
-        description:
-          'A string representing the unique identifier of the subscriber. This property is required.',
-        example: null,
-      }),
-    subscriptionId: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description:
-          'The unique identifier for the subscription, represented as an integer in int64 format.',
-        example: null,
-      }),
-  })
-  .openapi({ required: ['subscriberIdString'], example: null })
-  .openapi('LinkGenerationRequest')
-
-const LinkGenerationResponseSchema = z
-  .object({
-    managePreferencesUrl: z
-      .string()
-      .openapi({
-        description: 'The URL where the subscriber can manage their communication preferences.',
-        example: null,
-      }),
-    subscriberIdString: z
-      .string()
-      .openapi({
-        description: 'A string representing the unique identifier of the subscriber.',
-        example: null,
-      }),
-    unsubscribeAllUrl: z
-      .string()
-      .openapi({
-        description:
-          'A string containing the URL for unsubscribing the subscriber from all communications.',
-        example: null,
-      }),
-    unsubscribeSingleUrl: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'A string containing the URL to unsubscribe the subscriber from a single communication.',
-        example: null,
-      }),
-  })
-  .openapi({
-    required: ['managePreferencesUrl', 'subscriberIdString', 'unsubscribeAllUrl'],
-    example: null,
-  })
-  .openapi('LinkGenerationResponse')
-
 const PartialPublicStatusRequestSchema = z
   .object({
     channel: z
@@ -1211,7 +1136,6 @@ const Oauth2SecurityScheme = {
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
         'communication_preferences.read': '',
-        'communication_preferences.read_write': '',
         'communication_preferences.statuses.batch.read': '',
         'communication_preferences.statuses.batch.write': '',
         'communication_preferences.write': '',
@@ -1220,7 +1144,6 @@ const Oauth2SecurityScheme = {
   },
   'x-hubspot-app-availability': {
     'communication_preferences.read': { portal: ['public', 'private'], developer: false },
-    'communication_preferences.read_write': { portal: ['public', 'private'], developer: false },
     'communication_preferences.statuses.batch.read': {
       portal: ['public', 'private'],
       developer: false,
@@ -1294,79 +1217,7 @@ export const getCommunicationPreferences202609DefinitionsRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['communication_preferences.read_write'] },
-    { oauth2: ['communication_preferences.read'] },
-  ],
-})
-
-export const postCommunicationPreferences202609LinksGenerateRoute = createRoute({
-  method: 'post',
-  path: '/communication-preferences/2026-09/links/generate',
-  tags: ['Status'],
-  summary: 'Generate subscription links',
-  description:
-    'Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.',
-  operationId:
-    'post-/communication-preferences/2026-09/links/generate_/communication-preferences/v4/links/generate',
-  request: {
-    query: z.object({
-      channel: z
-        .literal('EMAIL')
-        .openapi({
-          param: {
-            name: 'channel',
-            in: 'query',
-            description:
-              "The communication channel for which the links are generated. Currently, only 'EMAIL' is supported.",
-            required: true,
-            style: 'form',
-            explode: true,
-            schema: { type: 'string', example: null, enum: ['EMAIL'] },
-          },
-          example: null,
-        }),
-      businessUnitId: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
-        .default(0n)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'businessUnitId',
-            in: 'query',
-            description:
-              'The ID of the business unit for which the links are generated. It is an optional parameter and defaults to 0.',
-            required: false,
-            style: 'form',
-            explode: true,
-            schema: { type: 'integer', format: 'int64', example: null, default: 0 },
-          },
-          example: null,
-          default: 0,
-        }),
-    }),
-    body: {
-      content: { 'application/json': { schema: LinkGenerationRequestSchema, example: null } },
-      required: true,
-    },
-  },
-  responses: {
-    200: {
-      description: 'successful operation',
-      content: { 'application/json': { schema: LinkGenerationResponseSchema, example: null } },
-    },
-    default: ErrorResponse,
-  },
-  security: [
-    { oauth2: ['communication_preferences.read', 'communication_preferences.write'] },
-    { oauth2: ['communication_preferences.read_write'] },
-  ],
+  security: [{ oauth2: ['communication_preferences.read'] }],
 })
 
 export const postCommunicationPreferences202609StatusesBatchReadRoute = createRoute({
@@ -1701,10 +1552,7 @@ export const getCommunicationPreferences202609StatusesSubscriberIdStringRoute = 
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['communication_preferences.read_write'] },
-    { oauth2: ['communication_preferences.read'] },
-  ],
+  security: [{ oauth2: ['communication_preferences.read'] }],
 })
 
 export const postCommunicationPreferences202609StatusesSubscriberIdStringRoute = createRoute({
@@ -1746,10 +1594,7 @@ export const postCommunicationPreferences202609StatusesSubscriberIdStringRoute =
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['communication_preferences.read_write'] },
-    { oauth2: ['communication_preferences.write'] },
-  ],
+  security: [{ oauth2: ['communication_preferences.write'] }],
 })
 
 export const getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute =
@@ -1848,10 +1693,7 @@ export const getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscr
       },
       default: ErrorResponse,
     },
-    security: [
-      { oauth2: ['communication_preferences.read_write'] },
-      { oauth2: ['communication_preferences.read'] },
-    ],
+    security: [{ oauth2: ['communication_preferences.read'] }],
   })
 
 export const postCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute =
@@ -1947,8 +1789,5 @@ export const postCommunicationPreferences202609StatusesSubscriberIdStringUnsubsc
       },
       default: ErrorResponse,
     },
-    security: [
-      { oauth2: ['communication_preferences.read_write'] },
-      { oauth2: ['communication_preferences.write'] },
-    ],
+    security: [{ oauth2: ['communication_preferences.write'] }],
   })

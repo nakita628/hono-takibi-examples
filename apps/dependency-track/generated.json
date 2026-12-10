@@ -1,0 +1,633 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
+    "generated": true,
+    "config": "f39f18f82be5c179dd4741f4b4ac904fe193e9069698ecb3a0b3046645e969a2",
+    "sources": {
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/openapi.yaml": {
+        "etag": "W/\"7d2a01382c2633a01025a250a9e38956fe407120ad76d2251f8d2478e2be00fa\"",
+        "sha256": "2b4733a9c19bfd908e7222f25b63f30f2a793f821f248c9bf0d36427521d892e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/components.yaml": {
+        "etag": "W/\"a9d5b6ddf36f5e72f47698024da21cfd4eef16466fadcc666fd75732821a4796\"",
+        "sha256": "138e38e83eed80649d264428bb8f3e12b0667d47486438ceff18817043c59836"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/create-component-request.yaml": {
+        "etag": "W/\"a00a23c6535b4e240e1370ff126f4689603ffff78b0be64330e3cf829ac5ee31\"",
+        "sha256": "70ba88927a3744b125476f817760d3f811df06e9722ff9f34b28ad79e07a7a38"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/dependency-metrics.yaml": {
+        "etag": "W/\"33c554b80db5e63d73581799f00821e384bc74a8eaf921e8fec55ce1b643c830\"",
+        "sha256": "4cd02a35f70e7ea850948748be3be0434427798899c6f22ca98a469ded512482"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/list-components-response-item.yaml": {
+        "etag": "W/\"a0c1cc77cc362f1083c6620323a7738c551d47af503a57f25e443e081f7ca064\"",
+        "sha256": "7de5ce6fa207440e60d4c57798de8bec4e4a5be0d642fd5ad9596ea93eaa0a41"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/list-components-response.yaml": {
+        "etag": "W/\"d3dc7751467ef9000d6382f820caee7ddb8512801da33a87bd76b495edd8e39a\"",
+        "sha256": "ac54b7335abd916bf14670abe40a207de22e6ecbfed4a2387a97ce3f9b53ce24"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/package-artifact-metadata.yaml": {
+        "etag": "W/\"c94b182a72a26bb30f2e46c124aa2d00ff075a0444739ad1da1320d9b3cd70b4\"",
+        "sha256": "2c9274a8265b37ba17328e5f52031b2aca58f619a463faffadc1494c81fcb5ea"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/components/schemas/package-metadata.yaml": {
+        "etag": "W/\"b282448126b16bd8a78682c6d6b36f9ddab40dd7efe0e20adcfa68e2e1f34887\"",
+        "sha256": "3dc7fac85aab108109d168d2fd133fc90b00bd58aa018f96a35fe0736deec271"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/extension-config-schema.yaml": {
+        "etag": "W/\"15c44f7402ef9d4ec842ed891a0ad1867ae976783f2bf94fbc57077f1ebd3186\"",
+        "sha256": "56f9568a5e46020feaed2b8b1252bbedeb78e5ad21daca82c5c9bfb384ddb808"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/extension-config.yaml": {
+        "etag": "W/\"d42972b7226befb66e00ea60fd6ed3fc40bff983e90b59d1e3b01cd57f2d0073\"",
+        "sha256": "18dbe5bee9604e9d6518c6b857ca38593d3f009016920e2cbb90c2ba05ca6e4d"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/extension-points.yaml": {
+        "etag": "W/\"0480f2524e4579d2fa433f5b96306f8d4306df311618e60dd68fad013dff8886\"",
+        "sha256": "9177d59c5653b14a7e60796807d8b479406fa101c2e296bd0082181a5841495a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/extension-test.yaml": {
+        "etag": "W/\"d5c06fe55714979a17afca04ed714e081d27ae917e22f2a1a4cc175b440246fb\"",
+        "sha256": "c502766f5d643465255a96d812a50af83c73315f6b7d118ed48632a370078765"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/extensions.yaml": {
+        "etag": "W/\"994782d59a8749baafb5fde5f5c63a4e56c9e298451fccb1dc8fcafb9bda6b70\"",
+        "sha256": "b7eafd0506879fb97a2477f35a462b59b8b9399f7068ef5c226c9dd224cdbeee"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/extension-config-schema.yaml": {
+        "etag": "W/\"2ed56010d5c2e502a108733233769f82a0e793b7bed636eccdfe7e33a0a10d01\"",
+        "sha256": "ed2f675b9645b1cf6340a96310d7a3bf838d8c28e96cd7d3fc19e2594fd9ad33"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/extension-test-check-status.yaml": {
+        "etag": "W/\"bc43e05db1cb62ebc3223eb98211786390de0ec63b86950d1ac7dfa7d6f900db\"",
+        "sha256": "14a4ee6ea147097521c01f466dcaabf1a7cb975cf58e0bc48a749dcfe50eb988"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/extension-test-check.yaml": {
+        "etag": "W/\"6f1be5716b4eb78c101818c43bdb973de36567dfc8a9559e60f9ce28f6cb50c6\"",
+        "sha256": "3226f82c5a2397e42636a15ef5dc8c475c2408c0600590c8773697e453258cff"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/get-extension-config-response.yaml": {
+        "etag": "W/\"54a90b5730265943f3dee89964aa56c3938441ae1762057c28027e08b0704a69\"",
+        "sha256": "fb2a26db6d997b4f8e2ca7d5dcbdd8c470865590a35ca22c1560a7613f94c490"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/list-extension-points-response-item.yaml": {
+        "etag": "W/\"b49fb9214681de25b80cea0f5e1da3ffcf408537fe9a832855104e7497aad68f\"",
+        "sha256": "d32532eb8b682ded1ae47408f6dd9d8d033fe589bc2f14323ead05170289b334"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/list-extension-points-response.yaml": {
+        "etag": "W/\"c72cf23966cf27a854bd190869c5bb76b6f7a262b5cd8a7999258d60b78cf2fd\"",
+        "sha256": "9950a9b35e5c5044b36dba5f84feed9cde5cabc1be16cf3d48ff43a198fa95c6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/list-extensions-response-item.yaml": {
+        "etag": "W/\"0430d1bdb72a21baf10e299f503d2534da65b270d0e7196828e824ed4c94b0d6\"",
+        "sha256": "adcdc06326933d1cb8b10991d0b0134ae1417148cd2ffbe41e6a43ad84bcba44"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/list-extensions-response.yaml": {
+        "etag": "W/\"d4517e961a0abdf0507498ca3e198fe7bb9615ee074c230b4209313ef3934366\"",
+        "sha256": "3b3cbd52453129986d6637fb2752fe4a5dd16d0e2d73341fa362cb437729042e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/test-extension-request.yaml": {
+        "etag": "W/\"7943fc9114eab9af5a47f176191966b6e3d4fb59afc2787b26e3307907d70ea5\"",
+        "sha256": "ad91e05ccea4e42ba37f9f093beaa005c974d9d83a9aef7d977394ad7828fbef"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/test-extension-response.yaml": {
+        "etag": "W/\"c08a5c3ddb3f7e4f375c7fd8247d09396142cf713c9872fdaaeb7711dd664168\"",
+        "sha256": "a33df12f2fcecb3a08f5e27543a0974d5b4983be7282bf0f9120c6509b4ac9a8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/extensions/schemas/update-extension-config-request.yaml": {
+        "etag": "W/\"54a90b5730265943f3dee89964aa56c3938441ae1762057c28027e08b0704a69\"",
+        "sha256": "fb2a26db6d997b4f8e2ca7d5dcbdd8c470865590a35ca22c1560a7613f94c490"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/system-capabilities/public-system-capabilities.yaml": {
+        "etag": "W/\"56ce57b1be3f4ac5291fb86e23632a22a5db5aa585ea1b61f0d6e2f483f4bba5\"",
+        "sha256": "1e8ced613133d5ab0edb39cebf1d8abbbcb6a66ce83b5c569c9dceca01e085f8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/system-capabilities/schemas/system-capabilities-response.yaml": {
+        "etag": "W/\"6ab75adf1e35ec7a706f8b112a30e070f31328544df3e27ac8210dc74d395a11\"",
+        "sha256": "64dc9866895bc0a67a4dda02d9b5298161f544ec1b0fd40ea9d4692952d405d5"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/system-capabilities/system-capabilities.yaml": {
+        "etag": "W/\"cf244eaecf010660c6391afc0f77bc5e93c97ebb873dc7138130417562ecc60e\"",
+        "sha256": "ff024df35de0f566b7d1e871807a1f336c1e2e3513405655773ec7700960d3ba"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/schemas/list-task-queues-response.yaml": {
+        "etag": "W/\"904153836bfb9d2d6f95a56cb18f0ec02eb33dd5e3a892af836dca62e3b5f642\"",
+        "sha256": "5ff6db1b612b1ed084534fe79895ba3701a8a1c25782f47db4cef5096a068935"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/schemas/task-queue-status.yaml": {
+        "etag": "W/\"092a8251b3911c7505c867ab2fdb5ff07013b974e0b0eb02eb0419d18469450c\"",
+        "sha256": "aa427d62ac30af4fc47f571fa7fbcbf69612d5754d1039099cb6960057d89396"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/schemas/task-queue-type.yaml": {
+        "etag": "W/\"6580b955567f531e69331487e4cec768fb6632dbeba836bf3b5cb64b25423a0b\"",
+        "sha256": "ca09709b29cdfbdbee62790ec90bfc32d33e1a743ce385077908517566a15bba"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/schemas/task-queue.yaml": {
+        "etag": "W/\"26334fe3c42cbffddee59ae4dc09148bb2b33d6e148f974a4933e29ca04db52b\"",
+        "sha256": "45e5e1acff45a22208b333806aceb1fa0c1b19992082c34a1c7b932a6d9ff8a5"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/schemas/update-task-queue-request.yaml": {
+        "etag": "W/\"705df01e280813e737e782456946edf46f8e54ea84f84a042ab08871f433e85f\"",
+        "sha256": "99ab21e18b7d261e4a0c2ac734377559cab6f6a17d522f37d02d32e25f9628b6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/task-queue.yaml": {
+        "etag": "W/\"40ed1e5d834d0860971b3dee70bf6ee32f0996ca5f0603f0e999fd7781b98b5c\"",
+        "sha256": "465994ecb5f40054f00b47f61f86bc42b6e8c56e4a6ded4a28ce1d07f42bc5c7"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/task-queues/task-queues.yaml": {
+        "etag": "W/\"73049d7a97c3a384c84345bcd05e2bba3271c98c8933369c711a3f3bfe5b3be7\"",
+        "sha256": "7f654c6f6848dd14008f9a99f26cb354aecaae15a6c868c3334f7bad7c96ad90"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/schemas/list-workflow-run-events-response-item.yaml": {
+        "etag": "W/\"afa1e229c7059b22684b27dec5e5a17b5bb31d20604c30be86d2c3a56020943f\"",
+        "sha256": "240052fbd654722366ce86a277eb4502d5050bffa6359ade62256a8bfd028737"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/schemas/list-workflow-run-events-response.yaml": {
+        "etag": "W/\"1cb2410348ed9a3170feae5b6659ba07dc407b325ba781f80f52c24dfa118cff\"",
+        "sha256": "7216cf0c55fb56a767d33c88a5cb58326b88432b2deb73c770da1e9350cfb68f"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/schemas/list-workflow-runs-response.yaml": {
+        "etag": "W/\"0fe8ea3318fa537f6f39158a0b76a8cfc046664b5a806aedc328f6384202df2e\"",
+        "sha256": "307ca2fc7ed651903fdc9d6da8a3da37ee9b732fb5dd4baea65b23b293723a0e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/schemas/workflow-run-metadata.yaml": {
+        "etag": "W/\"cf231c5bb54af31be11d7deaaca4b7413a55be99199446a317d7f8b189c4f087\"",
+        "sha256": "6fd757be62bc0b550d15cfc0c15dcc08d65da1119739dd65d452b5af8b736fe8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/schemas/workflow-run-status.yaml": {
+        "etag": "W/\"4f52bdf3df66e34b64ee15baaf563c6c17cf6436ef4951354f385feaf9485c0c\"",
+        "sha256": "1666fb5078d4f9af6da9d960cffb30188bbcf9b7de00d2489f19328476eb0ed0"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/workflow-instance.yaml": {
+        "etag": "W/\"79b2e9a56e8079cc039d370e9f81170bed7aca04708413561a84b76243ef6bed\"",
+        "sha256": "6f7f879e30c484e3b315762c03e31c50b3fea823fe8fd3080f127133d0a3293f"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/workflow-run-events.yaml": {
+        "etag": "W/\"4b42de3140de236ee19b6ea46bf6735adbc5b3560808e6681cb5d24a228e4a6a\"",
+        "sha256": "930a596a4ee5a3511bedd64d289790235934a791c634ff0d8ecac3582308e7bd"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/workflow-run.yaml": {
+        "etag": "W/\"ab5c1bb966263e80aad096d1c64eb6a254cd0e39e7ceef77f6aa5b5a4ee12478\"",
+        "sha256": "0e15e7d6f1877dcfb4d89414cd4a129dba130422cf92017b3230e02d163fa217"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/internal/workflows/workflow-runs.yaml": {
+        "etag": "W/\"38d6c3b95b3e773de9925c7387ab634034bf61d1660f9efc4649ba9ae24ca515\"",
+        "sha256": "b11e47a81cb04c605561771f52fb4f2d75b42905c43ce46897052c831a4e5712"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/kev-data-sources/kev-data-source-mirror-run-latest.yaml": {
+        "etag": "W/\"f1e95dde58ae77e6382fa65ad71ddce2844d46d05e0cdd670a54142482ddc1b8\"",
+        "sha256": "de0ffe013e200898cc87a3d162983f05da2f9a90534bca810d99075d05508446"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/kev-data-sources/kev-data-source-mirror-runs.yaml": {
+        "etag": "W/\"fb29270897046df7a0cd21910fc868239d0a893dd0543c5f388a341d1262d2f0\"",
+        "sha256": "fb38f2ed175fabb39696b90d1ee9b5143216cb2be980689d118c181211ccc874"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/kev-data-sources/schemas/kev-data-source-mirror-status.yaml": {
+        "etag": "W/\"ae900ad8a64c6688d2a257d45ec4e30f8329396a0294017ee8cf8969cb67f840\"",
+        "sha256": "f53cd211e5b9a4b8148291e1b9c7a2f0c52f8ec4c650074ac1983c4768afa7c0"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/oauth/oauth-token.yaml": {
+        "etag": "W/\"c447c8e8e9485ff03fa2eac334d443c4d7f923dfed173a40c8e2a41d6c719408\"",
+        "sha256": "e19e65de03cf0cb1d153d2f64b79eca66608a55040fc101107c65cf195e50dc5"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/oauth/schemas/create-oauth-token-request.yaml": {
+        "etag": "W/\"1a9664a516fc4694781d5903b2692c2c3e3a333a7b10d3b76fecd9a4cda1d1d7\"",
+        "sha256": "b00cc3967f66fd3e60370a3ecb4977c0b5d45e4bb0b9dad7b090bbbbd95f04be"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/oauth/schemas/create-oauth-token-response.yaml": {
+        "etag": "W/\"d68bc1f1188a4c527ddd3da78b01d20c8485a37aab0cb58ce54ed82299561b13\"",
+        "sha256": "0c3793d910d97082096f76a84d0bd66ff89ecbb604c3e667f4d9951f42c46967"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/oauth/schemas/oauth-token-error.yaml": {
+        "etag": "W/\"8b58a443d4d3ed1db8a77d0854e48eb145b104448b8a64564b06f74ab6bbca09\"",
+        "sha256": "abc4f743f14d831ddf0271e0ea5c278089b946961170dc4d40abefc5f4a9e5f3"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/project-clone.yaml": {
+        "etag": "W/\"97f5bad1c3acae13f08686bd31f773ff4763951e951f13aaddbd67bfc46324b0\"",
+        "sha256": "8c3992438b62a462146a3c2ff96846ff2e2c49eadde2aa5afcfb90d1a1b92289"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/project-components.yaml": {
+        "etag": "W/\"8e9aa4e451235f718a5fe9b82a570eccd2e02c280fa3e981154ddeba7e177232\"",
+        "sha256": "48cc1bb128456e2e3af477325201f0ea4f07ee0b22c1f5e2ff6f77240c48f237"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/project-dependency-graph.yaml": {
+        "etag": "W/\"69fcb8d9e046757c8393c02437bce7fe8be7341ecb3ee78204339d4d0212ec31\"",
+        "sha256": "f214bbcb4065cb3cebfb304f91f6cf783ad86da048e473dabe243a716bd6e372"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/projects.yaml": {
+        "etag": "W/\"90ef31025fecaa9e82a30962af85a7190b75b081c7be133c3ed6090476fc2a2e\"",
+        "sha256": "79834343f74437d8a8de268b504e63be28e5a255eaaf612d7eb603f3a43fe36f"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/clone-project-include.yaml": {
+        "etag": "W/\"38c95126d58b54217879329a1403db68f09dab7ed0e5739c395eebb5e2f9bc75\"",
+        "sha256": "aba0966d30baab649597e4f41092baa65ab9e92ae4865ec1acf104d74e9308ac"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/clone-project-request.yaml": {
+        "etag": "W/\"2e63214bc1e59a5fa0b07e6481c220d9c0ecfe15066f129020534369e7196a6a\"",
+        "sha256": "5b4aa07b3c61ba5d55cddfa1fc146693591c088b5f338e29e7494699232b6620"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/clone-project-response.yaml": {
+        "etag": "W/\"705e4ec4ce387180ed3fd8c527c64c744079800a36379e33df4bdc08c57dc49a\"",
+        "sha256": "1a1fc5b08d3ddafe4839981d9c1072120542700bef6b6d98a9303956351f652b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/get-project-dependency-graph-response-node.yaml": {
+        "etag": "W/\"cbbbd06c04914b5f5935991c1ce92aa1073589aa566293893b97f53ae524cdcc\"",
+        "sha256": "4151334ec7f9f6561e1de18b06831379410fce3d37066e2f34b0c42027f260e3"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/get-project-dependency-graph-response.yaml": {
+        "etag": "W/\"21c6427121c343f0222db7ed51b6eb8d8ed2e0c85484c6419e98bfafe3e603fc\"",
+        "sha256": "50a385053025c94bc026afbaa4fbb4b97331d8afcd1af8f2c7eeef6fe2008670"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/list-project-components-response-item.yaml": {
+        "etag": "W/\"e839a09cfabc17e92508c2c5def9844d7209dcf6fe11f1ecf504467b91b5eead\"",
+        "sha256": "afb30b6a5f77a31e14cca1c607c10e431ac0810d4c14d66b60c53ad5bacb73e9"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/list-project-components-response.yaml": {
+        "etag": "W/\"fc00030362088cc691f439978f83dbc3230dd5f0836f5174107a3dad6b4b700b\"",
+        "sha256": "a569b4173af49b72778e39c5113c226713c4bbd0dd53e7a158fe5babd96397fb"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/list-projects-response-item.yaml": {
+        "etag": "W/\"374d38ea2854b36dd7e7f723251ae83ddb9a686c67a5f0171d5b344794ae1deb\"",
+        "sha256": "8a914cdccb02e1e5cc34d30127145eecb45afe5dd8187a320121b1ad5b69a29e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/list-projects-response.yaml": {
+        "etag": "W/\"9a2b70a14ecb248ae84a9416c7a788d153390814dc5770d7018d9195fbb3dbbc\"",
+        "sha256": "c9490abc680f20cb146b547d6f29e856921b4b66f114c1f3a85b27879ff5e9d4"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/projects/schemas/project-metrics.yaml": {
+        "etag": "W/\"c10498091f0540ef852ad8f96b21090a439f48c655213501f30760409c8f9ffb\"",
+        "sha256": "29304667a6cace3a9f7c57c6c2220bbc09158feb3cafb63068420146906f9462"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/schemas/create-secret-request.yaml": {
+        "etag": "W/\"a796b3a0af6ebe632e25f10de94dcb5ce6897f00fdafa1247fb727b3322581d6\"",
+        "sha256": "09e4c235ede5de9adc3e47bd95a4727a4694f2ea36bf604ce0a39552512081b8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/schemas/list-secrets-response.yaml": {
+        "etag": "W/\"edf3668084863098cfa2a47a4344beddc4d0170263098936e3a1f01f10f8c142\"",
+        "sha256": "2cdf19b9bffc6bb0f80f9de7391eaf33f581aa81c8124441d2f0e27b4d7d15b4"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/schemas/secret-metadata.yaml": {
+        "etag": "W/\"8ebce4699954ce5b085309efb6b3c901f8dc79476317b64f6afb7b0ea08a5002\"",
+        "sha256": "d426ec0c3fc1acc4fe8709f0359fd17e17766b684567d462b759c9d7f38f526e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/schemas/secret-name.yaml": {
+        "etag": "W/\"dbbd7265ad139a9fa150184537616f2433721029744497cd07472ffc4a7f2598\"",
+        "sha256": "d10ff94661ca4c4dca9fb9c139c9cac35939989f803e8edaaf4ae1d84ede4202"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/schemas/update-secret-request.yaml": {
+        "etag": "W/\"c7bc86ceea99e64cf74b9b55247a0f8d47b7a91a3cef2116e6cc0f7571b51e25\"",
+        "sha256": "ebcaf215503565351d0506f09d2d624f030cb7771d37f01e6cd34c999340a45b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/secret.yaml": {
+        "etag": "W/\"2b1db168ca5e117cd1f430024e7f4db9aa39801359b9e75e52b490597bb1ab98\"",
+        "sha256": "96c35874358e3752efae4ee80f97915d66e9c95c92b1108885f4b6f5f3b417c6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/secrets/secrets.yaml": {
+        "etag": "W/\"1f59966c50bdc40aa65118043edb6ed563dac23b2cf9add3e5e02bee14d58b35\"",
+        "sha256": "3cb0c1f0fd23fcab5a601dfc04609b01f1aefe538833279c3b5d52047c99eba9"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/create-service-account-api-key-request.yaml": {
+        "etag": "W/\"9178a9cdb6849c7e9ff1cb4ea1445791d167bbf79232d5ba7bfdd7dbf84d4072\"",
+        "sha256": "725eff70d9d856859a693ad7500b83737aa795be9b03462b1566334deb30b58a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/create-service-account-api-key-response.yaml": {
+        "etag": "W/\"8548e9bbc32fa76432fe44dcb31a98f238a332ebccf23d6f0a3133bf8e67b335\"",
+        "sha256": "4022352c149d681877b9c9996bee311015a89589657c59b8f5b8c501425f35f9"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/create-service-account-request.yaml": {
+        "etag": "W/\"479f2bc58fc7a06efa51670b1a1bea3fa05efaad35d0afc7c64756c4a6184e4b\"",
+        "sha256": "a0fedfb7e495732d8a13cc1c54217ac0bceec876c2b58a726a82fe13aa89a8fb"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/create-workload-identity-binding-request.yaml": {
+        "etag": "W/\"ea97563eb9a15a5ccdb5b0bb62f31cbfa1fd9119241911678a7828531c13bb7b\"",
+        "sha256": "87f8602140d834a452eabeca21aeaeeb8b51bf8839338f331ad0d9ba5dd28ef6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/create-workload-identity-binding-response.yaml": {
+        "etag": "W/\"0c7126fe5bf92c3bf6990e46187f131db465fe6d33a56bbc159d7b80cd3853cd\"",
+        "sha256": "de2c18ac61f33dc28967e25457f3b502927972635eacae603159ba734abf2f00"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/get-service-account-response.yaml": {
+        "etag": "W/\"87f35a8114fd0d1838aaea487e019fe2017aa01e6600eac0c4a4e06d49579a86\"",
+        "sha256": "cb86d498699586e952595168b02c4cb82ff1a747d5e912d9654c1333806c02e6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/list-service-account-api-keys-response.yaml": {
+        "etag": "W/\"2e0c14b24203251a3bc1c9b8314bdac1cd251207612f9ab4dcf93cebb30c2c34\"",
+        "sha256": "8f20e45d55e898a9615d0ef0b9457e0602844447f03c1d3b8967e053e0e6300a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/list-service-accounts-response.yaml": {
+        "etag": "W/\"3fa0d2fdc159a1e9edb4bac9f4170f6e9934038c9f8546f22a4a79ccf9d47d42\"",
+        "sha256": "81ec5ed2f76eebefe5b17fc668f1460f94e5633cd20c737dbd4db159dbe8c88b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/list-workload-identity-bindings-response.yaml": {
+        "etag": "W/\"bfbbce5990b846874610ebf3976d44db1e4feb32013fc18f795736359326b5cb\"",
+        "sha256": "1c3ad6afe792f7c64d3e6e660a989f868fd228e0e99698efc8475b920a85ceab"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/service-account-api-key.yaml": {
+        "etag": "W/\"0a4e176d901699f37b267d6a7de5a2df81aad1cd1cd410a05aacd5e1772e35e8\"",
+        "sha256": "0a4b61087a1be0ab889add11c53214c3f54b9cd7217e8965dd755d391ad1e31b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/service-account-team.yaml": {
+        "etag": "W/\"0396241b83f7aa63d776faa8abff71790b9ebf85add53c86acb24e9fbc3ec7c3\"",
+        "sha256": "8974f74f013f0367ea76e1f163be9ac2186acbfc04e0561dae39d736ecbcda4f"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/service-account.yaml": {
+        "etag": "W/\"f270a917f5c8b4bd80410029adc660d9f10fe169ff50c143ebb5f09f99840d4d\"",
+        "sha256": "13a49d1d94f72707e61c9974b460a97b1f0e9f0f3446717bc5eb7c0f450bfada"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/update-service-account-request.yaml": {
+        "etag": "W/\"ecd2fd7f652cbb02bde7a6fac840ab497937613b09095540aa4b90d4ff5f52ca\"",
+        "sha256": "87f4702bd6d4049a800bca089d73bf2b3e500d23d37cf8b5559236f2ba266d20"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/schemas/workload-identity-binding.yaml": {
+        "etag": "W/\"283b2dd5d4e2744ab9401f2e55d75ac43227085b94218319e45de6ca547fb6b5\"",
+        "sha256": "bc94c5105fcd41d024b8e8b795ad7670fca7abb08b913d3390540f6ffa59eb37"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-account-api-key.yaml": {
+        "etag": "W/\"92778ee9c546ec90df824d98779d4bf0d49c9fae702d908a5c2091363162a99a\"",
+        "sha256": "6e591240ba4275111559bdae10eca7f9e339c4abe803277aca5ca404f1f021c7"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-account-api-keys.yaml": {
+        "etag": "W/\"c933709b28c8e5e592fa20e0af9b8a6d7fbf02dc9c9968c302117975f3930db4\"",
+        "sha256": "189412cfa3148e6ed0bc0cd35ee4f2b07d5f2abc7c35e774fd847c8488045c2e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-account-workload-identity-binding.yaml": {
+        "etag": "W/\"156055ef01df0ff30884e43a43f1de58f3916d163b7eb97bf38dcee978fcaf85\"",
+        "sha256": "ebcdb920c03bb2e49a9f0af33881e92c597fca3931cdb6750b4872ff929bfa9a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-account-workload-identity-bindings.yaml": {
+        "etag": "W/\"1fd93c39e98d29d89813c73c82d553c9b7655608c999ccfc71b0e66f9f34150f\"",
+        "sha256": "6cc4d76cf5352280464f501430ca37a96b6a727dbf8a7341c6fc134dfdbd0781"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-account.yaml": {
+        "etag": "W/\"29b315ebf2776475266663c31098221fca030b7bd6022531738e1a98b302d1fe\"",
+        "sha256": "8826acde72c5028cd81aaa0623c0e062c9b095a8441d1fb83be2a4e404d9a790"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/service-accounts/service-accounts.yaml": {
+        "etag": "W/\"a14173f026c916ca8f306d8786a9a39127a5d7e6ccbd52f144dee36e2bd49629\"",
+        "sha256": "1ec033b10b146de64fbb228e428202bfe6f9bdcf526c23edaa04a1427402eb91"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-data-sources/schemas/vuln-data-source-mirror-status.yaml": {
+        "etag": "W/\"ae900ad8a64c6688d2a257d45ec4e30f8329396a0294017ee8cf8969cb67f840\"",
+        "sha256": "f53cd211e5b9a4b8148291e1b9c7a2f0c52f8ec4c650074ac1983c4768afa7c0"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-data-sources/vuln-data-source-mirror-run-latest.yaml": {
+        "etag": "W/\"65326a052520f107551abc8b76cba01b4fb9347332fc38be8e8894bc84170dc4\"",
+        "sha256": "702c1c3e1668eeb6d556aa17d504b9eb8098a1fb2024f811c7cd12c005fc2dd3"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-data-sources/vuln-data-source-mirror-runs.yaml": {
+        "etag": "W/\"1385b3ad3b5f896800e1104ea0f1da8d9122c3be22c3b66c4f93c0d39b03c53d\"",
+        "sha256": "d9f24cbf5f0ea276b49d7ddfcc8b0d240149d79780b1fd36eaf462287ccd0c55"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/create-vuln-policy-request.yaml": {
+        "etag": "W/\"3c1b342e00b7894920cf78865075a7680b7b68e55314d6741d224af218739785\"",
+        "sha256": "bb8c1f42298dc1872d9b675d3e518b383b7460c813b6458563a53fc71dccd587"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/get-vuln-policy-response.yaml": {
+        "etag": "W/\"37a07acbbe24fdada70bf8f7f8132a21d762dcdc345e56d49a07ed01c968cdcc\"",
+        "sha256": "8153325d64e259d80f7a68e219178d2e7e9256cc438e7cb4e2435520e68fc600"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/list-vuln-policies-response-item.yaml": {
+        "etag": "W/\"7a2d51cc5ababa08464c26b90a7fa93f41584a4a40037df5392052ea0156cf26\"",
+        "sha256": "91a36c55a5e60f794ad4d653de76ec21253945c3f67f1530377d22c116e50083"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/list-vuln-policies-response.yaml": {
+        "etag": "W/\"d22b7dc4b152756ed131fc444391a5d962718d4ee2ad884d4feb24fc806d90e5\"",
+        "sha256": "7d0fdd96d06ef84520dc831a3b6b629929579a6543054d8e83afe9e6f51131d1"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/list-vuln-policy-bundles-response-item.yaml": {
+        "etag": "W/\"9306c11caad48434bf5d494507b845f6168c34c447dbaa36143a04103bafd5e0\"",
+        "sha256": "002c7fbb4ffa7a1acd988e4f477453cfd6a82c48d0cb366614e24be86844f098"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/list-vuln-policy-bundles-response.yaml": {
+        "etag": "W/\"e077cabe8eb30d6e2f5f9811e5c8750e0e58b6e7cfed04b6e988006f6b2975a8\"",
+        "sha256": "433e116e9d1df7869e7c0ae2401307d41d84948377c27267cb10fbb42370e13f"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/update-vuln-policy-request.yaml": {
+        "etag": "W/\"3c1b342e00b7894920cf78865075a7680b7b68e55314d6741d224af218739785\"",
+        "sha256": "bb8c1f42298dc1872d9b675d3e518b383b7460c813b6458563a53fc71dccd587"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/vuln-policy-analysis.yaml": {
+        "etag": "W/\"c402d97053b5565c15dc5633e17823acda39251544d67dff5fc440d36a84c12a\"",
+        "sha256": "e8ae67aaeea05aed44b552af246ee9f9545b7ebf8a621e73e69fd439a0af2cee"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/vuln-policy-bundle-sync-status.yaml": {
+        "etag": "W/\"417fe61385d1ee11c99fc8dce68b0f04f653952710fbbdcf37d749c1b7343a68\"",
+        "sha256": "fda5790c9b22ed3baa4955a530c706c2cc37168612d7d45913fc3f89e9371959"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/vuln-policy-operation-mode.yaml": {
+        "etag": "W/\"61136c4e642213b817146ee89b6f17be90f5ba092bdeaff2af4bd3b3beba5cf3\"",
+        "sha256": "c1075a6d929a38cb486a2089ac8ca7455dee8dcda9fad21689c6c63237233f20"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/vuln-policy-rating.yaml": {
+        "etag": "W/\"025ad80f4aaa7534dfc84498dd10f79df08aee71eea4d074d089315585564e3f\"",
+        "sha256": "3d8d9045fe10ec001ffe00bc5bb3787feb7e3dae883daf9149616548e8a97087"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/schemas/vuln-policy-source.yaml": {
+        "etag": "W/\"6232841975b875f61b7667aa5aeec40e724624e4273be72f1fce1b7d14a5e4b9\"",
+        "sha256": "62df3caf96372dd5093e877e3247054cdc1b94de66a4dbf0dd903ae34642a789"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policies.yaml": {
+        "etag": "W/\"bae1aa375f5b7ab847e9ed1f4327a3e1148fb72c07b8f6799b353fc3bfab235e\"",
+        "sha256": "351e006941dc49176ca8a97d1564bc28f5db91bae5add9cf4c44ca0cc99eaea1"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policy-bundle-sync-run-latest.yaml": {
+        "etag": "W/\"d0da69c22e03de16682835351aa04d788c3b5d608a2e318ef754d24f4e319f54\"",
+        "sha256": "2a2acf3808596196e44b6f2b9ab4e6979804afa29519da461245c581ca3351b8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policy-bundle-sync-runs.yaml": {
+        "etag": "W/\"6424e5f91735417c5962cf926982200ebc1f14476705a7c4ff90445f8da0b6f8\"",
+        "sha256": "30ff00c5fe28b1e474072b904b366d94590a8cb029eed9a9552db65f93c0a49a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policy-bundle.yaml": {
+        "etag": "W/\"a457bea80b1506a3aa7971656273aed1606198fcf69917e11c7e24a75b970d2b\"",
+        "sha256": "d2880500d9c80c4991d0bca0ff91a696430d1bec7cffab7265803299447a83f0"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policy-bundles.yaml": {
+        "etag": "W/\"a7fab87be5512b3e9629b9ee1ba1a5141f10e9d496f96bc14adb2537d0b21edf\"",
+        "sha256": "a2557c5f673a9442ba77659892cfa6e83cf8f463f192596cf448dc0c7dcc24e6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vuln-policies/vuln-policy.yaml": {
+        "etag": "W/\"cb8538c317647060751dad5e64b45e8772065bdc17659eef0a7eaf4360a31de3\"",
+        "sha256": "228c0e9a1d2497e703ba9ccb9fcbd9593ef82b2300cdba0eecc6ac570c5f95fa"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vulns/schemas/kev-assertion.yaml": {
+        "etag": "W/\"b472eb62d06fc9eb15bc036ae48e99e7e1617d80fd010267cf109112f49d07d1\"",
+        "sha256": "3a8ef94533031ed422b1f034a9380bb0a8ac8924876f28e514692a0d030e2708"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vulns/schemas/list-vuln-kev-assertions-response.yaml": {
+        "etag": "W/\"3c06e9455adc468a56e7d1622543df6d008db67ed2a9b5de20033b623e1d075c\"",
+        "sha256": "586afa2fab14c1878f5a6a5cd3d2ec818e5fefe6ef128494d47398ed6d881d74"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/vulns/vuln-kev-assertions.yaml": {
+        "etag": "W/\"d0c83010aec32238c57b4015f42c60c21a9d36c228f93447594c879491b16087\"",
+        "sha256": "98ad69fdf7575f9ae223aa324a0b8180b465020c121d73ec8f6915c2307bd12c"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/schemas/create-workload-identity-provider-request.yaml": {
+        "etag": "W/\"1d3aacf8af5a7be0c16556e10175cd78f071eea555c9463696e157e9d603fbb5\"",
+        "sha256": "9d50043444794395823422172f6a6dc37f2566b2d6351ca9d0449963106953ba"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/schemas/list-workload-identity-providers-response.yaml": {
+        "etag": "W/\"b1251ca41c19241201926d13270f7b7c822f988329f00d83ad128f5981737790\"",
+        "sha256": "e03b25b31f3b2338def2643d612e30052fd4fc936cbadd321e0612c2ad9bea48"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/schemas/update-workload-identity-provider-request.yaml": {
+        "etag": "W/\"734d25a99b56244c075c57917796aa845462fd36e69906fa3744413dec8669d1\"",
+        "sha256": "116f29d03af383204c60a630e1661b2d6fc27d4426bcc4f4d486793a5cfb5387"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/schemas/workload-identity-provider-type.yaml": {
+        "etag": "W/\"f1b00719b903ad7373d0eaa9aa1bb018f5bb53fa4881c1be16aaa7985fd1fbe6\"",
+        "sha256": "9ca0f99cf7d51ad2fee5f1ae5b4b1720de64692f83f3bb532a6140eb055bec61"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/schemas/workload-identity-provider.yaml": {
+        "etag": "W/\"904884bed886fd34b1ce42710b26979cc02f3566a058c6f713c89140779acbc0\"",
+        "sha256": "be177042191624bbcbd21fffe2f878cf5d8cedcfa8288f8996a9bdd05499bc78"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/workload-identity-provider.yaml": {
+        "etag": "W/\"d81c96e11f35269be18206fbf03053daf99a386ef24b8d2d44e81cf496c0d29d\"",
+        "sha256": "037143782149c72b2143db10ce9b58b1482dad38b2e0e46e13f4d3ddf0edeb57"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/resources/workload-identity-providers/workload-identity-providers.yaml": {
+        "etag": "W/\"fd62190fc77989d3213a9a0611c6ec62d0e43edc485e84a391d15ceef5d30ba9\"",
+        "sha256": "7d13521a79c58f8c7210a42e256985f7fa3868e22bb07742d65250a5c32e5800"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/parameters/page-token.yaml": {
+        "etag": "W/\"82c42ac07947f9c681c0942864315cd49b6fd1e07bdfa6e86d64a2f9d119f887\"",
+        "sha256": "afe782edf00ac8b2daac424f866cae83dfe6c160f885eca6f33827c9d42ad54a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/parameters/pagination-limit.yaml": {
+        "etag": "W/\"d4134db0fab7bddc4d002720bc9e46791b5ee8d797e6e132f7ba171cb61bb147\"",
+        "sha256": "0eae5f9d754371eb0ac2699e66eed60734d646382d152846a87feb20b01e852b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/parameters/sort-by.yaml": {
+        "etag": "W/\"608eb2b130b4715dc14d9b57e8728768f2aecb64a1978c5689ce5820e70bcd5d\"",
+        "sha256": "925dbea3ef994d06c68804831426feab3517fbfbcb9b0ac3f8b3754e471425cb"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/parameters/sort-direction.yaml": {
+        "etag": "W/\"c71da80610cd0271df53ffd5c04b4d4dcf413acd5da186eb87af8e754f74faaa\"",
+        "sha256": "b12b36cacba41f723afbf2854b0d6638c9a64f73dd50db7a3ad2e23770d6a121"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/generic-conflict-error.yaml": {
+        "etag": "W/\"6cf70951e657d07521115502ec38e75a62a887d00271cb72222b319acc6a9ccc\"",
+        "sha256": "6bdd64a573ff81d2dc05559661e91f66460499ac2081a956bc01aada7cffd0d2"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/generic-error.yaml": {
+        "etag": "W/\"b7af1ff0608015dbb8ec0d86157a6cf12356aae16aa874daac17f0450640342c\"",
+        "sha256": "275907af09f61cb98f7bc537d5907bde0dd79c49aa0b790c48328690a68c3580"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/generic-forbidden-error.yaml": {
+        "etag": "W/\"8cd2cc545d24ccba184cbc39592bdc726f48b6efd26dd9080432e9bb0b073e03\"",
+        "sha256": "e5177f40323018a4c7205478ca5ae8fff210c1ec0acc4d1009827efff142f54c"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/generic-not-found-error.yaml": {
+        "etag": "W/\"ffc10c890fefe80bb7c3cb81b66aa346c10c59fa5cf4dbb5d256c43684213042\"",
+        "sha256": "af7b7ee999b40f92e76589159ba59990d416fa78820bf189c263b235629530bf"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/generic-unauthorized-error.yaml": {
+        "etag": "W/\"d2df0029471ab7845a166707dc671d252805395c08cc02972dd4a2715856edc8\"",
+        "sha256": "a5183961f2b7f2ee9f3e22752bc8f17d50ac78ddffbae45b6fc140dfb945a258"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/responses/invalid-request-error.yaml": {
+        "etag": "W/\"f93f27d40190fc4bd8ca1bb99e8eebb6ee4653a877340c197ba1b1bd64bb26a9\"",
+        "sha256": "f3780ebdd57e7bfed20f84109e21f759f0d239f57e1f9e2024590603ad024cc8"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/cel-expression-error.yaml": {
+        "etag": "W/\"0903367375a85ff0f2194b0c3e29806a264de545da7590581fbfc4670e73085b\"",
+        "sha256": "5ee62e4fa25b98f597855930f5a0d65bd450c9533589b68782076ad483d93af5"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/classifier.yaml": {
+        "etag": "W/\"74feae2eba799960e7c882486693dbf14a0f91dcb57c80239ed00f170d4c2fd4\"",
+        "sha256": "cee3ff0da5facba41680ba7ab006952b183ace28c1ef5d1312ff64dba483b909"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/component-project.yaml": {
+        "etag": "W/\"29ed02fa0f081009a38cd79afc296251bf21d065473904738bba33d3e0ca3bdc\"",
+        "sha256": "8a88f3ae7768f852168d73db116493b9d593185842dd16bc54249e37a60d4c18"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/constraint-violation-error.yaml": {
+        "etag": "W/\"1dbed2fc974149451c8e6905ae4075734598fb1f9f5c0240eca75a2b8527bec5\"",
+        "sha256": "12f2ea2f42a0b9d2e06fa79d456e7d72f407d61e9d71c53a8ef390d980680a62"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/hashes.yaml": {
+        "etag": "W/\"1de621505277ffd311b45f01c2eb164749245125203f04355c23a23871d6e0e7\"",
+        "sha256": "a6827d043e9d2a4e069accccd7f8209fecd0bc8b690f6162e3a035e68dc5d80e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/invalid-cel-expression-problem-details.yaml": {
+        "etag": "W/\"143e27ac00684de31e7a93ee57fc9ea072975f7af49327e440e361697345d863\"",
+        "sha256": "1002b7ac36d71bb7486d8a8767102742b1ee425257cd6fef64fef93e65faf031"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/invalid-request-problem-details.yaml": {
+        "etag": "W/\"da2731722147f2049de2af4d59a55036298fe2b337f12bf76ebdd1bd17483dbe\"",
+        "sha256": "45023f7170e01f5e5361a25c097c26eeac332db68460db448a4a55389595050d"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/invalid-sort-field-problem-details.yaml": {
+        "etag": "W/\"05644f3549cbf0ecc2978db6a0df6e3d9db2c2f8c34dfcb5f44f75e447303a3c\"",
+        "sha256": "2a444f7bdd1c5dd2dcf07526a84cc940e4ee473272718a5c09428e6a7f888105"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/json-schema-validation-error.yaml": {
+        "etag": "W/\"6fd7477756a988b1422ebe5ee558b23eb4f0ebd9d6a5960e86d7881f586f0b9b\"",
+        "sha256": "9b1c4669f6732275b766a783a02766ae614929133d6fb8b854d3a67cbb58354a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/json-schema-validation-problem-details.yaml": {
+        "etag": "W/\"a245d4ea49dfed6eec18e9ed7f5f245b098e5a4fb0d72a87545a710f9f88e123\"",
+        "sha256": "030bb0b36394fca8d52bae168a5ac4ae633656e8d456469fa69a25d1fff0f222"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/license.yaml": {
+        "etag": "W/\"958c93709bf628ad722267c4e9b894943bd6b0bd6626e28320638dbc71b28dc6\"",
+        "sha256": "b559a37de160cd78e63cb94e5dbd732d48b84de2c6bb1e046d324399e6091817"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/organizational-contact.yaml": {
+        "etag": "W/\"e1668646b122ec72ef99c3b6f9e27249ef1817e66b210cba8d85a45bdd80d7e9\"",
+        "sha256": "a3bda2ca8317aaa394cfcaef432f191efdf8153529eb914d7c06d6ea982161fb"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/organizational-entity.yaml": {
+        "etag": "W/\"5f00b329869911172331244f5424f7e928ef7841b3b01f4938ed751cc31ed583\"",
+        "sha256": "83157490d46c44627249cc216d1d792ce97b7e86e3ec7c81dcfb4b962940609e"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/paginated-response.yaml": {
+        "etag": "W/\"0c176dba30cb51dac682e85e2207523b5de3714b3119889d0ff55266630f4da0\"",
+        "sha256": "c9b96f233ca8e7771762c9193be18bd5d6ff0782a7608156ba80cc99060c7b1a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/problem-details.yaml": {
+        "etag": "W/\"5ebfd5220b6819485b098653add45887c86889da19ec60614f36925d037181a4\"",
+        "sha256": "95acff230da494aae05601340704500b73d5e6e314af194cb002a548c1b28cfb"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/project-state.yaml": {
+        "etag": "W/\"279c0b57e9ebb2cee6c3faaad365b532c7c273fc62f89d884aa611a580104d5d\"",
+        "sha256": "ea2775dd6099a443fae880b109de6bb29ff57360134c48e6123e9d414492095a"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/scope.yaml": {
+        "etag": "W/\"784acfb5fa94a6a3ca24715d1ffb84c39e1ffcfd45151fe08f48ecd2f9447781\"",
+        "sha256": "83c808667307f7d14f544d5743e6a8d8bdc7788b2827d335835448a7e846760d"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/service-account-name.yaml": {
+        "etag": "W/\"be82bf48c3a84d533677b64c71a662b8901d20b60e8f80367e89ae1f5910f76b\"",
+        "sha256": "a7773bfac1f9442eda578bc758a90af9cdc2a2af55d8122a72ca5b580a53174b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/sort-direction.yaml": {
+        "etag": "W/\"367a6ddf813919f203c1516b158eee7427a53849901a9137b959436ff2cb6601\"",
+        "sha256": "7c2e4051948fae6a8957e272deaf3f388b99cf2948c303996c2fecd6adde260b"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/timestamp.yaml": {
+        "etag": "W/\"d85cac01e7f4ea9489fbd662979eaa418953289e4f572c942c0f6f8aa5c164f8\"",
+        "sha256": "f192f2aeae5c94e63ca3f8f838f4ac1b051abc79c200356bc4022940a31f4d50"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/total-count-type.yaml": {
+        "etag": "W/\"1e6580d22f37c46eabfefbc905bf9343d82c64ce955bca71a697465b91fcdeeb\"",
+        "sha256": "e2780de100a267600b321f77e97e3fc945b63dd7e75b5c55c951832144a597f6"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/total-count.yaml": {
+        "etag": "W/\"1be8a0e81267c66969c7eb9ffb547676e8f7714a61bf0369d4e49b46ef4c8af4\"",
+        "sha256": "6f2319e790d12c9c7761b8896541c3ef96a34b376f6f8a850b35d9b025598028"
+      },
+      "https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/shared/schemas/workload-identity-provider-name.yaml": {
+        "etag": "W/\"fc3842fe0416c00ffea754067ea521e6c791d1d2e59acc36eb1ce945392f8df0\"",
+        "sha256": "4f818bb5837fcce514042991de41b3fd778f94263a29a2103a7a05b799f1523c"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

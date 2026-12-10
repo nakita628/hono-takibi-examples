@@ -22,7 +22,6 @@ Base URLs:
 |Scope|Scope Description|
 |---|---|
 |communication_preferences.read||
-|communication_preferences.read_write||
 |communication_preferences.statuses.batch.read||
 |communication_preferences.statuses.batch.write||
 |communication_preferences.write||
@@ -348,7 +347,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read_write ), oauth2 ( Scopes: communication_preferences.read )
+oauth2 ( Scopes: communication_preferences.read )
 </aside>
 
 ## Unsubscribe a contact from all subscriptions
@@ -406,78 +405,10 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read_write ), oauth2 ( Scopes: communication_preferences.write )
+oauth2 ( Scopes: communication_preferences.write )
 </aside>
 
 <h1 id="communication-preferences-subscriptions-status">Status</h1>
-
-## Generate subscription links
-
-<a id="opIdpost-/communication-preferences/2026-09/links/generate_/communication-preferences/v4/links/generate"></a>
-
-> Code samples
-
-```bash
-curl 'https://api.hubapi.com/communication-preferences/2026-09/links/generate?channel=' \
-  -X POST \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d 'null'
-```
-
-`POST /communication-preferences/2026-09/links/generate`
-
-Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-
-> Body parameter
-
-```json
-null
-```
-
-<h3 id="generate-subscription-links-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|channel|query|string|true|The communication channel for which the links are generated. Currently, only 'EMAIL' is supported.|
-|businessUnitId|query|integer(int64)|false|The ID of the business unit for which the links are generated. It is an optional parameter and defaults to 0.|
-|body|body|[LinkGenerationRequest](#schemalinkgenerationrequest)|true|none|
-|» language|body|string|false|The language in which the generated link should be presented, represented as a string.|
-|» subscriberIdString|body|string|true|A string representing the unique identifier of the subscriber. This property is required.|
-|» subscriptionId|body|integer(int64)|false|The unique identifier for the subscription, represented as an integer in int64 format.|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|channel|EMAIL|
-
-> Example responses
-
-> 200 Response
-
-```json
-null
-```
-
-> default Response
-
-```json
-null
-```
-
-<h3 id="generate-subscription-links-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|successful operation|[LinkGenerationResponse](#schemalinkgenerationresponse)|
-|default|Default|An error occurred.|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read communication_preferences.write ), oauth2 ( Scopes: communication_preferences.read_write )
-</aside>
 
 ## Get subscription preferences for a specific contact
 
@@ -532,7 +463,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read_write ), oauth2 ( Scopes: communication_preferences.read )
+oauth2 ( Scopes: communication_preferences.read )
 </aside>
 
 ## Update a contact's subscription status
@@ -611,7 +542,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read_write ), oauth2 ( Scopes: communication_preferences.write )
+oauth2 ( Scopes: communication_preferences.write )
 </aside>
 
 ## Retrieve a contact's unsubscribed status
@@ -668,7 +599,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: communication_preferences.read_write ), oauth2 ( Scopes: communication_preferences.read )
+oauth2 ( Scopes: communication_preferences.read )
 </aside>
 
 # Schemas
@@ -1054,45 +985,6 @@ Represents detailed information about an error that occurred in the API. This co
 |in|string|false|none|The name of the field or parameter in which the error was found.|
 |message|string|true|none|A human readable message describing the error along with remediation steps where appropriate|
 |subCategory|string|false|none|A specific category that contains more specific detail about the error|
-
-<h2 id="tocS_LinkGenerationRequest">LinkGenerationRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemalinkgenerationrequest"></a>
-<a id="schema_LinkGenerationRequest"></a>
-<a id="tocSlinkgenerationrequest"></a>
-<a id="tocslinkgenerationrequest"></a>
-
-```json
-null
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|language|string|false|none|The language in which the generated link should be presented, represented as a string.|
-|subscriberIdString|string|true|none|A string representing the unique identifier of the subscriber. This property is required.|
-|subscriptionId|integer(int64)|false|none|The unique identifier for the subscription, represented as an integer in int64 format.|
-
-<h2 id="tocS_LinkGenerationResponse">LinkGenerationResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemalinkgenerationresponse"></a>
-<a id="schema_LinkGenerationResponse"></a>
-<a id="tocSlinkgenerationresponse"></a>
-<a id="tocslinkgenerationresponse"></a>
-
-```json
-null
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|managePreferencesUrl|string|true|none|The URL where the subscriber can manage their communication preferences.|
-|subscriberIdString|string|true|none|A string representing the unique identifier of the subscriber.|
-|unsubscribeAllUrl|string|true|none|A string containing the URL for unsubscribing the subscriber from all communications.|
-|unsubscribeSingleUrl|string|false|none|A string containing the URL to unsubscribe the subscriber from a single communication.|
 
 <h2 id="tocS_PartialPublicStatusRequest">PartialPublicStatusRequest</h2>
 <!-- backwards compatibility -->

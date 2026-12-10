@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1904); each app's `generated.json` has the version of each document. 2056 documents: 2021 with no errors, 31 with errors, 4 not checked.
+Generated with hono-takibi 0.35.26 (41), 0.35.25 (43), 0.35.24 (39), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1891); each app's `generated.json` has the version of each document. 2059 documents: 2024 with no errors, 31 with errors, 4 not checked.
 
 ## Errors
 
@@ -21,7 +21,7 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 | [vonage](../apps/vonage) · media | 18 | `hooks/*`, `rpc.ts` | TS2345 ×18 | spec: the paths are written `/:id` (a colon, not `{id}`) |
 | [grafana](../apps/grafana) | 14 | `hooks/*`, `rpc.ts` | TS2345 ×10, TS2769 ×4 | spec: the path is written `/reports/images/:image` (a colon, not `{image}`) |
 | [keycloak](../apps/keycloak) | 12 | `hooks/*` | TS2769 ×12 | [#511](https://github.com/nakita628/hono-takibi/issues/511) |
-| [ogcapi-edr](../apps/ogcapi-edr) | 10 | `hooks/*`, `rpc.ts` | TS2345 ×10 | [#697](https://github.com/nakita628/hono-takibi/issues/697) |
+| [mongodb-atlas](../apps/mongodb-atlas) | 5 | `routes.ts` | TS2502 ×2, TS2456 ×2, TS2448 ×1 | [#402](https://github.com/nakita628/hono-takibi/issues/402) |
 | [algolia](../apps/algolia) | 4 | `index.ts`, `hooks/*`, `client.ts` | TS2589 ×4 | deep types (TS2589) |
 | [apis-guru-misc](../apps/apis-guru-misc) · maif-otoroshi | 4 | `hooks/*` | TS2769 ×4 | [#511](https://github.com/nakita628/hono-takibi/issues/511) |
 | [binance-spot](../apps/binance-spot) | 4 | `hooks/*` | TS2769 ×4 | [#511](https://github.com/nakita628/hono-takibi/issues/511) |
@@ -113,6 +113,7 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 - [dbt-cloud](../apps/dbt-cloud)
 - [deepgram](../apps/deepgram)
 - [deepl](../apps/deepl)
+- [dependency-track](../apps/dependency-track)
 - [deutschebahn](../apps/deutschebahn): reisezentren
 - [digitalocean](../apps/digitalocean)
 - [directus](../apps/directus)
@@ -132,6 +133,7 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 - [figma](../apps/figma)
 - [filerise](../apps/filerise)
 - [firecrawl](../apps/firecrawl)
+- [firefly-iii](../apps/firefly-iii)
 - [firezone](../apps/firezone)
 - [fluss-gateway](../apps/fluss-gateway)
 - [fly-machines](../apps/fly-machines)
@@ -215,7 +217,6 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 - [mistral](../apps/mistral)
 - [modern-treasury](../apps/modern-treasury)
 - [mollie](../apps/mollie)
-- [mongodb-atlas](../apps/mongodb-atlas)
 - [n8n](../apps/n8n)
 - [nango](../apps/nango)
 - [navidrome](../apps/navidrome)
@@ -232,6 +233,7 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 - [novu](../apps/novu)
 - [nytimes](../apps/nytimes): archive, article-search, books-api, community, geo-api, most-popular-api, movie-reviews, semantic-api, times-tags, timeswire, top-stories
 - [octobox](../apps/octobox)
+- [ogcapi-edr](../apps/ogcapi-edr)
 - [ollama](../apps/ollama)
 - [onepassword-connect](../apps/onepassword-connect)
 - [open-banking-uk-aisp](../apps/open-banking-uk-aisp)
@@ -286,6 +288,7 @@ Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17
 - [revolut-merchant](../apps/revolut-merchant)
 - [riot](../apps/riot)
 - [rocket-chat](../apps/rocket-chat): authentication, content-management, integrations, marketplace-apps, messaging, miscellaneous, notifications, omnichannel, rooms, settings, statistics, user-management
+- [seerr](../apps/seerr)
 - [sendgrid](../apps/sendgrid)
 - [sentry](../apps/sentry)
 - [sftpgo](../apps/sftpgo)

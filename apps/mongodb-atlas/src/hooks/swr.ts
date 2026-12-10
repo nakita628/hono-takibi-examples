@@ -6116,6 +6116,126 @@ export function usePatchApiAtlasV2GroupsGroupIdBackupExportBucketsExportBucketId
   }
 }
 
+export function getGetApiAtlasV2GroupsGroupIdBackupScheduleKey(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+) {
+  return ['api', '/api/atlas/v2/groups/:groupId/backup/schedule', args] as const
+}
+
+export function useGetApiAtlasV2GroupsGroupIdBackupSchedule<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAtlasV2GroupsGroupIdBackupScheduleKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiAtlasV2GroupsGroupIdBackupSchedule<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAtlasV2GroupsGroupIdBackupScheduleKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.atlas.v2.groups)[':groupId']['backup']['schedule']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.atlas.v2.groups[':groupId'].backup.schedule.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetApiAtlasV2GroupsGroupIdBackupCompliancePolicyKey(
   args: InferRequestType<
     (typeof client.api.atlas.v2.groups)[':groupId']['backupCompliancePolicy']['$get']
@@ -42731,6 +42851,108 @@ export function useImmutableGetApiAtlasV2OrgsOrgIdAssociatedInvoices<TError = un
         parseResponse(
           client.api.atlas.v2.orgs[':orgId'].associatedInvoices.$get(args, clientOptions),
         ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiAtlasV2OrgsOrgIdBackupScheduleKey(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+) {
+  return ['api', '/api/atlas/v2/orgs/:orgId/backup/schedule', args] as const
+}
+
+export function useGetApiAtlasV2OrgsOrgIdBackupSchedule<TError = unknown>(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAtlasV2OrgsOrgIdBackupScheduleKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiAtlasV2OrgsOrgIdBackupSchedule<TError = unknown>(
+  args: InferRequestType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAtlasV2OrgsOrgIdBackupScheduleKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.atlas.v2.orgs)[':orgId']['backup']['schedule']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.atlas.v2.orgs[':orgId'].backup.schedule.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }

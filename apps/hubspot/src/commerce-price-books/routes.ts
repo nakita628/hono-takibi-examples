@@ -42,14 +42,15 @@ const PriceUpdateEntrySchema = z
         example: null,
       }),
     price: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.',
         example: null,
       }),
   })
-  .openapi({ required: ['currencyCode', 'price'], example: null })
+  .openapi({ required: ['currencyCode'], example: null })
   .openapi('PriceUpdateEntry')
 
 const PricingUpdateRequestSchema = z
@@ -75,14 +76,27 @@ const PriceBookItemUpdateRequestSchema = z
         example: null,
       }),
     billingFrequency: z
-      .looseObject({})
+      .enum([
+        'ANNUALLY',
+        'BIWEEKLY',
+        'MONTHLY',
+        'PER_FIVE_YEARS',
+        'PER_FOUR_YEARS',
+        'PER_SIX_MONTHS',
+        'PER_THREE_YEARS',
+        'PER_TWO_YEARS',
+        'QUARTERLY',
+        'WEEKLY',
+      ])
+      .exactOptional()
       .openapi({
         description:
           'An object specifying the frequency at which billing occurs for the price book item.',
         example: null,
       }),
     billingPeriod: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object specifying the period over which billing occurs for the price book item.',
@@ -97,16 +111,14 @@ const PriceBookItemUpdateRequestSchema = z
       }),
     pricing: PricingUpdateRequestSchema.exactOptional(),
     status: z
-      .looseObject({})
+      .enum(['active', 'inactive'])
+      .exactOptional()
       .openapi({
         description: 'An object indicating the current status of the price book item.',
         example: null,
       }),
   })
-  .openapi({
-    required: ['billingFrequency', 'billingPeriod', 'customProperties', 'status'],
-    example: null,
-  })
+  .openapi({ required: ['customProperties'], example: null })
   .openapi('PriceBookItemUpdateRequest')
 
 const PriceBookItemBatchUpdateInputSchema = z
@@ -847,13 +859,15 @@ const PriceBookUpdateRequestSchema = z
         example: null,
       }),
     description: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the description of the price book to be updated.',
         example: null,
       }),
     name: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the name of the price book to be updated.',
         example: null,
@@ -866,7 +880,7 @@ const PriceBookUpdateRequestSchema = z
         example: null,
       }),
   })
-  .openapi({ required: ['customProperties', 'description', 'name'], example: null })
+  .openapi({ required: ['customProperties'], example: null })
   .openapi('PriceBookUpdateRequest')
 
 const PriceBookValidateResponseSchema = z

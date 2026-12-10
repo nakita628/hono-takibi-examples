@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postScaDevicesRoute,
   deleteScaDevicesDeviceIdRoute,
   patchScaDevicesDeviceIdRoute,
   postScaDevicesDeviceIdScaAssociationsRoute,
-  postScaDevicesRoute,
 } from '../routes'
 
 export const postScaDevicesRouteHandler: RouteHandler<typeof postScaDevicesRoute> = async (c) => {

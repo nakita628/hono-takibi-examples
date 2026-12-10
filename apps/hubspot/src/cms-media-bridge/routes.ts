@@ -523,6 +523,7 @@ const AddNumbersSchema: z.ZodType<AddNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -549,6 +550,7 @@ const AddNumbersSchema: z.ZodType<AddNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -697,6 +699,7 @@ const SubtractNumbersSchema: z.ZodType<SubtractNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -723,6 +726,7 @@ const SubtractNumbersSchema: z.ZodType<SubtractNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -871,6 +875,7 @@ const MultiplyNumbersSchema: z.ZodType<MultiplyNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -897,6 +902,7 @@ const MultiplyNumbersSchema: z.ZodType<MultiplyNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1045,6 +1051,7 @@ const DivideNumbersSchema: z.ZodType<DivideNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1071,6 +1078,7 @@ const DivideNumbersSchema: z.ZodType<DivideNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1212,6 +1220,7 @@ const RoundDownNumbersSchema: z.ZodType<RoundDownNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1238,6 +1247,7 @@ const RoundDownNumbersSchema: z.ZodType<RoundDownNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1379,6 +1389,7 @@ const RoundUpNumbersSchema: z.ZodType<RoundUpNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1405,6 +1416,7 @@ const RoundUpNumbersSchema: z.ZodType<RoundUpNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1546,6 +1558,7 @@ const RoundNearestNumbersSchema: z.ZodType<RoundNearestNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1572,6 +1585,7 @@ const RoundNearestNumbersSchema: z.ZodType<RoundNearestNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1713,6 +1727,7 @@ const UpperCaseSchema: z.ZodType<UpperCaseType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1739,6 +1754,7 @@ const UpperCaseSchema: z.ZodType<UpperCaseType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -1880,6 +1896,7 @@ const LowerCaseSchema: z.ZodType<LowerCaseType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -1906,6 +1923,7 @@ const LowerCaseSchema: z.ZodType<LowerCaseType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -2046,6 +2064,7 @@ const UrlEncodeSchema: z.ZodType<UrlEncodeType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -2072,6 +2091,7 @@ const UrlEncodeSchema: z.ZodType<UrlEncodeType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -2189,6 +2209,7 @@ const ConcatStringsSchema: z.ZodType<ConcatStringsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -2215,6 +2236,7 @@ const ConcatStringsSchema: z.ZodType<ConcatStringsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -2356,6 +2378,7 @@ const ContainsSchema: z.ZodType<ContainsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -2382,6 +2405,7 @@ const ContainsSchema: z.ZodType<ContainsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -2500,6 +2524,7 @@ const ContainsSchema: z.ZodType<ContainsType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -2526,6 +2551,7 @@ const ContainsSchema: z.ZodType<ContainsType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'The string within which the presence of another string is being checked.',
@@ -2648,6 +2674,7 @@ const BeginsWithSchema: z.ZodType<BeginsWithType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -2674,6 +2701,7 @@ const BeginsWithSchema: z.ZodType<BeginsWithType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -2791,6 +2819,7 @@ const BeginsWithSchema: z.ZodType<BeginsWithType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -2817,6 +2846,7 @@ const BeginsWithSchema: z.ZodType<BeginsWithType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -2939,6 +2969,7 @@ const NumberToStringSchema: z.ZodType<NumberToStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -2965,6 +2996,7 @@ const NumberToStringSchema: z.ZodType<NumberToStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -3106,6 +3138,7 @@ const ParseNumberSchema: z.ZodType<ParseNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -3132,6 +3165,7 @@ const ParseNumberSchema: z.ZodType<ParseNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -3273,6 +3307,7 @@ const FetchExchangeRateSchema: z.ZodType<FetchExchangeRateType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -3299,6 +3334,7 @@ const FetchExchangeRateSchema: z.ZodType<FetchExchangeRateType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -3440,6 +3476,7 @@ const FetchCurrencyDecimalPlacesSchema: z.ZodType<FetchCurrencyDecimalPlacesType
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -3466,6 +3503,7 @@ const FetchCurrencyDecimalPlacesSchema: z.ZodType<FetchCurrencyDecimalPlacesType
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -3687,6 +3725,7 @@ const IsPortalEnabledCurrencySchema: z.ZodType<IsPortalEnabledCurrencyType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -3713,6 +3752,7 @@ const IsPortalEnabledCurrencySchema: z.ZodType<IsPortalEnabledCurrencyType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -3892,6 +3932,7 @@ const DatedExchangeRateSchema: z.ZodType<DatedExchangeRateType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -3918,6 +3959,7 @@ const DatedExchangeRateSchema: z.ZodType<DatedExchangeRateType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4059,6 +4101,7 @@ const PipelineProbabilitySchema: z.ZodType<PipelineProbabilityType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4085,6 +4128,7 @@ const PipelineProbabilitySchema: z.ZodType<PipelineProbabilityType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4226,6 +4270,7 @@ const MaxNumbersSchema: z.ZodType<MaxNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4252,6 +4297,7 @@ const MaxNumbersSchema: z.ZodType<MaxNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4393,6 +4439,7 @@ const MinNumbersSchema: z.ZodType<MinNumbersType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4419,6 +4466,7 @@ const MinNumbersSchema: z.ZodType<MinNumbersType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4561,6 +4609,7 @@ const LessThanSchema: z.ZodType<LessThanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4587,6 +4636,7 @@ const LessThanSchema: z.ZodType<LessThanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4728,6 +4778,7 @@ const LessThanOrEqualSchema: z.ZodType<LessThanOrEqualType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4754,6 +4805,7 @@ const LessThanOrEqualSchema: z.ZodType<LessThanOrEqualType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -4895,6 +4947,7 @@ const MoreThanSchema: z.ZodType<MoreThanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -4921,6 +4974,7 @@ const MoreThanSchema: z.ZodType<MoreThanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5062,6 +5116,7 @@ const MoreThanOrEqualSchema: z.ZodType<MoreThanOrEqualType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5088,6 +5143,7 @@ const MoreThanOrEqualSchema: z.ZodType<MoreThanOrEqualType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5230,6 +5286,7 @@ const NumberEqualsSchema: z.ZodType<NumberEqualsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5256,6 +5313,7 @@ const NumberEqualsSchema: z.ZodType<NumberEqualsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5397,6 +5455,7 @@ const StringEqualsSchema: z.ZodType<StringEqualsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5423,6 +5482,7 @@ const StringEqualsSchema: z.ZodType<StringEqualsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5563,6 +5623,7 @@ const IsPipelineStageClosedSchema: z.ZodType<IsPipelineStageClosedType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5589,6 +5650,7 @@ const IsPipelineStageClosedSchema: z.ZodType<IsPipelineStageClosedType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5731,6 +5793,7 @@ const NotSchema: z.ZodType<NotType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5757,6 +5820,7 @@ const NotSchema: z.ZodType<NotType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -5899,6 +5963,7 @@ const DateSchema: z.ZodType<DateType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -5925,6 +5990,7 @@ const DateSchema: z.ZodType<DateType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6066,6 +6132,7 @@ const MonthSchema: z.ZodType<MonthType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6092,6 +6159,7 @@ const MonthSchema: z.ZodType<MonthType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6232,6 +6300,7 @@ const YearSchema: z.ZodType<YearType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6258,6 +6327,7 @@ const YearSchema: z.ZodType<YearType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6425,6 +6495,7 @@ const TimeBetweenSchema: z.ZodType<TimeBetweenType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6451,6 +6522,7 @@ const TimeBetweenSchema: z.ZodType<TimeBetweenType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6591,6 +6663,7 @@ const TimeBetweenSkipWeekendsSchema: z.ZodType<TimeBetweenSkipWeekendsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6617,6 +6690,7 @@ const TimeBetweenSkipWeekendsSchema: z.ZodType<TimeBetweenSkipWeekendsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6759,6 +6833,7 @@ const PeriodToMonthsSchema: z.ZodType<PeriodToMonthsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6785,6 +6860,7 @@ const PeriodToMonthsSchema: z.ZodType<PeriodToMonthsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -6926,6 +7002,7 @@ const PeriodToWeeksSchema: z.ZodType<PeriodToWeeksType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -6952,6 +7029,7 @@ const PeriodToWeeksSchema: z.ZodType<PeriodToWeeksType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -7101,6 +7179,7 @@ const AndSchema: z.ZodType<AndType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -7127,6 +7206,7 @@ const AndSchema: z.ZodType<AndType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -7274,6 +7354,7 @@ const OrSchema: z.ZodType<OrType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -7300,6 +7381,7 @@ const OrSchema: z.ZodType<OrType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -7448,6 +7530,7 @@ const XorSchema: z.ZodType<XorType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -7474,6 +7557,7 @@ const XorSchema: z.ZodType<XorType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -7613,6 +7697,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -7639,6 +7724,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -7745,6 +7831,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -7771,6 +7858,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'The expression to evaluate if the condition is true.',
@@ -7871,6 +7959,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -7897,6 +7986,7 @@ const IfStringSchema: z.ZodType<IfStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -8035,6 +8125,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -8061,6 +8152,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -8167,6 +8259,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -8193,6 +8286,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'An expression that is evaluated if the condition is true.',
@@ -8293,6 +8387,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -8319,6 +8414,7 @@ const IfNumberSchema: z.ZodType<IfNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -8458,6 +8554,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -8484,6 +8581,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -8590,6 +8688,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -8616,6 +8715,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'The expression that is executed if the condition evaluates to true.',
@@ -8716,6 +8816,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -8742,6 +8843,7 @@ const IfBooleanSchema: z.ZodType<IfBooleanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -8882,6 +8984,7 @@ const IsPresentSchema: z.ZodType<IsPresentType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -8908,6 +9011,7 @@ const IsPresentSchema: z.ZodType<IsPresentType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -9047,6 +9151,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -9073,6 +9178,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -9174,6 +9280,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -9200,6 +9307,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -9308,6 +9416,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -9334,6 +9443,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -9446,6 +9556,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -9472,6 +9583,7 @@ const IfChainStringSchema: z.ZodType<IfChainStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -9603,6 +9715,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -9629,6 +9742,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -9730,6 +9844,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -9756,6 +9871,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -9863,6 +9979,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -9889,6 +10006,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10001,6 +10119,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10027,6 +10146,7 @@ const IfChainNumberSchema: z.ZodType<IfChainNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10158,6 +10278,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10184,6 +10305,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10285,6 +10407,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -10311,6 +10434,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .exactOptional()
           .openapi({
@@ -10420,6 +10544,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10446,6 +10571,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10558,6 +10684,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10584,6 +10711,7 @@ const IfChainBooleanSchema: z.ZodType<IfChainBooleanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10717,6 +10845,7 @@ const HasEmailReplySchema: z.ZodType<HasEmailReplyType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10743,6 +10872,7 @@ const HasEmailReplySchema: z.ZodType<HasEmailReplyType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -10883,6 +11013,7 @@ const HasPlainTextEmailReplySchema: z.ZodType<HasPlainTextEmailReplyType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -10909,6 +11040,7 @@ const HasPlainTextEmailReplySchema: z.ZodType<HasPlainTextEmailReplyType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -11050,6 +11182,7 @@ const ExtractMostRecentEmailReplyHtmlSchema: z.ZodType<ExtractMostRecentEmailRep
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -11076,6 +11209,7 @@ const ExtractMostRecentEmailReplyHtmlSchema: z.ZodType<ExtractMostRecentEmailRep
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -11217,6 +11351,7 @@ const ExtractMostRecentEmailReplyTextSchema: z.ZodType<ExtractMostRecentEmailRep
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -11243,6 +11378,7 @@ const ExtractMostRecentEmailReplyTextSchema: z.ZodType<ExtractMostRecentEmailRep
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -11386,6 +11522,7 @@ const ExtractMostRecentPlainTextEmailReplySchema: z.ZodType<ExtractMostRecentPla
                   IsDayBasedIsoPeriodSchema,
                   IsMultipleOfSchema,
                   ValidateWhenSchema,
+                  IsAssociationPresentSchema,
                   CoalesceStringSchema,
                   CoalesceNumberSchema,
                   CoalesceBooleanSchema,
@@ -11412,6 +11549,7 @@ const ExtractMostRecentPlainTextEmailReplySchema: z.ZodType<ExtractMostRecentPla
                   IsValidEmailSchema,
                   TitleCaseSchema,
                   FormatPhoneNumberWithExtensionSchema,
+                  ExtractFirstUrlFromHtmlSchema,
                 ])
                 .openapi({ example: null }),
             )
@@ -11554,6 +11692,7 @@ const SetContainsStringSchema: z.ZodType<SetContainsStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -11580,6 +11719,7 @@ const SetContainsStringSchema: z.ZodType<SetContainsStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -11697,6 +11837,7 @@ const SetContainsStringSchema: z.ZodType<SetContainsStringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -11723,6 +11864,7 @@ const SetContainsStringSchema: z.ZodType<SetContainsStringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'The specific string that is being checked for presence within the set.',
@@ -11845,6 +11987,7 @@ const SetContainsAnyStringSchema: z.ZodType<SetContainsAnyStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -11871,6 +12014,7 @@ const SetContainsAnyStringSchema: z.ZodType<SetContainsAnyStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -11989,6 +12133,7 @@ const SetContainsAnyStringSchema: z.ZodType<SetContainsAnyStringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -12015,6 +12160,7 @@ const SetContainsAnyStringSchema: z.ZodType<SetContainsAnyStringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -12138,6 +12284,7 @@ const SetEqualsStringsSchema: z.ZodType<SetEqualsStringsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -12164,6 +12311,7 @@ const SetEqualsStringsSchema: z.ZodType<SetEqualsStringsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -12267,6 +12415,7 @@ const SetEqualsStringsSchema: z.ZodType<SetEqualsStringsType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -12293,6 +12442,7 @@ const SetEqualsStringsSchema: z.ZodType<SetEqualsStringsType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({ example: null }),
         value: z.boolean().exactOptional().openapi({ example: null }),
@@ -12405,6 +12555,7 @@ const SetUnionStringSchema: z.ZodType<SetUnionStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -12431,6 +12582,7 @@ const SetUnionStringSchema: z.ZodType<SetUnionStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -12551,6 +12703,7 @@ const SetDifferenceStringSchema: z.ZodType<SetDifferenceStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -12577,6 +12730,7 @@ const SetDifferenceStringSchema: z.ZodType<SetDifferenceStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -12736,6 +12890,7 @@ const FormatFullNameSchema: z.ZodType<FormatFullNameType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -12762,6 +12917,7 @@ const FormatFullNameSchema: z.ZodType<FormatFullNameType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -12903,6 +13059,7 @@ const FormatPhoneNumberSchema: z.ZodType<FormatPhoneNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -12929,6 +13086,7 @@ const FormatPhoneNumberSchema: z.ZodType<FormatPhoneNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -13070,6 +13228,7 @@ const FormatSearchablePhoneNumberSchema: z.ZodType<FormatSearchablePhoneNumberTy
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -13096,6 +13255,7 @@ const FormatSearchablePhoneNumberSchema: z.ZodType<FormatSearchablePhoneNumberTy
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -13234,6 +13394,7 @@ const SquareRootSchema: z.ZodType<SquareRootType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -13260,6 +13421,7 @@ const SquareRootSchema: z.ZodType<SquareRootType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -13401,6 +13563,7 @@ const PowerSchema: z.ZodType<PowerType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -13427,6 +13590,7 @@ const PowerSchema: z.ZodType<PowerType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -13568,6 +13732,7 @@ const SubstringSchema: z.ZodType<SubstringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -13594,6 +13759,7 @@ const SubstringSchema: z.ZodType<SubstringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -13712,6 +13878,7 @@ const SubstringSchema: z.ZodType<SubstringType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -13738,6 +13905,7 @@ const SubstringSchema: z.ZodType<SubstringType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description: 'The original string from which the substring will be extracted.',
@@ -13895,6 +14063,7 @@ const StringLengthSchema: z.ZodType<StringLengthType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -13921,6 +14090,7 @@ const StringLengthSchema: z.ZodType<StringLengthType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -14061,6 +14231,7 @@ const IsBlankSchema: z.ZodType<IsBlankType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -14087,6 +14258,7 @@ const IsBlankSchema: z.ZodType<IsBlankType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -14229,6 +14401,7 @@ const AddTimeSchema: z.ZodType<AddTimeType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -14255,6 +14428,7 @@ const AddTimeSchema: z.ZodType<AddTimeType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -14373,6 +14547,7 @@ const AddTimeSchema: z.ZodType<AddTimeType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -14399,6 +14574,7 @@ const AddTimeSchema: z.ZodType<AddTimeType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -14521,6 +14697,7 @@ const SubtractTimeSchema: z.ZodType<SubtractTimeType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -14547,6 +14724,7 @@ const SubtractTimeSchema: z.ZodType<SubtractTimeType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -14665,6 +14843,7 @@ const SubtractTimeSchema: z.ZodType<SubtractTimeType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -14691,6 +14870,7 @@ const SubtractTimeSchema: z.ZodType<SubtractTimeType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -14814,6 +14994,7 @@ const RegexMatchesSchema: z.ZodType<RegexMatchesType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -14840,6 +15021,7 @@ const RegexMatchesSchema: z.ZodType<RegexMatchesType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -14980,6 +15162,7 @@ const IsValidIsoPeriodSchema: z.ZodType<IsValidIsoPeriodType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15006,6 +15189,7 @@ const IsValidIsoPeriodSchema: z.ZodType<IsValidIsoPeriodType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -15146,6 +15330,7 @@ const IsMonthBasedIsoPeriodSchema: z.ZodType<IsMonthBasedIsoPeriodType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15172,6 +15357,7 @@ const IsMonthBasedIsoPeriodSchema: z.ZodType<IsMonthBasedIsoPeriodType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -15313,6 +15499,7 @@ const IsDayBasedIsoPeriodSchema: z.ZodType<IsDayBasedIsoPeriodType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15339,6 +15526,7 @@ const IsDayBasedIsoPeriodSchema: z.ZodType<IsDayBasedIsoPeriodType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -15480,6 +15668,7 @@ const IsMultipleOfSchema: z.ZodType<IsMultipleOfType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15506,6 +15695,7 @@ const IsMultipleOfSchema: z.ZodType<IsMultipleOfType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -15646,6 +15836,7 @@ const ValidateWhenSchema: z.ZodType<ValidateWhenType> = z
             IsDayBasedIsoPeriodSchema,
             IsMultipleOfSchema,
             ValidateWhenSchema,
+            IsAssociationPresentSchema,
             CoalesceStringSchema,
             CoalesceNumberSchema,
             CoalesceBooleanSchema,
@@ -15672,6 +15863,7 @@ const ValidateWhenSchema: z.ZodType<ValidateWhenType> = z
             IsValidEmailSchema,
             TitleCaseSchema,
             FormatPhoneNumberWithExtensionSchema,
+            ExtractFirstUrlFromHtmlSchema,
           ])
           .openapi({
             description:
@@ -15780,6 +15972,7 @@ const ValidateWhenSchema: z.ZodType<ValidateWhenType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15806,6 +15999,7 @@ const ValidateWhenSchema: z.ZodType<ValidateWhenType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -15847,6 +16041,154 @@ const ValidateWhenSchema: z.ZodType<ValidateWhenType> = z
       }),
   )
   .openapi('ValidateWhen')
+
+const IsAssociationPresentSchema: z.ZodType<IsAssociationPresentType> = z
+  .lazy(() =>
+    z
+      .object({
+        inputs: z
+          .array(
+            z
+              .xor([
+                ConstantBooleanSchema,
+                ConstantNumberSchema,
+                ConstantStringSchema,
+                BooleanPropertyVariableSchema,
+                StringPropertyVariableSchema,
+                NumberPropertyVariableSchema,
+                TimestampOfPropertyVariableSchema,
+                BooleanTargetPropertyVariableSchema,
+                StringTargetPropertyVariableSchema,
+                NumberTargetPropertyVariableSchema,
+                TimestampOfTargetPropertyVariableSchema,
+                AddNumbersSchema,
+                SubtractNumbersSchema,
+                MultiplyNumbersSchema,
+                DivideNumbersSchema,
+                RoundDownNumbersSchema,
+                RoundUpNumbersSchema,
+                RoundNearestNumbersSchema,
+                UpperCaseSchema,
+                LowerCaseSchema,
+                UrlEncodeSchema,
+                ConcatStringsSchema,
+                ContainsSchema,
+                BeginsWithSchema,
+                NumberToStringSchema,
+                ParseNumberSchema,
+                FetchExchangeRateSchema,
+                FetchCurrencyDecimalPlacesSchema,
+                FetchSingleCurrencyPortalCurrencySchema,
+                FetchPortalHomeCurrencySchema,
+                IsPortalEnabledCurrencySchema,
+                IsPortalMulticurrencyEnabledSchema,
+                DatedExchangeRateSchema,
+                PipelineProbabilitySchema,
+                MaxNumbersSchema,
+                MinNumbersSchema,
+                LessThanSchema,
+                LessThanOrEqualSchema,
+                MoreThanSchema,
+                MoreThanOrEqualSchema,
+                NumberEqualsSchema,
+                StringEqualsSchema,
+                IsPipelineStageClosedSchema,
+                NotSchema,
+                DateSchema,
+                MonthSchema,
+                YearSchema,
+                NowSchema,
+                TimeBetweenSchema,
+                TimeBetweenSkipWeekendsSchema,
+                PeriodToMonthsSchema,
+                PeriodToWeeksSchema,
+                AndSchema,
+                OrSchema,
+                XorSchema,
+                IfStringSchema,
+                IfNumberSchema,
+                IfBooleanSchema,
+                IsPresentSchema,
+                IfChainStringSchema,
+                IfChainNumberSchema,
+                IfChainBooleanSchema,
+                HasEmailReplySchema,
+                HasPlainTextEmailReplySchema,
+                ExtractMostRecentEmailReplyHtmlSchema,
+                ExtractMostRecentEmailReplyTextSchema,
+                ExtractMostRecentPlainTextEmailReplySchema,
+                SetContainsStringSchema,
+                SetContainsAnyStringSchema,
+                SetEqualsStringsSchema,
+                SetUnionStringSchema,
+                SetDifferenceStringSchema,
+                IsEngagementTypeSchema,
+                FormatFullNameSchema,
+                FormatPhoneNumberSchema,
+                FormatSearchablePhoneNumberSchema,
+                AbsoluteValueSchema,
+                SquareRootSchema,
+                PowerSchema,
+                SubstringSchema,
+                EulerSchema,
+                StringLengthSchema,
+                IsBlankSchema,
+                AddTimeSchema,
+                SubtractTimeSchema,
+                RegexMatchesSchema,
+                IsValidIsoPeriodSchema,
+                IsMonthBasedIsoPeriodSchema,
+                IsDayBasedIsoPeriodSchema,
+                IsMultipleOfSchema,
+                ValidateWhenSchema,
+                IsAssociationPresentSchema,
+                CoalesceStringSchema,
+                CoalesceNumberSchema,
+                CoalesceBooleanSchema,
+                GetStartTimeSchema,
+                ShiftDateSchema,
+                PortalTimezoneSchema,
+                AnyCharsMatchSchema,
+                AllCharsMatchSchema,
+                RemoveMatchingCharsSchema,
+                KeepMatchingCharsSchema,
+                TrimOuterCharsSchema,
+                TrimLeadingCharsSchema,
+                TrimTrailingCharsSchema,
+                ReplaceMatchingCharsSchema,
+                CollapseMatchingCharsSchema,
+                CountMatchingCharsSchema,
+                HsInternalNormalizedDomainSchema,
+                HsInternalNormalizedEmailSchema,
+                UrlExtractDomainSchema,
+                UrlExtractHostSchema,
+                IsValidUrlSchema,
+                NormalizeUrlSchema,
+                EmailExtractDomainSchema,
+                IsValidEmailSchema,
+                TitleCaseSchema,
+                FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
+              ])
+              .openapi({ example: null }),
+          )
+          .exactOptional()
+          .openapi({ example: null }),
+        operator: z
+          .literal('IS_ASSOCIATION_PRESENT')
+          .default('IS_ASSOCIATION_PRESENT')
+          .openapi({ example: null }),
+        propertyName: z.string().exactOptional().openapi({ example: null }),
+        value: z.boolean().exactOptional().openapi({ example: null }),
+      })
+      .openapi({
+        title: 'IS_ASSOCIATION_PRESENT',
+        required: ['operator'],
+        example: null,
+        'x-hubspot-sub-type-impl': true,
+      }),
+  )
+  .openapi('IsAssociationPresent')
 
 const CoalesceStringSchema: z.ZodType<CoalesceStringType> = z
   .lazy(() =>
@@ -15947,6 +16289,7 @@ const CoalesceStringSchema: z.ZodType<CoalesceStringType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -15973,6 +16316,7 @@ const CoalesceStringSchema: z.ZodType<CoalesceStringType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16115,6 +16459,7 @@ const CoalesceNumberSchema: z.ZodType<CoalesceNumberType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16141,6 +16486,7 @@ const CoalesceNumberSchema: z.ZodType<CoalesceNumberType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16283,6 +16629,7 @@ const CoalesceBooleanSchema: z.ZodType<CoalesceBooleanType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16309,6 +16656,7 @@ const CoalesceBooleanSchema: z.ZodType<CoalesceBooleanType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16451,6 +16799,7 @@ const GetStartTimeSchema: z.ZodType<GetStartTimeType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16477,6 +16826,7 @@ const GetStartTimeSchema: z.ZodType<GetStartTimeType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16594,6 +16944,7 @@ const ShiftDateSchema: z.ZodType<ShiftDateType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16620,6 +16971,7 @@ const ShiftDateSchema: z.ZodType<ShiftDateType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16752,6 +17104,7 @@ const AnyCharsMatchSchema: z.ZodType<AnyCharsMatchType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16778,6 +17131,7 @@ const AnyCharsMatchSchema: z.ZodType<AnyCharsMatchType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -16898,6 +17252,7 @@ const AllCharsMatchSchema: z.ZodType<AllCharsMatchType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -16924,6 +17279,7 @@ const AllCharsMatchSchema: z.ZodType<AllCharsMatchType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17044,6 +17400,7 @@ const RemoveMatchingCharsSchema: z.ZodType<RemoveMatchingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17070,6 +17427,7 @@ const RemoveMatchingCharsSchema: z.ZodType<RemoveMatchingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17190,6 +17548,7 @@ const KeepMatchingCharsSchema: z.ZodType<KeepMatchingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17216,6 +17575,7 @@ const KeepMatchingCharsSchema: z.ZodType<KeepMatchingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17336,6 +17696,7 @@ const TrimOuterCharsSchema: z.ZodType<TrimOuterCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17362,6 +17723,7 @@ const TrimOuterCharsSchema: z.ZodType<TrimOuterCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17482,6 +17844,7 @@ const TrimLeadingCharsSchema: z.ZodType<TrimLeadingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17508,6 +17871,7 @@ const TrimLeadingCharsSchema: z.ZodType<TrimLeadingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17628,6 +17992,7 @@ const TrimTrailingCharsSchema: z.ZodType<TrimTrailingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17654,6 +18019,7 @@ const TrimTrailingCharsSchema: z.ZodType<TrimTrailingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17774,6 +18140,7 @@ const ReplaceMatchingCharsSchema: z.ZodType<ReplaceMatchingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17800,6 +18167,7 @@ const ReplaceMatchingCharsSchema: z.ZodType<ReplaceMatchingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -17920,6 +18288,7 @@ const CollapseMatchingCharsSchema: z.ZodType<CollapseMatchingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -17946,6 +18315,7 @@ const CollapseMatchingCharsSchema: z.ZodType<CollapseMatchingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18066,6 +18436,7 @@ const CountMatchingCharsSchema: z.ZodType<CountMatchingCharsType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18092,6 +18463,7 @@ const CountMatchingCharsSchema: z.ZodType<CountMatchingCharsType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18212,6 +18584,7 @@ const HsInternalNormalizedDomainSchema: z.ZodType<HsInternalNormalizedDomainType
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18238,6 +18611,7 @@ const HsInternalNormalizedDomainSchema: z.ZodType<HsInternalNormalizedDomainType
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18358,6 +18732,7 @@ const HsInternalNormalizedEmailSchema: z.ZodType<HsInternalNormalizedEmailType> 
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18384,6 +18759,7 @@ const HsInternalNormalizedEmailSchema: z.ZodType<HsInternalNormalizedEmailType> 
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18504,6 +18880,7 @@ const UrlExtractDomainSchema: z.ZodType<UrlExtractDomainType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18530,6 +18907,7 @@ const UrlExtractDomainSchema: z.ZodType<UrlExtractDomainType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18650,6 +19028,7 @@ const UrlExtractHostSchema: z.ZodType<UrlExtractHostType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18676,6 +19055,7 @@ const UrlExtractHostSchema: z.ZodType<UrlExtractHostType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18796,6 +19176,7 @@ const IsValidUrlSchema: z.ZodType<IsValidUrlType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18822,6 +19203,7 @@ const IsValidUrlSchema: z.ZodType<IsValidUrlType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -18939,6 +19321,7 @@ const NormalizeUrlSchema: z.ZodType<NormalizeUrlType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -18965,6 +19348,7 @@ const NormalizeUrlSchema: z.ZodType<NormalizeUrlType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19082,6 +19466,7 @@ const EmailExtractDomainSchema: z.ZodType<EmailExtractDomainType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -19108,6 +19493,7 @@ const EmailExtractDomainSchema: z.ZodType<EmailExtractDomainType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19228,6 +19614,7 @@ const IsValidEmailSchema: z.ZodType<IsValidEmailType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -19254,6 +19641,7 @@ const IsValidEmailSchema: z.ZodType<IsValidEmailType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19371,6 +19759,7 @@ const TitleCaseSchema: z.ZodType<TitleCaseType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -19397,6 +19786,7 @@ const TitleCaseSchema: z.ZodType<TitleCaseType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19514,6 +19904,7 @@ const FormatPhoneNumberWithExtensionSchema: z.ZodType<FormatPhoneNumberWithExten
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -19540,6 +19931,7 @@ const FormatPhoneNumberWithExtensionSchema: z.ZodType<FormatPhoneNumberWithExten
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19560,6 +19952,154 @@ const FormatPhoneNumberWithExtensionSchema: z.ZodType<FormatPhoneNumberWithExten
       }),
   )
   .openapi('FormatPhoneNumberWithExtension')
+
+const ExtractFirstUrlFromHtmlSchema: z.ZodType<ExtractFirstUrlFromHtmlType> = z
+  .lazy(() =>
+    z
+      .object({
+        inputs: z
+          .array(
+            z
+              .xor([
+                ConstantBooleanSchema,
+                ConstantNumberSchema,
+                ConstantStringSchema,
+                BooleanPropertyVariableSchema,
+                StringPropertyVariableSchema,
+                NumberPropertyVariableSchema,
+                TimestampOfPropertyVariableSchema,
+                BooleanTargetPropertyVariableSchema,
+                StringTargetPropertyVariableSchema,
+                NumberTargetPropertyVariableSchema,
+                TimestampOfTargetPropertyVariableSchema,
+                AddNumbersSchema,
+                SubtractNumbersSchema,
+                MultiplyNumbersSchema,
+                DivideNumbersSchema,
+                RoundDownNumbersSchema,
+                RoundUpNumbersSchema,
+                RoundNearestNumbersSchema,
+                UpperCaseSchema,
+                LowerCaseSchema,
+                UrlEncodeSchema,
+                ConcatStringsSchema,
+                ContainsSchema,
+                BeginsWithSchema,
+                NumberToStringSchema,
+                ParseNumberSchema,
+                FetchExchangeRateSchema,
+                FetchCurrencyDecimalPlacesSchema,
+                FetchSingleCurrencyPortalCurrencySchema,
+                FetchPortalHomeCurrencySchema,
+                IsPortalEnabledCurrencySchema,
+                IsPortalMulticurrencyEnabledSchema,
+                DatedExchangeRateSchema,
+                PipelineProbabilitySchema,
+                MaxNumbersSchema,
+                MinNumbersSchema,
+                LessThanSchema,
+                LessThanOrEqualSchema,
+                MoreThanSchema,
+                MoreThanOrEqualSchema,
+                NumberEqualsSchema,
+                StringEqualsSchema,
+                IsPipelineStageClosedSchema,
+                NotSchema,
+                DateSchema,
+                MonthSchema,
+                YearSchema,
+                NowSchema,
+                TimeBetweenSchema,
+                TimeBetweenSkipWeekendsSchema,
+                PeriodToMonthsSchema,
+                PeriodToWeeksSchema,
+                AndSchema,
+                OrSchema,
+                XorSchema,
+                IfStringSchema,
+                IfNumberSchema,
+                IfBooleanSchema,
+                IsPresentSchema,
+                IfChainStringSchema,
+                IfChainNumberSchema,
+                IfChainBooleanSchema,
+                HasEmailReplySchema,
+                HasPlainTextEmailReplySchema,
+                ExtractMostRecentEmailReplyHtmlSchema,
+                ExtractMostRecentEmailReplyTextSchema,
+                ExtractMostRecentPlainTextEmailReplySchema,
+                SetContainsStringSchema,
+                SetContainsAnyStringSchema,
+                SetEqualsStringsSchema,
+                SetUnionStringSchema,
+                SetDifferenceStringSchema,
+                IsEngagementTypeSchema,
+                FormatFullNameSchema,
+                FormatPhoneNumberSchema,
+                FormatSearchablePhoneNumberSchema,
+                AbsoluteValueSchema,
+                SquareRootSchema,
+                PowerSchema,
+                SubstringSchema,
+                EulerSchema,
+                StringLengthSchema,
+                IsBlankSchema,
+                AddTimeSchema,
+                SubtractTimeSchema,
+                RegexMatchesSchema,
+                IsValidIsoPeriodSchema,
+                IsMonthBasedIsoPeriodSchema,
+                IsDayBasedIsoPeriodSchema,
+                IsMultipleOfSchema,
+                ValidateWhenSchema,
+                IsAssociationPresentSchema,
+                CoalesceStringSchema,
+                CoalesceNumberSchema,
+                CoalesceBooleanSchema,
+                GetStartTimeSchema,
+                ShiftDateSchema,
+                PortalTimezoneSchema,
+                AnyCharsMatchSchema,
+                AllCharsMatchSchema,
+                RemoveMatchingCharsSchema,
+                KeepMatchingCharsSchema,
+                TrimOuterCharsSchema,
+                TrimLeadingCharsSchema,
+                TrimTrailingCharsSchema,
+                ReplaceMatchingCharsSchema,
+                CollapseMatchingCharsSchema,
+                CountMatchingCharsSchema,
+                HsInternalNormalizedDomainSchema,
+                HsInternalNormalizedEmailSchema,
+                UrlExtractDomainSchema,
+                UrlExtractHostSchema,
+                IsValidUrlSchema,
+                NormalizeUrlSchema,
+                EmailExtractDomainSchema,
+                IsValidEmailSchema,
+                TitleCaseSchema,
+                FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
+              ])
+              .openapi({ example: null }),
+          )
+          .exactOptional()
+          .openapi({ example: null }),
+        operator: z
+          .literal('EXTRACT_FIRST_URL_FROM_HTML')
+          .default('EXTRACT_FIRST_URL_FROM_HTML')
+          .openapi({ example: null }),
+        propertyName: z.string().exactOptional().openapi({ example: null }),
+        value: z.string().exactOptional().openapi({ example: null }),
+      })
+      .openapi({
+        title: 'EXTRACT_FIRST_URL_FROM_HTML',
+        required: ['operator'],
+        example: null,
+        'x-hubspot-sub-type-impl': true,
+      }),
+  )
+  .openapi('ExtractFirstUrlFromHtml')
 
 type AbsoluteValueType = {
   inputs?: (
@@ -19654,6 +20194,7 @@ type AbsoluteValueType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -19680,6 +20221,7 @@ type AbsoluteValueType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ABSOLUTE_VALUE'
   propertyName?: string
@@ -19785,6 +20327,7 @@ const AbsoluteValueSchema: z.ZodType<AbsoluteValueType> = z
                 IsDayBasedIsoPeriodSchema,
                 IsMultipleOfSchema,
                 ValidateWhenSchema,
+                IsAssociationPresentSchema,
                 CoalesceStringSchema,
                 CoalesceNumberSchema,
                 CoalesceBooleanSchema,
@@ -19811,6 +20354,7 @@ const AbsoluteValueSchema: z.ZodType<AbsoluteValueType> = z
                 IsValidEmailSchema,
                 TitleCaseSchema,
                 FormatPhoneNumberWithExtensionSchema,
+                ExtractFirstUrlFromHtmlSchema,
               ])
               .openapi({ example: null }),
           )
@@ -19946,6 +20490,7 @@ type AddNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -19972,6 +20517,7 @@ type AddNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ADD_NUMBERS'
   propertyName?: string
@@ -20071,6 +20617,7 @@ type AddTimeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20097,6 +20644,7 @@ type AddTimeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ADD_TIME'
   propertyName?: string
@@ -20192,6 +20740,7 @@ type AddTimeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20218,6 +20767,7 @@ type AddTimeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: number
 }
 
@@ -20314,6 +20864,7 @@ type AllCharsMatchType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20340,6 +20891,7 @@ type AllCharsMatchType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ALL_CHARS_MATCH'
   propertyName?: string
@@ -20440,6 +20992,7 @@ type AndType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20466,6 +21019,7 @@ type AndType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'AND'
   propertyName?: string
@@ -20565,6 +21119,7 @@ type AnyCharsMatchType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20591,6 +21146,7 @@ type AnyCharsMatchType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ANY_CHARS_MATCH'
   propertyName?: string
@@ -20690,6 +21246,7 @@ type BeginsWithType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20716,6 +21273,7 @@ type BeginsWithType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'BEGINS_WITH'
   propertyName?: string
@@ -20811,6 +21369,7 @@ type BeginsWithType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -20837,6 +21396,7 @@ type BeginsWithType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: boolean
 }
 
@@ -22262,6 +22822,7 @@ type RollupExpressionType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -22288,6 +22849,7 @@ type RollupExpressionType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   conditionalFormula?: string
   emptyRollupValue?: string
   rollupOperator:
@@ -22414,6 +22976,7 @@ const RollupExpressionSchema: z.ZodType<RollupExpressionType> = z
         IsDayBasedIsoPeriodSchema,
         IsMultipleOfSchema,
         ValidateWhenSchema,
+        IsAssociationPresentSchema,
         CoalesceStringSchema,
         CoalesceNumberSchema,
         CoalesceBooleanSchema,
@@ -22440,6 +23003,7 @@ const RollupExpressionSchema: z.ZodType<RollupExpressionType> = z
         IsValidEmailSchema,
         TitleCaseSchema,
         FormatPhoneNumberWithExtensionSchema,
+        ExtractFirstUrlFromHtmlSchema,
       ])
       .exactOptional()
       .openapi({
@@ -22609,6 +23173,7 @@ type PropertyDefinitionType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -22635,6 +23200,7 @@ type PropertyDefinitionType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   calculationFormula?: string
   definitionSource?: z.infer<typeof PropertyDefinitionSourceSchema>
   extensionData?: z.infer<typeof ExtensionDataSchema>
@@ -22746,6 +23312,7 @@ const PropertyDefinitionSchema: z.ZodType<PropertyDefinitionType> = z
         IsDayBasedIsoPeriodSchema,
         IsMultipleOfSchema,
         ValidateWhenSchema,
+        IsAssociationPresentSchema,
         CoalesceStringSchema,
         CoalesceNumberSchema,
         CoalesceBooleanSchema,
@@ -22772,6 +23339,7 @@ const PropertyDefinitionSchema: z.ZodType<PropertyDefinitionType> = z
         IsValidEmailSchema,
         TitleCaseSchema,
         FormatPhoneNumberWithExtensionSchema,
+        ExtractFirstUrlFromHtmlSchema,
       ])
       .exactOptional()
       .openapi({
@@ -23049,6 +23617,7 @@ type CoalesceBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | CoalesceBooleanType
@@ -23075,6 +23644,7 @@ type CoalesceBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'COALESCE_BOOLEAN'
   propertyName?: string
@@ -23174,6 +23744,7 @@ type CoalesceNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | CoalesceNumberType
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23200,6 +23771,7 @@ type CoalesceNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'COALESCE_NUMBER'
   propertyName?: string
@@ -23299,6 +23871,7 @@ type CoalesceStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | CoalesceStringType
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23325,6 +23898,7 @@ type CoalesceStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'COALESCE_STRING'
   propertyName?: string
@@ -23424,6 +23998,7 @@ type CollapseMatchingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23450,6 +24025,7 @@ type CollapseMatchingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'COLLAPSE_MATCHING_CHARS'
   propertyName?: string
@@ -23549,6 +24125,7 @@ type ConcatStringsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23575,6 +24152,7 @@ type ConcatStringsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'CONCAT_STRINGS'
   propertyName?: string
@@ -23674,6 +24252,7 @@ type ContainsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23700,6 +24279,7 @@ type ContainsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'CONTAINS'
   propertyName?: string
@@ -23795,6 +24375,7 @@ type ContainsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23821,6 +24402,7 @@ type ContainsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: boolean
 }
 
@@ -23917,6 +24499,7 @@ type CountMatchingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -23943,6 +24526,7 @@ type CountMatchingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'COUNT_MATCHING_CHARS'
   propertyName?: string
@@ -24042,6 +24626,7 @@ type DateType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24068,6 +24653,7 @@ type DateType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'DATE'
   propertyName?: string
@@ -24167,6 +24753,7 @@ type DatedExchangeRateType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24193,6 +24780,7 @@ type DatedExchangeRateType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'DATED_EXCHANGE_RATE'
   propertyName?: string
@@ -24293,6 +24881,7 @@ type DivideNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24319,6 +24908,7 @@ type DivideNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'DIVIDE_NUMBERS'
   propertyName?: string
@@ -24418,6 +25008,7 @@ type EmailExtractDomainType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24444,8 +25035,136 @@ type EmailExtractDomainType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'EMAIL_EXTRACT_DOMAIN'
+  propertyName?: string
+  value?: string
+}
+
+type ExtractFirstUrlFromHtmlType = {
+  inputs?: (
+    | z.infer<typeof ConstantBooleanSchema>
+    | z.infer<typeof ConstantNumberSchema>
+    | z.infer<typeof ConstantStringSchema>
+    | z.infer<typeof BooleanPropertyVariableSchema>
+    | z.infer<typeof StringPropertyVariableSchema>
+    | z.infer<typeof NumberPropertyVariableSchema>
+    | z.infer<typeof TimestampOfPropertyVariableSchema>
+    | z.infer<typeof BooleanTargetPropertyVariableSchema>
+    | z.infer<typeof StringTargetPropertyVariableSchema>
+    | z.infer<typeof NumberTargetPropertyVariableSchema>
+    | z.infer<typeof TimestampOfTargetPropertyVariableSchema>
+    | z.infer<typeof AddNumbersSchema>
+    | z.infer<typeof SubtractNumbersSchema>
+    | z.infer<typeof MultiplyNumbersSchema>
+    | z.infer<typeof DivideNumbersSchema>
+    | z.infer<typeof RoundDownNumbersSchema>
+    | z.infer<typeof RoundUpNumbersSchema>
+    | z.infer<typeof RoundNearestNumbersSchema>
+    | z.infer<typeof UpperCaseSchema>
+    | z.infer<typeof LowerCaseSchema>
+    | z.infer<typeof UrlEncodeSchema>
+    | z.infer<typeof ConcatStringsSchema>
+    | z.infer<typeof ContainsSchema>
+    | z.infer<typeof BeginsWithSchema>
+    | z.infer<typeof NumberToStringSchema>
+    | z.infer<typeof ParseNumberSchema>
+    | z.infer<typeof FetchExchangeRateSchema>
+    | z.infer<typeof FetchCurrencyDecimalPlacesSchema>
+    | z.infer<typeof FetchSingleCurrencyPortalCurrencySchema>
+    | z.infer<typeof FetchPortalHomeCurrencySchema>
+    | z.infer<typeof IsPortalEnabledCurrencySchema>
+    | z.infer<typeof IsPortalMulticurrencyEnabledSchema>
+    | z.infer<typeof DatedExchangeRateSchema>
+    | z.infer<typeof PipelineProbabilitySchema>
+    | z.infer<typeof MaxNumbersSchema>
+    | z.infer<typeof MinNumbersSchema>
+    | z.infer<typeof LessThanSchema>
+    | z.infer<typeof LessThanOrEqualSchema>
+    | z.infer<typeof MoreThanSchema>
+    | z.infer<typeof MoreThanOrEqualSchema>
+    | z.infer<typeof NumberEqualsSchema>
+    | z.infer<typeof StringEqualsSchema>
+    | z.infer<typeof IsPipelineStageClosedSchema>
+    | z.infer<typeof NotSchema>
+    | z.infer<typeof DateSchema>
+    | z.infer<typeof MonthSchema>
+    | z.infer<typeof YearSchema>
+    | z.infer<typeof NowSchema>
+    | z.infer<typeof TimeBetweenSchema>
+    | z.infer<typeof TimeBetweenSkipWeekendsSchema>
+    | z.infer<typeof PeriodToMonthsSchema>
+    | z.infer<typeof PeriodToWeeksSchema>
+    | z.infer<typeof AndSchema>
+    | z.infer<typeof OrSchema>
+    | z.infer<typeof XorSchema>
+    | z.infer<typeof IfStringSchema>
+    | z.infer<typeof IfNumberSchema>
+    | z.infer<typeof IfBooleanSchema>
+    | z.infer<typeof IsPresentSchema>
+    | z.infer<typeof IfChainStringSchema>
+    | z.infer<typeof IfChainNumberSchema>
+    | z.infer<typeof IfChainBooleanSchema>
+    | z.infer<typeof HasEmailReplySchema>
+    | z.infer<typeof HasPlainTextEmailReplySchema>
+    | z.infer<typeof ExtractMostRecentEmailReplyHtmlSchema>
+    | z.infer<typeof ExtractMostRecentEmailReplyTextSchema>
+    | z.infer<typeof ExtractMostRecentPlainTextEmailReplySchema>
+    | z.infer<typeof SetContainsStringSchema>
+    | z.infer<typeof SetContainsAnyStringSchema>
+    | z.infer<typeof SetEqualsStringsSchema>
+    | z.infer<typeof SetUnionStringSchema>
+    | z.infer<typeof SetDifferenceStringSchema>
+    | z.infer<typeof IsEngagementTypeSchema>
+    | z.infer<typeof FormatFullNameSchema>
+    | z.infer<typeof FormatPhoneNumberSchema>
+    | z.infer<typeof FormatSearchablePhoneNumberSchema>
+    | z.infer<typeof AbsoluteValueSchema>
+    | z.infer<typeof SquareRootSchema>
+    | z.infer<typeof PowerSchema>
+    | z.infer<typeof SubstringSchema>
+    | z.infer<typeof EulerSchema>
+    | z.infer<typeof StringLengthSchema>
+    | z.infer<typeof IsBlankSchema>
+    | z.infer<typeof AddTimeSchema>
+    | z.infer<typeof SubtractTimeSchema>
+    | z.infer<typeof RegexMatchesSchema>
+    | z.infer<typeof IsValidIsoPeriodSchema>
+    | z.infer<typeof IsMonthBasedIsoPeriodSchema>
+    | z.infer<typeof IsDayBasedIsoPeriodSchema>
+    | z.infer<typeof IsMultipleOfSchema>
+    | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
+    | z.infer<typeof CoalesceStringSchema>
+    | z.infer<typeof CoalesceNumberSchema>
+    | z.infer<typeof CoalesceBooleanSchema>
+    | z.infer<typeof GetStartTimeSchema>
+    | z.infer<typeof ShiftDateSchema>
+    | z.infer<typeof PortalTimezoneSchema>
+    | z.infer<typeof AnyCharsMatchSchema>
+    | z.infer<typeof AllCharsMatchSchema>
+    | z.infer<typeof RemoveMatchingCharsSchema>
+    | z.infer<typeof KeepMatchingCharsSchema>
+    | z.infer<typeof TrimOuterCharsSchema>
+    | z.infer<typeof TrimLeadingCharsSchema>
+    | z.infer<typeof TrimTrailingCharsSchema>
+    | z.infer<typeof ReplaceMatchingCharsSchema>
+    | z.infer<typeof CollapseMatchingCharsSchema>
+    | z.infer<typeof CountMatchingCharsSchema>
+    | z.infer<typeof HsInternalNormalizedDomainSchema>
+    | z.infer<typeof HsInternalNormalizedEmailSchema>
+    | z.infer<typeof UrlExtractDomainSchema>
+    | z.infer<typeof UrlExtractHostSchema>
+    | z.infer<typeof IsValidUrlSchema>
+    | z.infer<typeof NormalizeUrlSchema>
+    | z.infer<typeof EmailExtractDomainSchema>
+    | z.infer<typeof IsValidEmailSchema>
+    | z.infer<typeof TitleCaseSchema>
+    | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | ExtractFirstUrlFromHtmlType
+  )[]
+  operator: 'EXTRACT_FIRST_URL_FROM_HTML'
   propertyName?: string
   value?: string
 }
@@ -24543,6 +25262,7 @@ type ExtractMostRecentEmailReplyHtmlType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24569,6 +25289,7 @@ type ExtractMostRecentEmailReplyHtmlType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'EXTRACT_MOST_RECENT_EMAIL_REPLY_HTML'
   propertyName?: string
@@ -24668,6 +25389,7 @@ type ExtractMostRecentEmailReplyTextType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24694,6 +25416,7 @@ type ExtractMostRecentEmailReplyTextType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'EXTRACT_MOST_RECENT_EMAIL_REPLY_TEXT'
   propertyName?: string
@@ -24793,6 +25516,7 @@ type ExtractMostRecentPlainTextEmailReplyType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24819,6 +25543,7 @@ type ExtractMostRecentPlainTextEmailReplyType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'EXTRACT_MOST_RECENT_PLAIN_TEXT_EMAIL_REPLY'
   propertyName?: string
@@ -24918,6 +25643,7 @@ type FetchCurrencyDecimalPlacesType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -24944,6 +25670,7 @@ type FetchCurrencyDecimalPlacesType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FETCH_CURRENCY_DECIMAL_PLACES'
   propertyName?: string
@@ -25043,6 +25770,7 @@ type FetchExchangeRateType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25069,6 +25797,7 @@ type FetchExchangeRateType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FETCH_EXCHANGE_RATE'
   propertyName?: string
@@ -25168,6 +25897,7 @@ type FormatFullNameType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25194,6 +25924,7 @@ type FormatFullNameType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FORMAT_FULL_NAME'
   propertyName?: string
@@ -25293,6 +26024,7 @@ type FormatPhoneNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25319,6 +26051,7 @@ type FormatPhoneNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FORMAT_PHONE_NUMBER'
   propertyName?: string
@@ -25418,6 +26151,7 @@ type FormatPhoneNumberWithExtensionType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25444,6 +26178,7 @@ type FormatPhoneNumberWithExtensionType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | FormatPhoneNumberWithExtensionType
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FORMAT_PHONE_NUMBER_WITH_EXTENSION'
   propertyName?: string
@@ -25543,6 +26278,7 @@ type FormatSearchablePhoneNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25569,6 +26305,7 @@ type FormatSearchablePhoneNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'FORMAT_SEARCHABLE_PHONE_NUMBER'
   propertyName?: string
@@ -25669,6 +26406,7 @@ type GetStartTimeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25695,6 +26433,7 @@ type GetStartTimeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   propertyName?: string
   value?: number
@@ -25793,6 +26532,7 @@ type HasEmailReplyType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25819,6 +26559,7 @@ type HasEmailReplyType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'HAS_EMAIL_REPLY'
   propertyName?: string
@@ -25918,6 +26659,7 @@ type HasPlainTextEmailReplyType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -25944,6 +26686,7 @@ type HasPlainTextEmailReplyType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'HAS_PLAIN_TEXT_EMAIL_REPLY'
   propertyName?: string
@@ -26043,6 +26786,7 @@ type HsInternalNormalizedDomainType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26069,6 +26813,7 @@ type HsInternalNormalizedDomainType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'HS_INTERNAL_NORMALIZED_DOMAIN'
   propertyName?: string
@@ -26168,6 +26913,7 @@ type HsInternalNormalizedEmailType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26194,6 +26940,7 @@ type HsInternalNormalizedEmailType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'HS_INTERNAL_NORMALIZED_EMAIL'
   propertyName?: string
@@ -26293,6 +27040,7 @@ type IfBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26319,6 +27067,7 @@ type IfBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   ifExpression:
     | z.infer<typeof ConstantBooleanSchema>
@@ -26412,6 +27161,7 @@ type IfBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26438,6 +27188,7 @@ type IfBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
     | z.infer<typeof ConstantNumberSchema>
@@ -26530,6 +27281,7 @@ type IfBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26556,6 +27308,7 @@ type IfBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_BOOLEAN'
   propertyName?: string
@@ -26655,6 +27408,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26681,6 +27435,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   defaultExpression?:
     | z.infer<typeof ConstantBooleanSchema>
@@ -26774,6 +27529,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26800,6 +27556,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
@@ -26893,6 +27650,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -26919,6 +27677,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_CHAIN_BOOLEAN'
   outputs: (
@@ -27013,6 +27772,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27039,6 +27799,7 @@ type IfChainBooleanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   propertyName?: string
   value?: boolean
@@ -27137,6 +27898,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27163,6 +27925,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   defaultExpression?:
     | z.infer<typeof ConstantBooleanSchema>
@@ -27256,6 +28019,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27282,6 +28046,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
@@ -27375,6 +28140,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27401,6 +28167,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_CHAIN_NUMBER'
   outputs: (
@@ -27495,6 +28262,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27521,6 +28289,7 @@ type IfChainNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   propertyName?: string
   value?: number
@@ -27619,6 +28388,7 @@ type IfChainStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27645,6 +28415,7 @@ type IfChainStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   defaultExpression?:
     | z.infer<typeof ConstantBooleanSchema>
@@ -27738,6 +28509,7 @@ type IfChainStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27764,6 +28536,7 @@ type IfChainStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
@@ -27857,6 +28630,7 @@ type IfChainStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -27883,6 +28657,7 @@ type IfChainStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_CHAIN_STRING'
   outputs: (
@@ -27977,6 +28752,7 @@ type IfChainStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28003,6 +28779,7 @@ type IfChainStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   propertyName?: string
   value?: string
@@ -28101,6 +28878,7 @@ type IfNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28127,6 +28905,7 @@ type IfNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   ifExpression:
     | z.infer<typeof ConstantBooleanSchema>
@@ -28220,6 +28999,7 @@ type IfNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28246,6 +29026,7 @@ type IfNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
     | z.infer<typeof ConstantNumberSchema>
@@ -28338,6 +29119,7 @@ type IfNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28364,6 +29146,7 @@ type IfNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_NUMBER'
   propertyName?: string
@@ -28463,6 +29246,7 @@ type IfStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28489,6 +29273,7 @@ type IfStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   ifExpression:
     | z.infer<typeof ConstantBooleanSchema>
@@ -28582,6 +29367,7 @@ type IfStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28608,6 +29394,7 @@ type IfStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
     | z.infer<typeof ConstantNumberSchema>
@@ -28700,6 +29487,7 @@ type IfStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28726,10 +29514,138 @@ type IfStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IF_STRING'
   propertyName?: string
   value?: string
+}
+
+type IsAssociationPresentType = {
+  inputs?: (
+    | z.infer<typeof ConstantBooleanSchema>
+    | z.infer<typeof ConstantNumberSchema>
+    | z.infer<typeof ConstantStringSchema>
+    | z.infer<typeof BooleanPropertyVariableSchema>
+    | z.infer<typeof StringPropertyVariableSchema>
+    | z.infer<typeof NumberPropertyVariableSchema>
+    | z.infer<typeof TimestampOfPropertyVariableSchema>
+    | z.infer<typeof BooleanTargetPropertyVariableSchema>
+    | z.infer<typeof StringTargetPropertyVariableSchema>
+    | z.infer<typeof NumberTargetPropertyVariableSchema>
+    | z.infer<typeof TimestampOfTargetPropertyVariableSchema>
+    | z.infer<typeof AddNumbersSchema>
+    | z.infer<typeof SubtractNumbersSchema>
+    | z.infer<typeof MultiplyNumbersSchema>
+    | z.infer<typeof DivideNumbersSchema>
+    | z.infer<typeof RoundDownNumbersSchema>
+    | z.infer<typeof RoundUpNumbersSchema>
+    | z.infer<typeof RoundNearestNumbersSchema>
+    | z.infer<typeof UpperCaseSchema>
+    | z.infer<typeof LowerCaseSchema>
+    | z.infer<typeof UrlEncodeSchema>
+    | z.infer<typeof ConcatStringsSchema>
+    | z.infer<typeof ContainsSchema>
+    | z.infer<typeof BeginsWithSchema>
+    | z.infer<typeof NumberToStringSchema>
+    | z.infer<typeof ParseNumberSchema>
+    | z.infer<typeof FetchExchangeRateSchema>
+    | z.infer<typeof FetchCurrencyDecimalPlacesSchema>
+    | z.infer<typeof FetchSingleCurrencyPortalCurrencySchema>
+    | z.infer<typeof FetchPortalHomeCurrencySchema>
+    | z.infer<typeof IsPortalEnabledCurrencySchema>
+    | z.infer<typeof IsPortalMulticurrencyEnabledSchema>
+    | z.infer<typeof DatedExchangeRateSchema>
+    | z.infer<typeof PipelineProbabilitySchema>
+    | z.infer<typeof MaxNumbersSchema>
+    | z.infer<typeof MinNumbersSchema>
+    | z.infer<typeof LessThanSchema>
+    | z.infer<typeof LessThanOrEqualSchema>
+    | z.infer<typeof MoreThanSchema>
+    | z.infer<typeof MoreThanOrEqualSchema>
+    | z.infer<typeof NumberEqualsSchema>
+    | z.infer<typeof StringEqualsSchema>
+    | z.infer<typeof IsPipelineStageClosedSchema>
+    | z.infer<typeof NotSchema>
+    | z.infer<typeof DateSchema>
+    | z.infer<typeof MonthSchema>
+    | z.infer<typeof YearSchema>
+    | z.infer<typeof NowSchema>
+    | z.infer<typeof TimeBetweenSchema>
+    | z.infer<typeof TimeBetweenSkipWeekendsSchema>
+    | z.infer<typeof PeriodToMonthsSchema>
+    | z.infer<typeof PeriodToWeeksSchema>
+    | z.infer<typeof AndSchema>
+    | z.infer<typeof OrSchema>
+    | z.infer<typeof XorSchema>
+    | z.infer<typeof IfStringSchema>
+    | z.infer<typeof IfNumberSchema>
+    | z.infer<typeof IfBooleanSchema>
+    | z.infer<typeof IsPresentSchema>
+    | z.infer<typeof IfChainStringSchema>
+    | z.infer<typeof IfChainNumberSchema>
+    | z.infer<typeof IfChainBooleanSchema>
+    | z.infer<typeof HasEmailReplySchema>
+    | z.infer<typeof HasPlainTextEmailReplySchema>
+    | z.infer<typeof ExtractMostRecentEmailReplyHtmlSchema>
+    | z.infer<typeof ExtractMostRecentEmailReplyTextSchema>
+    | z.infer<typeof ExtractMostRecentPlainTextEmailReplySchema>
+    | z.infer<typeof SetContainsStringSchema>
+    | z.infer<typeof SetContainsAnyStringSchema>
+    | z.infer<typeof SetEqualsStringsSchema>
+    | z.infer<typeof SetUnionStringSchema>
+    | z.infer<typeof SetDifferenceStringSchema>
+    | z.infer<typeof IsEngagementTypeSchema>
+    | z.infer<typeof FormatFullNameSchema>
+    | z.infer<typeof FormatPhoneNumberSchema>
+    | z.infer<typeof FormatSearchablePhoneNumberSchema>
+    | z.infer<typeof AbsoluteValueSchema>
+    | z.infer<typeof SquareRootSchema>
+    | z.infer<typeof PowerSchema>
+    | z.infer<typeof SubstringSchema>
+    | z.infer<typeof EulerSchema>
+    | z.infer<typeof StringLengthSchema>
+    | z.infer<typeof IsBlankSchema>
+    | z.infer<typeof AddTimeSchema>
+    | z.infer<typeof SubtractTimeSchema>
+    | z.infer<typeof RegexMatchesSchema>
+    | z.infer<typeof IsValidIsoPeriodSchema>
+    | z.infer<typeof IsMonthBasedIsoPeriodSchema>
+    | z.infer<typeof IsDayBasedIsoPeriodSchema>
+    | z.infer<typeof IsMultipleOfSchema>
+    | z.infer<typeof ValidateWhenSchema>
+    | IsAssociationPresentType
+    | z.infer<typeof CoalesceStringSchema>
+    | z.infer<typeof CoalesceNumberSchema>
+    | z.infer<typeof CoalesceBooleanSchema>
+    | z.infer<typeof GetStartTimeSchema>
+    | z.infer<typeof ShiftDateSchema>
+    | z.infer<typeof PortalTimezoneSchema>
+    | z.infer<typeof AnyCharsMatchSchema>
+    | z.infer<typeof AllCharsMatchSchema>
+    | z.infer<typeof RemoveMatchingCharsSchema>
+    | z.infer<typeof KeepMatchingCharsSchema>
+    | z.infer<typeof TrimOuterCharsSchema>
+    | z.infer<typeof TrimLeadingCharsSchema>
+    | z.infer<typeof TrimTrailingCharsSchema>
+    | z.infer<typeof ReplaceMatchingCharsSchema>
+    | z.infer<typeof CollapseMatchingCharsSchema>
+    | z.infer<typeof CountMatchingCharsSchema>
+    | z.infer<typeof HsInternalNormalizedDomainSchema>
+    | z.infer<typeof HsInternalNormalizedEmailSchema>
+    | z.infer<typeof UrlExtractDomainSchema>
+    | z.infer<typeof UrlExtractHostSchema>
+    | z.infer<typeof IsValidUrlSchema>
+    | z.infer<typeof NormalizeUrlSchema>
+    | z.infer<typeof EmailExtractDomainSchema>
+    | z.infer<typeof IsValidEmailSchema>
+    | z.infer<typeof TitleCaseSchema>
+    | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
+  )[]
+  operator: 'IS_ASSOCIATION_PRESENT'
+  propertyName?: string
+  value?: boolean
 }
 
 type IsBlankType = {
@@ -28825,6 +29741,7 @@ type IsBlankType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28851,6 +29768,7 @@ type IsBlankType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_BLANK'
   propertyName?: string
@@ -28950,6 +29868,7 @@ type IsDayBasedIsoPeriodType = {
     | IsDayBasedIsoPeriodType
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -28976,6 +29895,7 @@ type IsDayBasedIsoPeriodType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_DAY_BASED_ISO_PERIOD'
   propertyName?: string
@@ -29075,6 +29995,7 @@ type IsMonthBasedIsoPeriodType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29101,6 +30022,7 @@ type IsMonthBasedIsoPeriodType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_MONTH_BASED_ISO_PERIOD'
   propertyName?: string
@@ -29200,6 +30122,7 @@ type IsMultipleOfType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | IsMultipleOfType
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29226,6 +30149,7 @@ type IsMultipleOfType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_MULTIPLE_OF'
   propertyName?: string
@@ -29325,6 +30249,7 @@ type IsPipelineStageClosedType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29351,6 +30276,7 @@ type IsPipelineStageClosedType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_PIPELINE_STAGE_CLOSED'
   propertyName?: string
@@ -29450,6 +30376,7 @@ type IsPortalEnabledCurrencyType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29476,6 +30403,7 @@ type IsPortalEnabledCurrencyType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_PORTAL_ENABLED_CURRENCY'
   propertyName?: string
@@ -29575,6 +30503,7 @@ type IsPresentType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29601,6 +30530,7 @@ type IsPresentType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   operator: 'IS_PRESENT'
   propertyName?: string
   value?: boolean
@@ -29699,6 +30629,7 @@ type IsValidEmailType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29725,6 +30656,7 @@ type IsValidEmailType = {
     | IsValidEmailType
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_VALID_EMAIL'
   propertyName?: string
@@ -29824,6 +30756,7 @@ type IsValidIsoPeriodType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29850,6 +30783,7 @@ type IsValidIsoPeriodType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_VALID_ISO_PERIOD'
   propertyName?: string
@@ -29949,6 +30883,7 @@ type IsValidUrlType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -29975,6 +30910,7 @@ type IsValidUrlType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'IS_VALID_URL'
   propertyName?: string
@@ -30074,6 +31010,7 @@ type KeepMatchingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30100,6 +31037,7 @@ type KeepMatchingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'KEEP_MATCHING_CHARS'
   propertyName?: string
@@ -30199,6 +31137,7 @@ type LessThanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30225,6 +31164,7 @@ type LessThanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'LESS_THAN'
   propertyName?: string
@@ -30324,6 +31264,7 @@ type LessThanOrEqualType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30350,6 +31291,7 @@ type LessThanOrEqualType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'LESS_THAN_OR_EQUAL'
   propertyName?: string
@@ -30449,6 +31391,7 @@ type LowerCaseType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30475,6 +31418,7 @@ type LowerCaseType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'LOWER_CASE'
   propertyName?: string
@@ -30574,6 +31518,7 @@ type MaxNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30600,6 +31545,7 @@ type MaxNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MAX_NUMBERS'
   propertyName?: string
@@ -30699,6 +31645,7 @@ type MinNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30725,6 +31672,7 @@ type MinNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MIN_NUMBERS'
   propertyName?: string
@@ -30824,6 +31772,7 @@ type MonthType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30850,6 +31799,7 @@ type MonthType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MONTH'
   propertyName?: string
@@ -30949,6 +31899,7 @@ type MoreThanType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -30975,6 +31926,7 @@ type MoreThanType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MORE_THAN'
   propertyName?: string
@@ -31074,6 +32026,7 @@ type MoreThanOrEqualType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31100,6 +32053,7 @@ type MoreThanOrEqualType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MORE_THAN_OR_EQUAL'
   propertyName?: string
@@ -31200,6 +32154,7 @@ type MultiplyNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31226,6 +32181,7 @@ type MultiplyNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'MULTIPLY_NUMBERS'
   propertyName?: string
@@ -31325,6 +32281,7 @@ type NormalizeUrlType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31351,6 +32308,7 @@ type NormalizeUrlType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'NORMALIZE_URL'
   propertyName?: string
@@ -31450,6 +32408,7 @@ type NotType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31476,6 +32435,7 @@ type NotType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'NOT'
   propertyName?: string
@@ -31575,6 +32535,7 @@ type NumberEqualsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31601,6 +32562,7 @@ type NumberEqualsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'NUMBER_EQUALS'
   propertyName?: string
@@ -31700,6 +32662,7 @@ type NumberToStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31726,6 +32689,7 @@ type NumberToStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'NUMBER_TO_STRING'
   propertyName?: string
@@ -31900,6 +32864,7 @@ type OrType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -31926,6 +32891,7 @@ type OrType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'OR'
   propertyName?: string
@@ -32025,6 +32991,7 @@ type ParseNumberType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32051,6 +33018,7 @@ type ParseNumberType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'PARSE_NUMBER'
   propertyName?: string
@@ -32150,6 +33118,7 @@ type PeriodToMonthsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32176,6 +33145,7 @@ type PeriodToMonthsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'PERIOD_TO_MONTHS'
   propertyName?: string
@@ -32275,6 +33245,7 @@ type PeriodToWeeksType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32301,6 +33272,7 @@ type PeriodToWeeksType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'PERIOD_TO_WEEKS'
   propertyName?: string
@@ -32400,6 +33372,7 @@ type PipelineProbabilityType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32426,6 +33399,7 @@ type PipelineProbabilityType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'PIPELINE_PROBABILITY'
   propertyName?: string
@@ -32525,6 +33499,7 @@ type PowerType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32551,6 +33526,7 @@ type PowerType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'POWER'
   propertyName?: string
@@ -32650,6 +33626,7 @@ type RegexMatchesType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32676,6 +33653,7 @@ type RegexMatchesType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'REGEX_MATCHES'
   propertyName?: string
@@ -32775,6 +33753,7 @@ type RemoveMatchingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32801,6 +33780,7 @@ type RemoveMatchingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'REMOVE_MATCHING_CHARS'
   propertyName?: string
@@ -32900,6 +33880,7 @@ type ReplaceMatchingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -32926,6 +33907,7 @@ type ReplaceMatchingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'REPLACE_MATCHING_CHARS'
   propertyName?: string
@@ -33025,6 +34007,7 @@ type RoundDownNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33051,6 +34034,7 @@ type RoundDownNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ROUND_DOWN'
   propertyName?: string
@@ -33150,6 +34134,7 @@ type RoundNearestNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33176,6 +34161,7 @@ type RoundNearestNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ROUND_NEAREST'
   propertyName?: string
@@ -33275,6 +34261,7 @@ type RoundUpNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33301,6 +34288,7 @@ type RoundUpNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'ROUND_UP'
   propertyName?: string
@@ -33400,6 +34388,7 @@ type SetContainsAnyStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33426,6 +34415,7 @@ type SetContainsAnyStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SET_CONTAINS_ANY_STRING'
   propertyName?: string
@@ -33521,6 +34511,7 @@ type SetContainsAnyStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33547,6 +34538,7 @@ type SetContainsAnyStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: boolean
 }
 
@@ -33643,6 +34635,7 @@ type SetContainsStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33669,6 +34662,7 @@ type SetContainsStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SET_CONTAINS_STRING'
   propertyName?: string
@@ -33764,6 +34758,7 @@ type SetContainsStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33790,6 +34785,7 @@ type SetContainsStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: boolean
 }
 
@@ -33886,6 +34882,7 @@ type SetDifferenceStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -33912,6 +34909,7 @@ type SetDifferenceStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SET_DIFFERENCE_STRING'
   propertyName?: string
@@ -34011,6 +35009,7 @@ type SetEqualsStringsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34037,6 +35036,7 @@ type SetEqualsStringsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SET_EQUALS_STRINGS'
   propertyName?: string
@@ -34132,6 +35132,7 @@ type SetEqualsStringsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34158,6 +35159,7 @@ type SetEqualsStringsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: boolean
 }
 
@@ -34254,6 +35256,7 @@ type SetUnionStringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34280,6 +35283,7 @@ type SetUnionStringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SET_UNION_STRING'
   propertyName?: string
@@ -34380,6 +35384,7 @@ type ShiftDateType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34406,6 +35411,7 @@ type ShiftDateType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   propertyName?: string
   value?: number
@@ -34504,6 +35510,7 @@ type SquareRootType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34530,6 +35537,7 @@ type SquareRootType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SQUARE_ROOT'
   propertyName?: string
@@ -34629,6 +35637,7 @@ type StringEqualsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34655,6 +35664,7 @@ type StringEqualsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'STRING_EQUALS'
   propertyName?: string
@@ -34754,6 +35764,7 @@ type StringLengthType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34780,6 +35791,7 @@ type StringLengthType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'STRING_LENGTH'
   propertyName?: string
@@ -34879,6 +35891,7 @@ type SubstringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -34905,6 +35918,7 @@ type SubstringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SUBSTRING'
   propertyName?: string
@@ -35000,6 +36014,7 @@ type SubstringType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35026,6 +36041,7 @@ type SubstringType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: string
 }
 
@@ -35123,6 +36139,7 @@ type SubtractNumbersType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35149,6 +36166,7 @@ type SubtractNumbersType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SUBTRACT_NUMBERS'
   propertyName?: string
@@ -35248,6 +36266,7 @@ type SubtractTimeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35274,6 +36293,7 @@ type SubtractTimeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'SUBTRACT_TIME'
   propertyName?: string
@@ -35369,6 +36389,7 @@ type SubtractTimeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35395,6 +36416,7 @@ type SubtractTimeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   value?: number
 }
 
@@ -35491,6 +36513,7 @@ type TimeBetweenType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35517,6 +36540,7 @@ type TimeBetweenType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TIME_BETWEEN'
   propertyName?: string
@@ -35616,6 +36640,7 @@ type TimeBetweenSkipWeekendsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35642,6 +36667,7 @@ type TimeBetweenSkipWeekendsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TIME_BETWEEN_SKIP_WEEKENDS'
   propertyName?: string
@@ -35741,6 +36767,7 @@ type TitleCaseType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35767,6 +36794,7 @@ type TitleCaseType = {
     | z.infer<typeof IsValidEmailSchema>
     | TitleCaseType
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TITLE_CASE'
   propertyName?: string
@@ -35866,6 +36894,7 @@ type TrimLeadingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -35892,6 +36921,7 @@ type TrimLeadingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TRIM_LEADING_CHARS'
   propertyName?: string
@@ -35991,6 +37021,7 @@ type TrimOuterCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36017,6 +37048,7 @@ type TrimOuterCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TRIM_OUTER_CHARS'
   propertyName?: string
@@ -36116,6 +37148,7 @@ type TrimTrailingCharsType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36142,6 +37175,7 @@ type TrimTrailingCharsType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'TRIM_TRAILING_CHARS'
   propertyName?: string
@@ -36241,6 +37275,7 @@ type UpperCaseType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36267,6 +37302,7 @@ type UpperCaseType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'UPPER_CASE'
   propertyName?: string
@@ -36366,6 +37402,7 @@ type UrlEncodeType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36392,6 +37429,7 @@ type UrlEncodeType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'URL_ENCODE'
   propertyName?: string
@@ -36491,6 +37529,7 @@ type UrlExtractDomainType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36517,6 +37556,7 @@ type UrlExtractDomainType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'URL_EXTRACT_DOMAIN'
   propertyName?: string
@@ -36616,6 +37656,7 @@ type UrlExtractHostType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36642,6 +37683,7 @@ type UrlExtractHostType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'URL_EXTRACT_HOST'
   propertyName?: string
@@ -36741,6 +37783,7 @@ type ValidateWhenType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | ValidateWhenType
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36767,6 +37810,7 @@ type ValidateWhenType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   enclosedInParentheses: boolean
   inputs?: (
     | z.infer<typeof ConstantBooleanSchema>
@@ -36860,6 +37904,7 @@ type ValidateWhenType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | ValidateWhenType
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -36886,6 +37931,7 @@ type ValidateWhenType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'VALIDATE_WHEN'
   propertyName?: string
@@ -36986,6 +38032,7 @@ type XorType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -37012,6 +38059,7 @@ type XorType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'XOR'
   propertyName?: string
@@ -37111,6 +38159,7 @@ type YearType = {
     | z.infer<typeof IsDayBasedIsoPeriodSchema>
     | z.infer<typeof IsMultipleOfSchema>
     | z.infer<typeof ValidateWhenSchema>
+    | z.infer<typeof IsAssociationPresentSchema>
     | z.infer<typeof CoalesceStringSchema>
     | z.infer<typeof CoalesceNumberSchema>
     | z.infer<typeof CoalesceBooleanSchema>
@@ -37137,6 +38186,7 @@ type YearType = {
     | z.infer<typeof IsValidEmailSchema>
     | z.infer<typeof TitleCaseSchema>
     | z.infer<typeof FormatPhoneNumberWithExtensionSchema>
+    | z.infer<typeof ExtractFirstUrlFromHtmlSchema>
   )[]
   operator: 'YEAR'
   propertyName?: string

@@ -272,8 +272,8 @@ null
 |body|body|[PriceBookUpdateRequest](#schemapricebookupdaterequest)|true|none|
 |» customProperties|body|object|true|An object containing custom properties for the price book, where each key is a property name and the value is a string.|
 |» » **additionalProperties**|body|string|false|none|
-|» description|body|object|true|An object representing the description of the price book to be updated.|
-|» name|body|object|true|An object representing the name of the price book to be updated.|
+|» description|body|string|false|An object representing the description of the price book to be updated.|
+|» name|body|string|false|An object representing the name of the price book to be updated.|
 |» supportedCurrencies|body|[string]|false|An array of strings representing the currencies supported by the price book.|
 
 > Example responses
@@ -889,12 +889,29 @@ null
 |archived|query|boolean|false|Whether to return only results that have been archived.|
 |body|body|[PriceBookItemUpdateRequest](#schemapricebookitemupdaterequest)|true|none|
 |» archived|body|boolean|false|A boolean indicating whether the price book item is archived.|
-|» billingFrequency|body|object|true|An object specifying the frequency at which billing occurs for the price book item.|
-|» billingPeriod|body|object|true|An object specifying the period over which billing occurs for the price book item.|
+|» billingFrequency|body|string|false|An object specifying the frequency at which billing occurs for the price book item.|
+|» billingPeriod|body|string|false|An object specifying the period over which billing occurs for the price book item.|
 |» customProperties|body|object|true|A map of custom property names to their values, allowing for additional customization of the price book item.|
 |» » **additionalProperties**|body|string|false|none|
 |» pricing|body|[PricingUpdateRequest](#schemapricingupdaterequest)|false|none|
-|» status|body|object|true|An object indicating the current status of the price book item.|
+|» status|body|string|false|An object indicating the current status of the price book item.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» billingFrequency|ANNUALLY|
+|» billingFrequency|BIWEEKLY|
+|» billingFrequency|MONTHLY|
+|» billingFrequency|PER_FIVE_YEARS|
+|» billingFrequency|PER_FOUR_YEARS|
+|» billingFrequency|PER_SIX_MONTHS|
+|» billingFrequency|PER_THREE_YEARS|
+|» billingFrequency|PER_TWO_YEARS|
+|» billingFrequency|QUARTERLY|
+|» billingFrequency|WEEKLY|
+|» status|active|
+|» status|inactive|
 
 > Example responses
 
@@ -1338,11 +1355,28 @@ null
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |archived|boolean|false|none|A boolean indicating whether the price book item is archived.|
-|billingFrequency|object|true|none|An object specifying the frequency at which billing occurs for the price book item.|
-|billingPeriod|object|true|none|An object specifying the period over which billing occurs for the price book item.|
+|billingFrequency|string|false|none|An object specifying the frequency at which billing occurs for the price book item.|
+|billingPeriod|string|false|none|An object specifying the period over which billing occurs for the price book item.|
 |customProperties|object|true|none|A map of custom property names to their values, allowing for additional customization of the price book item.|
 |pricing|[PricingUpdateRequest](#schemapricingupdaterequest)|false|none|none|
-|status|object|true|none|An object indicating the current status of the price book item.|
+|status|string|false|none|An object indicating the current status of the price book item.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|billingFrequency|ANNUALLY|
+|billingFrequency|BIWEEKLY|
+|billingFrequency|MONTHLY|
+|billingFrequency|PER_FIVE_YEARS|
+|billingFrequency|PER_FOUR_YEARS|
+|billingFrequency|PER_SIX_MONTHS|
+|billingFrequency|PER_THREE_YEARS|
+|billingFrequency|PER_TWO_YEARS|
+|billingFrequency|QUARTERLY|
+|billingFrequency|WEEKLY|
+|status|active|
+|status|inactive|
 
 <h2 id="tocS_PriceBookResponse">PriceBookResponse</h2>
 <!-- backwards compatibility -->
@@ -1395,8 +1429,8 @@ null
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |customProperties|object|true|none|An object containing custom properties for the price book, where each key is a property name and the value is a string.|
-|description|object|true|none|An object representing the description of the price book to be updated.|
-|name|object|true|none|An object representing the name of the price book to be updated.|
+|description|string|false|none|An object representing the description of the price book to be updated.|
+|name|string|false|none|An object representing the name of the price book to be updated.|
 |supportedCurrencies|[string]|false|none|An array of strings representing the currencies supported by the price book.|
 
 <h2 id="tocS_PriceBookValidateResponse">PriceBookValidateResponse</h2>
@@ -1453,7 +1487,7 @@ null
 |---|---|---|---|---|
 |currencyCode|string|true|none|The currency code for the price, represented as a string.|
 |maxQuantity|integer(int32)|false|none|The maximum quantity applicable for this price, represented as a string.|
-|price|object|true|none|An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.|
+|price|number|false|none|An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.|
 
 <h2 id="tocS_Pricing">Pricing</h2>
 <!-- backwards compatibility -->

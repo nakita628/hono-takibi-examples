@@ -1113,242 +1113,6 @@ const FeeRequestSchema = z
   .openapi({ required: ['label', 'value', 'valueType'], example: null })
   .openapi('FeeRequest')
 
-const LineItemCloneCreateRequestSchema = z
-  .object({
-    allowBuyerSelectedQuantity: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object indicating whether the buyer can select the quantity of the line item.',
-        example: null,
-      }),
-    billingCycleAnchorDate: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the anchor date for the billing cycle of the line item.',
-        example: null,
-      }),
-    billingStartDelayDays: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the number of days to delay the start of billing for the line item.',
-        example: null,
-      }),
-    billingStartDelayMonths: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the number of months to delay the start of billing for the line item.',
-        example: null,
-      }),
-    buyerSelectedQuantityMax: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the maximum quantity the buyer can select for the line item.',
-        example: null,
-      }),
-    buyerSelectedQuantityMin: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the minimum quantity the buyer can select for the line item.',
-        example: null,
-      }),
-    description: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the description of the line item.',
-        example: null,
-      }),
-    discount: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the discount applied to the line item.',
-        example: null,
-      }),
-    discountPercentage: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the discount percentage applied to the line item.',
-        example: null,
-      }),
-    externalId: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing an external identifier for the line item.',
-        example: null,
-      }),
-    images: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the images associated with the line item.',
-        example: null,
-      }),
-    isEditablePrice: z
-      .looseObject({})
-      .openapi({
-        description: 'An object indicating whether the price of the line item is editable.',
-        example: null,
-      }),
-    isOptional: z
-      .looseObject({})
-      .openapi({
-        description: 'An object indicating whether the line item is optional.',
-        example: null,
-      }),
-    lineItemCurrencyCode: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the currency code for the line item.',
-        example: null,
-      }),
-    mode: z
-      .literal('CLONE')
-      .default('CLONE')
-      .openapi({
-        description:
-          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-        example: null,
-      }),
-    name: z
-      .looseObject({})
-      .openapi({ description: 'An object representing the name of the line item.', example: null }),
-    positionOnQuote: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the position of the line item on the quote.',
-        example: null,
-      }),
-    priceBookId: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the price book ID associated with the line item.',
-        example: null,
-      }),
-    pricing: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the pricing details of the line item.',
-        example: null,
-      }),
-    productType: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the type of product for the line item.',
-        example: null,
-      }),
-    quantity: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the quantity of the line item.',
-        example: null,
-      }),
-    recurringBillingEndDate: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the end date for recurring billing of the line item.',
-        example: null,
-      }),
-    recurringBillingFrequency: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the frequency of recurring billing for the line item.',
-        example: null,
-      }),
-    recurringBillingPeriod: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the billing period for recurring billing of the line item.',
-        example: null,
-      }),
-    recurringBillingStartDate: z
-      .looseObject({})
-      .openapi({
-        description:
-          'An object representing the start date for recurring billing of the line item.',
-        example: null,
-      }),
-    richTextDescription: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the rich text description of the line item.',
-        example: null,
-      }),
-    sku: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the stock keeping unit (SKU) of the line item.',
-        example: null,
-      }),
-    sourceLineItemId: z
-      .string()
-      .openapi({
-        description: 'A string representing the ID of the source line item being cloned.',
-        example: null,
-      }),
-    taxCategory: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the tax category of the line item.',
-        example: null,
-      }),
-    taxRateGroupId: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the tax rate group ID for the line item.',
-        example: null,
-      }),
-    variantId: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the variant ID of the line item.',
-        example: null,
-      }),
-  })
-  .openapi({
-    title: 'CLONE',
-    required: [
-      'allowBuyerSelectedQuantity',
-      'billingCycleAnchorDate',
-      'billingStartDelayDays',
-      'billingStartDelayMonths',
-      'buyerSelectedQuantityMax',
-      'buyerSelectedQuantityMin',
-      'description',
-      'discount',
-      'discountPercentage',
-      'externalId',
-      'images',
-      'isEditablePrice',
-      'isOptional',
-      'lineItemCurrencyCode',
-      'mode',
-      'name',
-      'positionOnQuote',
-      'priceBookId',
-      'pricing',
-      'productType',
-      'quantity',
-      'recurringBillingEndDate',
-      'recurringBillingFrequency',
-      'recurringBillingPeriod',
-      'recurringBillingStartDate',
-      'richTextDescription',
-      'sku',
-      'sourceLineItemId',
-      'taxCategory',
-      'taxRateGroupId',
-      'variantId',
-    ],
-    example: null,
-    'x-hubspot-sub-type-impl': true,
-  })
-  .openapi('LineItemCloneCreateRequest')
-
 const PriceUpdateEntrySchema = z
   .object({
     currencyCode: z
@@ -1366,14 +1130,15 @@ const PriceUpdateEntrySchema = z
         example: null,
       }),
     price: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the price details. The specific structure of this object is not detailed in the specification.',
         example: null,
       }),
   })
-  .openapi({ required: ['currencyCode', 'price'], example: null })
+  .openapi({ required: ['currencyCode'], example: null })
   .openapi('PriceUpdateEntry')
 
 const PricingFullUpdateRequestSchema = z
@@ -1395,6 +1160,244 @@ const PricingFullUpdateRequestSchema = z
   })
   .openapi({ required: ['prices', 'pricingModel'], example: null })
   .openapi('PricingFullUpdateRequest')
+
+const LineItemCloneCreateRequestSchema = z
+  .object({
+    allowBuyerSelectedQuantity: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object indicating whether the buyer can select the quantity of the line item.',
+        example: null,
+      }),
+    billingCycleAnchorDate: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the anchor date for the billing cycle of the line item.',
+        example: null,
+      }),
+    billingStartDelayDays: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the number of days to delay the start of billing for the line item.',
+        example: null,
+      }),
+    billingStartDelayMonths: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the number of months to delay the start of billing for the line item.',
+        example: null,
+      }),
+    buyerSelectedQuantityMax: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the maximum quantity the buyer can select for the line item.',
+        example: null,
+      }),
+    buyerSelectedQuantityMin: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the minimum quantity the buyer can select for the line item.',
+        example: null,
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the description of the line item.',
+        example: null,
+      }),
+    discount: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the discount applied to the line item.',
+        example: null,
+      }),
+    discountPercentage: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the discount percentage applied to the line item.',
+        example: null,
+      }),
+    externalId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing an external identifier for the line item.',
+        example: null,
+      }),
+    images: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the images associated with the line item.',
+        example: null,
+      }),
+    isEditablePrice: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'An object indicating whether the price of the line item is editable.',
+        example: null,
+      }),
+    isOptional: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'An object indicating whether the line item is optional.',
+        example: null,
+      }),
+    lineItemCurrencyCode: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the currency code for the line item.',
+        example: null,
+      }),
+    mode: z
+      .literal('CLONE')
+      .default('CLONE')
+      .openapi({
+        description:
+          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+        example: null,
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'An object representing the name of the line item.', example: null }),
+    positionOnQuote: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the position of the line item on the quote.',
+        example: null,
+      }),
+    priceBookId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the price book ID associated with the line item.',
+        example: null,
+      }),
+    pricing: PricingFullUpdateRequestSchema,
+    productType: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the type of product for the line item.',
+        example: null,
+      }),
+    quantity: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the quantity of the line item.',
+        example: null,
+      }),
+    recurringBillingEndDate: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the end date for recurring billing of the line item.',
+        example: null,
+      }),
+    recurringBillingFrequency: z
+      .enum([
+        'ANNUALLY',
+        'BIWEEKLY',
+        'MONTHLY',
+        'PER_FIVE_YEARS',
+        'PER_FOUR_YEARS',
+        'PER_SIX_MONTHS',
+        'PER_THREE_YEARS',
+        'PER_TWO_YEARS',
+        'QUARTERLY',
+        'WEEKLY',
+      ])
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the frequency of recurring billing for the line item.',
+        example: null,
+      }),
+    recurringBillingPeriod: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the billing period for recurring billing of the line item.',
+        example: null,
+      }),
+    recurringBillingStartDate: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description:
+          'An object representing the start date for recurring billing of the line item.',
+        example: null,
+      }),
+    richTextDescription: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the rich text description of the line item.',
+        example: null,
+      }),
+    sku: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the stock keeping unit (SKU) of the line item.',
+        example: null,
+      }),
+    sourceLineItemId: z
+      .string()
+      .openapi({
+        description: 'A string representing the ID of the source line item being cloned.',
+        example: null,
+      }),
+    taxCategory: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the tax category of the line item.',
+        example: null,
+      }),
+    taxRateGroupId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the tax rate group ID for the line item.',
+        example: null,
+      }),
+    variantId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An object representing the variant ID of the line item.',
+        example: null,
+      }),
+  })
+  .openapi({
+    title: 'CLONE',
+    required: ['mode', 'pricing', 'sourceLineItemId'],
+    example: null,
+    'x-hubspot-sub-type-impl': true,
+  })
+  .openapi('LineItemCloneCreateRequest')
 
 const LineItemCustomCreateRequestSchema = z
   .object({
@@ -1629,87 +1632,101 @@ const LineItemCustomCreateRequestSchema = z
 const LineItemFromProductCreateRequestSchema = z
   .object({
     allowBuyerSelectedQuantity: z
-      .looseObject({})
+      .boolean()
+      .exactOptional()
       .openapi({
         description:
           'An object indicating whether the buyer can select the quantity of the product.',
         example: null,
       }),
-    billingCycleAnchorDate: z
-      .looseObject({})
+    billingCycleAnchorDate: z.iso
+      .date()
+      .exactOptional()
       .openapi({
         description: 'An object representing the anchor date for the billing cycle.',
         example: null,
       }),
     billingStartDelayDays: z
-      .looseObject({})
+      .int32()
+      .exactOptional()
       .openapi({
         description: 'An object representing the number of days to delay the start of billing.',
         example: null,
       }),
     billingStartDelayMonths: z
-      .looseObject({})
+      .int32()
+      .exactOptional()
       .openapi({
         description: 'An object representing the number of months to delay the start of billing.',
         example: null,
       }),
     buyerSelectedQuantityMax: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description: 'An object representing the maximum quantity the buyer can select.',
         example: null,
       }),
     buyerSelectedQuantityMin: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description: 'An object representing the minimum quantity the buyer can select.',
         example: null,
       }),
     description: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the description of the product associated with the line item.',
         example: null,
       }),
     discount: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description: 'An object representing any discount applied to the line item.',
         example: null,
       }),
     discountPercentage: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description: 'An object representing the percentage discount applied to the line item.',
         example: null,
       }),
     externalId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing an external identifier for the line item.',
         example: null,
       }),
     images: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing images associated with the product.',
         example: null,
       }),
     isEditablePrice: z
-      .looseObject({})
+      .boolean()
+      .exactOptional()
       .openapi({
         description: 'An object indicating whether the price of the line item is editable.',
         example: null,
       }),
     isOptional: z
-      .looseObject({})
+      .boolean()
+      .exactOptional()
       .openapi({
         description: 'An object indicating whether the line item is optional.',
         example: null,
       }),
     lineItemCurrencyCode: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the currency code for the line item.',
         example: null,
@@ -1723,30 +1740,28 @@ const LineItemFromProductCreateRequestSchema = z
         example: null,
       }),
     name: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the name of the product associated with the line item.',
         example: null,
       }),
     positionOnQuote: z
-      .looseObject({})
+      .int32()
+      .exactOptional()
       .openapi({
         description: 'An object representing the position of the line item on a quote.',
         example: null,
       }),
     priceBookId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the ID of the price book associated with the product.',
         example: null,
       }),
-    pricing: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the pricing details of the line item.',
-        example: null,
-      }),
+    pricing: PricingFullUpdateRequestSchema,
     productId: z
       .string()
       .openapi({
@@ -1754,66 +1769,88 @@ const LineItemFromProductCreateRequestSchema = z
         example: null,
       }),
     productType: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({ description: 'An object representing the type of product.', example: null }),
     quantity: z
-      .looseObject({})
+      .number()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the quantity of the product to be included in the line item.',
         example: null,
       }),
-    recurringBillingEndDate: z
-      .looseObject({})
+    recurringBillingEndDate: z.iso
+      .date()
+      .exactOptional()
       .openapi({
         description: 'An object representing the end date of the recurring billing cycle.',
         example: null,
       }),
     recurringBillingFrequency: z
-      .looseObject({})
+      .enum([
+        'ANNUALLY',
+        'BIWEEKLY',
+        'MONTHLY',
+        'PER_FIVE_YEARS',
+        'PER_FOUR_YEARS',
+        'PER_SIX_MONTHS',
+        'PER_THREE_YEARS',
+        'PER_TWO_YEARS',
+        'QUARTERLY',
+        'WEEKLY',
+      ])
+      .exactOptional()
       .openapi({
         description: 'An object representing the frequency of recurring billing for the line item.',
         example: null,
       }),
     recurringBillingPeriod: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the period of the recurring billing cycle.',
         example: null,
       }),
-    recurringBillingStartDate: z
-      .looseObject({})
+    recurringBillingStartDate: z.iso
+      .date()
+      .exactOptional()
       .openapi({
         description: 'An object representing the start date of the recurring billing cycle.',
         example: null,
       }),
     richTextDescription: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing a rich text description of the product associated with the line item.',
         example: null,
       }),
     sku: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the stock keeping unit (SKU) of the product.',
         example: null,
       }),
     taxCategory: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the tax category of the product.',
         example: null,
       }),
     taxRateGroupId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the tax rate group ID for the product.',
         example: null,
       }),
     variantId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the variant ID of the product.',
         example: null,
@@ -1821,39 +1858,7 @@ const LineItemFromProductCreateRequestSchema = z
   })
   .openapi({
     title: 'FROM_PRODUCT',
-    required: [
-      'allowBuyerSelectedQuantity',
-      'billingCycleAnchorDate',
-      'billingStartDelayDays',
-      'billingStartDelayMonths',
-      'buyerSelectedQuantityMax',
-      'buyerSelectedQuantityMin',
-      'description',
-      'discount',
-      'discountPercentage',
-      'externalId',
-      'images',
-      'isEditablePrice',
-      'isOptional',
-      'lineItemCurrencyCode',
-      'mode',
-      'name',
-      'positionOnQuote',
-      'priceBookId',
-      'pricing',
-      'productId',
-      'productType',
-      'quantity',
-      'recurringBillingEndDate',
-      'recurringBillingFrequency',
-      'recurringBillingPeriod',
-      'recurringBillingStartDate',
-      'richTextDescription',
-      'sku',
-      'taxCategory',
-      'taxRateGroupId',
-      'variantId',
-    ],
+    required: ['mode', 'pricing', 'productId'],
     example: null,
     'x-hubspot-sub-type-impl': true,
   })
@@ -2130,7 +2135,8 @@ const PaymentLinkUpdateRequestSchema = z
         example: null,
       }),
     businessUnitId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the business unit ID associated with the payment link.',
@@ -2166,11 +2172,10 @@ const PaymentLinkUpdateRequestSchema = z
         description: 'The currency code for the payment link, represented as a string.',
         example: null,
       }),
-    dealConfigurations: z
-      .looseObject({})
-      .openapi({ description: 'An object containing deal configuration settings.', example: null }),
+    dealConfigurations: DealConfigurationsSchema,
     descriptionHtml: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object containing the HTML description of the payment link.',
         example: null,
@@ -2185,14 +2190,16 @@ const PaymentLinkUpdateRequestSchema = z
         example: null,
       }),
     discountObjectId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the discount object ID associated with the payment link.',
         example: null,
       }),
     domainId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the domain ID associated with the payment link.',
         example: null,
@@ -2204,12 +2211,7 @@ const PaymentLinkUpdateRequestSchema = z
         description: 'A boolean indicating whether default checkout fees are enabled.',
         example: null,
       }),
-    expirationSettings: z
-      .looseObject({})
-      .openapi({
-        description: 'An object representing the expiration settings for the payment link.',
-        example: null,
-      }),
+    expirationSettings: ExpirationSettingsSchema,
     feeObjectIds: z
       .array(z.string().openapi({ example: null }))
       .exactOptional()
@@ -2288,7 +2290,8 @@ const PaymentLinkUpdateRequestSchema = z
         example: null,
       }),
     successUrl: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the success URL where the user is redirected after a successful transaction.',
@@ -2311,18 +2314,7 @@ const PaymentLinkUpdateRequestSchema = z
         example: null,
       }),
   })
-  .openapi({
-    required: [
-      'businessUnitId',
-      'dealConfigurations',
-      'descriptionHtml',
-      'discountObjectId',
-      'domainId',
-      'expirationSettings',
-      'successUrl',
-    ],
-    example: null,
-  })
+  .openapi({ required: ['dealConfigurations', 'expirationSettings'], example: null })
   .openapi('PaymentLinkUpdateRequest')
 
 const ErrorResponse = {

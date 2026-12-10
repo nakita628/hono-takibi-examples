@@ -7,9 +7,7 @@
 The Transfers API provides endpoints that you can use to transfer funds, whether when paying out to a transfer instrument for [marketplaces](https://docs.adyen.com/marketplaces/payout-to-users/on-demand-payouts) or [platforms](https://docs.adyen.com/platforms/payout-to-users/on-demand-payouts), [sending funds to third parties](https://docs.adyen.com/platforms/business-accounts/send-receive-funds) for users with business bank accounts, or to [request a payout for a grant offer](https://docs.adyen.com/platforms/capital). The API also supports use cases for [getting transactions for business bank accounts](https://docs.adyen.com/platforms/business-accounts/transactions-api) and getting [outstanding balances](https://docs.adyen.com/platforms/capital#get-balances) for one or more grants on your platform. 
 
 ## Authentication
-Each request to the Transfers API must be signed with an API key. Generate an API key in your Customer Area if you have a [platform setup](https://docs.adyen.com/platforms/manage-access/api-credentials-web-service/#generate-api-key) or [marketplace setup](https://docs.adyen.com/marketplaces/manage-access/api-credentials-web-service/#generate-api-key).
-
-If you have an Adyen Issuing integration, [generate an API key](https://docs.adyen.com/issuing/manage-access/api-credentials-web-service/#generate-api-key) in your Balance Platform Customer Area.
+Each request to the Transfers API must be signed with an API key. Generate an API key in your [Customer Area](https://ca-test.adyen.com/ca/).
 
 To connect to the API, add an `X-API-Key` header with the API key as the value, for example:
 
@@ -30,7 +28,7 @@ For example:
 https://balanceplatform-api-test.adyen.com/btl/v4/transfers
 ```
 ## Going live
-When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/) if you have an Adyen for Platforms integration or [live Balance Platform Customer Area](https://balanceplatform-live.adyen.com/balanceplatform/) if you have an Adyen Issuing integration. You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/btl/v4`.
+When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/). You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/btl/v4`.
 
 Base URLs:
 
@@ -701,7 +699,7 @@ Reach out to your Adyen contact to set up these permissions.
     "numberOfApprovalsRequired": 0,
     "scaOnApproval": "completed"
   },
-  "status": "approvalPending",
+  "status": "adviceAuthAdjustmentAuthorised",
   "type": "payment",
   "ultimateParty": {
     "address": {
@@ -4336,7 +4334,7 @@ This operation does not require authentication
             "direction": "string",
             "id": "string",
             "reference": "string",
-            "status": "approvalPending",
+            "status": "adviceAuthAdjustmentAuthorised",
             "type": "string"
           },
           "mutations": [
@@ -4352,7 +4350,7 @@ This operation does not require authentication
             "value": 0
           },
           "reason": "accountHierarchyNotActive",
-          "status": "approvalPending",
+          "status": "adviceAuthAdjustmentAuthorised",
           "tracingData": {
             "fpid": "string",
             "type": "ukFps"
@@ -4396,7 +4394,7 @@ This operation does not require authentication
         "scaOnApproval": "completed"
       },
       "sequenceNumber": 0,
-      "status": "approvalPending",
+      "status": "adviceAuthAdjustmentAuthorised",
       "tracing": {
         "fpid": "string",
         "type": "ukFps"
@@ -5055,7 +5053,7 @@ This operation does not require authentication
   "direction": "string",
   "id": "string",
   "reference": "string",
-  "status": "approvalPending",
+  "status": "adviceAuthAdjustmentAuthorised",
   "type": "string"
 }
 ```
@@ -5074,6 +5072,10 @@ This operation does not require authentication
 
 |Property|Value|
 |---|---|
+|status|adviceAuthAdjustmentAuthorised|
+|status|adviceAuthAdjustmentRefused|
+|status|adviceAuthorised|
+|status|adviceRefused|
 |status|approvalPending|
 |status|atmWithdrawal|
 |status|atmWithdrawalReversalPending|
@@ -6198,7 +6200,7 @@ This operation does not require authentication
     "numberOfApprovalsRequired": 0,
     "scaOnApproval": "completed"
   },
-  "status": "approvalPending",
+  "status": "adviceAuthAdjustmentAuthorised",
   "type": "payment",
   "ultimateParty": {
     "address": {
@@ -6360,6 +6362,10 @@ This operation does not require authentication
 |reason|unknown|
 |reason|withdrawalAmountExceeded|
 |reason|withdrawalCountExceeded|
+|status|adviceAuthAdjustmentAuthorised|
+|status|adviceAuthAdjustmentRefused|
+|status|adviceAuthorised|
+|status|adviceRefused|
 |status|approvalPending|
 |status|atmWithdrawal|
 |status|atmWithdrawalReversalPending|
@@ -6629,7 +6635,7 @@ This operation does not require authentication
         "direction": "string",
         "id": "string",
         "reference": "string",
-        "status": "approvalPending",
+        "status": "adviceAuthAdjustmentAuthorised",
         "type": "string"
       },
       "mutations": [
@@ -6645,7 +6651,7 @@ This operation does not require authentication
         "value": 0
       },
       "reason": "accountHierarchyNotActive",
-      "status": "approvalPending",
+      "status": "adviceAuthAdjustmentAuthorised",
       "tracingData": {
         "fpid": "string",
         "type": "ukFps"
@@ -6689,7 +6695,7 @@ This operation does not require authentication
     "scaOnApproval": "completed"
   },
   "sequenceNumber": 0,
-  "status": "approvalPending",
+  "status": "adviceAuthAdjustmentAuthorised",
   "tracing": {
     "fpid": "string",
     "type": "ukFps"
@@ -6892,6 +6898,10 @@ This operation does not require authentication
 |reason|unknown|
 |reason|withdrawalAmountExceeded|
 |reason|withdrawalCountExceeded|
+|status|adviceAuthAdjustmentAuthorised|
+|status|adviceAuthAdjustmentRefused|
+|status|adviceAuthorised|
+|status|adviceRefused|
 |status|approvalPending|
 |status|atmWithdrawal|
 |status|atmWithdrawalReversalPending|
@@ -7051,7 +7061,7 @@ This operation does not require authentication
     "direction": "string",
     "id": "string",
     "reference": "string",
-    "status": "approvalPending",
+    "status": "adviceAuthAdjustmentAuthorised",
     "type": "string"
   },
   "mutations": [
@@ -7067,7 +7077,7 @@ This operation does not require authentication
     "value": 0
   },
   "reason": "accountHierarchyNotActive",
-  "status": "approvalPending",
+  "status": "adviceAuthAdjustmentAuthorised",
   "tracingData": {
     "fpid": "string",
     "type": "ukFps"
@@ -7196,6 +7206,10 @@ This operation does not require authentication
 |reason|unknown|
 |reason|withdrawalAmountExceeded|
 |reason|withdrawalCountExceeded|
+|status|adviceAuthAdjustmentAuthorised|
+|status|adviceAuthAdjustmentRefused|
+|status|adviceAuthorised|
+|status|adviceRefused|
 |status|approvalPending|
 |status|atmWithdrawal|
 |status|atmWithdrawalReversalPending|

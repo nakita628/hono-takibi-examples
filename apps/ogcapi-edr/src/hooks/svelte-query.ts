@@ -65,8 +65,8 @@ export function createGet<
   }, queryClient)
 }
 
-export function getConformanceQueryKey() {
-  return ['conformance', '/conformance'] as const
+export function getConformanceQueryKey(args: InferRequestType<typeof client.conformance.$get>) {
+  return ['conformance', '/conformance', args] as const
 }
 
 export function getConformanceQueryOptions<
@@ -74,17 +74,17 @@ export function getConformanceQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(args: InferRequestType<typeof client.conformance.$get>, options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.conformance.$get>>>>>,
     TError,
     TData,
     ReturnType<typeof getConformanceQueryKey>
   >({
-    queryKey: getConformanceQueryKey(),
+    queryKey: getConformanceQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.conformance.$get(undefined, { ...options, init: { ...options?.init, signal } }),
+        client.conformance.$get(args, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -96,6 +96,7 @@ export function createConformance<
   >,
   TError = DefaultError,
 >(
+  args: () => InferRequestType<typeof client.conformance.$get>,
   options?: () => {
     query?: Omit<
       CreateQueryOptions<
@@ -114,7 +115,7 @@ export function createConformance<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getConformanceQueryOptions<TData, TError>(clientOptions), ...query }
+    return { ...getConformanceQueryOptions<TData, TError>(args(), clientOptions), ...query }
   }, queryClient)
 }
 

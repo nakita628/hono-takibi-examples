@@ -96,9 +96,15 @@
     "config": "acee56e18486b2cae33fc90b3827414fcd248589b76346ebe10e28e434b96ea0",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalancePlatformConfigurationNotification-v2.json": {
-        "etag": "W/\"73ff4dc476f020210ba8224455793e41c6717de71eac6370461345a30a4b1dde\"",
-        "sha256": "a407f973bb89774a5db114f3123f057c2119bbe10f1247aec9f600f8d62d856c"
+        "etag": "W/\"35cd87f73514a9c58615c3f66ae57ccb27773efd41516aee03c7a54af6bea5fc\"",
+        "sha256": "d9ecfd71d7394d156f7079224125963b92d4e82b76a8893bc8959f303217bc20",
+        "canonical": "9e56fb77ec41c0f04b087d9fd0e244c94fbc13c6ae6a271cd82acea071705435"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.26",
+      "date": "2026-12-10",
+      "error": "[00:20:59.299] ERROR (#1): TypeError: Cannot convert undefined or null to object"
     },
     "typecheck": {
       "errors": 0
@@ -216,14 +222,15 @@
     }
   },
   "configs/BalancePlatformService-v2.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "2b0b7f51404c267fde8b0c84ee977760e68d7f25ae01271f1c734d03e31d5161",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalancePlatformService-v2.json": {
-        "etag": "W/\"a3b32b635e787300308abc8aaa1df2398505266fd029e50070a43218a12ee8c2\"",
-        "sha256": "89a469ab11aab9343a7e25149542018b6a3421a4508960598ce78286bb74f81e"
+        "etag": "W/\"d8f19f3b8e4f7fc23450ec3f6ad44921389a8d129f946e6b45e4e30c4c44bfb0\"",
+        "sha256": "ca711b5481026240b7dec83c42d251cc862a53e1662f2c4f85a8d6970f30247e",
+        "canonical": "6bd118738dcdaf842d4c417b70e20069734da92bd077a9e5a9787e372c6d77d9"
       }
     },
     "typecheck": {
@@ -729,14 +736,15 @@
     }
   },
   "configs/TransferService-v4.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "9a7956d4487cc8500251341f9ba0373b05efb5133fde7bdc40362fecadc79bc1",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/TransferService-v4.json": {
-        "etag": "W/\"69a2c83ca23b053db52d1bd240fc3f1dd525a439d464769782388d750d00de09\"",
-        "sha256": "5165f66661344df6affa73aeeffdb8bdb90eaef42eb2428092a47b6ee050c782"
+        "etag": "W/\"73eb2b116b26fd2ade92d9daa4975ebedd91040b8c8c750acaa2f6aed3816bc3\"",
+        "sha256": "babacaf50864f688fe2e1043b5cf24df1ec98c9fef0ad88c975d9fa16db57867",
+        "canonical": "ca7e2243d854c90c8b87201ec5a5c8f737ec8090cfbac82cc9eacc69e315924b"
       }
     },
     "typecheck": {

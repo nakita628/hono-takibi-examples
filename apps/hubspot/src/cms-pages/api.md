@@ -21,9 +21,14 @@ Base URLs:
 
 |Scope|Scope Description|
 |---|---|
+|cms.pages.landing_pages.publish||
 |cms.pages.landing_pages.read||
+|cms.pages.landing_pages.write||
+|cms.pages.site_pages.publish||
 |cms.pages.site_pages.read||
-|content||
+|cms.pages.site_pages.write||
+|content.landing_pages.write||
+|content.site_pages.write||
 |marketplace_validation||
 
 <h1 id="pages-ab-tests">A/B tests</h1>
@@ -91,7 +96,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## End an active A/B test
@@ -143,7 +148,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Rerun a previous A/B test
@@ -195,7 +200,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Create a new A/B test variation
@@ -261,7 +266,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## End an active A/B test
@@ -313,7 +318,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Rerun a previous A/B test
@@ -365,7 +370,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 <h1 id="pages-advanced">Advanced</h1>
@@ -418,7 +423,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Retrieve a previous version of a landing page
@@ -467,7 +472,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Restore a previous version of a landing page
@@ -517,7 +522,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Restore a previous version of a landing page
@@ -567,7 +572,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Restore a previous version of a website page
@@ -617,7 +622,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 <h1 id="pages-basic">Basic</h1>
@@ -661,7 +666,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Retrieve all previous versions of a website page
@@ -712,7 +717,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Retrieve a previous version of a website page
@@ -761,7 +766,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Restore a previous draft of a website page
@@ -811,7 +816,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 <h1 id="pages-batch">Batch</h1>
@@ -872,7 +877,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Create landing pages
@@ -937,7 +942,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Retrieve landing pages
@@ -1003,7 +1008,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Update landing pages
@@ -1069,7 +1074,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Delete folders
@@ -1128,7 +1133,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Create folders
@@ -1193,7 +1198,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Update folders
@@ -1259,7 +1264,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Delete website pages
@@ -1318,7 +1323,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Create website pages
@@ -1383,7 +1388,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Retrieve website pages
@@ -1449,7 +1454,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Update website pages
@@ -1515,7 +1520,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 <h1 id="pages-folders">Folders</h1>
@@ -1576,7 +1581,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Create a landing page folder
@@ -1646,7 +1651,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Retrieve folders
@@ -1712,7 +1717,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Retrieve a landing page folder
@@ -1762,7 +1767,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Delete a landing page folder
@@ -1805,7 +1810,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Update a landing page folder
@@ -1872,7 +1877,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Retrieves previous versions of a folder
@@ -1923,7 +1928,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Retrieve a previous version of a folder
@@ -1972,7 +1977,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Restore a previous version of a folder
@@ -2022,7 +2027,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 <h1 id="pages-landing-pages">Landing pages</h1>
@@ -2082,7 +2087,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Create a landing page
@@ -2412,6 +2417,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -3167,7 +3173,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Clone a landing page
@@ -3226,7 +3232,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Schedule landing page publishing
@@ -3278,7 +3284,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Retrieve a landing page
@@ -3328,7 +3334,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Delete a landing page
@@ -3371,7 +3377,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Update a landing page
@@ -3704,6 +3710,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -4453,7 +4460,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Retrieve a landing page draft
@@ -4501,7 +4508,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.landing_pages.read ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.read )
 </aside>
 
 ## Update the draft of a landing page
@@ -4833,6 +4840,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -5582,7 +5590,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Push Landing Page draft edits live
@@ -5624,7 +5632,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 ## Reset a landing page draft
@@ -5666,7 +5674,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.landing_pages.write ), oauth2 ( Scopes: content.landing_pages.write ), oauth2 ( Scopes: cms.pages.landing_pages.publish )
 </aside>
 
 <h1 id="pages-multi-language">Multi-language</h1>
@@ -5875,6 +5883,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -6132,7 +6141,6 @@ null
 |» language|haw|
 |» language|haw-us|
 |» language|he|
-|» language|he-il|
 |» language|he-il|
 |» language|hi|
 |» language|hi-in|
@@ -6573,7 +6581,6 @@ null
 |» language|yav|
 |» language|yav-cm|
 |» language|yi|
-|» language|yi|
 |» language|yi-001|
 |» language|yi-ua|
 |» language|yo|
@@ -6768,6 +6775,7 @@ null
 |» primaryLanguage|en-au|
 |» primaryLanguage|en-bb|
 |» primaryLanguage|en-be|
+|» primaryLanguage|en-bg|
 |» primaryLanguage|en-bi|
 |» primaryLanguage|en-bm|
 |» primaryLanguage|en-bs|
@@ -7510,7 +7518,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write )
 </aside>
 
 ## Create a new language variation
@@ -7571,7 +7579,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write )
 </aside>
 
 ## Remove a landing page from a multi-language group
@@ -7621,7 +7629,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write )
 </aside>
 
 ## Update languages of multi-language group
@@ -7827,6 +7835,7 @@ null
 |» » **additionalProperties**|en-au|
 |» » **additionalProperties**|en-bb|
 |» » **additionalProperties**|en-be|
+|» » **additionalProperties**|en-bg|
 |» » **additionalProperties**|en-bi|
 |» » **additionalProperties**|en-bm|
 |» » **additionalProperties**|en-bs|
@@ -8569,7 +8578,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write )
 </aside>
 
 ## Add a website page to a multi-language group
@@ -8776,6 +8785,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -9033,7 +9043,6 @@ null
 |» language|haw|
 |» language|haw-us|
 |» language|he|
-|» language|he-il|
 |» language|he-il|
 |» language|hi|
 |» language|hi-in|
@@ -9474,7 +9483,6 @@ null
 |» language|yav|
 |» language|yav-cm|
 |» language|yi|
-|» language|yi|
 |» language|yi-001|
 |» language|yi-ua|
 |» language|yo|
@@ -9669,6 +9677,7 @@ null
 |» primaryLanguage|en-au|
 |» primaryLanguage|en-bb|
 |» primaryLanguage|en-be|
+|» primaryLanguage|en-bg|
 |» primaryLanguage|en-bi|
 |» primaryLanguage|en-bm|
 |» primaryLanguage|en-bs|
@@ -10411,7 +10420,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.site_pages.write )
 </aside>
 
 ## Create a new language variation
@@ -10472,7 +10481,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.site_pages.write )
 </aside>
 
 ## Remove a website page from a multi-language group
@@ -10522,7 +10531,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.site_pages.write )
 </aside>
 
 ## Set a new primary language
@@ -10573,7 +10582,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.site_pages.write )
 </aside>
 
 ## Update languages of multi-language group
@@ -10779,6 +10788,7 @@ null
 |» » **additionalProperties**|en-au|
 |» » **additionalProperties**|en-bb|
 |» » **additionalProperties**|en-be|
+|» » **additionalProperties**|en-bg|
 |» » **additionalProperties**|en-bi|
 |» » **additionalProperties**|en-bm|
 |» » **additionalProperties**|en-bs|
@@ -11521,7 +11531,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.site_pages.write )
 </aside>
 
 <h1 id="pages-website-pages">Website pages</h1>
@@ -11574,7 +11584,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: content.landing_pages.write )
 </aside>
 
 ## Retrieve all website pages
@@ -11632,7 +11642,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Create a website page
@@ -11962,6 +11972,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -12717,7 +12728,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Clone a website page
@@ -12776,7 +12787,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Schedule a website page to be published
@@ -12828,7 +12839,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Retrieve a website page
@@ -12878,7 +12889,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Delete a website page
@@ -12921,7 +12932,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Update a website page
@@ -13254,6 +13265,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -14003,7 +14015,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Retrieve a website page draft
@@ -14051,7 +14063,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Update a website page draft
@@ -14382,6 +14394,7 @@ null
 |» language|en-au|
 |» language|en-bb|
 |» language|en-be|
+|» language|en-bg|
 |» language|en-bi|
 |» language|en-bm|
 |» language|en-bs|
@@ -15131,7 +15144,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.pages.site_pages.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 ## Publish website page draft
@@ -15173,7 +15186,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.pages.site_pages.publish )
 </aside>
 
 # Schemas
@@ -15449,6 +15462,7 @@ null
 |language|en-au|
 |language|en-bb|
 |language|en-be|
+|language|en-bg|
 |language|en-bi|
 |language|en-bm|
 |language|en-bs|
@@ -15706,7 +15720,6 @@ null
 |language|haw|
 |language|haw-us|
 |language|he|
-|language|he-il|
 |language|he-il|
 |language|hi|
 |language|hi-in|
@@ -16147,7 +16160,6 @@ null
 |language|yav|
 |language|yav-cm|
 |language|yi|
-|language|yi|
 |language|yi-001|
 |language|yi-ua|
 |language|yo|
@@ -16342,6 +16354,7 @@ null
 |primaryLanguage|en-au|
 |primaryLanguage|en-bb|
 |primaryLanguage|en-be|
+|primaryLanguage|en-bg|
 |primaryLanguage|en-bi|
 |primaryLanguage|en-bm|
 |primaryLanguage|en-bs|
@@ -18028,6 +18041,7 @@ null
 |language|en-au|
 |language|en-bb|
 |language|en-be|
+|language|en-bg|
 |language|en-bi|
 |language|en-bm|
 |language|en-bs|

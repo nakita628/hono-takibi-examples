@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getIntegrationsGrafanaDashboardsUidRoute,
-  getIntegrationsGrafanaFoldersRoute,
   getIntegrationsGrafanaStatusRoute,
+  getIntegrationsGrafanaFoldersRoute,
+  getIntegrationsGrafanaDashboardsUidRoute,
 } from '../routes'
 
 export const getIntegrationsGrafanaStatusRouteHandler: RouteHandler<

@@ -13,17 +13,6 @@ export async function getCommunicationPreferences202609Definitions(
   )
 }
 
-export async function postCommunicationPreferences202609LinksGenerate(
-  args: InferRequestType<
-    (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client['communication-preferences']['2026-09'].links.generate.$post(args, options),
-  )
-}
-
 export async function postCommunicationPreferences202609StatusesBatchRead(
   args: InferRequestType<
     (typeof client)['communication-preferences']['2026-09']['statuses']['batch']['read']['$post']

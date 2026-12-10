@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteServiceDiscoveryAwsIdRoute,
-  deleteServiceDiscoveryConsulIdRoute,
-  getServiceDiscoveryAwsIdRoute,
   getServiceDiscoveryAwsRoute,
-  getServiceDiscoveryConsulIdRoute,
-  getServiceDiscoveryConsulRoute,
   postServiceDiscoveryAwsRoute,
-  postServiceDiscoveryConsulRoute,
+  deleteServiceDiscoveryAwsIdRoute,
+  getServiceDiscoveryAwsIdRoute,
   putServiceDiscoveryAwsIdRoute,
+  getServiceDiscoveryConsulRoute,
+  postServiceDiscoveryConsulRoute,
+  deleteServiceDiscoveryConsulIdRoute,
+  getServiceDiscoveryConsulIdRoute,
   putServiceDiscoveryConsulIdRoute,
 } from '../routes'
 

@@ -1238,6 +1238,10 @@ const ModificationSchema = z
       }),
     status: z
       .enum([
+        'adviceAuthAdjustmentAuthorised',
+        'adviceAuthAdjustmentRefused',
+        'adviceAuthorised',
+        'adviceRefused',
         'approvalPending',
         'atmWithdrawal',
         'atmWithdrawalReversalPending',
@@ -1587,6 +1591,10 @@ const TransferEventSchema = z
       .openapi({ description: 'The reason for the transfer status.', 'x-addedInVersion': '3' }),
     status: z
       .enum([
+        'adviceAuthAdjustmentAuthorised',
+        'adviceAuthAdjustmentRefused',
+        'adviceAuthorised',
+        'adviceRefused',
         'approvalPending',
         'atmWithdrawal',
         'atmWithdrawalReversalPending',
@@ -2135,6 +2143,10 @@ type TransferDataType = {
   review?: z.infer<typeof TransferReviewSchema>
   sequenceNumber?: number
   status:
+    | 'adviceAuthAdjustmentAuthorised'
+    | 'adviceAuthAdjustmentRefused'
+    | 'adviceAuthorised'
+    | 'adviceRefused'
     | 'approvalPending'
     | 'atmWithdrawal'
     | 'atmWithdrawalReversalPending'
@@ -2522,6 +2534,10 @@ const TransferDataSchema: z.ZodType<TransferDataType> = z
       }),
     status: z
       .enum([
+        'adviceAuthAdjustmentAuthorised',
+        'adviceAuthAdjustmentRefused',
+        'adviceAuthorised',
+        'adviceRefused',
         'approvalPending',
         'atmWithdrawal',
         'atmWithdrawalReversalPending',
@@ -3557,6 +3573,10 @@ const TransferSchema = z
     }),
     status: z
       .enum([
+        'adviceAuthAdjustmentAuthorised',
+        'adviceAuthAdjustmentRefused',
+        'adviceAuthorised',
+        'adviceRefused',
         'approvalPending',
         'atmWithdrawal',
         'atmWithdrawalReversalPending',

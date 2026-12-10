@@ -1,604 +1,446 @@
 type LoginRequest = { username: string; password: string }
 type Pagination = {
-  limit?: number | undefined
-  next_cursor?: string | undefined
-  prev_cursor?: string | undefined
-  total?: number | undefined
-  has_more?: boolean | undefined
+  limit?: number
+  next_cursor?: string
+  prev_cursor?: string
+  total?: number
+  has_more?: boolean
 }
-type Meta = {
-  request_id?: string | undefined
-  trace_id?: string | undefined
-  pagination?: Pagination | undefined
-  message?: string | undefined
-}
+type Meta = { request_id?: string; trace_id?: string; pagination?: Pagination; message?: string }
 type LoginResponse = {
-  data?:
-    | {
-        token?: string | undefined
-        scope?: string | undefined
-        user?: { admin?: boolean | undefined } | undefined
-      }
-    | undefined
-  meta?: Meta | undefined
+  data?: { token?: string; scope?: string; user?: { admin?: boolean } }
+  meta?: Meta
 }
-type FieldError = { field?: string | undefined; message?: string | undefined }
-type Error = {
-  type: string
-  title: string
-  status: number
-  detail?: string | undefined
-  errors?: FieldError[] | undefined
-}
+type FieldError = { field?: string; message?: string }
+type Error = { type: string; title: string; status: number; detail?: string; errors?: FieldError[] }
 type ErrorResponse = { error: Error }
 type AuthProvidersResponse = {
-  data?:
-    | {
-        internal?:
-          | {
-              enable?: boolean | undefined
-              name?: string | undefined
-              position?: number | undefined
-              type?: string | undefined
-            }
-          | undefined
-        oauth2?:
-          | {
-              enable?: boolean | undefined
-              name?: string | undefined
-              position?: number | undefined
-              provider_image?: string | undefined
-              provider_name?: string | undefined
-              type?: string | undefined
-              url?: string | undefined
-              auto_redirect?: boolean | undefined
-            }[]
-          | undefined
-      }
-    | undefined
-  meta?: Meta | undefined
+  data?: {
+    internal?: { enable?: boolean; name?: string; position?: number; type?: string }
+    oauth2?: {
+      enable?: boolean
+      name?: string
+      position?: number
+      provider_image?: string
+      provider_name?: string
+      type?: string
+      url?: string
+      auto_redirect?: boolean
+    }[]
+  }
+  meta?: Meta
 }
 type OAuth2TokenExchange = { token: string }
 type User = {
-  guid?: string | undefined
-  username?: string | undefined
-  name?: string | undefined
-  partid?: number | undefined
-  email?: string | undefined
-  enabled?: boolean | undefined
-  firstname?: string | undefined
-  lastname?: string | undefined
-  department?: string | undefined
-  user_group?: string | undefined
+  guid?: string
+  username?: string
+  name?: string
+  partid?: number
+  email?: string
+  enabled?: boolean
+  firstname?: string
+  lastname?: string
+  department?: string
+  user_group?: string
 }
-type UserListResponse = {
-  data?: { items?: User[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type UserListResponse = { data?: { items?: User[] }; meta?: Meta }
 type UserCreate = {
   username: string
   partid: number
   email: string
-  password?: string | undefined
-  name?: string | undefined
-  enabled?: boolean | undefined
+  password?: string
+  name?: string
+  enabled?: boolean
   firstname: string
   lastname: string
   department: string
   user_group: string
 }
-type IdResponse = { data?: string | undefined; meta?: Meta | undefined }
-type UserResponse = { data?: User | undefined; meta?: Meta | undefined }
+type IdResponse = { data?: string; meta?: Meta }
+type UserResponse = { data?: User; meta?: Meta }
 type UserPatch = {
-  partid?: number | undefined
-  email?: string | undefined
-  password?: string | undefined
-  name?: string | undefined
-  enabled?: boolean | undefined
-  firstname?: string | undefined
-  lastname?: string | undefined
-  department?: string | undefined
-  user_group?: string | undefined
+  partid?: number
+  email?: string
+  password?: string
+  name?: string
+  enabled?: boolean
+  firstname?: string
+  lastname?: string
+  department?: string
+  user_group?: string
 }
 type UserProfile = {
-  guid?: string | undefined
-  username?: string | undefined
-  display_name?: string | undefined
-  avatar?: string | undefined
-  group?: string | undefined
-  admin?: boolean | undefined
-  external_auth?: boolean | undefined
-  external_profile?: string | undefined
+  guid?: string
+  username?: string
+  display_name?: string
+  avatar?: string
+  group?: string
+  admin?: boolean
+  external_auth?: boolean
+  external_profile?: string
 }
-type UserProfileResponse = { data?: UserProfile | undefined; meta?: Meta | undefined }
+type UserProfileResponse = { data?: UserProfile; meta?: Meta }
 type DashboardElement = {
-  cssclass?: string | undefined
-  href?: string | undefined
-  id?: string | undefined
-  owner?: string | undefined
-  name?: string | undefined
-  param?: string | undefined
-  shared?: boolean | undefined
-  type?: number | undefined
-  weight?: number | undefined
+  cssclass?: string
+  href?: string
+  id?: string
+  owner?: string
+  name?: string
+  param?: string
+  shared?: boolean
+  type?: number
+  weight?: number
 }
 type UserSetting = {
-  category?: string | undefined
-  data?: DashboardElement | undefined
-  guid?: string | undefined
-  id?: number | undefined
-  param?: string | undefined
-  partid?: number | undefined
-  user_name?: string | undefined
+  category?: string
+  data?: DashboardElement
+  guid?: string
+  id?: number
+  param?: string
+  partid?: number
+  user_name?: string
 }
-type UserSettingListResponse = {
-  data?: { items?: UserSetting[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type UserSettingUpsert = {
-  category?: string | undefined
-  param: string
-  data: { [x: string]: unknown }
-}
+type UserSettingListResponse = { data?: { items?: UserSetting[] }; meta?: Meta }
+type UserSettingUpsert = { category?: string; param: string; data: { [key: string]: unknown } }
 type CallElement = {
-  id?: number | undefined
-  sid?: string | undefined
-  dst_host?: string | undefined
-  src_host?: string | undefined
-  dst_id?: string | undefined
-  src_id?: string | undefined
-  src_ip?: string | undefined
-  dst_ip?: string | undefined
-  src_port?: number | undefined
-  dst_port?: number | undefined
-  alias_src?: string | undefined
-  alias_dst?: string | undefined
-  method?: string | undefined
-  method_text?: string | undefined
-  create_date?: bigint | undefined
-  protocol?: number | undefined
-  msg_color?: string | undefined
-  table?: string | undefined
-  ruri_user?: string | undefined
-  destination?: number | undefined
-  micro_ts?: bigint | undefined
-  storage_lake?: string | undefined
-  storage_volume?: string | undefined
+  id?: number
+  sid?: string
+  dst_host?: string
+  src_host?: string
+  dst_id?: string
+  src_id?: string
+  src_ip?: string
+  dst_ip?: string
+  src_port?: number
+  dst_port?: number
+  alias_src?: string
+  alias_dst?: string
+  method?: string
+  method_text?: string
+  create_date?: bigint
+  protocol?: number
+  msg_color?: string
+  table?: string
+  ruri_user?: string
+  destination?: number
+  micro_ts?: bigint
+  storage_lake?: string
+  storage_volume?: string
 }
-type CallListResponse = {
-  data?: { items?: CallElement[] | undefined; keys?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type CallListResponse = { data?: { items?: CallElement[]; keys?: string[] }; meta?: Meta }
 type SearchObject = {
-  filter?:
-    | {
-        proto_type?: number | undefined
-        event_type?: 'call' | 'registration' | 'rtp' | 'rtcp' | 'log' | undefined
-        method?: string | undefined
-        call_id?: string | undefined
-        ruri_user?: string | undefined
-        from_user?: string | undefined
-        to_user?: string | undefined
-        user_agent?: string | undefined
-        src_ip?: string | undefined
-        dst_ip?: string | undefined
-        src_port?: number | undefined
-        dst_port?: number | undefined
-        capture_id?: number | undefined
-        node?: string | undefined
-      }
-    | undefined
-  param?:
-    | {
-        transaction?: { [x: string]: unknown } | undefined
-        limit?: number | undefined
-        search?: { [x: string]: unknown } | undefined
-        orlogic?: boolean | undefined
-        whitelist?: string[] | undefined
-        location?: { node?: string[] | undefined } | undefined
-        timezone?: { value?: number | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  timestamp?: { from?: bigint | undefined; to?: bigint | undefined } | undefined
+  filter?: {
+    proto_type?: number
+    event_type?: 'call' | 'registration' | 'rtp' | 'rtcp' | 'log'
+    method?: string
+    call_id?: string
+    ruri_user?: string
+    from_user?: string
+    to_user?: string
+    user_agent?: string
+    src_ip?: string
+    dst_ip?: string
+    src_port?: number
+    dst_port?: number
+    capture_id?: number
+    node?: string
+  }
+  param?: {
+    transaction?: { [key: string]: unknown }
+    limit?: number
+    search?: { [key: string]: unknown }
+    orlogic?: boolean
+    whitelist?: string[]
+    location?: { node?: string[] }
+    timezone?: { value?: number; name?: string }
+  }
+  timestamp?: { from?: bigint; to?: bigint }
 }
 type TransactionSessionRequest = {
-  session_id?: string | undefined
-  session_ids?: string[] | undefined
-  proto_type?: number | undefined
-  event_type?: string | undefined
-  timestamp?: { from?: bigint | undefined; to?: bigint | undefined } | undefined
-  whitelist?: string[] | undefined
-  correlate?: boolean | undefined
+  session_id?: string
+  session_ids?: string[]
+  proto_type?: number
+  event_type?: string
+  timestamp?: { from?: bigint; to?: bigint }
+  whitelist?: string[]
+  correlate?: boolean
 }
 type ProtocolHeader = {
-  dst_ip?: string | undefined
-  src_ip?: string | undefined
-  dst_port?: number | undefined
-  src_port?: number | undefined
-  protocol?: number | undefined
-  capture_id?: number | undefined
-  capture_pass?: string | undefined
-  payload_type?: number | undefined
-  time_seconds?: number | undefined
-  time_useconds?: number | undefined
-  protocol_family?: number | undefined
+  dst_ip?: string
+  src_ip?: string
+  dst_port?: number
+  src_port?: number
+  protocol?: number
+  capture_id?: number
+  capture_pass?: string
+  payload_type?: number
+  time_seconds?: number
+  time_useconds?: number
+  protocol_family?: number
 }
 type DataHeader = {
-  call_id?: string | undefined
-  method?: string | undefined
-  to_tag?: string | undefined
-  to_user?: string | undefined
-  from_tag?: string | undefined
-  pid_user?: string | undefined
-  auth_user?: string | undefined
-  from_user?: string | undefined
-  ruri_user?: string | undefined
-  user_agent?: string | undefined
-  ruri_domain?: string | undefined
+  call_id?: string
+  method?: string
+  to_tag?: string
+  to_user?: string
+  from_tag?: string
+  pid_user?: string
+  auth_user?: string
+  from_user?: string
+  ruri_user?: string
+  user_agent?: string
+  ruri_domain?: string
 }
 type Message = {
-  id?: number | undefined
-  sid?: string | undefined
-  protocol_header?: ProtocolHeader | undefined
-  data_header?: DataHeader | undefined
-  raw?: string | undefined
+  id?: number
+  sid?: string
+  protocol_header?: ProtocolHeader
+  data_header?: DataHeader
+  raw?: string
 }
-type MessageListResponse = {
-  data?: { items?: Message[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type MessageResponse = { data?: Message | undefined; meta?: Meta | undefined }
+type MessageListResponse = { data?: { items?: Message[] }; meta?: Meta }
+type MessageResponse = { data?: Message; meta?: Meta }
 type MessageDecoded = {
-  data?: { [x: string]: unknown }[] | undefined
-  isup?: { [x: string]: unknown } | undefined
-  shark?: { [x: string]: unknown } | undefined
-  shark_error?: string | undefined
+  data?: { [key: string]: unknown }[]
+  isup?: { [key: string]: unknown }
+  shark?: any
+  shark_error?: string
 }
-type MessageDecodedResponse = { data?: MessageDecoded | undefined; meta?: Meta | undefined }
+type MessageDecodedResponse = { data?: MessageDecoded; meta?: Meta }
 type SearchTransactionRtcp = {
-  id?: number | undefined
-  sid?: string | undefined
-  dst_ip?: string | undefined
-  src_ip?: string | undefined
-  dst_port?: number | undefined
-  src_port?: number | undefined
-  payload_type?: number | undefined
-  micro_ts?: bigint | undefined
+  id?: number
+  sid?: string
+  dst_ip?: string
+  src_ip?: string
+  dst_port?: number
+  src_port?: number
+  payload_type?: number
+  micro_ts?: bigint
 }
-type SearchTransactionRtcpList = { data?: SearchTransactionRtcp[] | undefined }
+type SearchTransactionRtcpList = { data?: SearchTransactionRtcp[] }
 type SearchTransactionRtp = {
-  id?: number | undefined
-  sid?: string | undefined
-  dst_ip?: string | undefined
-  src_ip?: string | undefined
-  dst_port?: number | undefined
-  src_port?: number | undefined
-  payload_type?: number | undefined
-  micro_ts?: bigint | undefined
+  id?: number
+  sid?: string
+  dst_ip?: string
+  src_ip?: string
+  dst_port?: number
+  src_port?: number
+  payload_type?: number
+  micro_ts?: bigint
 }
-type SearchTransactionRtpList = { data?: SearchTransactionRtp[] | undefined }
+type SearchTransactionRtpList = { data?: SearchTransactionRtp[] }
 type SearchTransactionQos = {
-  rtcp?: SearchTransactionRtcpList | undefined
-  rtp?: SearchTransactionRtpList | undefined
-  vqrtcp?: { data?: { [x: string]: unknown }[] | undefined } | undefined
+  rtcp?: SearchTransactionRtcpList
+  rtp?: SearchTransactionRtpList
+  vqrtcp?: { data?: { [key: string]: unknown }[] }
 }
-type QosResponse = { data?: SearchTransactionQos | undefined; meta?: Meta | undefined }
-type ExportRequest = { type: 'pcap' | 'text'; query: { [x: string]: unknown } }
-type ExportResponse = {
-  data?: { export_id?: string | undefined; status?: string | undefined } | undefined
-  meta?: Meta | undefined
-}
+type QosResponse = { data?: SearchTransactionQos; meta?: Meta }
+type ExportRequest = { type: 'pcap' | 'text'; query: { [key: string]: unknown } }
+type ExportResponse = { data?: { export_id?: string; status?: string }; meta?: Meta }
 type ExportStatusResponse = {
-  data?:
-    | {
-        export_id?: string | undefined
-        status?: string | undefined
-        download_url?: string | undefined
-      }
-    | undefined
-  meta?: Meta | undefined
+  data?: { export_id?: string; status?: string; download_url?: string }
+  meta?: Meta
 }
-type ImportResponse = {
-  data?: { inserted?: number | undefined; rejected?: number | undefined } | undefined
-  meta?: Meta | undefined
-}
-type DashboardListResponse = {
-  data?: { items?: DashboardElement[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type DashboardResponse = { data?: DashboardElement | undefined; meta?: Meta | undefined }
+type ImportResponse = { data?: { inserted?: number; rejected?: number }; meta?: Meta }
+type DashboardListResponse = { data?: { items?: DashboardElement[] }; meta?: Meta }
+type DashboardResponse = { data?: DashboardElement; meta?: Meta }
 type MappingSchema = {
-  guid?: string | undefined
-  profile?: string | undefined
-  hepid?: number | undefined
-  hep_alias?: string | undefined
-  partid?: number | undefined
-  version?: number | undefined
-  retention?: number | undefined
-  partition_step?: number | undefined
-  create_index?: { [x: string]: unknown } | undefined
-  create_table?: string | undefined
-  correlation_mapping?: { [x: string]: unknown } | undefined
-  fields_mapping?: { [x: string]: unknown } | undefined
-  fields_settings?: { [x: string]: unknown } | undefined
-  schema_mapping?: { [x: string]: unknown } | undefined
-  schema_settings?: { [x: string]: unknown } | undefined
+  guid?: string
+  profile?: string
+  hepid?: number
+  hep_alias?: string
+  partid?: number
+  version?: number
+  retention?: number
+  partition_step?: number
+  create_index?: { [key: string]: unknown }
+  create_table?: string
+  correlation_mapping?: { [key: string]: unknown }
+  fields_mapping?: { [key: string]: unknown }
+  fields_settings?: { [key: string]: unknown }
+  schema_mapping?: { [key: string]: unknown }
+  schema_settings?: { [key: string]: unknown }
 }
-type MappingListResponse = {
-  data?: { items?: MappingSchema[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type MappingResponse = { data?: MappingSchema | undefined; meta?: Meta | undefined }
-type SmartSearchField = {
-  category?: string | undefined
-  name?: string | undefined
-  value?: string | undefined
-}
-type MappingFieldsResponse = {
-  data?: { items?: SmartSearchField[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type MappingListResponse = { data?: { items?: MappingSchema[] }; meta?: Meta }
+type MappingResponse = { data?: MappingSchema; meta?: Meta }
+type SmartSearchField = { category?: string; name?: string; value?: string }
+type MappingFieldsResponse = { data?: { items?: SmartSearchField[] }; meta?: Meta }
 type HepsubSchema = {
-  guid?: string | undefined
-  profile?: string | undefined
-  hepid?: number | undefined
-  hep_alias?: string | undefined
-  version?: number | undefined
-  mapping?: { [x: string]: unknown } | undefined
+  guid?: string
+  profile?: string
+  hepid?: number
+  hep_alias?: string
+  version?: number
+  mapping?: { [key: string]: unknown }
 }
-type HepsubListResponse = {
-  data?: { items?: HepsubSchema[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type HepsubResponse = { data?: HepsubSchema | undefined; meta?: Meta | undefined }
+type HepsubListResponse = { data?: { items?: HepsubSchema[] }; meta?: Meta }
+type HepsubResponse = { data?: HepsubSchema; meta?: Meta }
 type AliasStruct = {
-  id?: number | undefined
-  guid?: string | undefined
-  alias?: string | undefined
-  ip?: string | undefined
-  port?: number | undefined
-  mask?: number | undefined
-  capture_id?: string | undefined
-  status?: boolean | undefined
-  custom_image?: string | undefined
-  tag1?: string | undefined
-  tag2?: string | undefined
-  tag3?: string | undefined
-  tag4?: string | undefined
+  id?: number
+  guid?: string
+  alias?: string
+  ip?: string
+  port?: number
+  mask?: number
+  capture_id?: string
+  status?: boolean
+  custom_image?: string
+  tag1?: string
+  tag2?: string
+  tag3?: string
+  tag4?: string
 }
-type AliasListResponse = {
-  data?: { items?: AliasStruct[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type AliasListResponse = { data?: { items?: AliasStruct[] }; meta?: Meta }
 type GlobalSetting = {
-  id?: number | undefined
-  guid?: string | undefined
-  partid?: number | undefined
-  category?: string | undefined
-  param?: string | undefined
-  data?: { [x: string]: unknown } | undefined
+  id?: number
+  guid?: string
+  partid?: number
+  category?: string
+  param?: string
+  data?: { [key: string]: unknown }
 }
-type GlobalSettingListResponse = {
-  data?: { items?: GlobalSetting[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type GlobalSettingListResponse = { data?: { items?: GlobalSetting[] }; meta?: Meta }
 type GlobalSettingUpsert = {
-  guid?: string | undefined
-  partid?: number | undefined
+  guid?: string
+  partid?: number
   category: string
-  param?: string | undefined
-  data?: { [x: string]: unknown } | undefined
+  param?: string
+  data?: { [key: string]: unknown }
 }
-type GlobalSettingResponse = { data?: GlobalSetting | undefined; meta?: Meta | undefined }
+type GlobalSettingResponse = { data?: GlobalSetting; meta?: Meta }
 type HepScript = {
-  id?: number | undefined
-  guid?: string | undefined
-  profile?: string | undefined
-  hep_alias?: string | undefined
-  type?: string | undefined
-  hepid?: number | undefined
-  status?: boolean | undefined
-  script?: string | undefined
+  id?: number
+  guid?: string
+  profile?: string
+  hep_alias?: string
+  type?: string
+  hepid?: number
+  status?: boolean
+  script?: string
 }
-type HepScriptListResponse = {
-  data?: { items?: HepScript[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type HepScriptListResponse = { data?: { items?: HepScript[] }; meta?: Meta }
 type HepScriptUpsert = {
-  guid?: string | undefined
-  profile?: string | undefined
-  hep_alias?: string | undefined
-  type?: string | undefined
-  hepid?: number | undefined
-  status?: boolean | undefined
-  script?: string | undefined
+  guid?: string
+  profile?: string
+  hep_alias?: string
+  type?: string
+  hepid?: number
+  status?: boolean
+  script?: string
 }
-type HepScriptResponse = { data?: HepScript | undefined; meta?: Meta | undefined }
+type HepScriptResponse = { data?: HepScript; meta?: Meta }
 type AuthTokenItem = {
-  guid?: string | undefined
-  creator_guid?: string | undefined
-  name?: string | undefined
-  user_object?:
-    | {
-        username?: string | undefined
-        firstname?: string | undefined
-        lastname?: string | undefined
-        email?: string | undefined
-        user_group?: string | undefined
-        id?: number | undefined
-        partid?: number | undefined
-      }
-    | undefined
-  ip_address?: string | undefined
-  create_date?: string | undefined
-  lastusage_date?: string | undefined
-  expire_date?: string | undefined
-  usage_calls?: number | undefined
-  limit_calls?: number | undefined
-  active?: boolean | undefined
+  guid?: string
+  creator_guid?: string
+  name?: string
+  user_object?: {
+    username?: string
+    firstname?: string
+    lastname?: string
+    email?: string
+    user_group?: string
+    id?: number
+    partid?: number
+  }
+  ip_address?: string
+  create_date?: string
+  lastusage_date?: string
+  expire_date?: string
+  usage_calls?: number
+  limit_calls?: number
+  active?: boolean
 }
-type AuthTokenListResponse = {
-  data?: { items?: AuthTokenItem[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type AuthTokenListResponse = { data?: { items?: AuthTokenItem[] }; meta?: Meta }
 type AuthTokenCreate = {
-  name?: string | undefined
-  expire_date?: string | undefined
-  limit_calls?: number | undefined
-  active?: boolean | undefined
+  name?: string
+  expire_date?: string
+  limit_calls?: number
+  active?: boolean
 }
-type AuthTokenCreateResponse = {
-  data?: { token?: string | undefined } | undefined
-  meta?: Meta | undefined
-}
-type AuthTokenResponse = { data?: AuthTokenItem | undefined; meta?: Meta | undefined }
-type AuthTokenUpdate = {
-  name?: string | undefined
-  expire_date?: string | undefined
-  limit_calls?: number | undefined
-  active?: boolean | undefined
-}
+type AuthTokenCreateResponse = { data?: { token?: string }; meta?: Meta }
+type AuthTokenResponse = { data?: AuthTokenItem; meta?: Meta }
+type AuthTokenUpdate = AuthTokenCreate
 type AgentSub = {
-  uuid?: string | undefined
-  gid?: number | undefined
-  host?: string | undefined
-  port?: number | undefined
-  protocol?: string | undefined
-  path?: string | undefined
-  node?: string | undefined
-  type?: string | undefined
-  ttl?: number | undefined
-  create_date?: string | undefined
-  expire_date?: string | undefined
-  active?: number | undefined
+  uuid?: string
+  gid?: number
+  host?: string
+  port?: number
+  protocol?: string
+  path?: string
+  node?: string
+  type?: string
+  ttl?: number
+  create_date?: string
+  expire_date?: string
+  active?: number
 }
-type AgentSubListResponse = {
-  data?: { items?: AgentSub[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type AgentSubResponse = { data?: AgentSub | undefined; meta?: Meta | undefined }
-type AgentTypeListResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type AgentSearchRequest = { guid?: string | undefined; type?: string | undefined }
+type AgentSubListResponse = { data?: { items?: AgentSub[] }; meta?: Meta }
+type AgentSubResponse = { data?: AgentSub; meta?: Meta }
+type AgentTypeListResponse = { data?: { items?: string[] }; meta?: Meta }
+type AgentSearchRequest = { guid?: string; type?: string }
 type Node = {
-  arhive?: boolean | undefined
-  db_archive?: string | undefined
-  db_name?: string | undefined
-  host?: string | undefined
-  name?: string | undefined
-  node?: string | undefined
-  online?: boolean | undefined
-  primary?: boolean | undefined
-  table_prefix?: string | undefined
-  value?: string | undefined
+  arhive?: boolean
+  db_archive?: string
+  db_name?: string
+  host?: string
+  name?: string
+  node?: string
+  online?: boolean
+  primary?: boolean
+  table_prefix?: string
+  value?: string
 }
-type NodeListResponse = {
-  data?: { items?: Node[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type NodeListResponse = { data?: { items?: Node[] }; meta?: Meta }
 type ModulesStatusResponse = {
-  data?:
-    | {
-        loki?:
-          | {
-              enable?: boolean | undefined
-              template?: string | undefined
-              external_url?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  meta?: Meta | undefined
+  data?: { loki?: { enable?: boolean; template?: string; external_url?: string } }
+  meta?: Meta
 }
 type StatisticQuery = {
-  param?:
-    | {
-        limit?: number | undefined
-        precision?: number | undefined
-        query?:
-          | {
-              main?: string | undefined
-              database?: string | undefined
-              retention?: string | undefined
-              rawquery?: string | undefined
-              type?: string[] | undefined
-              tag?: string[] | undefined
-            }[]
-          | undefined
-        bfrom?: number | undefined
-        total?: boolean | undefined
-      }
-    | undefined
-  timestamp?: { from?: bigint | undefined; to?: bigint | undefined } | undefined
+  param?: {
+    limit?: number
+    precision?: number
+    query?: {
+      main?: string
+      database?: string
+      retention?: string
+      rawquery?: string
+      type?: string[]
+      tag?: string[]
+    }[]
+    bfrom?: number
+    total?: boolean
+  }
+  timestamp?: { from?: bigint; to?: bigint }
 }
-type StatisticResponse = {
-  data?: { [x: string]: unknown } | undefined
-  total?: number | undefined
-  meta?: Meta | undefined
-}
+type StatisticResponse = { data?: { [key: string]: unknown }; total?: number; meta?: Meta }
 type StatisticDbResponse = {
-  data?: { [x: string]: unknown } | undefined
-  status?: string | undefined
-  total?: number | undefined
-  meta?: Meta | undefined
+  data?: { [key: string]: unknown }
+  status?: string
+  total?: number
+  meta?: Meta
 }
-type StatisticMeasurementsResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type StatisticMetricsResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type StatisticTagsResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type LokiLabelsResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type LokiValuesResponse = {
-  data?: { items?: string[] | undefined } | undefined
-  meta?: Meta | undefined
-}
+type StatisticMeasurementsResponse = { data?: { items?: string[] }; meta?: Meta }
+type StatisticMetricsResponse = { data?: { items?: string[] }; meta?: Meta }
+type StatisticTagsResponse = { data?: { items?: string[] }; meta?: Meta }
+type LokiLabelsResponse = { data?: { items?: string[] }; meta?: Meta }
+type LokiValuesResponse = { data?: { items?: string[] }; meta?: Meta }
 type LokiQuery = {
-  param?:
-    | {
-        limit?: number | undefined
-        search?: string | undefined
-        server?: string | undefined
-        timezone?: { [x: string]: unknown } | undefined
-      }
-    | undefined
-  timestamp?: { from?: bigint | undefined; to?: bigint | undefined } | undefined
+  param?: {
+    limit?: number
+    search?: string
+    server?: string
+    timezone?: { [key: string]: unknown }
+  }
+  timestamp?: { from?: bigint; to?: bigint }
 }
 type LokiQueryResponse = {
-  data?:
-    | {
-        custom_1?: string | undefined
-        custom_2?: string | undefined
-        id?: number | undefined
-        micro_ts?: bigint | undefined
-      }[]
-    | undefined
-  total?: number | undefined
-  meta?: Meta | undefined
+  data?: { custom_1?: string; custom_2?: string; id?: number; micro_ts?: bigint }[]
+  total?: number
+  meta?: Meta
 }
-type GrafanaStatusResponse = {
-  data?: { [x: string]: unknown } | undefined
-  meta?: Meta | undefined
-}
-type GrafanaFoldersResponse = {
-  data?: { items?: { [x: string]: unknown }[] | undefined } | undefined
-  meta?: Meta | undefined
-}
-type GrafanaDashboardResponse = {
-  data?: { [x: string]: unknown } | undefined
-  meta?: Meta | undefined
-}
+type GrafanaStatusResponse = { data?: { [key: string]: unknown }; meta?: Meta }
+type GrafanaFoldersResponse = { data?: { items?: { [key: string]: unknown }[] }; meta?: Meta }
+type GrafanaDashboardResponse = { data?: { [key: string]: unknown }; meta?: Meta }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -727,14 +569,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
-                'filter[username]'?: string | undefined
-                'filter[email]'?: string | undefined
-                'filter[user_group]'?: string | undefined
-                'filter[enabled]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
+                'filter[username]'?: string
+                'filter[email]'?: string
+                'filter[user_group]'?: string
+                'filter[enabled]'?: string
               }
             }
             output: UserListResponse
@@ -744,14 +586,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
-                'filter[username]'?: string | undefined
-                'filter[email]'?: string | undefined
-                'filter[user_group]'?: string | undefined
-                'filter[enabled]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
+                'filter[username]'?: string
+                'filter[email]'?: string
+                'filter[user_group]'?: string
+                'filter[enabled]'?: string
               }
             }
             output: ErrorResponse
@@ -761,14 +603,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
-                'filter[username]'?: string | undefined
-                'filter[email]'?: string | undefined
-                'filter[user_group]'?: string | undefined
-                'filter[enabled]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
+                'filter[username]'?: string
+                'filter[email]'?: string
+                'filter[user_group]'?: string
+                'filter[enabled]'?: string
               }
             }
             output: ErrorResponse
@@ -778,14 +620,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
-                'filter[username]'?: string | undefined
-                'filter[email]'?: string | undefined
-                'filter[user_group]'?: string | undefined
-                'filter[enabled]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
+                'filter[username]'?: string
+                'filter[email]'?: string
+                'filter[user_group]'?: string
+                'filter[enabled]'?: string
               }
             }
             output: ErrorResponse
@@ -964,16 +806,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[transaction_id]'?: string | undefined
-                'filter[src_ip]'?: string | undefined
-                'filter[dst_ip]'?: string | undefined
-                'filter[protocol]'?: number | undefined
-                'filter[method]'?: string | undefined
+                from?: unknown
+                to?: unknown
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[transaction_id]'?: string
+                'filter[src_ip]'?: string
+                'filter[dst_ip]'?: string
+                'filter[protocol]'?: unknown
+                'filter[method]'?: string
               }
             }
             output: CallListResponse
@@ -983,16 +825,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[transaction_id]'?: string | undefined
-                'filter[src_ip]'?: string | undefined
-                'filter[dst_ip]'?: string | undefined
-                'filter[protocol]'?: number | undefined
-                'filter[method]'?: string | undefined
+                from?: unknown
+                to?: unknown
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[transaction_id]'?: string
+                'filter[src_ip]'?: string
+                'filter[dst_ip]'?: string
+                'filter[protocol]'?: unknown
+                'filter[method]'?: string
               }
             }
             output: ErrorResponse
@@ -1002,16 +844,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[transaction_id]'?: string | undefined
-                'filter[src_ip]'?: string | undefined
-                'filter[dst_ip]'?: string | undefined
-                'filter[protocol]'?: number | undefined
-                'filter[method]'?: string | undefined
+                from?: unknown
+                to?: unknown
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[transaction_id]'?: string
+                'filter[src_ip]'?: string
+                'filter[dst_ip]'?: string
+                'filter[protocol]'?: unknown
+                'filter[method]'?: string
               }
             }
             output: ErrorResponse
@@ -1021,16 +863,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[transaction_id]'?: string | undefined
-                'filter[src_ip]'?: string | undefined
-                'filter[dst_ip]'?: string | undefined
-                'filter[protocol]'?: number | undefined
-                'filter[method]'?: string | undefined
+                from?: unknown
+                to?: unknown
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[transaction_id]'?: string
+                'filter[src_ip]'?: string
+                'filter[dst_ip]'?: string
+                'filter[protocol]'?: unknown
+                'filter[method]'?: string
               }
             }
             output: ErrorResponse
@@ -1267,12 +1109,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/exports/:exportId/download': {
       $get:
-        | {
-            input: { param: { exportId: string } }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { exportId: string } }; output: {}; outputFormat: string; status: 200 }
         | {
             input: { param: { exportId: string } }
             output: ErrorResponse
@@ -1305,9 +1142,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               form: {
                 file: File
-                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off' | undefined
-                force_sip_table?: string | undefined
-                force_table?: string | undefined
+                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off'
+                force_sip_table?: string
+                force_table?: string
               }
             }
             output: ImportResponse
@@ -1318,9 +1155,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               form: {
                 file: File
-                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off' | undefined
-                force_sip_table?: string | undefined
-                force_table?: string | undefined
+                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off'
+                force_sip_table?: string
+                force_table?: string
               }
             }
             output: ErrorResponse
@@ -1331,9 +1168,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               form: {
                 file: File
-                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off' | undefined
-                force_sip_table?: string | undefined
-                force_table?: string | undefined
+                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off'
+                force_sip_table?: string
+                force_table?: string
               }
             }
             output: ErrorResponse
@@ -1344,9 +1181,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               form: {
                 file: File
-                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off' | undefined
-                force_sip_table?: string | undefined
-                force_table?: string | undefined
+                override_to_current_time?: 'true' | 'false' | '1' | '0' | 'on' | 'off'
+                force_sip_table?: string
+                force_table?: string
               }
             }
             output: ErrorResponse
@@ -1358,49 +1195,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/dashboards': {
       $get:
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: DashboardListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -1534,12 +1347,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: MappingListResponse
@@ -1549,12 +1362,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1564,12 +1377,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1579,12 +1392,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1617,6 +1430,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 500
           }
+    }
+  } & {
+    '/mappings/reset': {
+      $post:
+        | { input: {}; output: MessageResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: ErrorResponse; outputFormat: 'json'; status: 401 }
+        | { input: {}; output: ErrorResponse; outputFormat: 'json'; status: 403 }
+        | { input: {}; output: ErrorResponse; outputFormat: 'json'; status: 500 }
     }
   } & {
     '/mappings/:mappingId': {
@@ -1719,25 +1540,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/mappings/fields': {
       $get:
         | {
-            input: { query: { hepid: number; profile: string } }
+            input: { query: { hepid: unknown; profile: string } }
             output: MappingFieldsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { hepid: number; profile: string } }
+            input: { query: { hepid: unknown; profile: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { hepid: number; profile: string } }
+            input: { query: { hepid: unknown; profile: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { hepid: number; profile: string } }
+            input: { query: { hepid: unknown; profile: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -1749,12 +1570,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: HepsubListResponse
@@ -1764,12 +1585,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1779,12 +1600,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1794,12 +1615,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[profile]'?: string | undefined
-                'filter[hepid]'?: number | undefined
-                'filter[hep_alias]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[profile]'?: string
+                'filter[hepid]'?: unknown
+                'filter[hep_alias]'?: string
               }
             }
             output: ErrorResponse
@@ -1936,12 +1757,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: AliasListResponse
@@ -1951,12 +1772,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: ErrorResponse
@@ -1966,12 +1787,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: ErrorResponse
@@ -1981,12 +1802,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: ErrorResponse
@@ -2072,10 +1893,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: AliasListResponse
@@ -2085,10 +1906,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: ErrorResponse
@@ -2098,10 +1919,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[alias]'?: string | undefined
-                'filter[ip]'?: string | undefined
-                'filter[capture_id]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[alias]'?: string
+                'filter[ip]'?: string
+                'filter[capture_id]'?: string
               }
             }
             output: ErrorResponse
@@ -2187,9 +2008,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[category]'?: string | undefined
-                'filter[param]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[category]'?: string
+                'filter[param]'?: string
               }
             }
             output: GlobalSettingListResponse
@@ -2199,9 +2020,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[category]'?: string | undefined
-                'filter[param]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[category]'?: string
+                'filter[param]'?: string
               }
             }
             output: ErrorResponse
@@ -2211,9 +2032,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[category]'?: string | undefined
-                'filter[param]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[category]'?: string
+                'filter[param]'?: string
               }
             }
             output: ErrorResponse
@@ -2349,9 +2170,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[profile]'?: string | undefined
-                'filter[type]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[profile]'?: string
+                'filter[type]'?: string
               }
             }
             output: HepScriptListResponse
@@ -2361,9 +2182,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[profile]'?: string | undefined
-                'filter[type]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[profile]'?: string
+                'filter[type]'?: string
               }
             }
             output: ErrorResponse
@@ -2373,9 +2194,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'filter[profile]'?: string | undefined
-                'filter[type]'?: string | undefined
+                'page[limit]'?: unknown
+                'filter[profile]'?: string
+                'filter[type]'?: string
               }
             }
             output: ErrorResponse
@@ -2507,7 +2328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/openapi.json': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: { [key: string]: unknown }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/auth-tokens': {
@@ -2515,11 +2336,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[name]'?: string | undefined
-                'filter[active]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[name]'?: string
+                'filter[active]'?: string
               }
             }
             output: AuthTokenListResponse
@@ -2529,11 +2350,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[name]'?: string | undefined
-                'filter[active]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[name]'?: string
+                'filter[active]'?: string
               }
             }
             output: ErrorResponse
@@ -2543,11 +2364,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[name]'?: string | undefined
-                'filter[active]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[name]'?: string
+                'filter[active]'?: string
               }
             }
             output: ErrorResponse
@@ -2557,11 +2378,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[name]'?: string | undefined
-                'filter[active]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[name]'?: string
+                'filter[active]'?: string
               }
             }
             output: ErrorResponse
@@ -2571,11 +2392,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[name]'?: string | undefined
-                'filter[active]'?: boolean | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[name]'?: string
+                'filter[active]'?: string
               }
             }
             output: ErrorResponse
@@ -2723,11 +2544,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[type]'?: string | undefined
-                'filter[node]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[type]'?: string
+                'filter[node]'?: string
               }
             }
             output: AgentSubListResponse
@@ -2737,11 +2558,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[type]'?: string | undefined
-                'filter[node]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[type]'?: string
+                'filter[node]'?: string
               }
             }
             output: ErrorResponse
@@ -2751,11 +2572,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[type]'?: string | undefined
-                'filter[node]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[type]'?: string
+                'filter[node]'?: string
               }
             }
             output: ErrorResponse
@@ -2765,11 +2586,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                'filter[type]'?: string | undefined
-                'filter[node]'?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                'filter[type]'?: string
+                'filter[node]'?: string
               }
             }
             output: ErrorResponse
@@ -2891,10 +2712,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
               }
             }
             output: AgentTypeListResponse
@@ -2904,10 +2725,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
               }
             }
             output: ErrorResponse
@@ -2917,10 +2738,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
               }
             }
             output: ErrorResponse
@@ -2930,10 +2751,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-                search?: string | undefined
+                'page[limit]'?: unknown
+                'page[cursor]'?: string
+                sort?: string
+                search?: string
               }
             }
             output: ErrorResponse
@@ -2946,11 +2767,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { type: string } } & {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: AgentSubListResponse
             outputFormat: 'json'
@@ -2958,11 +2775,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { type: string } } & {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -2970,11 +2783,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { type: string } } & {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -2982,11 +2791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { type: string } } & {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3069,49 +2874,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/statistics/databases': {
       $get:
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: StatisticDbResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3122,12 +2903,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: StatisticMeasurementsResponse
             outputFormat: 'json'
@@ -3135,12 +2911,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3148,12 +2919,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3161,12 +2927,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3178,12 +2939,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: StatisticMetricsResponse
             outputFormat: 'json'
@@ -3191,12 +2947,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3204,12 +2955,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3217,12 +2963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3234,12 +2975,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: StatisticTagsResponse
             outputFormat: 'json'
@@ -3247,12 +2983,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3260,12 +2991,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3273,12 +2999,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                db: string
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
+              query: { db: string; 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3289,49 +3010,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/logs/loki/labels': {
       $get:
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: LokiLabelsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3341,49 +3038,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/logs/loki/values': {
       $get:
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: LokiValuesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3414,49 +3087,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/integrations/grafana/folders': {
       $get:
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: GrafanaFoldersResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                'page[limit]'?: number | undefined
-                'page[cursor]'?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            input: { query: { 'page[limit]'?: unknown; 'page[cursor]'?: string; sort?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500

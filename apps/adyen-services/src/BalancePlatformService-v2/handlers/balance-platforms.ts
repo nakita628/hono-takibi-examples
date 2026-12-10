@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
-  deleteBalancePlatformsIdTransferLimitsTransferLimitIdRoute,
-  getBalancePlatformsBalancePlatformIdPayoutSchedulesIdRoute,
-  getBalancePlatformsBalancePlatformIdPayoutSchedulesRoute,
-  getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsRoute,
-  getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
-  getBalancePlatformsIdAccountHoldersRoute,
   getBalancePlatformsIdRoute,
+  getBalancePlatformsIdAccountHoldersRoute,
   getBalancePlatformsIdTransactionRulesRoute,
-  getBalancePlatformsIdTransferLimitsRoute,
-  getBalancePlatformsIdTransferLimitsTransferLimitIdRoute,
-  patchBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
+  getBalancePlatformsBalancePlatformIdPayoutSchedulesRoute,
+  getBalancePlatformsBalancePlatformIdPayoutSchedulesIdRoute,
+  getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsRoute,
   postBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsRoute,
+  getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
+  deleteBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
+  patchBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdRoute,
+  getBalancePlatformsIdTransferLimitsRoute,
   postBalancePlatformsIdTransferLimitsRoute,
+  getBalancePlatformsIdTransferLimitsTransferLimitIdRoute,
+  deleteBalancePlatformsIdTransferLimitsTransferLimitIdRoute,
 } from '../routes'
 
 export const getBalancePlatformsIdRouteHandler: RouteHandler<

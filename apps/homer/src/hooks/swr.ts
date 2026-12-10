@@ -1742,6 +1742,34 @@ export function usePostMappings<TError = unknown>(options?: {
   }
 }
 
+export function getPostMappingsResetKey() {
+  return ['mappings', '/mappings/reset', 'POST'] as const
+}
+
+export function usePostMappingsReset<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.mappings.reset.$post>>>>
+    >,
+    TError,
+    Key,
+    undefined
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostMappingsResetKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async () => parseResponse(client.mappings.reset.$post(undefined, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetMappingsMappingIdKey(
   args: InferRequestType<(typeof client.mappings)[':mappingId']['$get']>,
 ) {

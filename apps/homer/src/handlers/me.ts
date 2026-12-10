@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMeSettingsCategoryRoute,
   getMeRoute,
   getMeSettingsRoute,
-  postMeDashboardsResetRoute,
   putMeSettingsCategoryRoute,
+  deleteMeSettingsCategoryRoute,
+  postMeDashboardsResetRoute,
 } from '../routes'
 
 export const getMeRouteHandler: RouteHandler<typeof getMeRoute> = async (c) => {

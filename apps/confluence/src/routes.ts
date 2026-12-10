@@ -5219,7 +5219,7 @@ export const postWikiRestApiContentArchiveRoute = createRoute({
   tags: ['Content'],
   summary: 'Archive pages',
   description:
-    "Archives a list of pages. The pages to be archived are specified as a list of content IDs.\nThis API accepts the archival request and returns a task ID.\nThe archival process happens asynchronously.\nUse the /longtask/<taskId> REST API to get the copy task status.\n\nEach content ID needs to resolve to page objects that are not already in an archived state.\nThe content IDs need not belong to the same space.\n\n**[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:\n'Archive' permission for each of the pages in the corresponding space it belongs to.",
+    "Archives a list of pages. The pages to be archived are specified as a list of content IDs.\nA request can include at most 300 page IDs.\nThis API accepts the archival request and returns a task ID.\nThe archival process happens asynchronously.\nUse the /longtask/<taskId> REST API to get the archival task status.\n\nEach content ID needs to resolve to page objects that are not already in an archived state.\nThe content IDs need not belong to the same space.\n\n**[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:\n'Archive' permission for each of the pages in the corresponding space it belongs to.",
   operationId: 'archivePages',
   request: {
     body: {
@@ -5250,7 +5250,17 @@ export const postWikiRestApiContentArchiveRoute = createRoute({
                     })
                     .openapi({ required: ['id'] }),
                 )
+                .max(300)
                 .exactOptional(),
+              suppressNotifications: z
+                .boolean()
+                .nullable()
+                .default(false)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'When true, suppresses archive notification emails to page creators.\nDefaults to false when omitted or null.',
+                }),
             })
             .openapi({ required: [] }),
         },

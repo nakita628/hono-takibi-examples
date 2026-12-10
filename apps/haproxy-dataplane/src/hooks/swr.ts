@@ -2070,6 +2070,1512 @@ export function useDeleteServicesHaproxyConfigurationBackendsParentNameAclsIndex
   }
 }
 
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterConfigs<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterRules<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetServicesHaproxyConfigurationBackendsParentNameFiltersKey(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.backends)[':parent_name']['filters']['$get']
@@ -10974,6 +12480,1512 @@ export function useDeleteServicesHaproxyConfigurationDefaultsParentNameAclsIndex
   }
 }
 
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterRules<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesKey(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.defaults)[':parent_name']['http_after_response_rules']['$get']
@@ -19110,6 +22122,1515 @@ export function useDeleteServicesHaproxyConfigurationFrontendsParentNameCaptures
   }
 }
 
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterRules<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetServicesHaproxyConfigurationFrontendsParentNameFiltersKey(
   args: InferRequestType<
     (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filters']['$get']
@@ -26682,6 +31203,372 @@ export function useDeleteServicesHaproxyConfigurationHttpErrorsSectionsName<
   }
 }
 
+export function getGetServicesHaproxyConfigurationHttpHardeningsKey(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+) {
+  return ['services', '/services/haproxy/configuration/http_hardenings', args] as const
+}
+
+export function useGetServicesHaproxyConfigurationHttpHardenings<TError = unknown>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationHttpHardeningsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationHttpHardenings<TError = unknown>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationHttpHardeningsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationHttpHardeningsKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings', 'POST'] as const
+}
+
+export function usePostServicesHaproxyConfigurationHttpHardenings<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostServicesHaproxyConfigurationHttpHardeningsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationHttpHardeningsNameKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', args] as const
+}
+
+export function useGetServicesHaproxyConfigurationHttpHardeningsName<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationHttpHardeningsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings[':name'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationHttpHardeningsName<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationHttpHardeningsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings[':name'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationHttpHardeningsNameKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'PUT'] as const
+}
+
+export function usePutServicesHaproxyConfigurationHttpHardeningsName<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationHttpHardeningsNameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings[':name'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationHttpHardeningsNameKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'DELETE'] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationHttpHardeningsName<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteServicesHaproxyConfigurationHttpHardeningsNameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.http_hardenings[':name'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetServicesHaproxyConfigurationLogForwardsKey(
   args: InferRequestType<typeof client.services.haproxy.configuration.log_forwards.$get>,
 ) {
@@ -28765,6 +33652,876 @@ export function useDeleteServicesHaproxyConfigurationLogProfilesName<TError = un
       ) =>
         parseResponse(
           client.services.haproxy.configuration.log_profiles[':name'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationLoggersSectionsKey(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+) {
+  return ['services', '/services/haproxy/configuration/loggers_sections', args] as const
+}
+
+export function useGetServicesHaproxyConfigurationLoggersSections<TError = unknown>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationLoggersSections<TError = unknown>(
+  args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections', 'POST'] as const
+}
+
+export function usePostServicesHaproxyConfigurationLoggersSections<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostServicesHaproxyConfigurationLoggersSectionsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationLoggersSectionsNameKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', args] as const
+}
+
+export function useGetServicesHaproxyConfigurationLoggersSectionsName<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':name'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationLoggersSectionsName<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':name'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsNameKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'PUT'] as const
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsName<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutServicesHaproxyConfigurationLoggersSectionsNameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':name'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsNameKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'DELETE'] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationLoggersSectionsName<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteServicesHaproxyConfigurationLoggersSectionsNameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':name'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    args,
+  ] as const
+}
+
+export function useGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'PUT',
+  ] as const
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'POST',
+  ] as const
+}
+
+export function usePostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$delete(arg, clientOptions),
         ),
       restMutationOptions,
     ),

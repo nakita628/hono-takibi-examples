@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-04",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
     "config": "8ecba3997d2fa8c5f3727afaa4d119aef9158d258cd1c742b7fd520d64db92c9",
     "sources": {
@@ -523,10 +523,7 @@
       }
     },
     "typecheck": {
-      "errors": 10,
-      "where": "`hooks/*`, `rpc.ts`",
-      "codes": "TS2345 ×10",
-      "issue": "[#697](https://github.com/nakita628/hono-takibi/issues/697)"
+      "errors": 0
     }
   }
 }

@@ -9,8 +9,11 @@ export async function get(
   return await parseResponse(client.index.$get(args, options))
 }
 
-export async function getConformance(options?: ClientRequestOptions) {
-  return await parseResponse(client.conformance.$get(undefined, options))
+export async function getConformance(
+  args: InferRequestType<typeof client.conformance.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.conformance.$get(args, options))
 }
 
 export async function getCollections(

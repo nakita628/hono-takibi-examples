@@ -4282,6 +4282,147 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## Reset mappings to built-in defaults (admin)
+
+<a id="opIdmappingsReset"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9080/api/v4/mappings/reset \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /mappings/reset`
+
+Deletes every mapping_schema row and re-seeds the stock set. POST is required so a browser session cookie is covered by the CSRF check.
+
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "id": 0,
+    "sid": "string",
+    "protocol_header": {
+      "dst_ip": "string",
+      "src_ip": "string",
+      "dst_port": 0,
+      "src_port": 0,
+      "protocol": 0,
+      "capture_id": 0,
+      "capture_pass": "string",
+      "payload_type": 0,
+      "time_seconds": 0,
+      "time_useconds": 0,
+      "protocol_family": 0
+    },
+    "data_header": {
+      "call_id": "string",
+      "method": "string",
+      "to_tag": "string",
+      "to_user": "string",
+      "from_tag": "string",
+      "pid_user": "string",
+      "auth_user": "string",
+      "from_user": "string",
+      "ruri_user": "string",
+      "user_agent": "string",
+      "ruri_domain": "string"
+    },
+    "raw": "string"
+  },
+  "meta": {
+    "request_id": "string",
+    "trace_id": "string",
+    "pagination": {
+      "limit": 0,
+      "next_cursor": "string",
+      "prev_cursor": "string",
+      "total": 0,
+      "has_more": true
+    },
+    "message": "string"
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": {
+    "type": "https://api.homer/errors/invalid_argument",
+    "title": "Invalid argument",
+    "status": 400,
+    "detail": "Field `from` must be <= `to`",
+    "errors": [
+      {
+        "field": "string",
+        "message": "string"
+      }
+    ]
+  }
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": {
+    "type": "https://api.homer/errors/invalid_argument",
+    "title": "Invalid argument",
+    "status": 400,
+    "detail": "Field `from` must be <= `to`",
+    "errors": [
+      {
+        "field": "string",
+        "message": "string"
+      }
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "type": "https://api.homer/errors/invalid_argument",
+    "title": "Invalid argument",
+    "status": 400,
+    "detail": "Field `from` must be <= `to`",
+    "errors": [
+      {
+        "field": "string",
+        "message": "string"
+      }
+    ]
+  }
+}
+```
+
+<h3 id="reset-mappings-to-built-in-defaults-admin-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Reset|[MessageResponse](#schemamessageresponse)|
+|401|Unauthorized|Unauthorized|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|Forbidden|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|Server error|[ErrorResponse](#schemaerrorresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## Mapping by ID
 
 <a id="opIdmappingsGet"></a>

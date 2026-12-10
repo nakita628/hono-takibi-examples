@@ -84,16 +84,21 @@ export function useGet<
   )
 }
 
-export function getConformanceQueryKey() {
-  return ['conformance', '/conformance'] as const
+export function getConformanceQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.conformance.$get>>,
+) {
+  return ['conformance', '/conformance', toValue(args)] as const
 }
 
-export function getConformanceQueryOptions(options?: ClientRequestOptions) {
+export function getConformanceQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.conformance.$get>>,
+  options?: ClientRequestOptions,
+) {
   return {
-    queryKey: getConformanceQueryKey(),
+    queryKey: computed(() => getConformanceQueryKey(args)),
     queryFn({ signal }: QueryFunctionContext) {
       return parseResponse(
-        client.conformance.$get(undefined, { ...options, init: { ...options?.init, signal } }),
+        client.conformance.$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
       )
     },
   }
@@ -105,6 +110,7 @@ export function useConformance<
   >,
   TError = DefaultError,
 >(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.conformance.$get>>,
   options?: {
     query?: Omit<
       Extract<
@@ -136,10 +142,10 @@ export function useConformance<
   >(
     {
       ...queryOptions,
-      queryKey: getConformanceQueryKey(),
+      queryKey: computed(() => getConformanceQueryKey(args)),
       queryFn({ signal }) {
         return parseResponse(
-          client.conformance.$get(undefined, {
+          client.conformance.$get(toValue(args), {
             ...clientOptions,
             init: { ...clientOptions?.init, signal },
           }),

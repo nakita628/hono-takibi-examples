@@ -1,11 +1,11 @@
 type IndexedField = {
   metadataField: boolean
   name: string
-  value: { [x: string]: unknown }
-  values: { [x: string]: unknown }[]
+  value: { [key: string]: unknown }
+  values: { [key: string]: unknown }[]
 }
 type IndexedData = {
-  fields: { [x: string]: IndexedField }
+  fields: { [key: string]: IndexedField }
   id: string
   type:
     | 'BLOG_POST'
@@ -15,33 +15,17 @@ type IndexedData = {
     | 'SITE_PAGE'
     | 'STRUCTURED_CONTENT'
 }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
 type ContentSearchResult = {
-  authorFullName?: string | undefined
-  category?: string | undefined
-  combinedId?: string | undefined
-  contentType?: string | undefined
-  description?: string | undefined
+  authorFullName?: string
+  category?: string
+  combinedId?: string
+  contentType?: string
+  description?: string
   domain: string
-  featuredImageUrl?: string | undefined
+  featuredImageUrl?: string
   id: bigint
-  inBeta?: boolean | undefined
-  isPrivate?: boolean | undefined
+  inBeta?: boolean
+  isPrivate?: boolean
   language?:
     | 'aa'
     | 'ab'
@@ -209,6 +193,7 @@ type ContentSearchResult = {
     | 'en-au'
     | 'en-bb'
     | 'en-be'
+    | 'en-bg'
     | 'en-bi'
     | 'en-bm'
     | 'en-bs'
@@ -934,14 +919,13 @@ type ContentSearchResult = {
     | 'zh-tw'
     | 'zu'
     | 'zu-za'
-    | undefined
-  publishedDate?: bigint | undefined
-  rowId?: bigint | undefined
+  publishedDate?: bigint
+  rowId?: bigint
   score: number
-  subcategory?: string | undefined
-  tableId?: bigint | undefined
-  tags?: string[] | undefined
-  title?: string | undefined
+  subcategory?: string
+  tableId?: bigint
+  tags?: string[]
+  title?: string
   type:
     | 'BLOG_POST'
     | 'KNOWLEDGE_ARTICLE'
@@ -956,7 +940,7 @@ type PublicSearchResults = {
   offset: number
   page: number
   results: ContentSearchResult[]
-  searchTerm?: string | undefined
+  searchTerm?: string
   total: bigint
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
@@ -965,15 +949,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/site-search/2026-09/indexed-data/:contentId': {
       $get:
         | {
-            input: { param: { contentId: string } } & { query: { type?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { type?: string } }
             output: IndexedData
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { contentId: string } } & { query: { type?: string | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { contentId: string } } & { query: { type?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -983,13 +967,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                analytics?: boolean | undefined
-                autocomplete?: boolean | undefined
-                boostLimit?: number | undefined
-                boostRecent?: string | undefined
-                domain?: string[] | undefined
-                groupId?: bigint[] | undefined
-                hubdbQuery?: string | undefined
+                analytics?: string
+                autocomplete?: string
+                boostLimit?: unknown
+                boostRecent?: string
+                domain?: unknown
+                groupId?: unknown
+                hubdbQuery?: string
                 language?:
                   | 'aa'
                   | 'ab'
@@ -1157,6 +1141,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'en-au'
                   | 'en-bb'
                   | 'en-be'
+                  | 'en-bg'
                   | 'en-bi'
                   | 'en-bm'
                   | 'en-bs'
@@ -1882,27 +1867,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'zh-tw'
                   | 'zu'
                   | 'zu-za'
-                  | undefined
-                length?: 'LONG' | 'SHORT' | undefined
-                limit?: number | undefined
-                matchPrefix?: boolean | undefined
-                offset?: number | undefined
-                pathPrefix?: string[] | undefined
-                popularityBoost?: number | undefined
-                property?: string[] | undefined
-                q?: string | undefined
-                tableId?: bigint | undefined
-                type?: string[] | undefined
-                types?:
-                  | (
-                      | 'LANDING_PAGE'
-                      | 'BLOG_POST'
-                      | 'SITE_PAGE'
-                      | 'KNOWLEDGE_ARTICLE'
-                      | 'LISTING_PAGE'
-                      | 'STRUCTURED_CONTENT'
-                    )[]
-                  | undefined
+                length?: 'LONG' | 'SHORT'
+                limit?: unknown
+                matchPrefix?: string
+                offset?: unknown
+                pathPrefix?: unknown
+                popularityBoost?: unknown
+                property?: unknown
+                q?: string
+                tableId?: unknown
+                type?: unknown
+                types?: unknown
               }
             }
             output: PublicSearchResults
@@ -1912,13 +1887,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                analytics?: boolean | undefined
-                autocomplete?: boolean | undefined
-                boostLimit?: number | undefined
-                boostRecent?: string | undefined
-                domain?: string[] | undefined
-                groupId?: bigint[] | undefined
-                hubdbQuery?: string | undefined
+                analytics?: string
+                autocomplete?: string
+                boostLimit?: unknown
+                boostRecent?: string
+                domain?: unknown
+                groupId?: unknown
+                hubdbQuery?: string
                 language?:
                   | 'aa'
                   | 'ab'
@@ -2086,6 +2061,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'en-au'
                   | 'en-bb'
                   | 'en-be'
+                  | 'en-bg'
                   | 'en-bi'
                   | 'en-bm'
                   | 'en-bs'
@@ -2811,31 +2787,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'zh-tw'
                   | 'zu'
                   | 'zu-za'
-                  | undefined
-                length?: 'LONG' | 'SHORT' | undefined
-                limit?: number | undefined
-                matchPrefix?: boolean | undefined
-                offset?: number | undefined
-                pathPrefix?: string[] | undefined
-                popularityBoost?: number | undefined
-                property?: string[] | undefined
-                q?: string | undefined
-                tableId?: bigint | undefined
-                type?: string[] | undefined
-                types?:
-                  | (
-                      | 'LANDING_PAGE'
-                      | 'BLOG_POST'
-                      | 'SITE_PAGE'
-                      | 'KNOWLEDGE_ARTICLE'
-                      | 'LISTING_PAGE'
-                      | 'STRUCTURED_CONTENT'
-                    )[]
-                  | undefined
+                length?: 'LONG' | 'SHORT'
+                limit?: unknown
+                matchPrefix?: string
+                offset?: unknown
+                pathPrefix?: unknown
+                popularityBoost?: unknown
+                property?: unknown
+                q?: string
+                tableId?: unknown
+                type?: unknown
+                types?: unknown
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

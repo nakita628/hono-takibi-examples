@@ -523,6 +523,50 @@ const CookieSchema = z
   .openapi({ required: ['name'] })
   .openapi('Cookie')
 
+const DecompressionSchema = z
+  .object({
+    algos_req: z
+      .array(z.enum(['uslz-auto', 'gzip', 'deflate', 'raw-deflate']))
+      .exactOptional()
+      .openapi({
+        description:
+          'Decompression algorithms for requests. Only the first one is used in TCP mode',
+        'x-display-name': 'Request Algorithms',
+        'x-omitempty': true,
+      }),
+    algos_res: z
+      .array(z.enum(['uslz-auto', 'gzip', 'deflate', 'raw-deflate']))
+      .exactOptional()
+      .openapi({
+        description:
+          'Decompression algorithms for responses. Only the first one is used in TCP mode',
+        'x-display-name': 'Response Algorithms',
+        'x-omitempty': true,
+      }),
+    mode_req: z
+      .enum(['none', 'auto', 'always'])
+      .exactOptional()
+      .openapi({
+        description:
+          'How requests are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed',
+        'x-display-name': 'Request Mode',
+      }),
+    mode_res: z
+      .enum(['none', 'auto', 'always'])
+      .exactOptional()
+      .openapi({
+        description:
+          'How responses are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed',
+        'x-display-name': 'Response Mode',
+      }),
+  })
+  .openapi({
+    description:
+      'Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.',
+    required: [],
+  })
+  .openapi('Decompression')
+
 const ServerParamsSchema = z
   .object({
     'agent-addr': z
@@ -671,6 +715,24 @@ const ServerParamsSchema = z
       .regex(/^[^\s]+$/)
       .exactOptional(),
     health_check_port: z.int().min(1).max(65535).nullable().exactOptional(),
+    healthcheck: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the healthcheck section used to check this server, in place of the check settings of its proxy',
+        'x-display-name': 'Health Check Section',
+        'x-dynamic-enum': { operation: 'getHealthChecks', property: 'name' },
+      }),
+    http_hardening: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the http-hardening profile applied to traffic exchanged with this server,\nor "auto" to use no explicit profile.\n',
+      }),
     idle_ping: z
       .int()
       .min(0)
@@ -764,6 +826,13 @@ const ServerParamsSchema = z
     'on-error': z.enum(['fastinter', 'fail-check', 'sudden-death', 'mark-down']).exactOptional(),
     'on-marked-down': z.literal('shutdown-sessions').exactOptional(),
     'on-marked-up': z.literal('shutdown-backup-sessions').exactOptional(),
+    pha: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description:
+          'TLS post-handshake authentication toward the backend. Omitted means unspecified;\nenabled emits "pha", disabled emits "no-pha".\n',
+      }),
     pool_conn_name: z
       .string()
       .regex(/^[^\s]+$/)
@@ -1373,6 +1442,14 @@ const BackendBaseSchema = z
       .exactOptional()
       .openapi({ 'x-display-name': 'All Backups' }),
     balance: BalanceSchema.exactOptional(),
+    be_unpublished: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run',
+        'x-display-name': 'Unpublished',
+      }),
     check_timeout: z
       .int()
       .nullable()
@@ -1390,6 +1467,7 @@ const BackendBaseSchema = z
       .exactOptional()
       .openapi({ 'x-default-unit': 'ms', 'x-duration': true }),
     cookie: CookieSchema.exactOptional(),
+    decompression: DecompressionSchema.exactOptional(),
     default_server: DefaultServerSchema.exactOptional(),
     description: z.string().exactOptional().openapi({ 'x-display-name': 'Description' }),
     disabled: z.boolean().exactOptional(),
@@ -1716,6 +1794,169 @@ const BackendBaseSchema = z
   })
   .openapi('BackendBase')
 
+const FilterConfigSchema = z
+  .strictObject({
+    class: z.enum([
+      'trace',
+      'http-comp-req',
+      'http-comp-res',
+      'decomp-req',
+      'decomp-res',
+      'spoe',
+      'cache-store',
+      'fcgi',
+      'bwlim-in',
+      'bwlim-out',
+      'lua',
+    ]),
+    default_limit: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The max number of bytes that can be forwarded over the period.\nThe value must be specified for per-stream and shared bandwidth limitation filters.\nIt follows the HAProxy size format and is expressed in bytes.',
+        'x-dependency': { class: { required: true, value: ['bwlim-in', 'bwlim-out'] } },
+        'x-size': true,
+      }),
+    default_period: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The default time period used to evaluate the bandwidth limitation rate.\nIt can be specified for per-stream bandwidth limitation filters only.\nIt follows the HAProxy time format and is expressed in milliseconds.',
+        'x-default-unit': 'ms',
+        'x-dependency': {
+          class: { required: true, value: ['bwlim-in', 'bwlim-out'] },
+          default_limit: { required: true },
+        },
+        'x-duration': true,
+      }),
+    enabled: z.boolean().exactOptional(),
+    id: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Filter instance identifier. Required by trace, spoe, cache-store, fcgi,\nbandwidth limitation and lua classes. It is the cache name for cache-store,\nthe FCGI application name for fcgi and the registered Lua filter name for lua.',
+        'x-dependency': {
+          class: {
+            required: true,
+            value: ['trace', 'spoe', 'cache-store', 'fcgi', 'bwlim-in', 'bwlim-out', 'lua'],
+          },
+        },
+      }),
+    key: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A sample expression rule.\nIt describes what elements will be analyzed, extracted, combined, and used to select which table entry to update the counters.\nIt must be specified for shared bandwidth limitation filters only.',
+        'x-dependency': {
+          class: { required: true, value: ['bwlim-in', 'bwlim-out'] },
+          limit: { required: true },
+        },
+      }),
+    limit: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The max number of bytes that can be forwarded over the period.\nThe value must be specified for per-stream and shared bandwidth limitation filters.\nIt follows the HAProxy size format and is expressed in bytes.',
+        'x-dependency': { class: { required: true, value: ['bwlim-in', 'bwlim-out'] } },
+        'x-size': true,
+      }),
+    lua_args: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Arguments passed to the filter registered as lua.<id>. Their meaning is\ndefined by the Lua script.',
+        'x-dependency': { class: { value: 'lua' } },
+        'x-omitempty': true,
+      }),
+    metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
+    min_size: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The optional minimum number of bytes forwarded at a time by a stream excluding the last packet that may be smaller.\nThis value can be specified for per-stream and shared bandwidth limitation filters.\nIt follows the HAProxy size format and is expressed in bytes.',
+        'x-dependency': { class: { required: true, value: ['bwlim-in', 'bwlim-out'] } },
+        'x-size': true,
+      }),
+    spoe_config: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({ 'x-dependency': { class: { required: true, value: 'spoe' } } }),
+    spoe_engine: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({ 'x-dependency': { class: { value: 'spoe' } } }),
+    table: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'An optional table to be used instead of the default one, which is the stick-table declared in the current proxy.\nIt can be specified for shared bandwidth limitation filters only.',
+        'x-dependency': {
+          class: { required: true, value: ['bwlim-in', 'bwlim-out'] },
+          limit: { required: true },
+        },
+      }),
+    trace_hexdump: z
+      .boolean()
+      .exactOptional()
+      .openapi({ 'x-dependency': { class: { value: 'trace' } } }),
+    trace_max_fwd: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        'x-dependency': { class: { value: 'trace' } },
+        'x-display-name': 'Trace Max Forward',
+      }),
+    trace_quiet: z
+      .boolean()
+      .exactOptional()
+      .openapi({ 'x-dependency': { class: { value: 'trace' } } }),
+    trace_rnd_forwarding: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        'x-dependency': { class: { value: 'trace' } },
+        'x-display-name': 'Trace Random Forwarding',
+      }),
+    trace_rnd_parsing: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        'x-dependency': { class: { value: 'trace' } },
+        'x-display-name': 'Trace Random Parsing',
+      }),
+  })
+  .openapi({
+    description: 'HAProxy filter instance configuration',
+    example: { class: 'trace', id: 'name', trace_rnd_parsing: true },
+    required: ['class'],
+    title: 'Filter Config',
+    'x-go-type': 'models.FilterConfig',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterConfig')
+
+const FilterConfigsSchema = z
+  .array(FilterConfigSchema)
+  .openapi({
+    description: 'HAProxy filter configurations array (corresponds to filter-config directive)',
+    title: 'Filter Configs Array',
+    'x-go-type': 'models.FilterConfigs',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterConfigs')
+
 const FilterSchema = z
   .strictObject({
     app_name: z
@@ -1847,6 +2088,10 @@ const FilterSchema = z
       .regex(/^[^\s]+$/)
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'trace' } } }),
+    trace_quiet: z
+      .boolean()
+      .exactOptional()
+      .openapi({ 'x-dependency': { type: { value: 'trace' } } }),
     trace_rnd_forwarding: z
       .boolean()
       .exactOptional()
@@ -1868,6 +2113,8 @@ const FilterSchema = z
       'compression',
       'comp-req',
       'comp-res',
+      'decomp-req',
+      'decomp-res',
       'fcgi-app',
       'spoe',
       'trace',
@@ -1893,6 +2140,96 @@ const FiltersSchema = z
     'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
   })
   .openapi('Filters')
+
+const FilterSelectorSchema = z
+  .strictObject({
+    class: z.string().regex(/^[A-Za-z0-9._-]+$/),
+    id: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Filter instance identifier. Required by trace, spoe, cache-store, fcgi,\nbandwidth limitation and lua classes.',
+        'x-dependency': {
+          class: {
+            required: true,
+            value: ['trace', 'spoe', 'cache-store', 'fcgi', 'bwlim-in', 'bwlim-out', 'lua'],
+          },
+        },
+      }),
+  })
+  .openapi({
+    description: 'Filter class or class/instance reference',
+    required: ['class'],
+    title: 'Filter Selector',
+  })
+  .openapi('FilterSelector')
+
+const FilterRuleSchema = z
+  .strictObject({
+    filters: z.array(FilterSelectorSchema).min(1),
+    metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
+    type: z.enum(['enable', 'disable']),
+  })
+  .openapi({
+    description: 'Ordered filter enable or disable operation',
+    example: { filters: [{ class: 'trace', id: 'A' }, { class: 'trace' }], type: 'enable' },
+    required: ['type', 'filters'],
+    title: 'Filter Rule',
+    'x-go-type': 'models.FilterRule',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterRule')
+
+const FilterRulesSchema = z
+  .array(FilterRuleSchema)
+  .openapi({
+    description:
+      'HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)',
+    title: 'Filter Rules Array',
+    'x-go-type': 'models.FilterRules',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterRules')
+
+const FilterSequenceRuleSchema = z
+  .strictObject({
+    direction: z.enum(['before', 'after']),
+    instance: FilterSelectorSchema,
+    target: FilterSelectorSchema,
+  })
+  .openapi({ required: ['instance', 'direction', 'target'] })
+  .openapi('FilterSequenceRule')
+
+const FilterSequenceSchema = z
+  .strictObject({
+    metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
+    rules: z.array(FilterSequenceRuleSchema).min(1),
+    side: z.enum(['global', 'request', 'response']),
+  })
+  .openapi({
+    description: 'Ordered filter sequence rule line',
+    example: {
+      rules: [{ direction: 'before', instance: 'trace/A', target: 'trace/B' }],
+      side: 'request',
+    },
+    required: ['side', 'rules'],
+    title: 'Filter Sequence',
+    'x-go-type': 'models.FilterSequence',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterSequence')
+
+const FilterSequencesSchema = z
+  .array(FilterSequenceSchema)
+  .openapi({
+    description: 'HAProxy filter sequence lines array (corresponds to filter-sequence directive)',
+    title: 'Filter Sequences Array',
+    'x-go-type': 'models.FilterSequences',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('FilterSequences')
 
 const HttpAfterResponseRuleSchema = z
   .strictObject({
@@ -2006,11 +2343,24 @@ const HttpAfterResponseRuleSchema = z
       .string()
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'do-log' } }, 'x-display-name': 'Log Profile' }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { type: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     map_file: z
       .string()
       .regex(/^[^\s]+$/)
       .exactOptional()
-      .openapi({ 'x-dependency': { type: { required: true, value: ['set-map', 'del-map'] } } }),
+      .openapi({
+        'x-dependency': {
+          type: { required: true, value: ['set-map', 'del-map', 'set-vars-from-map'] },
+        },
+      }),
     map_keyfmt: z
       .string()
       .regex(/^[^\s]+$/)
@@ -2110,6 +2460,7 @@ const HttpAfterResponseRuleSchema = z
       'strict-mode',
       'unset-var',
       'do-log',
+      'set-vars-from-map',
     ]),
     var_expr: z
       .string()
@@ -2140,8 +2491,19 @@ const HttpAfterResponseRuleSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          type: { required: true, value: ['set-var', 'set-var-fmt', 'unset-var'] },
+          type: {
+            required: true,
+            value: ['set-var', 'set-var-fmt', 'unset-var', 'set-vars-from-map'],
+          },
         },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { type: { value: 'set-vars-from-map' } },
+        'x-display-name': 'Var Type',
       }),
   })
   .openapi({
@@ -2231,6 +2593,14 @@ const HttpCheckSchema = z
       .boolean()
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'connect' } } }),
+    map_file: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        'x-dependency': { type: { required: true, value: 'set-vars-from-map' } },
+        'x-display-name': 'Map File',
+      }),
     match: z
       .enum(['status', 'rstatus', 'hdr', 'fhdr', 'string', 'rstring'])
       .exactOptional()
@@ -2309,6 +2679,7 @@ const HttpCheckSchema = z
       'set-var',
       'set-var-fmt',
       'unset-var',
+      'set-vars-from-map',
     ]),
     uri: z
       .string()
@@ -2347,8 +2718,19 @@ const HttpCheckSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          type: { required: true, value: ['set-var', 'set-var-fmt', 'unset-var'] },
+          type: {
+            required: true,
+            value: ['set-var', 'set-var-fmt', 'unset-var', 'set-vars-from-map'],
+          },
         },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { type: { value: 'set-vars-from-map' } },
+        'x-display-name': 'Var Type',
       }),
     version: z
       .string()
@@ -2664,6 +3046,15 @@ const HttpRequestRuleSchema = z
       .string()
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'do-log' } }, 'x-display-name': 'Log Profile' }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { type: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     lua_action: z
       .string()
       .regex(/^[^\s]+$/)
@@ -2677,7 +3068,11 @@ const HttpRequestRuleSchema = z
       .string()
       .regex(/^[^\s]+$/)
       .exactOptional()
-      .openapi({ 'x-dependency': { type: { required: true, value: ['set-map', 'del-map'] } } }),
+      .openapi({
+        'x-dependency': {
+          type: { required: true, value: ['set-map', 'del-map', 'set-vars-from-map'] },
+        },
+      }),
     map_keyfmt: z
       .string()
       .regex(/^[^\s]+$/)
@@ -2717,6 +3112,13 @@ const HttpRequestRuleSchema = z
         'x-dependency': { type: { required: true, value: 'set-nice' } },
         'x-display-name': 'Nice Value',
       }),
+    no_early_hints: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        'x-dependency': { type: { value: 'cache-use' } },
+        'x-display-name': 'No Early Hints',
+      }),
     normalizer: z
       .enum([
         'fragment-encode',
@@ -2747,6 +3149,25 @@ const HttpRequestRuleSchema = z
           normalizer: { value: ['percent-decode-unreserved', 'percent-to-uppercase'] },
           type: { value: 'normalize-uri' },
         },
+      }),
+    ocsp_reason_var: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description: 'Variable, with its scope, that receives the OCSP check error code',
+        'x-dependency': { type: { value: 'do-ocsp-request' } },
+        'x-display-name': 'OCSP Reason Variable',
+      }),
+    ocsp_status_var: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Variable, with its scope, that receives the OCSP status of the client certificate',
+        'x-dependency': { type: { required: true, value: 'do-ocsp-request' } },
+        'x-display-name': 'OCSP Status Variable',
       }),
     path_fmt: z
       .string()
@@ -3053,6 +3474,8 @@ const HttpRequestRuleSchema = z
       'set-bandwidth-limit',
       'set-retries',
       'do-log',
+      'set-vars-from-map',
+      'do-ocsp-request',
     ]),
     'uri-fmt': z
       .string()
@@ -3091,8 +3514,19 @@ const HttpRequestRuleSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          type: { required: true, value: ['set-var', 'set-var-fmt', 'unset-var'] },
+          type: {
+            required: true,
+            value: ['set-var', 'set-var-fmt', 'unset-var', 'set-vars-from-map'],
+          },
         },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { type: { value: 'set-vars-from-map' } },
+        'x-display-name': 'Var Type',
       }),
     wait_at_least: z
       .int()
@@ -3285,6 +3719,15 @@ const HttpResponseRuleSchema = z
       .string()
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'do-log' } }, 'x-display-name': 'Log Profile' }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { type: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     lua_action: z
       .string()
       .regex(/^[^\s]+$/)
@@ -3298,7 +3741,11 @@ const HttpResponseRuleSchema = z
       .string()
       .regex(/^[^\s]+$/)
       .exactOptional()
-      .openapi({ 'x-dependency': { type: { required: true, value: ['set-map', 'del-map'] } } }),
+      .openapi({
+        'x-dependency': {
+          type: { required: true, value: ['set-map', 'del-map', 'set-vars-from-map'] },
+        },
+      }),
     map_keyfmt: z
       .string()
       .regex(/^[^\s]+$/)
@@ -3571,6 +4018,7 @@ const HttpResponseRuleSchema = z
       'wait-for-body',
       'set-bandwidth-limit',
       'do-log',
+      'set-vars-from-map',
     ]),
     var_expr: z
       .string()
@@ -3601,8 +4049,19 @@ const HttpResponseRuleSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          type: { required: true, value: ['set-var', 'set-var-fmt', 'unset-var'] },
+          type: {
+            required: true,
+            value: ['set-var', 'set-var-fmt', 'unset-var', 'set-vars-from-map'],
+          },
         },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { type: { value: 'set-vars-from-map' } },
+        'x-display-name': 'Var Type',
       }),
     wait_at_least: z
       .int()
@@ -3657,6 +4116,7 @@ const LogTargetSchema = z
       .openapi({
         'x-dependency': {
           global: { required: true, value: false },
+          loggers: { required: true, value: false },
           nolog: { required: true, value: false },
         },
       }),
@@ -3691,6 +4151,7 @@ const LogTargetSchema = z
       .openapi({
         'x-dependency': {
           global: { required: true, value: false },
+          loggers: { required: true, value: false },
           nolog: { required: true, value: false },
         },
       }),
@@ -3707,6 +4168,15 @@ const LogTargetSchema = z
       .enum(['emerg', 'alert', 'crit', 'err', 'warning', 'notice', 'info', 'debug'])
       .exactOptional()
       .openapi({ 'x-dependency': { global: { value: false }, nolog: { value: false } } }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description:
+          'Names of the loggers sections to inherit the log targets from.\nIt stands alone, as global and nolog do.\n',
+        'x-dependency': { global: { value: false }, nolog: { value: false } },
+        'x-omitempty': true,
+      }),
     metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
     minlevel: z
       .enum(['emerg', 'alert', 'crit', 'err', 'warning', 'notice', 'info', 'debug'])
@@ -3914,6 +4384,7 @@ const TcpCheckSchema = z
       'set-var',
       'set-var-fmt',
       'unset-var',
+      'set-vars-from-map',
     ]),
     addr: z
       .string()
@@ -3973,6 +4444,14 @@ const TcpCheckSchema = z
       .boolean()
       .exactOptional()
       .openapi({ 'x-dependency': { action: { value: 'connect' } } }),
+    map_file: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        'x-dependency': { action: { required: true, value: 'set-vars-from-map' } },
+        'x-display-name': 'Map File',
+      }),
     match: z
       .enum(['string', 'rstring', 'string-lf', 'binary', 'rbinary', 'binary-lf'])
       .exactOptional()
@@ -4065,8 +4544,19 @@ const TcpCheckSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          action: { required: true, value: ['set-var', 'set-var-fmt', 'unset-var'] },
+          action: {
+            required: true,
+            value: ['set-var', 'set-var-fmt', 'unset-var', 'set-vars-from-map'],
+          },
         },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { action: { value: 'set-vars-from-map' } },
+        'x-display-name': 'Var Type',
       }),
     via_socks4: z
       .boolean()
@@ -4133,6 +4623,8 @@ const TcpRequestRuleSchema = z
         'use-service',
         'set-retries',
         'do-log',
+        'set-vars-from-map',
+        'do-ocsp-request',
       ])
       .exactOptional()
       .openapi({
@@ -4251,6 +4743,15 @@ const TcpRequestRuleSchema = z
         'x-dependency': { action: { value: 'do-log' } },
         'x-display-name': 'Log Profile',
       }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { action: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     lua_action: z
       .string()
       .regex(/^[^\s]+$/)
@@ -4268,6 +4769,17 @@ const TcpRequestRuleSchema = z
       .openapi({
         'x-dependency': { action: { value: 'lua' }, type: { value: ['connection', 'content'] } },
         'x-display-name': 'Lua action params',
+      }),
+    map_file: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        'x-dependency': {
+          action: { required: true, value: 'set-vars-from-map' },
+          type: { value: ['session', 'connection', 'content'] },
+        },
+        'x-display-name': 'Map file',
       }),
     mark_value: z
       .string()
@@ -4292,6 +4804,28 @@ const TcpRequestRuleSchema = z
           type: { value: 'content' },
         },
         'x-display-name': 'Nice Value',
+      }),
+    ocsp_reason_var: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description: 'Variable, with its scope, that receives the OCSP check error code',
+        'x-dependency': { action: { value: 'do-ocsp-request' }, type: { value: 'content' } },
+        'x-display-name': 'OCSP reason variable',
+      }),
+    ocsp_status_var: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Variable, with its scope, that receives the OCSP status of the client certificate',
+        'x-dependency': {
+          action: { required: true, value: 'do-ocsp-request' },
+          type: { value: 'content' },
+        },
+        'x-display-name': 'OCSP status variable',
       }),
     resolve_protocol: z
       .enum(['ipv4', 'ipv6'])
@@ -4497,10 +5031,24 @@ const TcpRequestRuleSchema = z
       .exactOptional()
       .openapi({
         'x-dependency': {
-          action: { required: true, value: ['set-var', 'unset-var', 'set-var-fmt'] },
+          action: {
+            required: true,
+            value: ['set-var', 'unset-var', 'set-var-fmt', 'set-vars-from-map'],
+          },
           type: { value: ['session', 'connection', 'content'] },
         },
         'x-display-name': 'Variable scope',
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': {
+          action: { value: 'set-vars-from-map' },
+          type: { value: ['session', 'connection', 'content'] },
+        },
+        'x-display-name': 'Variable type',
       }),
   })
   .openapi({
@@ -4550,6 +5098,7 @@ const TcpResponseRuleSchema = z
         'silent-drop',
         'unset-var',
         'do-log',
+        'set-vars-from-map',
       ])
       .exactOptional()
       .openapi({ 'x-dependency': { type: { required: true, value: 'content' } } }),
@@ -4615,6 +5164,15 @@ const TcpResponseRuleSchema = z
         'x-dependency': { action: { value: 'do-log' } },
         'x-display-name': 'Log Profile',
       }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { action: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     lua_action: z
       .string()
       .regex(/^[^\s]+$/)
@@ -4629,6 +5187,16 @@ const TcpResponseRuleSchema = z
       .openapi({
         'x-dependency': { action: { value: 'lua' }, type: { value: 'content' } },
         'x-display-name': 'Lua action params',
+      }),
+    map_file: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        'x-dependency': {
+          action: { required: true, value: 'set-vars-from-map' },
+          type: { value: 'content' },
+        },
       }),
     mark_value: z
       .string()
@@ -4777,7 +5345,20 @@ const TcpResponseRuleSchema = z
       .string()
       .regex(/^[^\s]+$/)
       .exactOptional()
-      .openapi({ 'x-dependency': { action: { value: 'unset-var' }, type: { value: 'content' } } }),
+      .openapi({
+        'x-dependency': {
+          action: { value: ['unset-var', 'set-vars-from-map'] },
+          type: { value: 'content' },
+        },
+      }),
+    var_type: z
+      .enum(['str', 'int', 'bool'])
+      .exactOptional()
+      .openapi({
+        description: 'How set-vars-from-map parses the map values, str when not set',
+        'x-dependency': { action: { value: 'set-vars-from-map' }, type: { value: 'content' } },
+        'x-display-name': 'Var Type',
+      }),
   })
   .openapi({
     description: 'HAProxy TCP Response Rule configuration (corresponds to tcp-response)',
@@ -4804,7 +5385,10 @@ const BackendSchema = (() => {
     z
       .object({
         acl_list: AclsSchema.exactOptional(),
+        filter_config_list: FilterConfigsSchema.exactOptional(),
         filter_list: FiltersSchema.exactOptional(),
+        filter_rule_list: FilterRulesSchema.exactOptional(),
+        filter_sequence_list: FilterSequencesSchema.exactOptional(),
         http_after_response_rule_list: HttpAfterResponseRulesSchema.exactOptional(),
         http_check_list: HttpChecksSchema.exactOptional(),
         http_error_rule_list: HttpErrorRulesSchema.exactOptional(),
@@ -4834,11 +5418,13 @@ const BackendSchema = (() => {
             'adv_check',
             'allbackups',
             'balance',
+            'be_unpublished',
             'check_timeout',
             'checkcache',
             'compression',
             'connect_timeout',
             'cookie',
+            'decompression',
             'default_server',
             'description',
             'disabled',
@@ -5118,6 +5704,14 @@ const BindParamsSchema = z
       .string()
       .regex(/^[A-Za-z0-9-_.:]+$/)
       .exactOptional(),
+    http_hardening: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the http-hardening profile applied to connections accepted on this bind,\nor "auto" to use no explicit profile.\n',
+      }),
     id: z.string().exactOptional().openapi({ 'x-display-name': 'Socket ID' }),
     idle_ping: z
       .int()
@@ -5373,6 +5967,7 @@ const BindSchema = (() => {
             'gid',
             'group',
             'guid_prefix',
+            'http_hardening',
             'id',
             'idle_ping',
             'interface',
@@ -5463,6 +6058,14 @@ const BindsSchema = z
 
 const CacheSchema = z
   .object({
+    early_hints: z
+      .object({
+        mode: z.enum(['on', 'off', 'only']),
+        ratio: z.int().min(1).max(99).nullable().exactOptional(),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({ required: ['mode'] }),
     max_age: z.int().exactOptional().openapi({ 'x-default-unit': 's', 'x-duration': false }),
     max_object_size: z.int().exactOptional().openapi({ 'x-size': false }),
     max_secondary_entries: z.int().exactOptional(),
@@ -5799,6 +6402,7 @@ const DefaultBindSchema = (() => {
             'gid',
             'group',
             'guid_prefix',
+            'http_hardening',
             'id',
             'idle_ping',
             'interface',
@@ -5962,6 +6566,7 @@ const DefaultsBaseSchema = z
       .exactOptional()
       .openapi({ 'x-display-name': 'Continuous Statistics' }),
     cookie: CookieSchema.exactOptional(),
+    decompression: DecompressionSchema.exactOptional(),
     default_backend: z
       .string()
       .regex(/^[A-Za-z0-9-_.:]+$/)
@@ -6271,6 +6876,15 @@ const QuicInitialRuleSchema = z
       .string()
       .exactOptional()
       .openapi({ 'x-dependency': { type: { value: 'do-log' } }, 'x-display-name': 'Log Profile' }),
+    loggers: z
+      .array(z.string().regex(/^[A-Za-z0-9-_.:]+$/))
+      .exactOptional()
+      .openapi({
+        description: 'Names of the loggers sections to log to instead of the loggers of the proxy.',
+        'x-dependency': { type: { value: 'do-log' } },
+        'x-display-name': 'Loggers',
+        'x-omitempty': true,
+      }),
     metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
     type: z.enum(['reject', 'accept', 'send-retry', 'dgram-drop', 'do-log']),
   })
@@ -6300,6 +6914,9 @@ const DefaultsSchema = (() => {
     z
       .object({
         acl_list: AclsSchema.exactOptional(),
+        filter_config_list: FilterConfigsSchema.exactOptional(),
+        filter_rule_list: FilterRulesSchema.exactOptional(),
+        filter_sequence_list: FilterSequencesSchema.exactOptional(),
         http_after_response_rule_list: HttpAfterResponseRulesSchema.exactOptional(),
         http_check_list: HttpChecksSchema.exactOptional(),
         http_error_rule_list: HttpErrorRulesSchema.exactOptional(),
@@ -6343,6 +6960,7 @@ const DefaultsSchema = (() => {
             'connect_timeout',
             'contstats',
             'cookie',
+            'decompression',
             'default_backend',
             'default_server',
             'disable_h2_upgrade',
@@ -6866,6 +7484,7 @@ const FrontendBaseSchema = z
       .literal('enabled')
       .exactOptional()
       .openapi({ 'x-display-name': 'Continuous Statistics' }),
+    decompression: DecompressionSchema.exactOptional(),
     default_backend: z
       .string()
       .regex(/^[A-Za-z0-9-_.:]+$/)
@@ -7133,7 +7752,10 @@ const FrontendSchema = (() => {
         backend_switching_rule_list: BackendSwitchingRulesSchema.exactOptional(),
         binds: z.record(z.string(), BindSchema).exactOptional(),
         capture_list: CapturesSchema.exactOptional(),
+        filter_config_list: FilterConfigsSchema.exactOptional(),
         filter_list: FiltersSchema.exactOptional(),
+        filter_rule_list: FilterRulesSchema.exactOptional(),
+        filter_sequence_list: FilterSequencesSchema.exactOptional(),
         force_be_switch_list: ForceBeSwitchesSchema.exactOptional(),
         http_after_response_rule_list: HttpAfterResponseRulesSchema.exactOptional(),
         http_error_rule_list: HttpErrorRulesSchema.exactOptional(),
@@ -7167,6 +7789,7 @@ const FrontendSchema = (() => {
             'clitcpka_intvl',
             'compression',
             'contstats',
+            'decompression',
             'default_backend',
             'description',
             'disable_h2_upgrade',
@@ -7430,6 +8053,18 @@ const OcspUpdateOptionsSchema = z
       .enum(['enabled', 'disabled'])
       .exactOptional()
       .openapi({ 'x-display-name': 'OCSP Update Mode' }),
+    timeout: z
+      .int()
+      .min(0)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Sets the timeout of the request that fetches an OCSP response during an automatic update, from the connection attempt to the full response. HAProxy uses 10s when not set',
+        'x-default-unit': 'ms',
+        'x-display-name': 'OCSP Update Timeout',
+        'x-duration': true,
+      }),
   })
   .openapi({ required: [] })
   .openapi('OcspUpdateOptions')
@@ -7842,11 +8477,38 @@ const TuneOptionsSchema = z
       .int()
       .exactOptional()
       .openapi({ 'x-display-name': 'Maximum Compression Level' }),
+    comp_res_ring: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Enables or disables the allocation of a ring keeping the history between flushes of compressed responses',
+      }),
+    debug_file_directories: z
+      .array(z.string().regex(/^[^\s]+$/))
+      .exactOptional()
+      .openapi({
+        description:
+          'Directories searched for the separate debug files of stripped executables and libraries',
+        'x-omitempty': true,
+      }),
     defaults_purge: z
       .boolean()
       .exactOptional()
       .openapi({
         'x-display-name': 'Force deletion of defaults section after parsing to save memory',
+      }),
+    defaults_purge_servers: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Force deletion of default-server instances after parsing to save memory',
+      }),
+    disable_elf_symbols: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Disables the in-process symbol table used to name functions in backtraces',
       }),
     disable_fast_forward: z
       .boolean()
@@ -7869,6 +8531,13 @@ const TuneOptionsSchema = z
       .enum(['enabled', 'disabled'])
       .exactOptional()
       .openapi({ 'x-display-name': 'Edge-triggered polling mode' }),
+    fd_tables: z
+      .enum(['shared', 'per-thread-group'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Shares the file descriptor tables between all threads or keeps one per thread group. The keyword is experimental and needs expose_experimental_directives',
+      }),
     glitches_kill_cpu_usage: z
       .int()
       .min(0)
@@ -7934,6 +8603,10 @@ const TuneOptionsSchema = z
         description: 'HTTP/2 receive buffer size for outgoing connections',
         'x-size': true,
       }),
+    h2_fe_enabled: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({ description: 'Enables or disables HTTP/2 on all frontends' }),
     h2_fe_glitches_threshold: z
       .int()
       .nullable()
@@ -8114,6 +8787,14 @@ const TuneOptionsSchema = z
       .enum(['enabled', 'disabled'])
       .exactOptional()
       .openapi({ 'x-display-name': 'Low Latency Task Scheduler' }),
+    sched_remote_work_budget: z
+      .int()
+      .min(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of deferred work items a thread processes in a row on behalf of other threads or thread groups',
+      }),
     stick_counters: z
       .int()
       .nullable()
@@ -8139,13 +8820,220 @@ const TuneOptionsSchema = z
 
 const TuneQuicOptionsSchema = z
   .object({
+    be_cc_cubic_min_losses: z
+      .int()
+      .min(1)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of lost packets needed for Cubic to consider a loss event on QUIC backend connections',
+      }),
+    be_cc_hystart: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description: 'Enables or disables the HyStart++ algorithm on QUIC backend connections',
+      }),
+    be_cc_max_frame_loss: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of times a single QUIC frame can be marked as lost before a backend connection is closed',
+      }),
+    be_cc_max_win_size: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Maximum congestion window size of a QUIC backend connection',
+        'x-size': true,
+      }),
+    be_cc_reorder_ratio: z
+      .int()
+      .min(0)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Ratio applied to the packet reordering threshold on QUIC backend connections',
+      }),
+    be_max_idle_timeout: z
+      .int()
+      .min(0)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'QUIC max_idle_timeout transport parameter on the backend side',
+        'x-default-unit': 'ms',
+        'x-duration': true,
+      }),
+    be_sec_glitches_threshold: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Automatically kill a QUIC backend connection past a number of glitches',
+      }),
+    be_stream_data_ratio: z
+      .int()
+      .min(0)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Limit of the data bytes in flight per stream, as a percentage of the QUIC backend stream rxbuf',
+      }),
+    be_stream_max_concurrent: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of concurrent bidirectional streams per QUIC backend connection',
+      }),
+    be_stream_rxbuf: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Limit of the data bytes in flight over a QUIC backend connection',
+        'x-size': true,
+      }),
+    be_tx_pacing: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({ description: 'Enables or disables pacing for QUIC emission on the backend side' }),
+    be_tx_udp_gso: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description: 'Enables or disables UDP GSO for QUIC emission on the backend side',
+      }),
+    fe_cc_cubic_min_losses: z
+      .int()
+      .min(1)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of lost packets needed for Cubic to consider a loss event on QUIC frontend connections',
+      }),
+    fe_cc_hystart: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description: 'Enables or disables the HyStart++ algorithm on QUIC frontend connections',
+      }),
+    fe_cc_max_frame_loss: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of times a single QUIC frame can be marked as lost before a frontend connection is closed',
+      }),
+    fe_cc_max_win_size: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Maximum congestion window size of a QUIC frontend connection',
+        'x-size': true,
+      }),
+    fe_cc_reorder_ratio: z
+      .int()
+      .min(0)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Ratio applied to the packet reordering threshold on QUIC frontend connections',
+      }),
+    fe_max_idle_timeout: z
+      .int()
+      .min(0)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'QUIC max_idle_timeout transport parameter on the frontend side',
+        'x-default-unit': 'ms',
+        'x-duration': true,
+      }),
+    fe_sec_glitches_threshold: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Automatically kill a QUIC frontend connection past a number of glitches',
+      }),
+    fe_sec_retry_threshold: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of half open connections past which QUIC Retry is enabled on all listeners',
+      }),
+    fe_sock_per_conn: z
+      .enum(['default-on', 'force-off'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether QUIC frontend connections allocate a dedicated socket or share the listener one',
+      }),
+    fe_stream_data_ratio: z
+      .int()
+      .min(0)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Limit of the data bytes in flight per stream, as a percentage of the QUIC frontend stream rxbuf',
+      }),
+    fe_stream_max_concurrent: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of concurrent bidirectional streams per QUIC frontend connection',
+      }),
+    fe_stream_rxbuf: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Limit of the data bytes in flight over a QUIC frontend connection',
+        'x-size': true,
+      }),
+    fe_tx_pacing: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description: 'Enables or disables pacing for QUIC emission on the frontend side',
+      }),
+    fe_tx_udp_gso: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description: 'Enables or disables UDP GSO for QUIC emission on the frontend side',
+      }),
     frontend_max_idle_timeout: z
       .int()
       .min(0)
       .nullable()
       .exactOptional()
       .openapi({
+        description:
+          'This field is deprecated in favor of fe_max_idle_timeout, which takes precedence when both are set, and will be removed in a future release',
         'x-default-unit': 'ms',
+        'x-deprecated': true,
         'x-display-name': 'QUIC Frontend Max Idle Timeout',
         'x-duration': true,
       }),
@@ -8153,12 +9041,23 @@ const TuneQuicOptionsSchema = z
       .int()
       .nullable()
       .exactOptional()
-      .openapi({ 'x-display-name': 'QUIC Max Number of Bidirectional Streams' }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of fe_stream_max_concurrent, which takes precedence when both are set, and will be removed in a future release',
+        'x-deprecated': true,
+        'x-display-name': 'QUIC Max Number of Bidirectional Streams',
+      }),
     frontend_max_tx_memory: z
       .int()
       .nullable()
       .exactOptional()
-      .openapi({ 'x-display-name': 'QUIC Frontend Max Tx Memory', 'x-size': true }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of mem_tx_max, which takes precedence when both are set, and will be removed in a future release',
+        'x-deprecated': true,
+        'x-display-name': 'QUIC Frontend Max Tx Memory',
+        'x-size': true,
+      }),
     frontend_stream_max_total: z
       .int()
       .nullable()
@@ -8168,27 +9067,69 @@ const TuneQuicOptionsSchema = z
           'Maximum number of requests handled by a single QUIC frontend connection before graceful shutdown',
         'x-display-name': 'QUIC Frontend Stream Max Total',
       }),
+    listen: z
+      .enum(['enabled', 'disabled'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Enables or disables the QUIC listeners, which are still created when disabled but do not receive datagrams',
+      }),
     max_frame_loss: z
       .int()
       .nullable()
       .exactOptional()
-      .openapi({ 'x-display-name': 'QUIC Max Limit for Frame Loss' }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of fe_cc_max_frame_loss, which takes precedence when both are set, and will be removed in a future release',
+        'x-deprecated': true,
+        'x-display-name': 'QUIC Max Limit for Frame Loss',
+      }),
+    mem_tx_max: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Maximum amount of memory usable by the QUIC stack for emission',
+        'x-size': true,
+      }),
     reorder_ratio: z
       .int()
       .min(0)
       .max(100)
       .nullable()
       .exactOptional()
-      .openapi({ description: 'Ratio applied to the packet reordering threshold' }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of fe_cc_reorder_ratio, which takes precedence when both are set, and will be removed in a future release',
+        'x-deprecated': true,
+      }),
     retry_threshold: z
       .int()
       .nullable()
       .exactOptional()
-      .openapi({ 'x-display-name': 'QUIC Retry Threshold' }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of fe_sec_retry_threshold, which takes precedence when both are set, and will be removed in a future release',
+        'x-deprecated': true,
+        'x-display-name': 'QUIC Retry Threshold',
+      }),
+    sec_stateless_reset_rate: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of QUIC Stateless Reset packets emitted per second across all threads',
+      }),
     socket_owner: z
       .enum(['listener', 'connection'])
       .exactOptional()
-      .openapi({ 'x-display-name': 'QUIC Socket Owner' }),
+      .openapi({
+        description:
+          'This field is deprecated in favor of fe_sock_per_conn, which takes precedence when both are set, and will be removed in a future release. The value connection maps to default-on and listener to force-off',
+        'x-deprecated': true,
+        'x-display-name': 'QUIC Socket Owner',
+      }),
     zero_copy_fwd_send: z
       .enum(['enabled', 'disabled'])
       .exactOptional()
@@ -8232,6 +9173,21 @@ const TuneSslOptionsSchema = z
       .enum(['enabled', 'disabled'])
       .exactOptional()
       .openapi({ 'x-display-name': 'SSL Log TLS Keys' }),
+    keyupdate_rate_limit: z
+      .int()
+      .min(0)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of TLS KeyUpdate messages accepted per second before the connection is killed, 0 disables the limit',
+      }),
+    ktls_unsafe: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Use kTLS even on OpenSSL versions affected by the stream corruption bug',
+      }),
     lifetime: z
       .int()
       .min(0)
@@ -8267,6 +9223,14 @@ const TuneSslOptionsSchema = z
 
 const TuneVarsOptionsSchema = z
   .object({
+    from_map_max: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of map entries processed by the set-vars-from-map action in a single rule evaluation',
+      }),
     global_max_size: z
       .int()
       .nullable()
@@ -8345,6 +9309,22 @@ const WurflOptionsSchema = z
 
 const GlobalBaseSchema = z
   .strictObject({
+    acceptable_http_request_violations: z
+      .array(z.string().regex(/^[^\s]+$/))
+      .exactOptional()
+      .openapi({
+        description:
+          'Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -',
+        'x-omitempty': true,
+      }),
+    acceptable_http_response_violations: z
+      .array(z.string().regex(/^[^\s]+$/))
+      .exactOptional()
+      .openapi({
+        description:
+          'Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -',
+        'x-omitempty': true,
+      }),
     chroot: z
       .string()
       .regex(/^[^\s]+$/)
@@ -8457,6 +9437,10 @@ const GlobalBaseSchema = z
     expose_experimental_directives: z.boolean().exactOptional(),
     external_check: z.boolean().exactOptional().openapi({ 'x-display-name': 'External Check' }),
     fifty_one_degrees_options: FiftyOneDegreesOptionsSchema.exactOptional(),
+    filter_api: z
+      .enum(['default', 'downgrade-to-legacy'])
+      .exactOptional()
+      .openapi({ 'x-display-name': 'Filter API' }),
     force_cfg_parser_pause: z
       .int()
       .min(0)
@@ -8589,6 +9573,14 @@ const GlobalBaseSchema = z
     node: z.string().exactOptional(),
     numa_cpu_mapping: z.enum(['enabled', 'disabled']).exactOptional(),
     ocsp_update_options: OcspUpdateOptionsSchema.exactOptional(),
+    on_unreliable_rules: z
+      .enum(['notice', 'warn', 'ignore'])
+      .exactOptional()
+      .openapi({
+        description:
+          'How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set',
+        'x-display-name': 'On Unreliable Rules',
+      }),
     performance_options: PerformanceOptionsSchema.exactOptional(),
     pidfile: z.string().exactOptional().openapi({ 'x-display-name': 'PID File' }),
     pp2_never_send_local: z.boolean().exactOptional(),
@@ -8645,6 +9637,7 @@ const GlobalBaseSchema = z
                     'gid',
                     'group',
                     'guid_prefix',
+                    'http_hardening',
                     'id',
                     'idle_ping',
                     'interface',
@@ -8810,6 +9803,14 @@ const GlobalBaseSchema = z
     tune_zlib_options: TuneZlibOptionsSchema.exactOptional(),
     uid: z.int().exactOptional().openapi({ 'x-display-name': 'UID' }),
     ulimit_n: z.int().exactOptional(),
+    unresolvable_server_fqdn: z
+      .enum(['fail', 'warn'])
+      .exactOptional()
+      .openapi({
+        description:
+          'What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start',
+        'x-display-name': 'Unresolvable Server FQDN',
+      }),
     user: z
       .string()
       .regex(/^[^\s]+$/)
@@ -8824,6 +9825,15 @@ const GlobalBaseSchema = z
         description: 'Delay after which a stuck task triggers a warning',
         'x-default-unit': 'ms',
         'x-duration': true,
+      }),
+    worker_id: z
+      .string()
+      .regex(/^[^\s]+$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID',
+        'x-display-name': 'Worker ID',
       }),
     wurfl_options: WurflOptionsSchema.exactOptional(),
   })
@@ -8841,6 +9851,8 @@ const GlobalSchema = (() => {
       for (const k of Object.keys(o)) {
         if (
           ![
+            'acceptable_http_request_violations',
+            'acceptable_http_response_violations',
             'chroot',
             'close_spread_time',
             'cluster_secret',
@@ -8859,6 +9871,7 @@ const GlobalSchema = (() => {
             'expose_experimental_directives',
             'external_check',
             'fifty_one_degrees_options',
+            'filter_api',
             'force_cfg_parser_pause',
             'gid',
             'grace',
@@ -8890,6 +9903,7 @@ const GlobalSchema = (() => {
             'node',
             'numa_cpu_mapping',
             'ocsp_update_options',
+            'on_unreliable_rules',
             'performance_options',
             'pidfile',
             'pp2_never_send_local',
@@ -8918,8 +9932,10 @@ const GlobalSchema = (() => {
             'tune_zlib_options',
             'uid',
             'ulimit_n',
+            'unresolvable_server_fqdn',
             'user',
             'warn_blocked_traffic_after',
+            'worker_id',
             'wurfl_options',
           ].includes(k)
         ) {
@@ -9066,6 +10082,142 @@ const HttpErrorsSectionsSchema = z
     'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
   })
   .openapi('HttpErrorsSections')
+
+const HttpHardeningSchema = z
+  .object({
+    all: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Enables or disables every hardening check.' }),
+    all_delete: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Enables or disables every delete check.' }),
+    all_reject: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Enables or disables every reject check.' }),
+    delete_all_trailer_fields: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Deletes all trailer fields.' }),
+    delete_underscore_in_header_name: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Deletes header fields whose name contains an underscore.' }),
+    delete_underscore_in_trailer_name: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Deletes trailer fields whose name contains an underscore.' }),
+    delete_unregistered_header_fields: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Deletes unregistered header fields.' }),
+    delete_unregistered_trailer_fields: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Deletes unregistered trailer fields.' }),
+    from: z
+      .string()
+      .regex(/^[A-Za-z0-9-_.:]+$/)
+      .exactOptional()
+      .openapi({ description: 'Profile whose settings are copied when this profile is declared.' }),
+    metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
+    name: z
+      .string()
+      .regex(/^[A-Za-z0-9-_.:]+$/)
+      .openapi({
+        description:
+          'Name of the HTTP hardening profile. The reserved name "auto" cannot be declared.',
+      }),
+    reject_advanced_methods: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.',
+      }),
+    reject_content_length_leading_zero: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects a Content-Length value with a leading zero.' }),
+    reject_content_length_with_te: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({
+        description: 'Rejects a message carrying both Content-Length and Transfer-Encoding.',
+      }),
+    reject_ctl_in_header_trailer: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects control characters in header or trailer values.' }),
+    reject_duplicate_content_length: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Rejects a message with more than one Content-Length header, even when the values match.',
+      }),
+    reject_duplicate_host_header: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects duplicate Host headers.' }),
+    reject_forbidden_payload: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects 1xx and 204 responses announcing a payload.' }),
+    reject_header_trailer_folding: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects folded header or trailer lines.' }),
+    reject_lowercase_method: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects methods containing lowercase characters.' }),
+    reject_out_of_range_status: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects responses with a status code below 100 or above 599.' }),
+    reject_underscore_in_header_name: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects header names containing an underscore.' }),
+    reject_underscore_in_trailer_name: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({ description: 'Rejects trailer names containing an underscore.' }),
+    reject_unexpected_request_payload: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.',
+      }),
+    reject_unexpected_request_upgrade: z
+      .enum(['on', 'off'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.',
+      }),
+  })
+  .openapi({
+    description: 'Defines a named HTTP hardening profile.',
+    required: ['name'],
+    title: 'HTTP Hardening',
+    'x-go-type': 'models.HTTPHardening',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('HttpHardening')
+
+const HttpHardeningsSchema = z
+  .array(HttpHardeningSchema)
+  .openapi({
+    description: 'List of HTTP hardening profiles',
+    'x-go-type': 'models.HTTPHardenings',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('HttpHardenings')
 
 const InfoSchema = z
   .object({
@@ -9291,6 +10443,54 @@ const LogProfilesSchema = z
     'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
   })
   .openapi('LogProfiles')
+
+const LoggersSectionBaseSchema = z
+  .strictObject({
+    metadata: z.record(z.string(), z.looseObject({})).exactOptional(),
+    name: z.string().regex(/^[A-Za-z0-9-_.:]+$/),
+  })
+  .openapi({
+    description:
+      'A named group of log targets. It is referenced by name from the log\ntargets of other sections and from the do-log action.\n',
+    required: ['name'],
+    title: 'Loggers Section',
+  })
+  .openapi('LoggersSectionBase')
+
+const LoggersSectionSchema = (() => {
+  const Schema = LoggersSectionBaseSchema.and(
+    z.object({ log_target_list: LogTargetsSchema.exactOptional() }).openapi({ required: [] }),
+  )
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const o = ctx.value
+      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+      for (const k of Object.keys(o)) {
+        if (!['metadata', 'name'].includes(k)) {
+          ctx.issues.push({ code: 'custom', path: [k], input: o })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({
+    description: 'Loggers section with all its children resources',
+    'x-go-name': 'LoggersSection',
+    'x-go-type': 'models.LoggersSection',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('LoggersSection')
+
+const LoggersSectionsSchema = z
+  .array(LoggersSectionSchema)
+  .openapi({
+    description: 'HAProxy loggers sections array',
+    title: 'Loggers Sections',
+    'x-go-type': 'models.LoggersSections',
+    'x-go-type-import': { path: 'github.com/haproxytech/client-native/v6/models' },
+  })
+  .openapi('LoggersSections')
 
 const MailerEntrySchema = z
   .object({
@@ -13206,6 +14406,1687 @@ export const deleteServicesHaproxyConfigurationBackendsParentNameAclsIndexRoute 
     default: DefaultErrorResponse,
   },
 })
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterConfigsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Return an array of all Filter Configs',
+  description: 'Returns all Filter Configs that are configured in specified Backend.',
+  operationId: 'getAllFilterConfigBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterConfigsRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Replace a Filter Config list',
+  description: 'Replaces a whole list of Filter Configs with the list given in parameter',
+  operationId: 'replaceAllFilterConfigBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterConfigsSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Config lines replaced',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexRoute = createRoute(
+  {
+    method: 'get',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Return one Filter Config',
+    description: "Returns one Filter Config configuration by it's index in the specified Backend.",
+    operationId: 'getFilterConfigBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  },
+)
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexRoute = createRoute(
+  {
+    method: 'put',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Replace a Filter Config',
+    description: "Replaces a Filter Config configuration by it's index in the specified Backend.",
+    operationId: 'replaceFilterConfigBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Config replaced',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  },
+)
+
+export const postServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Add a new Filter Config',
+    description: 'Adds a new Filter Config of the specified class in the specified Backend.',
+    operationId: 'createFilterConfigBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Config created',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Delete a Filter Config',
+    description: "Deletes a Filter Config configuration by it's index from the specified Backend.",
+    operationId: 'deleteFilterConfigBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Config deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterRulesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Return an array of all Filter Rules',
+  description: 'Returns all Filter Rules that are configured in specified Backend.',
+  operationId: 'getAllFilterRuleBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterRulesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule list',
+  description: 'Replaces a whole list of Filter Rules with the list given in parameter',
+  operationId: 'replaceAllFilterRuleBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRulesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Rule lines replaced',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Return one Filter Rule',
+  description: "Returns one Filter Rule configuration by it's index in the specified Backend.",
+  operationId: 'getFilterRuleBackend',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule',
+  description: "Replaces a Filter Rule configuration by it's index in the specified Backend.",
+  operationId: 'replaceFilterRuleBackend',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Filter Rule replaced',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const postServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'post',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Add a new Filter Rule',
+  description: 'Adds a new Filter Rule in the specified Backend.',
+  operationId: 'createFilterRuleBackend',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+  },
+  responses: {
+    201: {
+      description: 'Filter Rule created',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    409: AlreadyExistsResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const deleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_rules/{index}',
+    tags: ['FilterRule'],
+    summary: 'Delete a Filter Rule',
+    description: "Deletes a Filter Rule configuration by it's index from the specified Backend.",
+    operationId: 'deleteFilterRuleBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Rule Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Rule deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterSequencesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Return an array of all Filter Sequences',
+  description: 'Returns all Filter Sequences that are configured in specified Backend.',
+  operationId: 'getAllFilterSequenceBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterSequencesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Replace a Filter Sequence list',
+  description: 'Replaces a whole list of Filter Sequences with the list given in parameter',
+  operationId: 'replaceAllFilterSequenceBackend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterSequencesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Sequence lines replaced',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'get',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Return one Filter Sequence',
+    description:
+      "Returns one Filter Sequence configuration by it's index in the specified Backend.",
+    operationId: 'getFilterSequenceBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const putServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'put',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Replace a Filter Sequence',
+    description: "Replaces a Filter Sequence configuration by it's index in the specified Backend.",
+    operationId: 'replaceFilterSequenceBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Sequence replaced',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const postServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Add a new Filter Sequence',
+    description: 'Adds a new Filter Sequence in the specified Backend.',
+    operationId: 'createFilterSequenceBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Sequence created',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/backends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Delete a Filter Sequence',
+    description:
+      "Deletes a Filter Sequence configuration by it's index from the specified Backend.",
+    operationId: 'deleteFilterSequenceBackend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Sequence deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
 
 export const getServicesHaproxyConfigurationBackendsParentNameFiltersRoute = createRoute({
   method: 'get',
@@ -23086,6 +25967,1688 @@ export const deleteServicesHaproxyConfigurationDefaultsParentNameAclsIndexRoute 
   },
 })
 
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Return an array of all Filter Configs',
+  description: 'Returns all Filter Configs that are configured in specified Defaults.',
+  operationId: 'getAllFilterConfigDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterConfigsRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Replace a Filter Config list',
+  description: 'Replaces a whole list of Filter Configs with the list given in parameter',
+  operationId: 'replaceAllFilterConfigDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterConfigsSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Config lines replaced',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexRoute = createRoute(
+  {
+    method: 'get',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Return one Filter Config',
+    description: "Returns one Filter Config configuration by it's index in the specified Defaults.",
+    operationId: 'getFilterConfigDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  },
+)
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexRoute = createRoute(
+  {
+    method: 'put',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Replace a Filter Config',
+    description: "Replaces a Filter Config configuration by it's index in the specified Defaults.",
+    operationId: 'replaceFilterConfigDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Config replaced',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  },
+)
+
+export const postServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Add a new Filter Config',
+    description: 'Adds a new Filter Config of the specified class in the specified Defaults.',
+    operationId: 'createFilterConfigDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Config created',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Delete a Filter Config',
+    description: "Deletes a Filter Config configuration by it's index from the specified Defaults.",
+    operationId: 'deleteFilterConfigDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Config deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterRulesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Return an array of all Filter Rules',
+  description: 'Returns all Filter Rules that are configured in specified Defaults.',
+  operationId: 'getAllFilterRuleDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterRulesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule list',
+  description: 'Replaces a whole list of Filter Rules with the list given in parameter',
+  operationId: 'replaceAllFilterRuleDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRulesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Rule lines replaced',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Return one Filter Rule',
+  description: "Returns one Filter Rule configuration by it's index in the specified Defaults.",
+  operationId: 'getFilterRuleDefaults',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule',
+  description: "Replaces a Filter Rule configuration by it's index in the specified Defaults.",
+  operationId: 'replaceFilterRuleDefaults',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Filter Rule replaced',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const postServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'post',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Add a new Filter Rule',
+  description: 'Adds a new Filter Rule in the specified Defaults.',
+  operationId: 'createFilterRuleDefaults',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+  },
+  responses: {
+    201: {
+      description: 'Filter Rule created',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    409: AlreadyExistsResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const deleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_rules/{index}',
+    tags: ['FilterRule'],
+    summary: 'Delete a Filter Rule',
+    description: "Deletes a Filter Rule configuration by it's index from the specified Defaults.",
+    operationId: 'deleteFilterRuleDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Rule Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Rule deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Return an array of all Filter Sequences',
+  description: 'Returns all Filter Sequences that are configured in specified Defaults.',
+  operationId: 'getAllFilterSequenceDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterSequencesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Replace a Filter Sequence list',
+  description: 'Replaces a whole list of Filter Sequences with the list given in parameter',
+  operationId: 'replaceAllFilterSequenceDefaults',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterSequencesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Sequence lines replaced',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'get',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Return one Filter Sequence',
+    description:
+      "Returns one Filter Sequence configuration by it's index in the specified Defaults.",
+    operationId: 'getFilterSequenceDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const putServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'put',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Replace a Filter Sequence',
+    description:
+      "Replaces a Filter Sequence configuration by it's index in the specified Defaults.",
+    operationId: 'replaceFilterSequenceDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Sequence replaced',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const postServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Add a new Filter Sequence',
+    description: 'Adds a new Filter Sequence in the specified Defaults.',
+    operationId: 'createFilterSequenceDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Sequence created',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/defaults/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Delete a Filter Sequence',
+    description:
+      "Deletes a Filter Sequence configuration by it's index from the specified Defaults.",
+    operationId: 'deleteFilterSequenceDefaults',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Sequence deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
 export const getServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesRoute =
   createRoute({
     method: 'get',
@@ -32217,6 +36780,1688 @@ export const deleteServicesHaproxyConfigurationFrontendsParentNameCapturesIndexR
   },
 })
 
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Return an array of all Filter Configs',
+  description: 'Returns all Filter Configs that are configured in specified Frontend.',
+  operationId: 'getAllFilterConfigFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterConfigsRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs',
+  tags: ['FilterConfig'],
+  summary: 'Replace a Filter Config list',
+  description: 'Replaces a whole list of Filter Configs with the list given in parameter',
+  operationId: 'replaceAllFilterConfigFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterConfigsSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Config lines replaced',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterConfigsSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'get',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Return one Filter Config',
+    description: "Returns one Filter Config configuration by it's index in the specified Frontend.",
+    operationId: 'getFilterConfigFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'put',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Replace a Filter Config',
+    description: "Replaces a Filter Config configuration by it's index in the specified Frontend.",
+    operationId: 'replaceFilterConfigFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Config replaced',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const postServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Add a new Filter Config',
+    description: 'Adds a new Filter Config of the specified class in the specified Frontend.',
+    operationId: 'createFilterConfigFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterConfigSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Config created',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterConfigSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_configs/{index}',
+    tags: ['FilterConfig'],
+    summary: 'Delete a Filter Config',
+    description: "Deletes a Filter Config configuration by it's index from the specified Frontend.",
+    operationId: 'deleteFilterConfigFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Config Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Config deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterRulesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Return an array of all Filter Rules',
+  description: 'Returns all Filter Rules that are configured in specified Frontend.',
+  operationId: 'getAllFilterRuleFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterRulesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule list',
+  description: 'Replaces a whole list of Filter Rules with the list given in parameter',
+  operationId: 'replaceAllFilterRuleFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRulesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Rule lines replaced',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRulesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Return one Filter Rule',
+  description: "Returns one Filter Rule configuration by it's index in the specified Frontend.",
+  operationId: 'getFilterRuleFrontend',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}',
+  tags: ['FilterRule'],
+  summary: 'Replace a Filter Rule',
+  description: "Replaces a Filter Rule configuration by it's index in the specified Frontend.",
+  operationId: 'replaceFilterRuleFrontend',
+  request: {
+    params: z.object({
+      index: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            description: 'Filter Rule Index',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { type: 'integer' },
+          },
+        }),
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Filter Rule replaced',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterRuleSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const postServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexRoute = createRoute(
+  {
+    method: 'post',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}',
+    tags: ['FilterRule'],
+    summary: 'Add a new Filter Rule',
+    description: 'Adds a new Filter Rule in the specified Frontend.',
+    operationId: 'createFilterRuleFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Rule Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterRuleSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Rule created',
+        content: { 'application/json': { schema: FilterRuleSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterRuleSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  },
+)
+
+export const deleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_rules/{index}',
+    tags: ['FilterRule'],
+    summary: 'Delete a Filter Rule',
+    description: "Deletes a Filter Rule configuration by it's index from the specified Frontend.",
+    operationId: 'deleteFilterRuleFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Rule Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Rule deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Return an array of all Filter Sequences',
+  description: 'Returns all Filter Sequences that are configured in specified Frontend.',
+  operationId: 'getAllFilterSequenceFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterSequencesRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences',
+  tags: ['FilterSequence'],
+  summary: 'Replace a Filter Sequence list',
+  description: 'Replaces a whole list of Filter Sequences with the list given in parameter',
+  operationId: 'replaceAllFilterSequenceFrontend',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: FilterSequencesSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Filter Sequence lines replaced',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: FilterSequencesSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'get',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Return one Filter Sequence',
+    description:
+      "Returns one Filter Sequence configuration by it's index in the specified Frontend.",
+    operationId: 'getFilterSequenceFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const putServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'put',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Replace a Filter Sequence',
+    description:
+      "Replaces a Filter Sequence configuration by it's index in the specified Frontend.",
+    operationId: 'replaceFilterSequenceFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Filter Sequence replaced',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const postServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Add a new Filter Sequence',
+    description: 'Adds a new Filter Sequence in the specified Frontend.',
+    operationId: 'createFilterSequenceFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: FilterSequenceSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Filter Sequence created',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: FilterSequenceSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/frontends/{parent_name}/filter_sequences/{index}',
+    tags: ['FilterSequence'],
+    summary: 'Delete a Filter Sequence',
+    description:
+      "Deletes a Filter Sequence configuration by it's index from the specified Frontend.",
+    operationId: 'deleteFilterSequenceFrontend',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Filter Sequence Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Filter Sequence deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
 export const getServicesHaproxyConfigurationFrontendsParentNameFiltersRoute = createRoute({
   method: 'get',
   path: '/services/haproxy/configuration/frontends/{parent_name}/filters',
@@ -40546,6 +46791,361 @@ export const deleteServicesHaproxyConfigurationHttpErrorsSectionsNameRoute = cre
   },
 })
 
+export const getServicesHaproxyConfigurationHttpHardeningsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/http_hardenings',
+  tags: ['HTTPHardening'],
+  summary: 'Return all the HTTP Hardening profiles',
+  description: 'Returns an array of all the configured http_hardening sections in HAProxy',
+  operationId: 'getHTTPHardenings',
+  request: {
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: HttpHardeningsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const postServicesHaproxyConfigurationHttpHardeningsRoute = createRoute({
+  method: 'post',
+  path: '/services/haproxy/configuration/http_hardenings',
+  tags: ['HTTPHardening'],
+  summary: 'Add a new HTTP Hardening profile',
+  description: 'Creates a new http_hardening section',
+  operationId: 'createHTTPHardening',
+  request: {
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: HttpHardeningSchema } }, required: true },
+  },
+  responses: {
+    201: {
+      description: 'HTTP Hardening profile created',
+      content: { 'application/json': { schema: HttpHardeningSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: HttpHardeningSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    409: AlreadyExistsResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationHttpHardeningsNameRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/http_hardenings/{name}',
+  tags: ['HTTPHardening'],
+  summary: 'Return an HTTP Hardening profile',
+  description: 'Find an http_hardening section by its name',
+  operationId: 'getHTTPHardening',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'http_hardening name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: HttpHardeningSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationHttpHardeningsNameRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/http_hardenings/{name}',
+  tags: ['HTTPHardening'],
+  summary: 'Modify an HTTP Hardening profile',
+  description: "Modifies an http_hardening's configuration by its name",
+  operationId: 'editHTTPHardening',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'http_hardening name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: HttpHardeningSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'http_hardening configuration updated',
+      content: { 'application/json': { schema: HttpHardeningSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: HttpHardeningSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const deleteServicesHaproxyConfigurationHttpHardeningsNameRoute = createRoute({
+  method: 'delete',
+  path: '/services/haproxy/configuration/http_hardenings/{name}',
+  tags: ['HTTPHardening'],
+  summary: 'Delete an HTTP Hardening profile',
+  description: 'Deletes an http_hardening section from the configuration',
+  operationId: 'deleteHTTPHardening',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'http_hardening name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    204: { description: 'http_hardening deleted' },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
 export const getServicesHaproxyConfigurationLogForwardsRoute = createRoute({
   method: 'get',
   path: '/services/haproxy/configuration/log_forwards',
@@ -42703,6 +49303,977 @@ export const deleteServicesHaproxyConfigurationLogProfilesNameRoute = createRout
     default: DefaultErrorResponse,
   },
 })
+
+export const getServicesHaproxyConfigurationLoggersSectionsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/loggers_sections',
+  tags: ['LoggersSection'],
+  summary: 'Return an array of loggers sections',
+  description: 'Returns an array of all configured loggers sections.',
+  operationId: 'getLoggersSections',
+  request: {
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      full_section: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Indicates if the action affects the specified child resources as well',
+            in: 'query',
+            name: 'full_section',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: LoggersSectionsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const postServicesHaproxyConfigurationLoggersSectionsRoute = createRoute({
+  method: 'post',
+  path: '/services/haproxy/configuration/loggers_sections',
+  tags: ['LoggersSection'],
+  summary: 'Add a loggers section',
+  description: 'Adds a new loggers section to the configuration file.',
+  operationId: 'createLoggersSection',
+  request: {
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+      full_section: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Indicates if the action affects the specified child resources as well',
+            in: 'query',
+            name: 'full_section',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: LoggersSectionSchema } }, required: true },
+  },
+  responses: {
+    201: {
+      description: 'Loggers section created',
+      content: { 'application/json': { schema: LoggersSectionSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: LoggersSectionSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    409: AlreadyExistsResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationLoggersSectionsNameRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/loggers_sections/{name}',
+  tags: ['LoggersSection'],
+  summary: 'Return a loggers section',
+  description: 'Returns one loggers section configuration by its name.',
+  operationId: 'getLoggersSection',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'Loggers section name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      full_section: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Indicates if the action affects the specified child resources as well',
+            in: 'query',
+            name: 'full_section',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: LoggersSectionSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationLoggersSectionsNameRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/loggers_sections/{name}',
+  tags: ['LoggersSection'],
+  summary: 'Replace a loggers section',
+  description: 'Replaces a loggers section configuration by its name.',
+  operationId: 'replaceLoggersSection',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'Loggers section name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+      full_section: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Indicates if the action affects the specified child resources as well',
+            in: 'query',
+            name: 'full_section',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: LoggersSectionSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Loggers section replaced',
+      content: { 'application/json': { schema: LoggersSectionSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: LoggersSectionSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const deleteServicesHaproxyConfigurationLoggersSectionsNameRoute = createRoute({
+  method: 'delete',
+  path: '/services/haproxy/configuration/loggers_sections/{name}',
+  tags: ['LoggersSection'],
+  summary: 'Delete a loggers section',
+  description: 'Deletes a loggers section from the configuration by its name.',
+  operationId: 'deleteLoggersSection',
+  request: {
+    params: z.object({
+      name: z
+        .string()
+        .openapi({
+          param: {
+            description: 'Loggers section name',
+            in: 'path',
+            name: 'name',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    204: { description: 'Loggers section deleted' },
+    404: NotFoundResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsRoute = createRoute({
+  method: 'get',
+  path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets',
+  tags: ['LogTarget'],
+  summary: 'Return an array of all Log Targets',
+  description: 'Returns all Log Targets that are configured in specified LoggersSection.',
+  operationId: 'getAllLogTargetLoggersSection',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful operation',
+      content: { 'application/json': { schema: LogTargetsSchema } },
+      headers: z.object({
+        'Configuration-Version': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Configuration file version', param: { required: false } }),
+      }),
+    },
+    default: DefaultErrorResponse,
+  },
+})
+
+export const putServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsRoute = createRoute({
+  method: 'put',
+  path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets',
+  tags: ['LogTarget'],
+  summary: 'Replace a Log Target list',
+  description:
+    'Replaces a whole list of Log Targets with the list given in parameter for the specified LoggersSection.',
+  operationId: 'replaceAllLogTargetLoggersSection',
+  request: {
+    params: z.object({
+      parent_name: z
+        .string()
+        .regex(/^[^\r\n<>*;$#&{}"]+$/)
+        .openapi({
+          param: {
+            description: 'Parent name',
+            in: 'path',
+            name: 'parent_name',
+            required: true,
+            schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      transaction_id: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+            in: 'query',
+            name: 'transaction_id',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      version: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+            in: 'query',
+            name: 'version',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      force_reload: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+            in: 'query',
+            name: 'force_reload',
+            schema: { default: false, type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: LogTargetsSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'All Log Targets replaced',
+      content: { 'application/json': { schema: LogTargetsSchema } },
+    },
+    202: {
+      description: 'Configuration change accepted and reload requested',
+      content: { 'application/json': { schema: LogTargetsSchema } },
+      headers: z.object({
+        'Reload-ID': z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+      }),
+    },
+    400: BadRequestResponse,
+    default: DefaultErrorResponse,
+  },
+})
+
+export const getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexRoute =
+  createRoute({
+    method: 'get',
+    path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}',
+    tags: ['LogTarget'],
+    summary: 'Return one Log Target',
+    description:
+      'Returns one Log Target configuration by its index in the specified LoggersSection.',
+    operationId: 'getLogTargetLoggersSection',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Log Target Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful operation',
+        content: { 'application/json': { schema: LogTargetSchema } },
+        headers: z.object({
+          'Configuration-Version': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Configuration file version', param: { required: false } }),
+        }),
+      },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const putServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexRoute =
+  createRoute({
+    method: 'put',
+    path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}',
+    tags: ['LogTarget'],
+    summary: 'Replace a Log Target',
+    description:
+      'Replaces a Log Target configuration by its index in the specified LoggersSection.',
+    operationId: 'replaceLogTargetLoggersSection',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Log Target Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: LogTargetSchema } }, required: true },
+    },
+    responses: {
+      200: {
+        description: 'Log Target replaced',
+        content: { 'application/json': { schema: LogTargetSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: LogTargetSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const postServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexRoute =
+  createRoute({
+    method: 'post',
+    path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}',
+    tags: ['LogTarget'],
+    summary: 'Add a new Log Target',
+    description: 'Adds a new Log Target of the specified type in the specified LoggersSection.',
+    operationId: 'createLogTargetLoggersSection',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Log Target Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: LogTargetSchema } }, required: true },
+    },
+    responses: {
+      201: {
+        description: 'Log Target created',
+        content: { 'application/json': { schema: LogTargetSchema } },
+      },
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        content: { 'application/json': { schema: LogTargetSchema } },
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      400: BadRequestResponse,
+      409: AlreadyExistsResponse,
+      default: DefaultErrorResponse,
+    },
+  })
+
+export const deleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexRoute =
+  createRoute({
+    method: 'delete',
+    path: '/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}',
+    tags: ['LogTarget'],
+    summary: 'Delete a Log Target',
+    description:
+      'Deletes a Log Target configuration by its index from the specified LoggersSection.',
+    operationId: 'deleteLogTargetLoggersSection',
+    request: {
+      params: z.object({
+        index: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .openapi({
+            param: {
+              description: 'Log Target Index',
+              in: 'path',
+              name: 'index',
+              required: true,
+              schema: { type: 'integer' },
+            },
+          }),
+        parent_name: z
+          .string()
+          .regex(/^[^\r\n<>*;$#&{}"]+$/)
+          .openapi({
+            param: {
+              description: 'Parent name',
+              in: 'path',
+              name: 'parent_name',
+              required: true,
+              schema: { pattern: '^[^\\r\\n<>*;$#&{}"]+$', type: 'string' },
+            },
+          }),
+      }),
+      query: z.object({
+        transaction_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'ID of the transaction where we want to add the operation. Cannot be used when version is specified.',
+              in: 'query',
+              name: 'transaction_id',
+              schema: { type: 'string' },
+              required: false,
+            },
+          }),
+        version: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int(),
+          )
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.',
+              in: 'query',
+              name: 'version',
+              schema: { type: 'integer' },
+              required: false,
+            },
+          }),
+        force_reload: z
+          .stringbool()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            param: {
+              description:
+                'If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.',
+              in: 'query',
+              name: 'force_reload',
+              schema: { default: false, type: 'boolean' },
+              required: false,
+            },
+          }),
+      }),
+    },
+    responses: {
+      202: {
+        description: 'Configuration change accepted and reload requested',
+        headers: z.object({
+          'Reload-ID': z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'ID of the requested reload', param: { required: false } }),
+        }),
+      },
+      204: { description: 'Log Target deleted' },
+      404: NotFoundResponse,
+      default: DefaultErrorResponse,
+    },
+  })
 
 export const getServicesHaproxyConfigurationMailerEntriesRoute = createRoute({
   method: 'get',

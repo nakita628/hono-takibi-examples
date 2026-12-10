@@ -2417,6 +2417,25 @@ export const postMappingsRoute = createRoute({
   },
 })
 
+export const postMappingsResetRoute = createRoute({
+  method: 'post',
+  path: '/mappings/reset',
+  tags: ['Mappings'],
+  summary: 'Reset mappings to built-in defaults (admin)',
+  description:
+    'Deletes every mapping_schema row and re-seeds the stock set. POST is required so a browser session cookie is covered by the CSRF check.\n',
+  operationId: 'mappingsReset',
+  responses: {
+    200: {
+      description: 'Reset',
+      content: { 'application/json': { schema: MessageResponseSchema } },
+    },
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    500: ServerErrorResponse,
+  },
+})
+
 export const getMappingsMappingIdRoute = createRoute({
   method: 'get',
   path: '/mappings/{mappingId}',

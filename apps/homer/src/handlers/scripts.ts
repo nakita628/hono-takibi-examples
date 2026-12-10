@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteScriptsScriptIdRoute,
   getScriptsRoute,
-  getScriptsScriptIdRoute,
   postScriptsRoute,
+  getScriptsScriptIdRoute,
   putScriptsScriptIdRoute,
+  deleteScriptsScriptIdRoute,
 } from '../routes'
 
 export const getScriptsRouteHandler: RouteHandler<typeof getScriptsRoute> = async (c) => {

@@ -135,60 +135,6 @@ export function useImmutableGetCommunicationPreferences202609Definitions<TError 
   }
 }
 
-export function getPostCommunicationPreferences202609LinksGenerateKey() {
-  return [
-    'communication-preferences',
-    '/communication-preferences/2026-09/links/generate',
-    'POST',
-  ] as const
-}
-
-export function usePostCommunicationPreferences202609LinksGenerate<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostCommunicationPreferences202609LinksGenerateKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client)['communication-preferences']['2026-09']['links']['generate']['$post']
-          >
-        },
-      ) =>
-        parseResponse(
-          client['communication-preferences']['2026-09'].links.generate.$post(arg, clientOptions),
-        ),
-      restMutationOptions,
-    ),
-  }
-}
-
 export function getPostCommunicationPreferences202609StatusesBatchReadKey() {
   return [
     'communication-preferences',

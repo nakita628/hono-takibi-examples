@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getMessagesMessageIdDecodedRoute, getMessagesMessageIdRoute } from '../routes'
+import type { getMessagesMessageIdRoute, getMessagesMessageIdDecodedRoute } from '../routes'
 
 export const getMessagesMessageIdRouteHandler: RouteHandler<
   typeof getMessagesMessageIdRoute

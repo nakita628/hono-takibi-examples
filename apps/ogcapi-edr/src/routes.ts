@@ -4111,7 +4111,13 @@ export const getCollectionsCollectionIdPositionRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -5861,7 +5867,13 @@ export const postCollectionsCollectionIdPositionRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -7522,7 +7534,13 @@ export const getCollectionsCollectionIdRadiusRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -9305,7 +9323,13 @@ export const postCollectionsCollectionIdRadiusRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -10968,7 +10992,13 @@ export const getCollectionsCollectionIdAreaRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -12744,7 +12774,13 @@ export const postCollectionsCollectionIdAreaRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -14407,7 +14443,13 @@ export const getCollectionsCollectionIdCubeRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -16207,7 +16249,13 @@ export const postCollectionsCollectionIdCubeRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -17868,7 +17916,13 @@ export const getCollectionsCollectionIdTrajectoryRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -19598,7 +19652,13 @@ export const postCollectionsCollectionIdTrajectoryRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -21259,7 +21319,13 @@ export const getCollectionsCollectionIdCorridorRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -23063,7 +23129,13 @@ export const postCollectionsCollectionIdCorridorRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -24737,7 +24809,13 @@ export const getCollectionsCollectionIdItemsRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -25274,7 +25352,13 @@ export const postCollectionsCollectionIdItemsRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -25736,7 +25820,13 @@ export const getCollectionsCollectionIdItemsItemIdRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       itemId: z
         .string()
@@ -27392,12 +27482,24 @@ export const postCollectionsCollectionIdItemsItemIdRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       itemId: z
         .string()
         .openapi({
-          param: { name: 'itemId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'itemId',
+            in: 'path',
+            required: true,
+            description: 'Retrieve data from the collection using a unique identifier.',
+            schema: { type: 'string' },
+          },
         }),
     }),
   },
@@ -29042,7 +29144,13 @@ export const getCollectionsCollectionIdInstancesRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -31018,12 +31126,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdPositionRoute = create
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -32774,12 +32894,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdPositionRoute = creat
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -34442,12 +34574,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdRadiusRoute = createRo
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -36232,12 +36376,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdRadiusRoute = createR
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -37901,7 +38057,13 @@ export const getCollectionsCollectionIdInstancesInstanceIdAreaRoute = createRout
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
@@ -39689,12 +39851,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdAreaRoute = createRou
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -41358,12 +41532,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdCubeRoute = createRout
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -43165,12 +43351,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdCubeRoute = createRou
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -44831,12 +45029,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdTrajectoryRoute = crea
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -46566,12 +46776,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdTrajectoryRoute = cre
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -48232,12 +48454,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdCorridorRoute = create
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -50041,12 +50275,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdCorridorRoute = creat
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -51720,7 +51966,13 @@ export const getCollectionsCollectionIdLocationsRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -52257,7 +52509,13 @@ export const postCollectionsCollectionIdLocationsRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -53914,7 +54172,13 @@ export const getCollectionsCollectionIdLocationsLocationIdRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       locationId: z
         .string()
@@ -55651,12 +55915,27 @@ export const postCollectionsCollectionIdLocationsLocationIdRoute = createRoute({
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       locationId: z
         .string()
         .openapi({
-          param: { name: 'locationId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'locationId',
+            in: 'path',
+            required: true,
+            description:
+              'Comma delimited list of location identifiers (i.e. EGLL or EGLL,YBBN,CYOW or London,Brisbane)',
+            schema: { type: 'string' },
+            style: 'simple',
+            explode: false,
+          },
         }),
     }),
     body: {
@@ -57315,12 +57594,24 @@ export const getCollectionsCollectionIdInstancesInstanceIdLocationsRoute = creat
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     query: z.object({
@@ -57857,12 +58148,24 @@ export const postCollectionsCollectionIdInstancesInstanceIdLocationsRoute = crea
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
     }),
     body: {
@@ -59520,17 +59823,38 @@ export const getCollectionsCollectionIdInstancesInstanceIdLocationsLocationIdRou
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       locationId: z
         .string()
         .openapi({
-          param: { name: 'locationId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'locationId',
+            in: 'path',
+            required: true,
+            description:
+              'Comma delimited list of location identifiers (i.e. EGLL or EGLL,YBBN,CYOW or London,Brisbane)',
+            schema: { type: 'string' },
+            style: 'simple',
+            explode: false,
+          },
         }),
     }),
     query: z.object({
@@ -61239,17 +61563,38 @@ export const postCollectionsCollectionIdInstancesInstanceIdLocationsLocationIdRo
       collectionId: z
         .string()
         .openapi({
-          param: { name: 'collectionId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'collectionId',
+            in: 'path',
+            description: 'Identifier (id) of a specific collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       instanceId: z
         .string()
         .openapi({
-          param: { name: 'instanceId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'instanceId',
+            in: 'path',
+            description: 'Identifier (id) of a specific instance of a collection',
+            required: true,
+            schema: { type: 'string' },
+          },
         }),
       locationId: z
         .string()
         .openapi({
-          param: { name: 'locationId', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'locationId',
+            in: 'path',
+            required: true,
+            description:
+              'Comma delimited list of location identifiers (i.e. EGLL or EGLL,YBBN,CYOW or London,Brisbane)',
+            schema: { type: 'string' },
+            style: 'simple',
+            explode: false,
+          },
         }),
     }),
     body: {

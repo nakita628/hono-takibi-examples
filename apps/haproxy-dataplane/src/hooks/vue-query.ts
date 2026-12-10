@@ -51,7 +51,7 @@ export function getQueryOptions(options?: ClientRequestOptions) {
   }
 }
 
-export function use<
+export function useGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(
@@ -2663,6 +2663,1929 @@ export function useDeleteServicesHaproxyConfigurationBackendsParentNameAclsIndex
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults =
     getDeleteServicesHaproxyConfigurationBackendsParentNameAclsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterConfigsQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_configs'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationBackendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterRulesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[':index'].$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_rules'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationBackendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterSequencesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/backends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.backends[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.backends)[':parent_name']['filter_sequences'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationBackendsParentNameFilterSequencesIndexMutationOptions<
       TError,
       TOnMutateResult
     >(clientOptions)
@@ -14066,6 +15989,1929 @@ export function useDeleteServicesHaproxyConfigurationDefaultsParentNameAclsIndex
   )
 }
 
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_configs'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterRulesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[':index'].$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_rules'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/defaults/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.defaults[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.defaults)[':parent_name']['filter_sequences'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationDefaultsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getServicesHaproxyConfigurationDefaultsParentNameHttpAfterResponseRulesQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -24488,6 +28334,1931 @@ export function useDeleteServicesHaproxyConfigurationFrontendsParentNameCaptures
   )
 }
 
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterConfigs<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_configs/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_configs[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_configs'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterConfigsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterRulesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[':index'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_rules/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_rules[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_rules'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterRulesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterSequences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey
+    >
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/frontends/:parent_name/filter_sequences/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.frontends[':parent_name'].filter_sequences[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.frontends)[':parent_name']['filter_sequences'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationFrontendsParentNameFilterSequencesIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getServicesHaproxyConfigurationFrontendsParentNameFiltersQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -34138,6 +39909,485 @@ export function useDeleteServicesHaproxyConfigurationHttpErrorsSectionsName<
   )
 }
 
+export function getServicesHaproxyConfigurationHttpHardeningsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/http_hardenings', toValue(args)] as const
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getServicesHaproxyConfigurationHttpHardeningsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationHttpHardenings<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$get>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getServicesHaproxyConfigurationHttpHardeningsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.http_hardenings.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationHttpHardeningsMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings', 'POST'] as const
+}
+
+export function getPostServicesHaproxyConfigurationHttpHardeningsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationHttpHardeningsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationHttpHardenings<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.http_hardenings.$post>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.services.haproxy.configuration.http_hardenings.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostServicesHaproxyConfigurationHttpHardeningsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsNameQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/http_hardenings/:name',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationHttpHardeningsNameQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getServicesHaproxyConfigurationHttpHardeningsNameQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationHttpHardeningsName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationHttpHardeningsNameQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getServicesHaproxyConfigurationHttpHardeningsNameQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.http_hardenings[':name'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationHttpHardeningsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'PUT'] as const
+}
+
+export function getPutServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationHttpHardeningsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationHttpHardeningsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/http_hardenings/:name', 'DELETE'] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.http_hardenings[':name'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationHttpHardeningsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.http_hardenings)[':name']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteServicesHaproxyConfigurationHttpHardeningsNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getServicesHaproxyConfigurationLogForwardsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<typeof client.services.haproxy.configuration.log_forwards.$get>
@@ -36763,6 +43013,1129 @@ export function useDeleteServicesHaproxyConfigurationLogProfilesName<
     TError,
     TOnMutateResult
   >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+  >,
+) {
+  return ['services', '/services/haproxy/configuration/loggers_sections', toValue(args)] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getServicesHaproxyConfigurationLoggersSectionsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationLoggersSections<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getServicesHaproxyConfigurationLoggersSectionsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.loggers_sections.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections', 'POST'] as const
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostServicesHaproxyConfigurationLoggersSectionsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationLoggersSections<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<typeof client.services.haproxy.configuration.loggers_sections.$post>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.services.haproxy.configuration.loggers_sections.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostServicesHaproxyConfigurationLoggersSectionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsNameQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:name',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsNameQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getServicesHaproxyConfigurationLoggersSectionsNameQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationLoggersSectionsName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsNameQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getServicesHaproxyConfigurationLoggersSectionsNameQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':name'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'PUT'] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationLoggersSectionsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationKey() {
+  return ['services', '/services/haproxy/configuration/loggers_sections/:name', 'DELETE'] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':name'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationLoggersSectionsName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':name']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteServicesHaproxyConfigurationLoggersSectionsNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets.$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargets<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+    >
+  >,
+) {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    toValue(args),
+  ] as const
+}
+
+export function getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey
+    >
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+            ':index'
+          ].$get(toValue(args), { ...clientOptions, init: { ...clientOptions?.init, signal } }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'PUT',
+  ] as const
+}
+
+export function getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'POST',
+  ] as const
+}
+
+export function getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey() {
+  return [
+    'services',
+    '/services/haproxy/configuration/loggers_sections/:parent_name/log_targets/:index',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.services.haproxy.configuration.loggers_sections[':parent_name'].log_targets[
+          ':index'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.services.haproxy.configuration.loggers_sections)[':parent_name']['log_targets'][':index']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteServicesHaproxyConfigurationLoggersSectionsParentNameLogTargetsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,

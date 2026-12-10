@@ -25,23 +25,23 @@ type AffectedObject = { name: string; objectType: string }
 type ChangedValue = {
   name: string
   oldValue: string
-  hiddenOldValue?: string | undefined
+  hiddenOldValue?: string
   newValue: string
-  hiddenNewValue?: string | undefined
+  hiddenNewValue?: string
 }
 type AuditRecord = {
   author: {
     type: 'user'
     displayName: string
-    operations?: (OperationCheckResult[] | null) | undefined
-    username?: GenericUserName | undefined
-    userKey?: GenericUserKey | undefined
-    accountId?: GenericAccountId | undefined
-    accountType?: string | undefined
-    externalCollaborator?: boolean | undefined
-    isExternalCollaborator?: boolean | undefined
-    isGuest?: boolean | undefined
-    publicName?: string | undefined
+    operations?: OperationCheckResult[] | null
+    username?: GenericUserName
+    userKey?: GenericUserKey
+    accountId?: GenericAccountId
+    accountType?: string
+    externalCollaborator?: boolean
+    isExternalCollaborator?: boolean
+    isGuest?: boolean
+    publicName?: string
   }
   remoteAddress: string
   creationDate: bigint
@@ -49,12 +49,12 @@ type AuditRecord = {
   description: string
   category: string
   sysAdmin: boolean
-  superAdmin?: boolean | undefined
+  superAdmin?: boolean
   affectedObject: AffectedObject
   changedValues: ChangedValue[]
   associatedObjects: AffectedObject[]
 }
-type GenericLinks = { [x: string]: { [x: string]: unknown } | string }
+type GenericLinks = { [key: string]: { [key: string]: unknown } | string }
 type AuditRecordArray = {
   results: AuditRecord[]
   start: number
@@ -63,24 +63,22 @@ type AuditRecordArray = {
   _links: GenericLinks
 }
 type AuditRecordCreate = {
-  author?:
-    | {
-        type: 'user'
-        displayName?: string | undefined
-        operations?: OperationCheckResult[] | undefined
-        username?: GenericUserName | undefined
-        userKey?: GenericUserKey | undefined
-      }
-    | undefined
+  author?: {
+    type: 'user'
+    displayName?: string
+    operations?: OperationCheckResult[]
+    username?: GenericUserName
+    userKey?: GenericUserKey
+  }
   remoteAddress: string
-  creationDate?: bigint | undefined
-  summary?: string | undefined
-  description?: string | undefined
-  category?: string | undefined
-  sysAdmin?: boolean | undefined
-  affectedObject?: AffectedObject | undefined
-  changedValues?: ChangedValue[] | undefined
-  associatedObjects?: AffectedObject[] | undefined
+  creationDate?: bigint
+  summary?: string
+  description?: string
+  category?: string
+  sysAdmin?: boolean
+  affectedObject?: AffectedObject
+  changedValues?: ChangedValue[]
+  associatedObjects?: AffectedObject[]
 }
 type RetentionPeriod = {
   number: number
@@ -102,126 +100,91 @@ type RetentionPeriod = {
     | 'ERAS'
     | 'FOREVER'
 }
-type LongTask = { ari?: string | undefined; id: string; links: { status?: string | undefined } }
+type LongTask = { ari?: string; id: string; links: { status?: string } }
 type ContentBlueprintDraft = {
   version: { number: number }
   title: string
   type: 'page'
-  status?: 'current' | undefined
-  space?: { key: string } | undefined
-  ancestors?: ({ id: string }[] | null) | undefined
+  status?: 'current'
+  space?: { key: string }
+  ancestors?: { id: string }[] | null
 }
 type Icon = { path: string; width: number; height: number; isDefault: boolean } | null
 type SpaceDescription = {
   value: string
   representation: 'plain' | 'view'
-  embeddedContent: { [x: string]: unknown }[]
+  embeddedContent: { [key: string]: unknown }[]
 }
 type Label = { prefix: string; name: string; id: string; label: string }
 type LabelArray = {
   results: Label[]
-  start?: number | undefined
-  limit?: number | undefined
+  start?: number
+  limit?: number
   size: number
-  _links?: GenericLinks | undefined
+  _links?: GenericLinks
 }
 type UserDetails = {
-  business?:
-    | {
-        position?: string | undefined
-        department?: string | undefined
-        location?: string | undefined
-      }
-    | undefined
-  personal?:
-    | {
-        phone?: string | undefined
-        im?: string | undefined
-        website?: string | undefined
-        email?: string | undefined
-      }
-    | undefined
+  business?: { position?: string; department?: string; location?: string }
+  personal?: { phone?: string; im?: string; website?: string; email?: string }
 }
 type User = {
   type: 'known' | 'unknown' | 'anonymous' | 'user'
-  username?: GenericUserName | undefined
-  userKey?: GenericUserKey | undefined
-  accountId?: GenericAccountId | undefined
-  accountType?: 'atlassian' | 'app' | '' | undefined
-  email?: (string | null) | undefined
-  publicName?: string | undefined
-  profilePicture?: Icon | undefined
-  displayName?: (string | null) | undefined
-  timeZone?: (string | null) | undefined
-  externalCollaborator?: boolean | undefined
-  isExternalCollaborator?: boolean | undefined
-  isGuest?: boolean | undefined
-  operations?: (OperationCheckResult[] | null) | undefined
-  details?: UserDetails | undefined
-  personalSpace?: Space | undefined
-  _expandable?:
-    | {
-        operations?: string | undefined
-        details?: string | undefined
-        personalSpace?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  username?: GenericUserName
+  userKey?: GenericUserKey
+  accountId?: GenericAccountId
+  accountType?: 'atlassian' | 'app' | ''
+  email?: string | null
+  publicName?: string
+  profilePicture?: Icon
+  displayName?: string | null
+  timeZone?: string | null
+  externalCollaborator?: boolean
+  isExternalCollaborator?: boolean
+  isGuest?: boolean
+  operations?: OperationCheckResult[] | null
+  details?: UserDetails
+  personalSpace?: Space
+  _expandable?: { operations?: string; details?: string; personalSpace?: string }
+  _links?: GenericLinks
 } | null
 type Group = {
   type: 'group'
   name: string
   id: string
-  usageType?: 'USERBASE_GROUP' | 'TEAM_COLLABORATION' | undefined
-  managedBy?: 'ADMINS' | 'EXTERNAL' | 'TEAM_MEMBERS' | 'OPEN' | undefined
-  _links?: GenericLinks | undefined
+  usageType?: 'USERBASE_GROUP' | 'TEAM_COLLABORATION'
+  managedBy?: 'ADMINS' | 'EXTERNAL' | 'TEAM_MEMBERS' | 'OPEN'
+  _links?: GenericLinks
 }
 type SpacePermission = {
-  id?: bigint | undefined
-  subjects?:
-    | {
-        user?:
-          | {
-              results: User[]
-              size: number
-              start?: number | undefined
-              limit?: number | undefined
-            }
-          | undefined
-        group?:
-          | {
-              results: Group[]
-              size: number
-              start?: number | undefined
-              limit?: number | undefined
-            }
-          | undefined
-        _expandable?: { user?: string | undefined; group?: string | undefined } | undefined
-      }
-    | undefined
+  id?: bigint
+  subjects?: {
+    user?: { results: User[]; size: number; start?: number; limit?: number }
+    group?: { results: Group[]; size: number; start?: number; limit?: number }
+    _expandable?: { user?: string; group?: string }
+  }
   operation: OperationCheckResult
   anonymousAccess: boolean
   unlicensedAccess: boolean
 }
 type SpaceSettings = {
   routeOverrideEnabled: boolean
-  editor?: { page: string; blogpost: string; default: string } | undefined
-  contentMode?: 'standard' | 'compact' | undefined
-  spaceKey?: string | undefined
+  editor?: { page: string; blogpost: string; default: string }
+  contentMode?: 'standard' | 'compact' | null
+  spaceKey?: string
   _links: GenericLinks
 } | null
 type Theme = {
   themeKey: string
-  name?: string | undefined
-  description?: string | undefined
-  icon?: Icon | undefined
-  _links?: GenericLinks | undefined
+  name?: string
+  description?: string
+  icon?: Icon
+  _links?: GenericLinks
 }
 type MenusLookAndFeel = { hoverOrFocus: { backgroundColor: string }; color: string }
 type ButtonLookAndFeel = { backgroundColor: string; color: string } | null
 type NavigationLookAndFeel = {
   color: string
-  highlightColor?: (string | null) | undefined
+  highlightColor?: string | null
   hoverOrFocus: { backgroundColor: string; color: string }
 } | null
 type SearchFieldLookAndFeel = { backgroundColor: string; color: string } | null
@@ -233,242 +196,205 @@ type HeaderLookAndFeel = {
   search: SearchFieldLookAndFeel
 }
 type TopNavigationLookAndFeel = {
-  color?: (string | null) | undefined
+  color?: string | null
   highlightColor: string
-  hoverOrFocus?: { backgroundColor?: string | undefined; color?: string | undefined } | undefined
+  hoverOrFocus?: { backgroundColor?: string; color?: string }
 }
 type HorizontalHeaderLookAndFeel = {
   backgroundColor: string
-  button?: ButtonLookAndFeel | undefined
+  button?: ButtonLookAndFeel
   primaryNavigation: TopNavigationLookAndFeel
-  secondaryNavigation?: NavigationLookAndFeel | undefined
-  search?: SearchFieldLookAndFeel | undefined
+  secondaryNavigation?: NavigationLookAndFeel
+  search?: SearchFieldLookAndFeel
 }
 type ScreenLookAndFeel = {
   background: string
-  backgroundAttachment?: (string | null) | undefined
-  backgroundBlendMode?: (string | null) | undefined
-  backgroundClip?: (string | null) | undefined
-  backgroundColor?: (string | null) | undefined
-  backgroundImage?: (string | null) | undefined
-  backgroundOrigin?: (string | null) | undefined
-  backgroundPosition?: (string | null) | undefined
-  backgroundRepeat?: (string | null) | undefined
-  backgroundSize?: (string | null) | undefined
-  layer?: ({ width?: string | undefined; height?: string | undefined } | null) | undefined
-  gutterTop?: (string | null) | undefined
-  gutterRight?: (string | null) | undefined
-  gutterBottom?: (string | null) | undefined
-  gutterLeft?: (string | null) | undefined
+  backgroundAttachment?: string | null
+  backgroundBlendMode?: string | null
+  backgroundClip?: string | null
+  backgroundColor?: string | null
+  backgroundImage?: string | null
+  backgroundOrigin?: string | null
+  backgroundPosition?: string | null
+  backgroundRepeat?: string | null
+  backgroundSize?: string | null
+  layer?: { width?: string; height?: string } | null
+  gutterTop?: string | null
+  gutterRight?: string | null
+  gutterBottom?: string | null
+  gutterLeft?: string | null
 }
 type ContainerLookAndFeel = {
   background: string
-  backgroundAttachment?: (string | null) | undefined
-  backgroundBlendMode?: (string | null) | undefined
-  backgroundClip?: (string | null) | undefined
+  backgroundAttachment?: string | null
+  backgroundBlendMode?: string | null
+  backgroundClip?: string | null
   backgroundColor: string | null
   backgroundImage: string | null
-  backgroundOrigin?: (string | null) | undefined
-  backgroundPosition?: (string | null) | undefined
-  backgroundRepeat?: (string | null) | undefined
+  backgroundOrigin?: string | null
+  backgroundPosition?: string | null
+  backgroundRepeat?: string | null
   backgroundSize: string | null
   padding: string
   borderRadius: string
 } | null
 type ContentLookAndFeel = {
-  screen?: ScreenLookAndFeel | undefined
-  container?: ContainerLookAndFeel | undefined
-  header?: ContainerLookAndFeel | undefined
-  body?: ContainerLookAndFeel | undefined
+  screen?: ScreenLookAndFeel
+  container?: ContainerLookAndFeel
+  header?: ContainerLookAndFeel
+  body?: ContainerLookAndFeel
 }
 type LookAndFeel = {
   headings: { color: string }
   links: { color: string }
   menus: MenusLookAndFeel
   header: HeaderLookAndFeel
-  horizontalHeader?: HorizontalHeaderLookAndFeel | undefined
+  horizontalHeader?: HorizontalHeaderLookAndFeel
   content: ContentLookAndFeel
   bordersAndDividers: { color: string }
-  spaceReference?: ({ [x: string]: unknown } | null) | undefined
+  spaceReference?: { [key: string]: unknown } | null
 }
 type Space = {
-  id?: bigint | undefined
+  id?: bigint
   key: string
-  alias?: string | undefined
+  alias?: string
   name: string
-  icon?: Icon | undefined
-  description?:
-    | {
-        plain?: SpaceDescription | undefined
-        view?: SpaceDescription | undefined
-        _expandable?: { view?: string | undefined; plain?: string | undefined } | undefined
-      }
-    | undefined
-  homepage?: Content | undefined
+  icon?: Icon
+  description?: {
+    plain?: SpaceDescription
+    view?: SpaceDescription
+    _expandable?: { view?: string; plain?: string }
+  }
+  homepage?: Content
   type: string
-  metadata?:
-    | { labels?: LabelArray | undefined; _expandable?: { [x: string]: unknown } | undefined }
-    | undefined
-  operations?: OperationCheckResult[] | undefined
-  permissions?: SpacePermission[] | undefined
+  metadata?: { labels?: LabelArray; _expandable?: { [key: string]: unknown } }
+  operations?: OperationCheckResult[]
+  permissions?: SpacePermission[]
   status: string
-  settings?: SpaceSettings | undefined
-  theme?: Theme | undefined
-  lookAndFeel?: LookAndFeel | undefined
-  history?: { createdDate: string; createdBy?: User | undefined } | undefined
+  settings?: SpaceSettings
+  theme?: Theme
+  lookAndFeel?: LookAndFeel
+  history?: { createdDate: string; createdBy?: User }
   _expandable: {
-    settings?: string | undefined
-    metadata?: string | undefined
-    operations?: string | undefined
-    lookAndFeel?: string | undefined
-    permissions?: string | undefined
-    icon?: string | undefined
-    description?: string | undefined
-    theme?: string | undefined
-    history?: string | undefined
-    homepage?: string | undefined
-    identifiers?: string | undefined
+    settings?: string
+    metadata?: string
+    operations?: string
+    lookAndFeel?: string
+    permissions?: string
+    icon?: string
+    description?: string
+    theme?: string
+    history?: string
+    homepage?: string
+    identifiers?: string
   }
   _links: GenericLinks
 } | null
-type UsersUserKeys = {
-  users?: User[] | undefined
-  userKeys?: string[] | undefined
-  _links?: GenericLinks | undefined
-} | null
+type UsersUserKeys = { users?: User[]; userKeys?: string[]; _links?: GenericLinks } | null
 type Version = {
-  by?: User | undefined
+  by?: User
   when: string | null
-  friendlyWhen?: (string | null) | undefined
-  message?: (string | null) | undefined
+  friendlyWhen?: string | null
+  message?: string | null
   number: number
   minorEdit: boolean
-  content?: Content | undefined
-  collaborators?: UsersUserKeys | undefined
-  _expandable?: { content?: string | undefined; collaborators?: string | undefined } | undefined
-  _links?: GenericLinks | undefined
-  contentTypeModified?: boolean | undefined
-  confRev?: (string | null) | undefined
-  syncRev?: (string | null) | undefined
-  syncRevSource?: (string | null) | undefined
+  content?: Content
+  collaborators?: UsersUserKeys
+  _expandable?: { content?: string; collaborators?: string }
+  _links?: GenericLinks
+  contentTypeModified?: boolean
+  confRev?: string | null
+  syncRev?: string | null
+  syncRevSource?: string | null
 } | null
 type ContentHistory = {
   latest: boolean
-  createdBy?: User | undefined
-  ownedBy?: User | undefined
-  lastOwnedBy?: User | undefined
-  createdDate?: string | undefined
-  lastUpdated?: Version | undefined
-  previousVersion?: Version | undefined
-  contributors?: { publishers?: UsersUserKeys | undefined } | undefined
-  nextVersion?: Version | undefined
-  _expandable?:
-    | {
-        lastUpdated?: string | undefined
-        previousVersion?: string | undefined
-        contributors?: string | undefined
-        nextVersion?: string | undefined
-        ownedBy?: string | undefined
-        lastOwnedBy?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  createdBy?: User
+  ownedBy?: User
+  lastOwnedBy?: User
+  createdDate?: string
+  lastUpdated?: Version
+  previousVersion?: Version
+  contributors?: { publishers?: UsersUserKeys }
+  nextVersion?: Version
+  _expandable?: {
+    lastUpdated?: string
+    previousVersion?: string
+    contributors?: string
+    nextVersion?: string
+    ownedBy?: string
+    lastOwnedBy?: string
+  }
+  _links?: GenericLinks
 } | null
 type ContentArray = {
   results: Content[]
-  start?: number | undefined
-  limit?: number | undefined
+  start?: number
+  limit?: number
   size: number
   _links: GenericLinks
 }
 type ContentChildren = {
-  attachment?: ContentArray | undefined
-  comment?: ContentArray | undefined
-  page?: ContentArray | undefined
-  whiteboard?: ContentArray | undefined
-  database?: ContentArray | undefined
-  embed?: ContentArray | undefined
-  folder?: ContentArray | undefined
-  _expandable?:
-    | {
-        attachment?: string | undefined
-        comment?: string | undefined
-        page?: string | undefined
-        whiteboard?: string | undefined
-        database?: string | undefined
-        embed?: string | undefined
-        folder?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  attachment?: ContentArray
+  comment?: ContentArray
+  page?: ContentArray
+  whiteboard?: ContentArray
+  database?: ContentArray
+  embed?: ContentArray
+  folder?: ContentArray
+  _expandable?: {
+    attachment?: string
+    comment?: string
+    page?: string
+    whiteboard?: string
+    database?: string
+    embed?: string
+    folder?: string
+  }
+  _links?: GenericLinks
 }
 type ContentChildType = {
-  attachment?: { value: boolean; _links: GenericLinks } | undefined
-  comment?: { value: boolean; _links: GenericLinks } | undefined
-  page?: { value: boolean; _links: GenericLinks } | undefined
-  _expandable?:
-    | {
-        all?: string | undefined
-        attachment?: string | undefined
-        comment?: string | undefined
-        page?: string | undefined
-        whiteboard?: string | undefined
-        database?: string | undefined
-        embed?: string | undefined
-        folder?: string | undefined
-      }
-    | undefined
+  attachment?: { value: boolean; _links: GenericLinks }
+  comment?: { value: boolean; _links: GenericLinks }
+  page?: { value: boolean; _links: GenericLinks }
+  _expandable?: {
+    all?: string
+    attachment?: string
+    comment?: string
+    page?: string
+    whiteboard?: string
+    database?: string
+    embed?: string
+    folder?: string
+  }
 }
-type Container = { [x: string]: unknown } | null
-type Embeddable = { [x: string]: unknown }
-type EmbeddedContent = {
-  entityId?: bigint | undefined
-  entityType?: string | undefined
-  entity?: Embeddable | undefined
-}
+type Container = { [key: string]: unknown } | null
+type Embeddable = { [key: string]: unknown }
+type EmbeddedContent = { entityId?: bigint; entityType?: string; entity?: Embeddable }
 type SuperBatchWebResources = {
-  uris?:
-    | {
-        all?: string[] | string | undefined
-        css?: string[] | string | undefined
-        js?: string[] | string | undefined
-      }
-    | undefined
-  tags?:
-    | {
-        all?: string | undefined
-        css?: string | undefined
-        data?: string | undefined
-        js?: string | undefined
-      }
-    | undefined
-  metatags?: string | undefined
-  _expandable?: { [x: string]: unknown } | undefined
+  uris?: { all?: string[] | string; css?: string[] | string; js?: string[] | string }
+  tags?: { all?: string; css?: string; data?: string; js?: string }
+  metatags?: string
+  _expandable?: { [key: string]: unknown }
 }
 type WebResourceDependencies = {
-  _expandable?: { uris?: string | { [x: string]: unknown } | undefined } | undefined
-  keys?: string[] | undefined
-  contexts?: string[] | undefined
-  uris?:
-    | {
-        all?: string[] | string | undefined
-        css?: string[] | string | undefined
-        js?: string[] | string | undefined
-        _expandable?:
-          | { css?: string[] | string | undefined; js?: string[] | string | undefined }
-          | undefined
-      }
-    | undefined
-  tags?:
-    | {
-        all?: string | undefined
-        css?: string | undefined
-        data?: string | undefined
-        js?: string | undefined
-        _expandable?: { [x: string]: unknown } | undefined
-      }
-    | undefined
-  superbatch?: SuperBatchWebResources | undefined
+  _expandable?: { uris?: string | { [key: string]: unknown } }
+  keys?: string[]
+  contexts?: string[]
+  uris?: {
+    all?: string[] | string
+    css?: string[] | string
+    js?: string[] | string
+    _expandable?: { css?: string[] | string; js?: string[] | string }
+  }
+  tags?: {
+    all?: string
+    css?: string
+    data?: string
+    js?: string
+    _expandable?: { [key: string]: unknown }
+  }
+  superbatch?: SuperBatchWebResources
 }
 type ContentBody = {
   value: string
@@ -483,34 +409,30 @@ type ContentBody = {
     | 'wiki'
     | 'atlas_doc_format'
     | 'raw'
-  embeddedContent?: EmbeddedContent[] | undefined
-  webresource?: WebResourceDependencies | undefined
-  mediaToken?:
-    | {
-        collectionIds?: string[] | undefined
-        contentId?: string | undefined
-        expiryDateTime?: string | undefined
-        fileIds?: string[] | undefined
-        token?: string | undefined
-      }
-    | undefined
-  _expandable?:
-    | {
-        content?: string | undefined
-        embeddedContent?: string | undefined
-        webresource?: string | undefined
-        mediaToken?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  embeddedContent?: EmbeddedContent[]
+  webresource?: WebResourceDependencies
+  mediaToken?: {
+    collectionIds?: string[]
+    contentId?: string
+    expiryDateTime?: string
+    fileIds?: string[]
+    token?: string
+  }
+  _expandable?: {
+    content?: string
+    embeddedContent?: string
+    webresource?: string
+    mediaToken?: string
+  }
+  _links?: GenericLinks
 }
 type UserArray = {
   results: User[]
-  start?: number | undefined
-  limit?: number | undefined
-  size?: number | undefined
-  totalSize?: bigint | undefined
-  _links?: GenericLinks | undefined
+  start?: number
+  limit?: number
+  size?: number
+  totalSize?: bigint
+  _links?: GenericLinks
 }
 type GroupArray = { results: Group[]; start: number; limit: number; size: number }
 type ContentRestriction = {
@@ -527,160 +449,140 @@ type ContentRestriction = {
     | 'restore'
     | 'update'
     | 'use'
-  restrictions?:
-    | {
-        user?: UserArray | undefined
-        group?: GroupArray | undefined
-        _expandable?: { user?: string | undefined; group?: string | undefined } | undefined
-      }
-    | undefined
-  content?: Content | undefined
-  _expandable: { restrictions?: string | undefined; content?: string | undefined }
+  restrictions?: {
+    user?: UserArray
+    group?: GroupArray
+    _expandable?: { user?: string; group?: string }
+  }
+  content?: Content
+  _expandable: { restrictions?: string; content?: string }
   _links: GenericLinks
 }
 type ContentMetadata = {
-  currentuser?:
-    | {
-        favourited?:
-          | { isFavourite?: boolean | undefined; favouritedDate?: string | undefined }
-          | undefined
-        lastmodified?:
-          | { version?: Version | undefined; friendlyLastModified?: string | undefined }
-          | undefined
-        lastcontributed?: { status?: string | undefined; when?: string | undefined } | undefined
-        viewed?:
-          | { lastSeen?: string | undefined; friendlyLastSeen?: string | undefined }
-          | undefined
-        scheduled?: { [x: string]: unknown } | undefined
-        _expandable?:
-          | {
-              favourited?: string | undefined
-              lastmodified?: string | undefined
-              lastcontributed?: string | undefined
-              viewed?: string | undefined
-              scheduled?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  properties?: GenericLinks | undefined
-  frontend?: { [x: string]: unknown } | undefined
-  labels?: LabelArray | Label[] | undefined
+  currentuser?: {
+    favourited?: { isFavourite?: boolean; favouritedDate?: string }
+    lastmodified?: { version?: Version; friendlyLastModified?: string }
+    lastcontributed?: { status?: string; when?: string }
+    viewed?: { lastSeen?: string; friendlyLastSeen?: string }
+    scheduled?: { [key: string]: unknown }
+    _expandable?: {
+      favourited?: string
+      lastmodified?: string
+      lastcontributed?: string
+      viewed?: string
+      scheduled?: string
+    }
+  }
+  properties?: GenericLinks
+  frontend?: { [key: string]: unknown }
+  labels?: LabelArray | Label[]
 }
 type Content = {
-  id?: string | undefined
+  id?: string
   type: string
   status: string
-  title?: string | undefined
-  space?: Space | undefined
-  history?: ContentHistory | undefined
-  version?: Version | undefined
-  ancestors?: (Content[] | null) | undefined
-  operations?: OperationCheckResult[] | undefined
-  children?: ContentChildren | undefined
-  childTypes?: ContentChildType | undefined
-  descendants?: ContentChildren | undefined
-  container?: Container | undefined
-  body?:
-    | {
-        view?: ContentBody | undefined
-        export_view?: ContentBody | undefined
-        styled_view?: ContentBody | undefined
-        storage?: ContentBody | undefined
-        wiki?: ContentBody | undefined
-        editor?: ContentBody | undefined
-        editor2?: ContentBody | undefined
-        anonymous_export_view?: ContentBody | undefined
-        atlas_doc_format?: ContentBody | undefined
-        dynamic?: ContentBody | undefined
-        raw?: ContentBody | undefined
-        _expandable?:
-          | {
-              editor?: string | undefined
-              view?: string | undefined
-              export_view?: string | undefined
-              styled_view?: string | undefined
-              storage?: string | undefined
-              editor2?: string | undefined
-              anonymous_export_view?: string | undefined
-              atlas_doc_format?: string | undefined
-              wiki?: string | undefined
-              dynamic?: string | undefined
-              raw?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  restrictions?:
-    | {
-        read?: ContentRestriction | undefined
-        update?: ContentRestriction | undefined
-        _expandable?: { read?: string | undefined; update?: string | undefined } | undefined
-        _links?: GenericLinks | undefined
-      }
-    | undefined
-  metadata?: ContentMetadata | undefined
-  macroRenderedOutput?: { [x: string]: { [x: string]: unknown } } | undefined
-  extensions?: { [x: string]: unknown } | undefined
-  _expandable?:
-    | {
-        childTypes?: string | undefined
-        container?: string | undefined
-        metadata?: string | undefined
-        operations?: string | undefined
-        children?: string | undefined
-        restrictions?: string | undefined
-        history?: string | undefined
-        ancestors?: string | undefined
-        body?: string | undefined
-        version?: string | undefined
-        descendants?: string | undefined
-        space?: string | undefined
-        extensions?: string | undefined
-        schedulePublishDate?: string | undefined
-        schedulePublishInfo?: string | undefined
-        macroRenderedOutput?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  title?: string
+  space?: Space
+  history?: ContentHistory
+  version?: Version
+  ancestors?: Content[] | null
+  operations?: OperationCheckResult[]
+  children?: ContentChildren
+  childTypes?: ContentChildType
+  descendants?: ContentChildren
+  container?: Container
+  body?: {
+    view?: ContentBody
+    export_view?: ContentBody
+    styled_view?: ContentBody
+    storage?: ContentBody
+    wiki?: ContentBody
+    editor?: ContentBody
+    editor2?: ContentBody
+    anonymous_export_view?: ContentBody
+    atlas_doc_format?: ContentBody
+    dynamic?: ContentBody
+    raw?: ContentBody
+    _expandable?: {
+      editor?: string
+      view?: string
+      export_view?: string
+      styled_view?: string
+      storage?: string
+      editor2?: string
+      anonymous_export_view?: string
+      atlas_doc_format?: string
+      wiki?: string
+      dynamic?: string
+      raw?: string
+    }
+  }
+  restrictions?: {
+    read?: ContentRestriction
+    update?: ContentRestriction
+    _expandable?: { read?: string; update?: string }
+    _links?: GenericLinks
+  }
+  metadata?: ContentMetadata
+  macroRenderedOutput?: { [key: string]: { [key: string]: unknown } }
+  extensions?: { [key: string]: unknown }
+  _expandable?: {
+    childTypes?: string
+    container?: string
+    metadata?: string
+    operations?: string
+    children?: string
+    restrictions?: string
+    history?: string
+    ancestors?: string
+    body?: string
+    version?: string
+    descendants?: string
+    space?: string
+    extensions?: string
+    schedulePublishDate?: string
+    schedulePublishInfo?: string
+    macroRenderedOutput?: string
+  }
+  _links?: GenericLinks
 } | null
 type ContentId = string
 type AttachmentPropertiesUpdateBody = {
   id: string
   type: string
-  status?: string | undefined
-  title?: string | undefined
-  container?: Container | undefined
-  metadata?: { mediaType?: string | undefined } | undefined
-  extensions?: { [x: string]: unknown } | undefined
+  status?: string
+  title?: string
+  container?: Container
+  metadata?: { mediaType?: string }
+  extensions?: { [key: string]: unknown }
   version: Version
 }
 type MacroInstance = {
-  name?: string | undefined
-  body?: string | undefined
-  parameters?: { [x: string]: unknown } | undefined
-  _links?: GenericLinks | undefined
+  name?: string
+  body?: string
+  parameters?: { [key: string]: unknown }
+  _links?: GenericLinks
 }
 type AsyncId = { asyncId: string }
 type LabelCreate = { prefix: string; name: string }
 type LabelCreateArray = LabelCreate[]
 type WatchUser = {
   type: string
-  username?: GenericUserName | undefined
-  userKey?: GenericUserKey | undefined
+  username?: GenericUserName
+  userKey?: GenericUserKey
   accountId: GenericAccountId
   profilePicture: Icon
   displayName: string
-  timeZone?: (string | null) | undefined
+  timeZone?: string | null
   operations: OperationCheckResult[] | null
   externalCollaborator: boolean
   isGuest: boolean | null
   isExternalCollaborator: boolean
-  details?: UserDetails | undefined
+  details?: UserDetails
   accountType: string
   email: string
   publicName: string
-  personalSpace: { [x: string]: unknown } | null
+  personalSpace: { [key: string]: unknown } | null
 }
 type Watch = { type: string; watcher: WatchUser; contentId: bigint }
 type WatchArray = {
@@ -693,31 +595,27 @@ type WatchArray = {
 type SpaceWatch = {
   type: string
   watcher: WatchUser
-  spaceKey?: string | undefined
-  labelName?: string | undefined
-  prefix?: string | undefined
+  spaceKey?: string
+  labelName?: string
+  prefix?: string
 }
 type SpaceWatchArray = {
   results: SpaceWatch[]
   start: number
   limit: number
   size: number
-  _links?: GenericLinks | undefined
+  _links?: GenericLinks
 }
-type CopyPageHierarchyTitleOptions = {
-  prefix?: string | undefined
-  replace?: string | undefined
-  search?: string | undefined
-}
+type CopyPageHierarchyTitleOptions = { prefix?: string; replace?: string; search?: string }
 type CopyPageHierarchyRequest = {
-  copyAttachments?: boolean | undefined
-  copyPermissions?: boolean | undefined
-  copyProperties?: boolean | undefined
-  copyLabels?: boolean | undefined
-  copyCustomContents?: boolean | undefined
-  copyDescendants?: boolean | undefined
+  copyAttachments?: boolean
+  copyPermissions?: boolean
+  copyProperties?: boolean
+  copyLabels?: boolean
+  copyCustomContents?: boolean
+  copyDescendants?: boolean
   destinationPageId: ContentId
-  titleOptions?: CopyPageHierarchyTitleOptions | undefined
+  titleOptions?: CopyPageHierarchyTitleOptions
 }
 type CopyPageRequestDestination = {
   type: 'space' | 'existing_page' | 'parent_page' | 'parent_content'
@@ -739,28 +637,22 @@ type ContentBodyCreate = {
     | 'raw'
 }
 type CopyPageRequest = {
-  copyAttachments?: boolean | undefined
-  copyPermissions?: boolean | undefined
-  copyProperties?: boolean | undefined
-  copyLabels?: boolean | undefined
-  copyCustomContents?: boolean | undefined
+  copyAttachments?: boolean
+  copyPermissions?: boolean
+  copyProperties?: boolean
+  copyLabels?: boolean
+  copyCustomContents?: boolean
   destination: CopyPageRequestDestination
-  pageTitle?: string | undefined
-  body?:
-    | { storage?: ContentBodyCreate | undefined; editor2?: ContentBodyCreate | undefined }
-    | undefined
+  pageTitle?: string
+  body?: { storage?: ContentBodyCreate; editor2?: ContentBodyCreate }
 }
 type PermissionSubjectWithGroupId = { type: 'user' | 'group'; identifier: string }
 type ContentPermissionRequest = {
   subject: PermissionSubjectWithGroupId
   operation: 'read' | 'update' | 'delete'
 }
-type Message = { translation?: string | undefined; args: (string | { [x: string]: unknown })[] }
-type PermissionCheckResponse = {
-  hasPermission: boolean
-  errors?: Message[] | undefined
-  _links?: GenericLinks | undefined
-}
+type Message = { translation?: string; args: (string | { [key: string]: unknown })[] }
+type PermissionCheckResponse = { hasPermission: boolean; errors?: Message[]; _links?: GenericLinks }
 type ContentRestrictionArray = {
   results: ContentRestriction[]
   start: number
@@ -771,32 +663,25 @@ type ContentRestrictionArray = {
 }
 type ContentRestrictionUpdate = {
   operation: 'read' | 'update'
-  restrictions: { [x: string]: unknown } | { [x: string]: unknown }
-  content?: { id: string } | undefined
+  restrictions: unknown | unknown
+  content?: { id: string }
 }
 type ContentRestrictionAddOrUpdateArray =
   | { results: ContentRestrictionUpdate[] }
   | ContentRestrictionUpdate[]
 type ContentState = { id: bigint; name: string; color: string }
-type ContentStateResponse = {
-  contentState?: ContentState | undefined
-  lastUpdated?: string | undefined
-}
-type ContentStateRestInput = {
-  name?: string | undefined
-  color?: string | undefined
-  id?: bigint | undefined
-}
+type ContentStateResponse = { contentState?: ContentState; lastUpdated?: string }
+type ContentStateRestInput = { name?: string; color?: string; id?: bigint }
 type AvailableContentStates = {
   spaceContentStates: ContentState[]
   customContentStates: ContentState[]
 }
 type VersionRestore = {
   operationKey: 'restore'
-  params: { versionNumber: number; message: string; restoreTitle?: boolean | undefined }
+  params: { versionNumber: number; message: string; restoreTitle?: boolean }
 }
 type AsyncContentBody = {
-  value?: string | undefined
+  value?: string
   representation?:
     | 'view'
     | 'export_view'
@@ -807,83 +692,74 @@ type AsyncContentBody = {
     | 'anonymous_export_view'
     | 'wiki'
     | 'atlas_doc_format'
-    | undefined
-  renderTaskId?: string | undefined
-  error?: string | undefined
-  status?: 'WORKING' | 'QUEUED' | 'FAILED' | 'COMPLETED' | 'RERUNNING' | undefined
-  embeddedContent?: EmbeddedContent[] | undefined
-  webresource?: WebResourceDependencies | undefined
-  mediaToken?:
-    | {
-        collectionIds?: string[] | undefined
-        contentId?: string | undefined
-        expiryDateTime?: string | undefined
-        fileIds?: string[] | undefined
-        token?: string | undefined
-      }
-    | undefined
-  _expandable?:
-    | {
-        content?: string | undefined
-        embeddedContent?: string | undefined
-        webresource?: string | undefined
-        mediaToken?: string | undefined
-      }
-    | undefined
-  _links?: GenericLinks | undefined
+  renderTaskId?: string
+  error?: string
+  status?: 'WORKING' | 'QUEUED' | 'FAILED' | 'COMPLETED' | 'RERUNNING'
+  embeddedContent?: EmbeddedContent[]
+  webresource?: WebResourceDependencies
+  mediaToken?: {
+    collectionIds?: string[]
+    contentId?: string
+    expiryDateTime?: string
+    fileIds?: string[]
+    token?: string
+  }
+  _expandable?: {
+    content?: string
+    embeddedContent?: string
+    webresource?: string
+    mediaToken?: string
+  }
+  _links?: GenericLinks
 }
 type ContentBodyConversionInput = {
   to: string
-  allowCache?: boolean | undefined
-  spaceKeyContext?: string | undefined
-  contentIdContext?: string | undefined
-  embeddedContentRender?: 'current' | 'version-at-save' | undefined
-  expand?: string[] | undefined
+  allowCache?: boolean
+  spaceKeyContext?: string
+  contentIdContext?: string
+  embeddedContentRender?: 'current' | 'version-at-save'
+  expand?: string[]
   body: ContentBodyCreate
 }
-type BulkContentBodyConversionInput = {
-  conversionInputs?: ContentBodyConversionInput[] | undefined
-}
+type BulkContentBodyConversionInput = { conversionInputs?: ContentBodyConversionInput[] }
 type AsyncIdArray = AsyncId[]
 type AsyncContentBodyArray = AsyncContentBody[]
 type LabeledContentType = 'page' | 'blogpost' | 'attachment' | 'page_template'
 type LabeledContent = { contentType: LabeledContentType; contentId: bigint; title: string }
 type LabeledContentPageResponse = {
   results: LabeledContent[]
-  start?: number | undefined
-  limit?: number | undefined
+  start?: number
+  limit?: number
   size: number
 }
-type LabelDetails = { label: Label; associatedContents?: LabeledContentPageResponse | undefined }
+type LabelDetails = { label: Label; associatedContents?: LabeledContentPageResponse }
 type GroupArrayWithLinks = {
   results: Group[]
   start: number
   limit: number
   size: number
-  totalSize?: bigint | undefined
+  totalSize?: bigint
   _links: GenericLinks
 }
 type GroupName = { name: string }
 type AccountId = { accountId: string }
 type LongTaskStatus = {
-  ari?: string | undefined
+  ari?: string
   id: string
-  name: { key: string; args: { [x: string]: unknown }[] }
+  name: { key: string; args: { [key: string]: unknown }[] }
   elapsedTime: bigint
   percentageComplete: number
   successful: boolean
   finished: boolean
   messages: Message[]
-  status?: string | undefined
-  errors?: Message[] | undefined
-  additionalDetails?:
-    | {
-        destinationId?: string | undefined
-        destinationUrl?: string | undefined
-        totalPageNeedToCopy?: number | undefined
-        additionalProperties?: string | undefined
-      }
-    | undefined
+  status?: string
+  errors?: Message[]
+  additionalDetails?: {
+    destinationId?: string
+    destinationUrl?: string
+    totalPageNeedToCopy?: number
+    additionalProperties?: string
+  }
 }
 type LongTaskStatusArray = {
   results: LongTaskStatus[]
@@ -893,43 +769,31 @@ type LongTaskStatusArray = {
   _links: GenericLinks
 }
 type LongTaskStatusWithLinks = {
-  ari?: string | undefined
+  ari?: string
   id: string
-  name: { key: string; args: { [x: string]: unknown }[] }
+  name: { key: string; args: { [key: string]: unknown }[] }
   elapsedTime: bigint
   percentageComplete: number
   successful: boolean
   finished: boolean
   messages: Message[]
   _links: GenericLinks
-  status?: string | undefined
-  errors?: Message[] | undefined
-  additionalDetails?:
-    | {
-        destinationId?: (string | null) | undefined
-        destinationUrl?: string | undefined
-        totalPageNeedToCopy?: number | undefined
-        additionalProperties?: string | undefined
-      }
-    | undefined
+  status?: string
+  errors?: Message[]
+  additionalDetails?: {
+    destinationId?: string | null
+    destinationUrl?: string
+    totalPageNeedToCopy?: number
+    additionalProperties?: string
+  }
 }
-type RelationData = {
-  createdBy?: User | undefined
-  createdDate?: string | undefined
-  friendlyCreatedDate?: string | undefined
-}
+type RelationData = { createdBy?: User; createdDate?: string; friendlyCreatedDate?: string }
 type Relation = {
   name: string
-  relationData?: RelationData | undefined
-  source?: Content | User | Space | undefined
-  target?: Content | User | Space | undefined
-  _expandable?:
-    | {
-        relationData?: string | undefined
-        source?: string | undefined
-        target?: string | undefined
-      }
-    | undefined
+  relationData?: RelationData
+  source?: Content | User | Space
+  target?: Content | User | Space
+  _expandable?: { relationData?: string; source?: string; target?: string }
   _links: GenericLinks
 }
 type RelationArray = {
@@ -942,20 +806,20 @@ type RelationArray = {
 type ContainerSummary = { title: string; displayUrl: string }
 type Breadcrumb = { label: string; url: string; separator: string }
 type SearchResult = {
-  content?: Content | undefined
-  user?: User | undefined
-  space?: Space | undefined
+  content?: Content
+  user?: User
+  space?: Space
   title: string
   excerpt: string
   url: string
-  resultParentContainer?: ContainerSummary | undefined
-  resultGlobalContainer?: ContainerSummary | undefined
+  resultParentContainer?: ContainerSummary
+  resultGlobalContainer?: ContainerSummary
   breadcrumbs: Breadcrumb[]
   entityType: string
   iconCssClass: string
   lastModified: string
-  friendlyLastModified?: string | undefined
-  score?: number | undefined
+  friendlyLastModified?: string
+  score?: number
 }
 type SearchPageResponseSearchResult = {
   results: SearchResult[]
@@ -965,44 +829,29 @@ type SearchPageResponseSearchResult = {
   totalSize: number
   cqlQuery: string
   searchDuration: number
-  archivedResultCount?: number | undefined
+  archivedResultCount?: number
   _links: GenericLinks
 }
 type LookAndFeelSettings = {
   selected: 'global' | 'custom'
   global: LookAndFeel
-  theme?: LookAndFeel | undefined
+  theme?: LookAndFeel
   custom: LookAndFeel
 }
 type LookAndFeelSelection = { spaceKey: string; lookAndFeelType: 'global' | 'custom' | 'theme' }
-type LookAndFeelWithLinks = {
-  headings: { color: string }
-  links: { color: string }
-  menus: MenusLookAndFeel
-  header: HeaderLookAndFeel
-  horizontalHeader?: HorizontalHeaderLookAndFeel | undefined
-  content: ContentLookAndFeel
-  bordersAndDividers: { color: string }
-  spaceReference?: ({ [x: string]: unknown } | null) | undefined
-  _links?: GenericLinks | undefined
-}
+type LookAndFeelWithLinks = LookAndFeel & { _links?: GenericLinks }
 type SystemInfoEntity = {
   cloudId: string
   commitHash: string
-  baseUrl?: string | undefined
-  fallbackBaseUrl?: string | undefined
-  edition?: string | undefined
-  siteTitle?: string | undefined
-  defaultLocale?: string | undefined
-  defaultTimeZone?: string | undefined
-  microsPerimeter?: string | undefined
+  baseUrl?: string
+  fallbackBaseUrl?: string
+  edition?: string
+  siteTitle?: string
+  defaultLocale?: string
+  defaultTimeZone?: string
+  microsPerimeter?: string
 } | null
-type ThemeNoLinks = {
-  themeKey: string
-  name?: string | undefined
-  description?: string | undefined
-  icon?: Icon | undefined
-}
+type ThemeNoLinks = { themeKey: string; name?: string; description?: string; icon?: Icon }
 type ThemeArray = {
   results: ThemeNoLinks[]
   start: number
@@ -1010,34 +859,30 @@ type ThemeArray = {
   size: number
   _links: GenericLinks
 }
-type SpaceDescriptionCreate = {
-  plain: { value?: string | undefined; representation?: string | undefined }
-} | null
-type GroupCreate = { type: 'group'; id?: string | undefined }
+type SpaceDescriptionCreate = { plain: { value?: string; representation?: string } } | null
+type GroupCreate = { type: 'group'; id?: string }
 type SpacePermissionCreate = {
-  subjects?:
-    | {
-        user?: { results: User[]; size: number } | undefined
-        group?: { results: GroupCreate[]; size: number } | undefined
-      }
-    | undefined
+  subjects?: {
+    user?: { results: User[]; size: number }
+    group?: { results: GroupCreate[]; size: number }
+  }
   operation: OperationCheckResult
   anonymousAccess: boolean
   unlicensedAccess: boolean
 }
 type SpaceCreate = {
   name: string
-  key?: string | undefined
-  alias?: string | undefined
-  description?: SpaceDescriptionCreate | undefined
-  permissions?: (SpacePermissionCreate[] | null) | undefined
+  key?: string
+  alias?: string
+  description?: SpaceDescriptionCreate
+  permissions?: SpacePermissionCreate[] | null
 }
 type SpaceUpdate = {
-  name?: (string | null) | undefined
-  description?: SpaceDescriptionCreate | undefined
-  homepage?: ({ [x: string]: unknown } | null) | undefined
-  type?: string | undefined
-  status?: (string | null) | undefined
+  name?: string | null
+  description?: SpaceDescriptionCreate
+  homepage?: { [key: string]: unknown } | null
+  type?: string
+  status?: string | null
 }
 type PermissionSubject = { type: 'user' | 'group'; identifier: string }
 type SpacePermissionRequest = {
@@ -1060,7 +905,7 @@ type SpacePermissionRequest = {
       | 'use'
     target: 'page' | 'blogpost' | 'comment' | 'attachment' | 'space'
   }
-  _links?: GenericLinks | undefined
+  _links?: GenericLinks
 }
 type SpacePermissionV2 = {
   id: bigint
@@ -1083,75 +928,75 @@ type SpacePermissionV2 = {
       | 'use'
     target: 'page' | 'blogpost' | 'comment' | 'attachment' | 'space'
   }
-  _links?: GenericLinks | undefined
+  _links?: GenericLinks
 }
 type SpacePermissionCustomContent = {
   subject: PermissionSubject
   operations: { key: 'read' | 'create' | 'delete'; target: string; access: boolean }[]
 }
 type SpaceSettingsUpdate = {
-  routeOverrideEnabled?: boolean | undefined
-  contentMode?: 'standard' | 'compact' | undefined
+  routeOverrideEnabled?: boolean
+  contentMode?: 'standard' | 'compact' | null
 }
 type ContentStateSettings = {
   contentStatesAllowed: boolean
   customContentStatesAllowed: boolean
   spaceContentStatesAllowed: boolean
-  spaceContentStates?: ContentState[] | undefined
+  spaceContentStates?: ContentState[]
 }
 type ThemeUpdate = { themeKey: string }
 type ContentTemplateBodyCreate = {
-  view?: ContentBodyCreate | undefined
-  export_view?: ContentBodyCreate | undefined
-  styled_view?: ContentBodyCreate | undefined
-  storage?: ContentBodyCreate | undefined
-  editor?: ContentBodyCreate | undefined
-  editor2?: ContentBodyCreate | undefined
-  wiki?: ContentBodyCreate | undefined
-  atlas_doc_format?: ContentBodyCreate | undefined
-  anonymous_export_view?: ContentBodyCreate | undefined
+  view?: ContentBodyCreate
+  export_view?: ContentBodyCreate
+  styled_view?: ContentBodyCreate
+  storage?: ContentBodyCreate
+  editor?: ContentBodyCreate
+  editor2?: ContentBodyCreate
+  wiki?: ContentBodyCreate
+  atlas_doc_format?: ContentBodyCreate
+  anonymous_export_view?: ContentBodyCreate
 }
 type ContentTemplateUpdate = {
   templateId: string
   name: string
   templateType: 'page'
   body: ContentTemplateBodyCreate
-  description?: string | undefined
-  labels?: Label[] | undefined
-  space?: ({ key: string } | null) | undefined
+  description?: string
+  labels?: Label[]
+  space?: { key: string } | null
 }
 type ContentTemplateBody = {
-  view?: ContentBody | undefined
-  export_view?: ContentBody | undefined
-  styled_view?: ContentBody | undefined
-  storage?: ContentBody | undefined
-  editor?: ContentBody | undefined
-  editor2?: ContentBody | undefined
-  wiki?: ContentBody | undefined
-  atlas_doc_format?: ContentBody | undefined
-  anonymous_export_view?: ContentBody | undefined
+  view?: ContentBody
+  export_view?: ContentBody
+  styled_view?: ContentBody
+  storage?: ContentBody
+  editor?: ContentBody
+  editor2?: ContentBody
+  wiki?: ContentBody
+  atlas_doc_format?: ContentBody
+  anonymous_export_view?: ContentBody
 }
 type ContentTemplate = {
   templateId: string
-  originalTemplate?: { pluginKey?: string | undefined; moduleKey?: string | undefined } | undefined
-  referencingBlueprint?: string | undefined
+  originalTemplate?: { pluginKey?: string; moduleKey?: string }
+  referencingBlueprint?: string
   name: string
   description: string
-  space?: { [x: string]: unknown } | undefined
+  space?: { [key: string]: unknown }
   labels: Label[]
   templateType: string
-  editorVersion?: string | undefined
-  body?: ContentTemplateBody | undefined
-  _expandable?: { body?: string | undefined } | undefined
+  editorVersion?: string
+  body?: ContentTemplateBody
+  _expandable?: { body?: string }
   _links: GenericLinks
 }
 type ContentTemplateCreate = {
   name: string
   templateType: string
   body: ContentTemplateBodyCreate
-  description?: string | undefined
-  labels?: Label[] | undefined
-  space?: ({ key: string } | null) | undefined
+  description?: string
+  labels?: Label[]
+  space?: { key: string } | null
 }
 type BlueprintTemplate = {
   templateId: string
@@ -1159,12 +1004,12 @@ type BlueprintTemplate = {
   referencingBlueprint: string
   name: string
   description: string
-  space?: { [x: string]: unknown } | undefined
+  space?: { [key: string]: unknown }
   labels: Label[]
   templateType: string
-  editorVersion?: string | undefined
-  body?: ContentTemplateBody | undefined
-  _expandable?: { body?: string | undefined } | undefined
+  editorVersion?: string
+  body?: ContentTemplateBody
+  _expandable?: { body?: string }
   _links: GenericLinks
 }
 type BlueprintTemplateArray = {
@@ -1185,31 +1030,27 @@ type UserAnonymous = {
   type: string
   profilePicture: Icon
   displayName: string
-  operations?: OperationCheckResult[] | undefined
-  _expandable?: { operations?: string | undefined } | undefined
+  operations?: OperationCheckResult[]
+  _expandable?: { operations?: string }
   _links: GenericLinks
 }
 type BulkUserLookup = {
   type: 'known' | 'unknown' | 'anonymous' | 'user'
-  username?: GenericUserName | undefined
-  userKey?: GenericUserKey | undefined
+  username?: GenericUserName
+  userKey?: GenericUserKey
   accountId: GenericAccountId
   accountType: string
   email: string
   publicName: string
   profilePicture: Icon
   displayName: string
-  timeZone?: (string | null) | undefined
-  isExternalCollaborator?: boolean | undefined
-  isGuest?: boolean | undefined
-  operations?: OperationCheckResult[] | undefined
-  details?: UserDetails | undefined
-  personalSpace?: Space | undefined
-  _expandable: {
-    operations?: string | undefined
-    details?: string | undefined
-    personalSpace?: string | undefined
-  }
+  timeZone?: string | null
+  isExternalCollaborator?: boolean
+  isGuest?: boolean
+  operations?: OperationCheckResult[]
+  details?: UserDetails
+  personalSpace?: Space
+  _expandable: { operations?: string; details?: string; personalSpace?: string }
   _links: GenericLinks
 }
 type BulkUserLookupArray = {
@@ -1222,26 +1063,23 @@ type BulkUserLookupArray = {
 type UserWatch = { watching: boolean }
 type AccountIdEmailRecord = { accountId: string; email: string }
 type AccountIdEmailRecordArray = AccountIdEmailRecord[]
-type ConnectModule = { [x: string]: unknown }
-type ConnectModules = { modules: ConnectModule[] }
-type DynamicModulesErrorMessage = { message: string }
 type UserPropertyKeyArray = {
-  results: { key?: string | undefined }[]
-  start?: number | undefined
-  limit?: number | undefined
-  size?: number | undefined
-  _links?: GenericLinks | undefined
+  results: { key?: string }[]
+  start?: number
+  limit?: number
+  size?: number
+  _links?: GenericLinks
 }
 type UserProperty = {
   key: string
-  value: { [x: string]: unknown }
+  value: { [key: string]: unknown }
   id: string
   lastModifiedDate: string
   createdDate: string
-  _links?: GenericLinks | undefined
+  _links?: GenericLinks
 }
-type UserPropertyUpdate = { value: { [x: string]: unknown } }
-type UserPropertyCreate = { value: { [x: string]: unknown } }
+type UserPropertyUpdate = { value: { [key: string]: unknown } }
+type UserPropertyCreate = { value: { [key: string]: unknown } }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -1250,11 +1088,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                startDate?: string
+                endDate?: string
+                searchString?: string
+                start?: unknown
+                limit?: unknown
               }
             }
             output: AuditRecordArray
@@ -1264,11 +1102,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                startDate?: string
+                endDate?: string
+                searchString?: string
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -1278,11 +1116,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                startDate?: string
+                endDate?: string
+                searchString?: string
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -1305,36 +1143,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                format?: 'csv' | 'zip' | undefined
+                startDate?: string
+                endDate?: string
+                searchString?: string
+                format?: 'csv' | 'zip'
               }
             }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                format?: 'csv' | 'zip' | undefined
-              }
-            }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                searchString?: string | undefined
-                format?: 'csv' | 'zip' | undefined
+                startDate?: string
+                endDate?: string
+                searchString?: string
+                format?: 'csv' | 'zip'
               }
             }
             output: {}
@@ -1362,7 +1187,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                number?: bigint | undefined
+                number?: unknown
                 units?:
                   | 'NANOS'
                   | 'MICROS'
@@ -1377,10 +1202,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'YEARS'
                   | 'DECADES'
                   | 'CENTURIES'
-                  | undefined
-                searchString?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                searchString?: string
+                start?: unknown
+                limit?: unknown
               }
             }
             output: AuditRecordArray
@@ -1390,7 +1214,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                number?: bigint | undefined
+                number?: unknown
                 units?:
                   | 'NANOS'
                   | 'MICROS'
@@ -1405,10 +1229,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'YEARS'
                   | 'DECADES'
                   | 'CENTURIES'
-                  | undefined
-                searchString?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                searchString?: string
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -1420,19 +1243,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/archive': {
       $post:
         | {
-            input: { json: { pages?: { id: bigint }[] | undefined } }
+            input: { json: { pages?: { id: bigint }[]; suppressNotifications?: boolean | null } }
             output: LongTask
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { json: { pages?: { id: bigint }[] | undefined } }
+            input: { json: { pages?: { id: bigint }[]; suppressNotifications?: boolean | null } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { json: { pages?: { id: bigint }[] | undefined } }
+            input: { json: { pages?: { id: bigint }[]; suppressNotifications?: boolean | null } }
             output: {}
             outputFormat: string
             status: 401
@@ -1443,7 +1266,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: Content
             outputFormat: 'json'
@@ -1451,7 +1274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: {}
             outputFormat: string
@@ -1459,7 +1282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: {}
             outputFormat: string
@@ -1468,7 +1291,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: Content
             outputFormat: 'json'
@@ -1476,7 +1299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: {}
             outputFormat: string
@@ -1484,7 +1307,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { draftId: string } } & {
-              query: { status?: string | undefined; expand?: string[] | undefined }
+              query: { status?: string; expand?: unknown }
             } & { json: ContentBlueprintDraft }
             output: {}
             outputFormat: string
@@ -1498,10 +1321,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                expand?: string[] | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                cqlcontext?: string
+                expand?: unknown
+                cursor?: string
+                limit?: unknown
               }
             }
             output: ContentArray
@@ -1512,10 +1335,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                expand?: string[] | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                cqlcontext?: string
+                expand?: unknown
+                cursor?: string
+                limit?: unknown
               }
             }
             output: {}
@@ -1526,10 +1349,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                expand?: string[] | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                cqlcontext?: string
+                expand?: unknown
+                cursor?: string
+                limit?: unknown
               }
             }
             output: {}
@@ -1553,7 +1376,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { pageId: string; position: 'before' | 'after' | 'append'; targetId: string }
             }
-            output: { pageId?: ContentId | undefined }
+            output: { pageId?: ContentId }
             outputFormat: 'json'
             status: 200
           }
@@ -1586,58 +1409,58 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/child/attachment': {
       $put:
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: ContentArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: {}
             outputFormat: string
             status: 404
           }
       $post:
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: ContentArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            } & { form: { file: File; comment?: File | undefined; minorEdit: File } }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } } & {
+              form: { file: File; comment?: File; minorEdit: File }
+            }
             output: {}
             outputFormat: string
             status: 404
@@ -1692,7 +1515,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              form: { file: File; comment?: File | undefined; minorEdit: File }
+              form: { file: File; comment?: File; minorEdit: File }
             }
             output: Content
             outputFormat: 'json'
@@ -1700,7 +1523,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              form: { file: File; comment?: File | undefined; minorEdit: File }
+              form: { file: File; comment?: File; minorEdit: File }
             }
             output: {}
             outputFormat: string
@@ -1708,7 +1531,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              form: { file: File; comment?: File | undefined; minorEdit: File }
+              form: { file: File; comment?: File; minorEdit: File }
             }
             output: {}
             outputFormat: string
@@ -1720,7 +1543,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              query: { version?: number | undefined; status?: string[] | undefined }
+              query: { version?: unknown; status?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1728,7 +1551,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              query: { version?: number | undefined; status?: string[] | undefined }
+              query: { version?: unknown; status?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1736,7 +1559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              query: { version?: number | undefined; status?: string[] | undefined }
+              query: { version?: unknown; status?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1744,7 +1567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; attachmentId: string } } & {
-              query: { version?: number | undefined; status?: string[] | undefined }
+              query: { version?: unknown; status?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1755,17 +1578,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/descendant': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { expand?: ('attachment' | 'comment' | 'page')[] | undefined }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: ContentChildren
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { expand?: ('attachment' | 'comment' | 'page')[] | undefined }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: {}
             outputFormat: string
             status: 404
@@ -1777,14 +1596,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string; type: 'page' | 'comment' | 'attachment' } } & {
               query: {
-                depth?:
-                  | 'all'
-                  | 'root'
-                  | '<any positive integer argument in the range of 1 and 100>'
-                  | undefined
-                expand?: string[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                depth?: 'all' | 'root' | '<any positive integer argument in the range of 1 and 100>'
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: ContentArray
@@ -1794,14 +1609,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string; type: 'page' | 'comment' | 'attachment' } } & {
               query: {
-                depth?:
-                  | 'all'
-                  | 'root'
-                  | '<any positive integer argument in the range of 1 and 100>'
-                  | undefined
-                expand?: string[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                depth?: 'all' | 'root' | '<any positive integer argument in the range of 1 and 100>'
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -1811,14 +1622,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string; type: 'page' | 'comment' | 'attachment' } } & {
               query: {
-                depth?:
-                  | 'all'
-                  | 'root'
-                  | '<any positive integer argument in the range of 1 and 100>'
-                  | undefined
-                expand?: string[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                depth?: 'all' | 'root' | '<any positive integer argument in the range of 1 and 100>'
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -1830,19 +1637,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/history/:version/macro/id/:macroId': {
       $get:
         | {
-            input: { param: { id: string; version: number; macroId: string } }
+            input: { param: { id: string; version: unknown; macroId: string } }
             output: MacroInstance
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string; version: number; macroId: string } }
+            input: { param: { id: string; version: unknown; macroId: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { id: string; version: number; macroId: string } }
+            input: { param: { id: string; version: unknown; macroId: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -1852,11 +1659,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/history/:version/macro/id/:macroId/convert/:to': {
       $get:
         | {
-            input: { param: { id: string; version: number; macroId: string; to: string } } & {
+            input: { param: { id: string; version: unknown; macroId: string; to: string } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: ContentBody
@@ -1864,11 +1671,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: string; version: number; macroId: string; to: string } } & {
+            input: { param: { id: string; version: unknown; macroId: string; to: string } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: {}
@@ -1876,11 +1683,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: string; version: number; macroId: string; to: string } } & {
+            input: { param: { id: string; version: unknown; macroId: string; to: string } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: {}
@@ -1888,11 +1695,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: string; version: number; macroId: string; to: string } } & {
+            input: { param: { id: string; version: unknown; macroId: string; to: string } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: {}
@@ -1907,16 +1714,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 id: string
-                version: number
+                version: unknown
                 macroId: string
                 to: 'export_view' | 'view' | 'styled_view'
               }
             } & {
               query: {
-                expand?: string[] | undefined
-                allowCache?: boolean | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                allowCache?: string
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: AsyncId
@@ -1927,16 +1734,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 id: string
-                version: number
+                version: unknown
                 macroId: string
                 to: 'export_view' | 'view' | 'styled_view'
               }
             } & {
               query: {
-                expand?: string[] | undefined
-                allowCache?: boolean | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                allowCache?: string
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: {}
@@ -1947,16 +1754,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 id: string
-                version: number
+                version: unknown
                 macroId: string
                 to: 'export_view' | 'view' | 'styled_view'
               }
             } & {
               query: {
-                expand?: string[] | undefined
-                allowCache?: boolean | undefined
-                spaceKeyContext?: string | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                allowCache?: string
+                spaceKeyContext?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             }
             output: {}
@@ -2043,17 +1850,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/notification/child-created': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { start?: unknown; limit?: unknown } }
             output: WatchArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 401
@@ -2063,17 +1866,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/notification/created': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { start?: unknown; limit?: unknown } }
             output: SpaceWatchArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 401
@@ -2111,15 +1910,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/copy': {
       $post:
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: CopyPageRequest
             }
             output: Content
-            outputFormat: 'text'
+            outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: CopyPageRequest
             }
             output: {}
@@ -2127,7 +1926,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: CopyPageRequest
             }
             output: {}
@@ -2135,7 +1934,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: CopyPageRequest
             }
             output: {}
@@ -2143,7 +1942,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: CopyPageRequest
             }
             output: {}
@@ -2190,21 +1989,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
+              query: { expand?: unknown; start?: unknown; limit?: unknown }
             }
             output: ContentRestrictionArray
             outputFormat: 'json'
@@ -2212,21 +1997,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
+              query: { expand?: unknown; start?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2234,203 +2005,75 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: ContentRestrictionArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: {}
             outputFormat: string
             status: 404
           }
       $post:
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: ContentRestrictionArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            } & { json: ContentRestrictionAddOrUpdateArray }
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
+              json: ContentRestrictionAddOrUpdateArray
+            }
             output: {}
             outputFormat: string
             status: 404
           }
       $delete:
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: ContentRestrictionArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: {
-                expand?:
-                  | (
-                      | 'restrictions.user'
-                      | 'read.restrictions.user'
-                      | 'update.restrictions.user'
-                      | 'restrictions.group'
-                      | 'read.restrictions.group'
-                      | 'update.restrictions.group'
-                      | 'content'
-                    )[]
-                  | undefined
-              }
-            }
+            input: { param: { id: string } } & { query: { expand?: unknown } }
             output: {}
             outputFormat: string
             status: 404
@@ -2439,15 +2082,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/wiki/rest/api/content/:id/restriction/byOperation': {
       $get: {
-        input: { param: { id: string } } & {
-          query: { expand?: ('restrictions.user' | 'restrictions.group' | 'content')[] | undefined }
-        }
-        output: {
-          [x: string]: {
-            operationType?: ContentRestriction | undefined
-            _links?: GenericLinks | undefined
-          }
-        }
+        input: { param: { id: string } } & { query: { expand?: unknown } }
+        output: { [key: string]: { operationType?: ContentRestriction; _links?: GenericLinks } }
         outputFormat: 'json'
         status: 200
       }
@@ -2456,11 +2092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/restriction/byOperation/:operationKey': {
       $get: {
         input: { param: { id: string; operationKey: 'read' | 'update' } } & {
-          query: {
-            expand?: ('restrictions.user' | 'restrictions.group' | 'content')[] | undefined
-            start?: number | undefined
-            limit?: number | undefined
-          }
+          query: { expand?: unknown; start?: unknown; limit?: unknown }
         }
         output: ContentRestriction
         outputFormat: 'json'
@@ -2544,11 +2176,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string; operationKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2556,11 +2184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; operationKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2569,11 +2193,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { id: string; operationKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2581,11 +2201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; operationKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2593,11 +2209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; operationKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2606,11 +2218,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { id: string; operationKey: 'read' | 'update' } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2618,11 +2226,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; operationKey: 'read' | 'update' } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2630,11 +2234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; operationKey: 'read' | 'update' } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -2646,7 +2246,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | 'archived' | undefined }
+              query: { status?: 'current' | 'draft' | 'archived' }
             }
             output: ContentStateResponse
             outputFormat: 'json'
@@ -2654,7 +2254,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | 'archived' | undefined }
+              query: { status?: 'current' | 'draft' | 'archived' }
             }
             output: {}
             outputFormat: string
@@ -2662,7 +2262,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | 'archived' | undefined }
+              query: { status?: 'current' | 'draft' | 'archived' }
             }
             output: {}
             outputFormat: string
@@ -2670,7 +2270,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | 'archived' | undefined }
+              query: { status?: 'current' | 'draft' | 'archived' }
             }
             output: {}
             outputFormat: string
@@ -2719,33 +2319,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } }
             output: ContentStateResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { status?: 'current' | 'draft' | undefined }
-            }
+            input: { param: { id: string } } & { query: { status?: 'current' | 'draft' } }
             output: {}
             outputFormat: string
             status: 404
@@ -2769,7 +2361,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/version': {
       $post:
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: VersionRestore
             }
             output: Version
@@ -2777,7 +2369,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: VersionRestore
             }
             output: {}
@@ -2785,7 +2377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: string } } & { query: { expand?: string[] | undefined } } & {
+            input: { param: { id: string } } & { query: { expand?: unknown } } & {
               json: VersionRestore
             }
             output: {}
@@ -2797,19 +2389,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/content/:id/version/:versionNumber': {
       $delete:
         | {
-            input: { param: { id: string; versionNumber: number } }
+            input: { param: { id: string; versionNumber: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: string; versionNumber: number } }
+            input: { param: { id: string; versionNumber: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string; versionNumber: number } }
+            input: { param: { id: string; versionNumber: unknown } }
             output: {}
             outputFormat: string
             status: 403
@@ -2827,11 +2419,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { to: 'export_view' } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                contentIdContext?: string | undefined
-                allowCache?: boolean | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                contentIdContext?: string
+                allowCache?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             } & { json: ContentBodyCreate }
             output: AsyncId
@@ -2841,11 +2433,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { to: 'export_view' } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                contentIdContext?: string | undefined
-                allowCache?: boolean | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                contentIdContext?: string
+                allowCache?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             } & { json: ContentBodyCreate }
             output: {}
@@ -2855,11 +2447,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { to: 'export_view' } } & {
               query: {
-                expand?: string[] | undefined
-                spaceKeyContext?: string | undefined
-                contentIdContext?: string | undefined
-                allowCache?: boolean | undefined
-                embeddedContentRender?: 'current' | 'version-at-save' | undefined
+                expand?: unknown
+                spaceKeyContext?: string
+                contentIdContext?: string
+                allowCache?: string
+                embeddedContentRender?: 'current' | 'version-at-save'
               }
             } & { json: ContentBodyCreate }
             output: {}
@@ -2898,12 +2490,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { ids: string[] } }
+            input: { query: { ids: unknown } }
             output: AsyncContentBodyArray
             outputFormat: 'json'
             status: 200
           }
-        | { input: { query: { ids: string[] } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { query: { ids: unknown } }; output: {}; outputFormat: string; status: 400 }
     }
   } & {
     '/wiki/rest/api/label': {
@@ -2911,10 +2503,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name: string
-                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                name: string | null
+                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | null
+                start?: unknown
+                limit?: unknown
               }
             }
             output: LabelDetails
@@ -2924,10 +2516,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name: string
-                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                name: string | null
+                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | null
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -2937,10 +2529,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name: string
-                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                name: string | null
+                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | null
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -2950,10 +2542,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name: string
-                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                name: string | null
+                type?: 'page' | 'blogpost' | 'attachment' | 'page_template' | null
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -2967,9 +2559,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: number | undefined
-                limit?: number | undefined
-                accessType?: 'user' | 'admin' | 'site-admin' | undefined
+                start?: unknown
+                limit?: unknown
+                accessType?: 'user' | 'admin' | 'site-admin' | null
               }
             }
             output: GroupArrayWithLinks
@@ -2979,9 +2571,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: number | undefined
-                limit?: number | undefined
-                accessType?: 'user' | 'admin' | 'site-admin' | undefined
+                start?: unknown
+                limit?: unknown
+                accessType?: 'user' | 'admin' | 'site-admin' | null
               }
             }
             output: {}
@@ -3014,9 +2606,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                start?: number | undefined
-                limit?: number | undefined
-                shouldReturnTotalSize?: boolean | undefined
+                start?: unknown
+                limit?: unknown
+                shouldReturnTotalSize?: string
               }
             }
             output: GroupArrayWithLinks
@@ -3027,9 +2619,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                start?: number | undefined
-                limit?: number | undefined
-                shouldReturnTotalSize?: boolean | undefined
+                start?: unknown
+                limit?: unknown
+                shouldReturnTotalSize?: string
               }
             }
             output: {}
@@ -3043,10 +2635,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { groupId: string } } & {
               query: {
-                start?: number | undefined
-                limit?: number | undefined
-                shouldReturnTotalSize?: boolean | undefined
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
+                start?: unknown
+                limit?: unknown
+                shouldReturnTotalSize?: string
+                expand?: unknown
               }
             }
             output: UserArray
@@ -3056,10 +2648,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { groupId: string } } & {
               query: {
-                start?: number | undefined
-                limit?: number | undefined
-                shouldReturnTotalSize?: boolean | undefined
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
+                start?: unknown
+                limit?: unknown
+                shouldReturnTotalSize?: string
+                expand?: unknown
               }
             }
             output: {}
@@ -3069,10 +2661,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { groupId: string } } & {
               query: {
-                start?: number | undefined
-                limit?: number | undefined
-                shouldReturnTotalSize?: boolean | undefined
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
+                start?: unknown
+                limit?: unknown
+                shouldReturnTotalSize?: string
+                expand?: unknown
               }
             }
             output: {}
@@ -3116,12 +2708,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: {
-              query: {
-                groupId: string
-                accountId: string
-                key?: string | undefined
-                username?: string | undefined
-              }
+              query: { groupId: string; accountId: string; key?: string; username?: string }
             }
             output: {}
             outputFormat: string
@@ -3129,12 +2716,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                groupId: string
-                accountId: string
-                key?: string | undefined
-                username?: string | undefined
-              }
+              query: { groupId: string; accountId: string; key?: string; username?: string }
             }
             output: {}
             outputFormat: string
@@ -3142,12 +2724,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                groupId: string
-                accountId: string
-                key?: string | undefined
-                username?: string | undefined
-              }
+              query: { groupId: string; accountId: string; key?: string; username?: string }
             }
             output: {}
             outputFormat: string
@@ -3155,12 +2732,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                groupId: string
-                accountId: string
-                key?: string | undefined
-                username?: string | undefined
-              }
+              query: { groupId: string; accountId: string; key?: string; username?: string }
             }
             output: {}
             outputFormat: string
@@ -3168,12 +2740,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                groupId: string
-                accountId: string
-                key?: string | undefined
-                username?: string | undefined
-              }
+              query: { groupId: string; accountId: string; key?: string; username?: string }
             }
             output: {}
             outputFormat: string
@@ -3184,25 +2751,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/longtask': {
       $get:
         | {
-            input: {
-              query: {
-                key?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { key?: string; start?: unknown; limit?: unknown } }
             output: LongTaskStatusArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                key?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { key?: string; start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 401
@@ -3233,13 +2788,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: RelationArray
@@ -3256,13 +2811,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3279,13 +2834,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3302,13 +2857,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3330,11 +2885,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
               }
             }
             output: Relation
@@ -3352,11 +2907,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3374,11 +2929,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3396,11 +2951,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3418,11 +2973,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3441,10 +2996,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: Relation
@@ -3462,10 +3017,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3483,10 +3038,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3504,10 +3059,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3525,10 +3080,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3547,10 +3102,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3568,10 +3123,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3589,10 +3144,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3610,10 +3165,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3631,10 +3186,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
               }
             }
             output: {}
@@ -3655,13 +3210,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: RelationArray
@@ -3678,13 +3233,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3701,13 +3256,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3724,13 +3279,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               query: {
-                sourceStatus?: string | undefined
-                targetStatus?: string | undefined
-                sourceVersion?: number | undefined
-                targetVersion?: number | undefined
-                expand?: ('relationData' | 'source' | 'target')[] | undefined
-                start?: number | undefined
-                limit?: number | undefined
+                sourceStatus?: string
+                targetStatus?: string
+                sourceVersion?: unknown
+                targetVersion?: unknown
+                expand?: unknown
+                start?: unknown
+                limit?: unknown
               }
             }
             output: {}
@@ -3745,24 +3300,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                cursor?: string | undefined
-                next?: boolean | undefined
-                prev?: boolean | undefined
-                limit?: number | undefined
-                start?: number | undefined
-                includeArchivedSpaces?: boolean | undefined
-                excludeCurrentSpaces?: boolean | undefined
+                cqlcontext?: string
+                cursor?: string
+                next?: string
+                prev?: string
+                limit?: unknown
+                start?: unknown
+                includeArchivedSpaces?: string
+                excludeCurrentSpaces?: string
                 excerpt?:
                   | 'highlight'
                   | 'indexed'
                   | 'none'
                   | 'highlight_unescaped'
                   | 'indexed_unescaped'
-                  | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
-                _?: bigint | undefined
-                expand?: string[] | undefined
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
+                _?: unknown
+                expand?: unknown
               }
             }
             output: SearchPageResponseSearchResult
@@ -3773,24 +3327,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                cursor?: string | undefined
-                next?: boolean | undefined
-                prev?: boolean | undefined
-                limit?: number | undefined
-                start?: number | undefined
-                includeArchivedSpaces?: boolean | undefined
-                excludeCurrentSpaces?: boolean | undefined
+                cqlcontext?: string
+                cursor?: string
+                next?: string
+                prev?: string
+                limit?: unknown
+                start?: unknown
+                includeArchivedSpaces?: string
+                excludeCurrentSpaces?: string
                 excerpt?:
                   | 'highlight'
                   | 'indexed'
                   | 'none'
                   | 'highlight_unescaped'
                   | 'indexed_unescaped'
-                  | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
-                _?: bigint | undefined
-                expand?: string[] | undefined
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
+                _?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3801,24 +3354,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                cqlcontext?: string | undefined
-                cursor?: string | undefined
-                next?: boolean | undefined
-                prev?: boolean | undefined
-                limit?: number | undefined
-                start?: number | undefined
-                includeArchivedSpaces?: boolean | undefined
-                excludeCurrentSpaces?: boolean | undefined
+                cqlcontext?: string
+                cursor?: string
+                next?: string
+                prev?: string
+                limit?: unknown
+                start?: unknown
+                includeArchivedSpaces?: string
+                excludeCurrentSpaces?: string
                 excerpt?:
                   | 'highlight'
                   | 'indexed'
                   | 'none'
                   | 'highlight_unescaped'
                   | 'indexed_unescaped'
-                  | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
-                _?: bigint | undefined
-                expand?: string[] | undefined
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
+                _?: unknown
+                expand?: unknown
               }
             }
             output: {}
@@ -3833,10 +3385,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: string[] | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
+                start?: unknown
+                limit?: unknown
+                expand?: unknown
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
               }
             }
             output: SearchPageResponseSearchResult
@@ -3847,10 +3399,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: string[] | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
+                start?: unknown
+                limit?: unknown
+                expand?: unknown
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
               }
             }
             output: {}
@@ -3861,10 +3413,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 cql: string
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: string[] | undefined
-                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none' | undefined
+                start?: unknown
+                limit?: unknown
+                expand?: unknown
+                sitePermissionTypeFilter?: 'all' | 'externalCollaborator' | 'none'
               }
             }
             output: {}
@@ -3876,23 +3428,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/settings/lookandfeel': {
       $get:
         | {
-            input: { query: { spaceKey?: string | undefined } }
+            input: { query: { spaceKey?: string } }
             output: LookAndFeelSettings
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 404 }
       $put:
         | {
             input: { json: LookAndFeelSelection }
@@ -3909,54 +3451,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/settings/lookandfeel/custom': {
       $post:
         | {
-            input: { query: { spaceKey?: string | undefined } } & { json: LookAndFeel }
+            input: { query: { spaceKey?: string } } & { json: LookAndFeel }
             output: LookAndFeelWithLinks
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { spaceKey?: string | undefined } } & { json: LookAndFeel }
+            input: { query: { spaceKey?: string } } & { json: LookAndFeel }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { spaceKey?: string | undefined } } & { json: LookAndFeel }
+            input: { query: { spaceKey?: string } } & { json: LookAndFeel }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { query: { spaceKey?: string | undefined } } & { json: LookAndFeel }
+            input: { query: { spaceKey?: string } } & { json: LookAndFeel }
             output: {}
             outputFormat: string
             status: 404
           }
       $delete:
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 204
-          }
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 403
-          }
-        | {
-            input: { query: { spaceKey?: string | undefined } }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 403 }
+        | { input: { query: { spaceKey?: string } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/wiki/rest/api/settings/systemInfo': {
@@ -3967,7 +3489,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/wiki/rest/api/settings/theme': {
       $get: {
-        input: { query: { start?: number | undefined; limit?: number | undefined } }
+        input: { query: { start?: unknown; limit?: unknown } }
         output: ThemeArray
         outputFormat: 'json'
         status: 200
@@ -4109,31 +3631,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/space/:spaceKey/permission/:id': {
       $delete:
         | {
-            input: { param: { spaceKey: string; id: number } }
+            input: { param: { spaceKey: string; id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { spaceKey: string; id: number } }
+            input: { param: { spaceKey: string; id: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { spaceKey: string; id: number } }
+            input: { param: { spaceKey: string; id: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { spaceKey: string; id: number } }
+            input: { param: { spaceKey: string; id: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { spaceKey: string; id: number } }
+            input: { param: { spaceKey: string; id: unknown } }
             output: {}
             outputFormat: string
             status: 404
@@ -4201,12 +3723,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                'state-id': number
-                expand?: string[] | undefined
-                limit?: number | undefined
-                start?: number | undefined
-              }
+              query: { 'state-id': unknown; expand?: unknown; limit?: unknown; start?: unknown }
             }
             output: ContentArray
             outputFormat: 'json'
@@ -4214,12 +3731,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                'state-id': number
-                expand?: string[] | undefined
-                limit?: number | undefined
-                start?: number | undefined
-              }
+              query: { 'state-id': unknown; expand?: unknown; limit?: unknown; start?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4227,12 +3739,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                'state-id': number
-                expand?: string[] | undefined
-                limit?: number | undefined
-                start?: number | undefined
-              }
+              query: { 'state-id': unknown; expand?: unknown; limit?: unknown; start?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4240,12 +3747,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                'state-id': number
-                expand?: string[] | undefined
-                limit?: number | undefined
-                start?: number | undefined
-              }
+              query: { 'state-id': unknown; expand?: unknown; limit?: unknown; start?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4253,12 +3755,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                'state-id': number
-                expand?: string[] | undefined
-                limit?: number | undefined
-                start?: number | undefined
-              }
+              query: { 'state-id': unknown; expand?: unknown; limit?: unknown; start?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4302,17 +3799,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/space/:spaceKey/watch': {
       $get:
         | {
-            input: { param: { spaceKey: string } } & {
-              query: { start?: string | undefined; limit?: string | undefined }
-            }
+            input: { param: { spaceKey: string } } & { query: { start?: string; limit?: string } }
             output: SpaceWatchArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { spaceKey: string } } & {
-              query: { start?: string | undefined; limit?: string | undefined }
-            }
+            input: { param: { spaceKey: string } } & { query: { start?: string; limit?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -4323,11 +3816,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                prefix?: 'global' | 'my' | 'team' | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
+              query: { prefix?: 'global' | 'my' | 'team'; start?: unknown; limit?: unknown }
             }
             output: LabelArray
             outputFormat: 'json'
@@ -4335,11 +3824,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                prefix?: 'global' | 'my' | 'team' | undefined
-                start?: number | undefined
-                limit?: number | undefined
-              }
+              query: { prefix?: 'global' | 'my' | 'team'; start?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4372,25 +3857,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { spaceKey: string } } & {
-              query: { name: string; prefix?: string | undefined }
-            }
+            input: { param: { spaceKey: string } } & { query: { name: string; prefix?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { spaceKey: string } } & {
-              query: { name: string; prefix?: string | undefined }
-            }
+            input: { param: { spaceKey: string } } & { query: { name: string; prefix?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { spaceKey: string } } & {
-              query: { name: string; prefix?: string | undefined }
-            }
+            input: { param: { spaceKey: string } } & { query: { name: string; prefix?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -4423,12 +3902,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                spaceKey?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: ('body' | 'body.storage')[] | undefined
-              }
+              query: { spaceKey?: string; start?: unknown; limit?: unknown; expand?: unknown }
             }
             output: BlueprintTemplateArray
             outputFormat: 'json'
@@ -4436,12 +3910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                spaceKey?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: ('body' | 'body.storage')[] | undefined
-              }
+              query: { spaceKey?: string; start?: unknown; limit?: unknown; expand?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4453,12 +3922,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                spaceKey?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: ('body' | 'body.storage')[] | undefined
-              }
+              query: { spaceKey?: string; start?: unknown; limit?: unknown; expand?: unknown }
             }
             output: ContentTemplateArray
             outputFormat: 'json'
@@ -4466,12 +3930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                spaceKey?: string | undefined
-                start?: number | undefined
-                limit?: number | undefined
-                expand?: ('body' | 'body.storage')[] | undefined
-              }
+              query: { spaceKey?: string; start?: unknown; limit?: unknown; expand?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4482,17 +3941,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/template/:contentTemplateId': {
       $get:
         | {
-            input: { param: { contentTemplateId: string } } & {
-              query: { expand?: ('body' | 'body.storage')[] | undefined }
-            }
+            input: { param: { contentTemplateId: string } } & { query: { expand?: unknown } }
             output: ContentTemplate
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { contentTemplateId: string } } & {
-              query: { expand?: ('body' | 'body.storage')[] | undefined }
-            }
+            input: { param: { contentTemplateId: string } } & { query: { expand?: unknown } }
             output: {}
             outputFormat: string
             status: 403
@@ -4515,45 +3970,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/user': {
       $get:
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: User
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: {}
             outputFormat: string
             status: 404
@@ -4563,57 +3998,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/user/anonymous': {
       $get:
         | {
-            input: { query: { expand?: 'operations'[] | undefined } }
+            input: { query: { expand?: unknown } }
             output: UserAnonymous
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { expand?: 'operations'[] | undefined } }
-            output: {}
-            outputFormat: string
-            status: 403
-          }
+        | { input: { query: { expand?: unknown } }; output: {}; outputFormat: string; status: 403 }
     }
   } & {
     '/wiki/rest/api/user/current': {
       $get:
         | {
-            input: {
-              query: {
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { expand?: unknown } }
             output: User
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: {
-              query: {
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
-            output: {}
-            outputFormat: string
-            status: 403
-          }
+        | { input: { query: { expand?: unknown } }; output: {}; outputFormat: string; status: 403 }
     }
   } & {
     '/wiki/rest/api/user/memberof': {
       $get:
         | {
-            input: {
-              query: { accountId: string; start?: number | undefined; limit?: number | undefined }
-            }
+            input: { query: { accountId: string; start?: unknown; limit?: unknown } }
             output: GroupArrayWithLinks
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { accountId: string; start?: number | undefined; limit?: number | undefined }
-            }
+            input: { query: { accountId: string; start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 403
@@ -4623,23 +4036,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/user/bulk': {
       $get:
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: BulkUserLookupArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                accountId: string
-                expand?: ('operations' | 'personalSpace' | 'isExternalCollaborator')[] | undefined
-              }
-            }
+            input: { query: { accountId: string; expand?: unknown } }
             output: {}
             outputFormat: string
             status: 403
@@ -4650,11 +4053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: UserWatch
             outputFormat: 'json'
@@ -4662,11 +4061,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4674,11 +4069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4687,11 +4078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4699,11 +4086,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4711,11 +4094,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4724,11 +4103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4736,11 +4111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4748,11 +4119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contentId: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4764,11 +4131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: UserWatch
             outputFormat: 'json'
@@ -4776,11 +4139,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4788,11 +4147,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4801,11 +4156,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4813,11 +4164,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4825,11 +4172,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4838,11 +4181,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4850,11 +4189,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4862,11 +4197,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { labelName: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4878,11 +4209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: UserWatch
             outputFormat: 'json'
@@ -4890,11 +4217,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4902,11 +4225,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4915,11 +4234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4927,11 +4242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4939,11 +4250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             } & { header: { 'X-Atlassian-Token': string } }
             output: {}
             outputFormat: string
@@ -4952,11 +4259,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4964,11 +4267,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -4976,11 +4275,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { spaceKey: string } } & {
-              query: {
-                key?: string | undefined
-                username?: string | undefined
-                accountId?: string | undefined
-              }
+              query: { key?: string; username?: string; accountId?: string }
             }
             output: {}
             outputFormat: string
@@ -5005,25 +4300,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/user/email/bulk': {
       $get:
         | {
-            input: { query: { accountId: string[] } }
+            input: { query: { accountId: unknown } }
             output: AccountIdEmailRecordArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { accountId: string[] } }
+            input: { query: { accountId: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { accountId: string[] } }
+            input: { query: { accountId: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { query: { accountId: string[] } }
+            input: { query: { accountId: unknown } }
             output: {}
             outputFormat: string
             status: 501
@@ -5032,23 +4327,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/wiki/rest/atlassian-connect/1/app/module/dynamic': {
       $get:
-        | { input: {}; output: ConnectModules; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: DynamicModulesErrorMessage; outputFormat: 'text'; status: 401 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 401 }
       $post:
         | { input: {}; output: {}; outputFormat: string; status: 200 }
-        | { input: {}; output: DynamicModulesErrorMessage; outputFormat: 'text'; status: 400 }
-        | { input: {}; output: DynamicModulesErrorMessage; outputFormat: 'text'; status: 401 }
+        | { input: {}; output: {}; outputFormat: string; status: 400 }
+        | { input: {}; output: {}; outputFormat: string; status: 401 }
       $delete:
         | {
-            input: { query: { moduleKey: string[] } }
+            input: { query: { moduleKey: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { query: { moduleKey: string[] } }
-            output: DynamicModulesErrorMessage
-            outputFormat: 'text'
+            input: { query: { moduleKey: unknown } }
+            output: {}
+            outputFormat: string
             status: 401
           }
     }
@@ -5056,31 +4351,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/analytics/content/:contentId/views': {
       $get:
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
-            output: { id?: number | undefined; count?: number | undefined }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
+            output: { id?: number; count?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -5090,31 +4385,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/analytics/content/:contentId/viewers': {
       $get:
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
-            output: { id?: number | undefined; count?: number | undefined }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
+            output: { id?: number; count?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { contentId: string } } & { query: { fromDate?: string | undefined } }
+            input: { param: { contentId: string } } & { query: { fromDate?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -5124,41 +4419,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/wiki/rest/api/user/:userId/property': {
       $get:
         | {
-            input: { param: { userId: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { userId: string } } & { query: { start?: unknown; limit?: unknown } }
             output: UserPropertyKeyArray
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { userId: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { userId: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { userId: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { userId: string } } & {
-              query: { start?: number | undefined; limit?: number | undefined }
-            }
+            input: { param: { userId: string } } & { query: { start?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 404

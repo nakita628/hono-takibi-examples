@@ -4577,7 +4577,7 @@ const TransactionRuleSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.\n\nPossible values:\n* **hardBlock** (default): the transaction is declined.\n* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.\n\n* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.',
+          'The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.\n\nPossible values:\n* **hardBlock** (default): the transaction is declined.\n* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.\n\n* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.',
         'x-addedInVersion': '2',
       }),
     overridesRule: z
@@ -4636,10 +4636,10 @@ const TransactionRuleSchema = z
           'The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created \nwith an **active** status. \n\nPossible values: **active**, **inactive**.',
       }),
     type: z
-      .enum(['allowList', 'blockList', 'bypass', 'maxUsage', 'velocity'])
+      .enum(['allowList', 'blockList', 'bypass', 'limitUsage', 'maxUsage', 'velocity'])
       .openapi({
         description:
-          'The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.\n\nPossible values:\n * **blockList**: decline a transaction when the conditions are met.\n * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.\n * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.\n * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.\n',
+          'The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.\n\nPossible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.\n\nFor more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).\n',
       }),
   })
   .openapi({
@@ -4681,7 +4681,7 @@ const TransactionRuleInfoSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.\n\nPossible values:\n* **hardBlock** (default): the transaction is declined.\n* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.\n\n* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.',
+          'The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.\n\nPossible values:\n* **hardBlock** (default): the transaction is declined.\n* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.\n\n* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.',
         'x-addedInVersion': '2',
       }),
     overridesRule: z
@@ -4740,10 +4740,10 @@ const TransactionRuleInfoSchema = z
           'The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created \nwith an **active** status. \n\nPossible values: **active**, **inactive**.',
       }),
     type: z
-      .enum(['allowList', 'blockList', 'bypass', 'maxUsage', 'velocity'])
+      .enum(['allowList', 'blockList', 'bypass', 'limitUsage', 'maxUsage', 'velocity'])
       .openapi({
         description:
-          'The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.\n\nPossible values:\n * **blockList**: decline a transaction when the conditions are met.\n * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.\n * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.\n * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.\n',
+          'The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.\n\nPossible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.\n\nFor more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).\n',
       }),
   })
   .openapi({
@@ -6496,7 +6496,7 @@ const DefaultErrorResponseEntitySchema = z
   })
   .openapi('DefaultErrorResponseEntity')
 
-const ExecutionResultSchema = z.enum(['failed', 'succeeded', 'skipped']).openapi('ExecutionResult')
+const ExecutionResultSchema = z.enum(['failed', 'succeeded']).openapi('ExecutionResult')
 
 const FinishScaDeviceRegistrationRequestSchema = z
   .object({
@@ -6676,7 +6676,7 @@ const PayoutScheduleExecutionSchema = z
       .openapi({ description: 'The unique identifier of the payout execution.' }),
     result: ExecutionResultSchema.exactOptional().openapi({
       description:
-        'The status of the payout execution.\n\nPossible values:\n- **succeeded**: The payout was sent successfully.\n- **failed**: The payout could not be sent because an error occurred.\n- **skipped**: The payout was not triggered as expected.',
+        'The status of the payout execution.\n\nPossible values:\n- **succeeded**: The payout was sent successfully.\n- **failed**: The payout could not be sent because an error occurred.',
     }),
     resultDetails: PayoutScheduleExecutionDetailsSchema.exactOptional().openapi({
       description: 'Contains information about the result of the payout execution.',
@@ -6737,7 +6737,7 @@ const PayoutSweepExecutionSchema = z
       .openapi({ description: 'The unique identifier of the sweep execution.' }),
     result: ExecutionResultSchema.exactOptional().openapi({
       description:
-        'The outcome of the sweep execution.\n\nPossible results:\n- **succeeded**: The sweep payout was completed successfully.\n- **failed**: The sweep payout was not completed due to an error.\n- **skipped**: The sweep payout was not triggered as expected.',
+        'The outcome of the sweep execution.\n\nPossible results:\n- **succeeded**: The sweep payout was completed successfully.\n- **failed**: The sweep payout was not completed due to an error.',
     }),
     resultDetails: PayoutSweepExecutionDetailsSchema.exactOptional().openapi({
       description: 'Details about the outcome of the sweep execution.',
@@ -14154,7 +14154,7 @@ export const getBalanceAccountsBalanceAccountIdPayoutSchedulesIdExecutionsRoute 
             name: 'results',
             in: 'query',
             description:
-              'Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.\n\nPossible statuses:\n- **succeeded**: The payout was sent successfully.\n- **failed**: The payout was not sent due to an error.\n- **skipped**: The payout was not triggered as expected.\n\nExamples: `results=succeeded`, `results=failed,skipped`',
+              'Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.\n\nPossible statuses:\n- **succeeded**: The payout was sent successfully.\n- **failed**: The payout was not sent due to an error.\n\nExamples: `results=succeeded`, `results=succeeded,failed`',
             required: false,
             style: 'form',
             explode: false,
@@ -14220,11 +14220,11 @@ export const getBalanceAccountsBalanceAccountIdPayoutSchedulesIdExecutionsRoute 
                 payoutScheduleExecutions: [
                   {
                     id: 'PS0000000000001',
-                    result: 'skipped',
+                    result: 'failed',
                     triggeredAt: '2026-03-11T08:00:00Z',
                     resultDetails: {
-                      reasonCode: 'noBalanceToPayOut',
-                      reason: 'No balance to pay out',
+                      reasonCode: 'counterpartyAccountBlocked',
+                      reason: 'Counterparty account blocked',
                     },
                   },
                   {
@@ -15134,7 +15134,7 @@ export const getBalanceAccountsBalanceAccountIdSweepsSweepIdExecutionsRoute = cr
             name: 'results',
             in: 'query',
             description:
-              'Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.\n\nPossible results:\n- **succeeded**: The sweep payout was completed successfully.\n- **failed**: The sweep payout was not completed due to an error.\n- **skipped**: The sweep payout was not triggered as expected.',
+              'Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.\n\nPossible results:\n- **succeeded**: The sweep payout was completed successfully.\n- **failed**: The sweep payout was not completed due to an error.',
             required: false,
             style: 'form',
             explode: false,
@@ -17059,6 +17059,12 @@ export const getPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute = 
                 'The response returned the list of authorised users of the payment instrument.',
               value: { legalEntityIds: ['LE328V522322685LV3KTNF35M', 'LE328SW223226B5LWVWNQ8THN'] },
             },
+            'authorisedCardUsers-empty': {
+              summary: 'Empty list of authorized users of the payment instrument',
+              description:
+                'The payment instrument does not have any authorized users, so the response contains an empty array.',
+              value: { legalEntityIds: [] },
+            },
           },
         },
       },
@@ -17130,26 +17136,8 @@ export const getPaymentInstrumentsPaymentInstrumentIdAuthorisedCardUsersRoute = 
       },
     },
     422: {
-      description: 'Unprocessable Entity - a request validation error.',
-      content: {
-        'application/json': {
-          schema: DefaultErrorResponseEntitySchema,
-          examples: {
-            'authorisedCardUsers-422': {
-              summary: 'Business constraint violation',
-              description: 'Response returned when request fields were invalid.',
-              value: {
-                type: 'https://docs.adyen.com/errors/unprocessable-entity',
-                errorCode: '999_422_002',
-                title: 'Business constraint violation',
-                detail: 'There is not any legal entity tied to this payment instrument.',
-                requestId: '4949a74bb7be732e559808a8ac3a86fc',
-                status: 422,
-              },
-            },
-          },
-        },
-      },
+      description: 'Unprocessable Entity',
+      content: { 'application/json': { schema: DefaultErrorResponseEntitySchema } },
     },
   },
 })

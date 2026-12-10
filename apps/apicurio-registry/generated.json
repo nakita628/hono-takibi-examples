@@ -1,9 +1,9 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-04",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-10",
     "generated": true,
-    "config": "9bc5391b5f73627c0a5958d12c46b1f32d201b33324e26d95ceea3cc45dfc993",
+    "config": "f455de86eb0cfcc9473adcad9f72da242ab1eb5a41b49e641844f6a43927710a",
     "sources": {
       "https://raw.githubusercontent.com/Apicurio/apicurio-registry/main/app/src/main/resources-unfiltered/META-INF/resources/api-specifications/registry/v2/openapi.json": {
         "etag": "W/\"69ee01bdea19d9222c2e94ebb3a05815fd199161483625929580a7a9bfb5fb63\"",

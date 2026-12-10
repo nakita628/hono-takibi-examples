@@ -5,9 +5,7 @@
 The Configuration API allows you to manage your balance platform where you can create account holders, balance accounts, cards, and business accounts.
 
 ## Authentication
-Each request to the Configuration API must be signed with an API key. Generate an API key in your Customer Area if you have a [platform setup](https://docs.adyen.com/platforms/manage-access/api-credentials-web-service/#generate-api-key) or [marketplace setup](https://docs.adyen.com/marketplaces/manage-access/api-credentials-web-service/#generate-api-key).
-
- If you have an Adyen Issuing integration, [generate an API key](https://docs.adyen.com/issuing/manage-access/api-credentials-web-service/#generate-api-key) in your Balance Platform Customer Area.
+Each request to the Configuration API must be signed with an API key. Generate an API key in your [Customer Area](https://ca-test.adyen.com/ca/).
 
 To connect to the API, add an `X-API-Key` header with the API key as the value, for example:
 
@@ -26,7 +24,7 @@ For example:
 https://balanceplatform-api-test.adyen.com/bcl/v2/accountHolders
 ```
 ## Going live
-When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/) if you have an Adyen for Platforms integration or [live Balance Platform Customer Area](https://balanceplatform-live.adyen.com/balanceplatform/) if you have an Adyen Issuing integration.You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/bcl/v2`.
+When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/). You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/bcl/v2`.
 
 Base URLs:
 
@@ -4446,7 +4444,7 @@ View information about the executions of a managed payout schedule on the specif
 |---|---|---|---|---|
 |balanceAccountId|path|string|true|The unique identifier of the balance account.|
 |id|path|string|true|The unique identifier of the payout schedule on the balance account.|
-|results|query|string|false|Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.<br><br>Possible statuses:<br>- **succeeded**: The payout was sent successfully.<br>- **failed**: The payout was not sent due to an error.<br>- **skipped**: The payout was not triggered as expected.<br><br>Examples: `results=succeeded`, `results=failed,skipped`|
+|results|query|string|false|Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.<br><br>Possible statuses:<br>- **succeeded**: The payout was sent successfully.<br>- **failed**: The payout was not sent due to an error.<br><br>Examples: `results=succeeded`, `results=succeeded,failed`|
 |limit|query|integer(int32)|false|The number of items returned per page.<br><br>Default: **10**|
 |offset|query|integer(int32)|true|The page number to be returned.<br><br>Default: **1**|
 
@@ -4459,11 +4457,11 @@ View information about the executions of a managed payout schedule on the specif
   "payoutScheduleExecutions": [
     {
       "id": "PS0000000000001",
-      "result": "skipped",
+      "result": "failed",
       "triggeredAt": "2026-03-11T08:00:00Z",
       "resultDetails": {
-        "reasonCode": "noBalanceToPayOut",
-        "reason": "No balance to pay out"
+        "reasonCode": "counterpartyAccountBlocked",
+        "reason": "Counterparty account blocked"
       }
     },
     {
@@ -5631,7 +5629,7 @@ Returns a paginated list of executions of a custom payout schedule on a balance 
 |---|---|---|---|---|
 |balanceAccountId|path|string|true|The unique identifier of the balance account.|
 |sweepId|path|string|true|The unique identifier of the sweep configuration.|
-|results|query|string|false|Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.<br><br>Possible results:<br>- **succeeded**: The sweep payout was completed successfully.<br>- **failed**: The sweep payout was not completed due to an error.<br>- **skipped**: The sweep payout was not triggered as expected.|
+|results|query|string|false|Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.<br><br>Possible results:<br>- **succeeded**: The sweep payout was completed successfully.<br>- **failed**: The sweep payout was not completed due to an error.|
 |limit|query|integer(int32)|false|The number of items returned per page. By default, the response returns 10 items per page.|
 |cursor|query|string|false|The cursor from the `next` or `previous` pagination link in the previous response.|
 
@@ -5835,12 +5833,20 @@ Returns the authorized users for a card.
 
 ```json
 {
-  "type": "https://docs.adyen.com/errors/unprocessable-entity",
-  "errorCode": "999_422_002",
-  "title": "Business constraint violation",
-  "detail": "There is not any legal entity tied to this payment instrument.",
-  "requestId": "4949a74bb7be732e559808a8ac3a86fc",
-  "status": 422
+  "detail": "string",
+  "errorCode": "string",
+  "instance": "string",
+  "invalidFields": [
+    {
+      "message": "string",
+      "name": "string",
+      "value": "string"
+    }
+  ],
+  "requestId": "string",
+  "status": 0,
+  "title": "string",
+  "type": "string"
 }
 ```
 
@@ -5852,7 +5858,7 @@ Returns the authorized users for a card.
 |401|Unauthorized|Unauthorized|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
 |403|Forbidden|Forbidden|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
 |404|Not Found|Not Found|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
-|422|Unprocessable Entity|Unprocessable Entity - a request validation error.|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+|422|Unprocessable Entity|Unprocessable Entity|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
 
 <aside class="success">
 This operation does not require authentication
@@ -8454,7 +8460,7 @@ Creates a [transaction rule](https://docs.adyen.com/issuing/transaction-rules). 
 |» endDate|body|string|false|The date when the rule will stop being evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided, the rule will be evaluated until the rule status is set to **inactive**.|
 |» entityKey|body|[TransactionRuleEntityKey](#schematransactionruleentitykey)|true|The type and unique identifier of the resource to which the rule applies.|
 |» interval|body|[TransactionRuleInterval](#schematransactionruleinterval)|true|The [time interval](https://docs.adyen.com/issuing/transaction-rules#time-intervals) when the rule conditions apply.|
-|» outcomeType|body|string|false|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.|
+|» outcomeType|body|string|false|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.|
 |» overridesRule|body|string|false|The `id` of the transaction rule you want to override or skip for the specified `entityKey`.|
 |» purpose|body|string|false|Specifies the reason for creating the rule.<br><br>Possible values:<br>* **fraud**: the rule is created to regulate fraudulent activity.<br>* **policy**: the rule is created to ensure that the transaction adheres to your business' policies. For example, if your business has policies about the Merchant Category Codes (MCCs) allowed on a transaction, you can create a rule to block transactions that have specific MCCs.|
 |» reference|body|string|true|Your reference for the transaction rule.|
@@ -8463,7 +8469,7 @@ Creates a [transaction rule](https://docs.adyen.com/issuing/transaction-rules). 
 |» score|body|integer(int32)|false|A positive or negative score applied to the transaction if it meets the conditions of the rule. Required when `outcomeType` is **scoreBased**.  The value must be between **-100** and **100**.|
 |» startDate|body|string|false|The date when the rule will start to be evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided when creating a transaction rule, the `startDate` is set to the date when the rule status is set to **active**. <br><br>|
 |» status|body|string|false|The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created <br>with an **active** status. <br><br>Possible values: **active**, **inactive**.|
-|» type|body|string|true|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values:<br> * **blockList**: decline a transaction when the conditions are met.<br> * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.<br> * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.<br> * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.<br>|
+|» type|body|string|true|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.<br><br>For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).<br>|
 
 #### Enumerated Values
 
@@ -8487,6 +8493,7 @@ Creates a [transaction rule](https://docs.adyen.com/issuing/transaction-rules). 
 |» type|allowList|
 |» type|blockList|
 |» type|bypass|
+|» type|limitUsage|
 |» type|maxUsage|
 |» type|velocity|
 
@@ -8951,7 +8958,7 @@ Updates a transaction rule.
 |» endDate|body|string|false|The date when the rule will stop being evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided, the rule will be evaluated until the rule status is set to **inactive**.|
 |» entityKey|body|[TransactionRuleEntityKey](#schematransactionruleentitykey)|true|The type and unique identifier of the resource to which the rule applies.|
 |» interval|body|[TransactionRuleInterval](#schematransactionruleinterval)|true|The [time interval](https://docs.adyen.com/issuing/transaction-rules#time-intervals) when the rule conditions apply.|
-|» outcomeType|body|string|false|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.|
+|» outcomeType|body|string|false|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.|
 |» overridesRule|body|string|false|The `id` of the transaction rule you want to override or skip for the specified `entityKey`.|
 |» purpose|body|string|false|Specifies the reason for creating the rule.<br><br>Possible values:<br>* **fraud**: the rule is created to regulate fraudulent activity.<br>* **policy**: the rule is created to ensure that the transaction adheres to your business' policies. For example, if your business has policies about the Merchant Category Codes (MCCs) allowed on a transaction, you can create a rule to block transactions that have specific MCCs.|
 |» reference|body|string|true|Your reference for the transaction rule.|
@@ -8960,7 +8967,7 @@ Updates a transaction rule.
 |» score|body|integer(int32)|false|A positive or negative score applied to the transaction if it meets the conditions of the rule. Required when `outcomeType` is **scoreBased**.  The value must be between **-100** and **100**.|
 |» startDate|body|string|false|The date when the rule will start to be evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided when creating a transaction rule, the `startDate` is set to the date when the rule status is set to **active**. <br><br>|
 |» status|body|string|false|The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created <br>with an **active** status. <br><br>Possible values: **active**, **inactive**.|
-|» type|body|string|true|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values:<br> * **blockList**: decline a transaction when the conditions are met.<br> * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.<br> * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.<br> * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.<br>|
+|» type|body|string|true|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.<br><br>For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).<br>|
 
 #### Enumerated Values
 
@@ -8984,6 +8991,7 @@ Updates a transaction rule.
 |» type|allowList|
 |» type|blockList|
 |» type|bypass|
+|» type|limitUsage|
 |» type|maxUsage|
 |» type|velocity|
 
@@ -21078,7 +21086,7 @@ This operation does not require authentication
 |entityKey|[TransactionRuleEntityKey](#schematransactionruleentitykey)|true|none|The type and unique identifier of the resource to which the rule applies.|
 |id|string|false|none|The unique identifier of the transaction rule.|
 |interval|[TransactionRuleInterval](#schematransactionruleinterval)|true|none|The [time interval](https://docs.adyen.com/issuing/transaction-rules#time-intervals) when the rule conditions apply.|
-|outcomeType|string|false|none|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.|
+|outcomeType|string|false|none|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.|
 |overridesRule|string|false|none|The `id` of the transaction rule you want to override or skip for the specified `entityKey`.|
 |purpose|string|false|none|Specifies the reason for creating the rule.<br><br>Possible values:<br>* **fraud**: the rule is created to regulate fraudulent activity.<br>* **policy**: the rule is created to ensure that the transaction adheres to your business' policies. For example, if your business has policies about the Merchant Category Codes (MCCs) allowed on a transaction, you can create a rule to block transactions that have specific MCCs.|
 |reference|string|true|none|Your reference for the transaction rule.|
@@ -21087,7 +21095,7 @@ This operation does not require authentication
 |score|integer(int32)|false|none|A positive or negative score applied to the transaction if it meets the conditions of the rule. Required when `outcomeType` is **scoreBased**.  The value must be between **-100** and **100**.|
 |startDate|string|false|none|The date when the rule will start to be evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided when creating a transaction rule, the `startDate` is set to the date when the rule status is set to **active**. <br><br>|
 |status|string|false|none|The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created <br>with an **active** status. <br><br>Possible values: **active**, **inactive**.|
-|type|string|true|none|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values:<br> * **blockList**: decline a transaction when the conditions are met.<br> * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.<br> * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.<br> * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.<br>|
+|type|string|true|none|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.<br><br>For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).<br>|
 
 #### Enumerated Values
 
@@ -21111,6 +21119,7 @@ This operation does not require authentication
 |type|allowList|
 |type|blockList|
 |type|bypass|
+|type|limitUsage|
 |type|maxUsage|
 |type|velocity|
 
@@ -21332,7 +21341,7 @@ This operation does not require authentication
 |endDate|string|false|none|The date when the rule will stop being evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided, the rule will be evaluated until the rule status is set to **inactive**.|
 |entityKey|[TransactionRuleEntityKey](#schematransactionruleentitykey)|true|none|The type and unique identifier of the resource to which the rule applies.|
 |interval|[TransactionRuleInterval](#schematransactionruleinterval)|true|none|The [time interval](https://docs.adyen.com/issuing/transaction-rules#time-intervals) when the rule conditions apply.|
-|outcomeType|string|false|none|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.|
+|outcomeType|string|false|none|The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.<br><br>Possible values:<br>* **hardBlock** (default): the transaction is declined.<br>* **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.<br><br>* **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.|
 |overridesRule|string|false|none|The `id` of the transaction rule you want to override or skip for the specified `entityKey`.|
 |purpose|string|false|none|Specifies the reason for creating the rule.<br><br>Possible values:<br>* **fraud**: the rule is created to regulate fraudulent activity.<br>* **policy**: the rule is created to ensure that the transaction adheres to your business' policies. For example, if your business has policies about the Merchant Category Codes (MCCs) allowed on a transaction, you can create a rule to block transactions that have specific MCCs.|
 |reference|string|true|none|Your reference for the transaction rule.|
@@ -21341,7 +21350,7 @@ This operation does not require authentication
 |score|integer(int32)|false|none|A positive or negative score applied to the transaction if it meets the conditions of the rule. Required when `outcomeType` is **scoreBased**.  The value must be between **-100** and **100**.|
 |startDate|string|false|none|The date when the rule will start to be evaluated, in ISO 8601 extended offset date-time format. For example, **2025-03-19T10:15:30+01:00**.<br><br>If not provided when creating a transaction rule, the `startDate` is set to the date when the rule status is set to **active**. <br><br>|
 |status|string|false|none|The status of the transaction rule. If you provide a `startDate` in the request, the rule is automatically created <br>with an **active** status. <br><br>Possible values: **active**, **inactive**.|
-|type|string|true|none|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values:<br> * **blockList**: decline a transaction when the conditions are met.<br> * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.<br> * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.<br> * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty.<br>|
+|type|string|true|none|The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.<br><br>Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.<br><br>For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).<br>|
 
 #### Enumerated Values
 
@@ -21365,6 +21374,7 @@ This operation does not require authentication
 |type|allowList|
 |type|blockList|
 |type|bypass|
+|type|limitUsage|
 |type|maxUsage|
 |type|velocity|
 
@@ -24239,7 +24249,7 @@ The status of the transfer limit. Possible values:
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string|false|none|The unique identifier of the payout execution.|
-|result|[ExecutionResult](#schemaexecutionresult)|false|none|The status of the payout execution.<br><br>Possible values:<br>- **succeeded**: The payout was sent successfully.<br>- **failed**: The payout could not be sent because an error occurred.<br>- **skipped**: The payout was not triggered as expected.|
+|result|[ExecutionResult](#schemaexecutionresult)|false|none|The status of the payout execution.<br><br>Possible values:<br>- **succeeded**: The payout was sent successfully.<br>- **failed**: The payout could not be sent because an error occurred.|
 |resultDetails|[PayoutScheduleExecutionDetails](#schemapayoutscheduleexecutiondetails)|false|none|Contains information about the result of the payout execution.|
 |triggeredAt|string(date-time)|false|none|The date and time when the payout execution was initiated.|
 
@@ -24249,7 +24259,6 @@ The status of the transfer limit. Possible values:
 |---|---|
 |result|failed|
 |result|succeeded|
-|result|skipped|
 
 <h2 id="tocS_PayoutScheduleExecutionDetails">PayoutScheduleExecutionDetails</h2>
 <!-- backwards compatibility -->
@@ -24330,7 +24339,7 @@ The status of the transfer limit. Possible values:
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string|false|none|The unique identifier of the sweep execution.|
-|result|[ExecutionResult](#schemaexecutionresult)|false|none|The outcome of the sweep execution.<br><br>Possible results:<br>- **succeeded**: The sweep payout was completed successfully.<br>- **failed**: The sweep payout was not completed due to an error.<br>- **skipped**: The sweep payout was not triggered as expected.|
+|result|[ExecutionResult](#schemaexecutionresult)|false|none|The outcome of the sweep execution.<br><br>Possible results:<br>- **succeeded**: The sweep payout was completed successfully.<br>- **failed**: The sweep payout was not completed due to an error.|
 |resultDetails|[PayoutSweepExecutionDetails](#schemapayoutsweepexecutiondetails)|false|none|Details about the outcome of the sweep execution.|
 |triggeredAt|string(date-time)|false|none|The timestamp of when the execution was triggered.|
 
@@ -24340,7 +24349,6 @@ The status of the transfer limit. Possible values:
 |---|---|
 |result|failed|
 |result|succeeded|
-|result|skipped|
 
 <h2 id="tocS_PayoutSweepExecutionDetails">PayoutSweepExecutionDetails</h2>
 <!-- backwards compatibility -->

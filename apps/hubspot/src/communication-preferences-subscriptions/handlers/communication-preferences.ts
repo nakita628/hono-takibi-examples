@@ -1,25 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getCommunicationPreferences202609DefinitionsRoute,
-  getCommunicationPreferences202609StatusesSubscriberIdStringRoute,
-  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
-  postCommunicationPreferences202609LinksGenerateRoute,
   postCommunicationPreferences202609StatusesBatchReadRoute,
-  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRoute,
   postCommunicationPreferences202609StatusesBatchUnsubscribeAllRoute,
+  postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadRoute,
   postCommunicationPreferences202609StatusesBatchWriteRoute,
+  getCommunicationPreferences202609StatusesSubscriberIdStringRoute,
   postCommunicationPreferences202609StatusesSubscriberIdStringRoute,
+  getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
   postCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAllRoute,
 } from '../routes'
 
 export const getCommunicationPreferences202609DefinitionsRouteHandler: RouteHandler<
   typeof getCommunicationPreferences202609DefinitionsRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const postCommunicationPreferences202609LinksGenerateRouteHandler: RouteHandler<
-  typeof postCommunicationPreferences202609LinksGenerateRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

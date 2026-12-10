@@ -6,7 +6,7 @@ This document describes the REST API and resources provided by Confluence. The R
 
 Base URLs:
 
-* <a href="//your-domain.atlassian.net">//your-domain.atlassian.net</a>
+* <a href="https://developer.atlassian.com//your-domain.atlassian.net">https://developer.atlassian.com//your-domain.atlassian.net</a>
 
 <a href="https://atlassian.com/terms/">Terms of service</a>
 
@@ -853,16 +853,18 @@ curl https://your-domain.atlassian.net/wiki/wiki/rest/api/content/archive \
       {
         "id": 0
       }
-    ]
+    ],
+    "suppressNotifications": false
   }'
 ```
 
 `POST /wiki/rest/api/content/archive`
 
 Archives a list of pages. The pages to be archived are specified as a list of content IDs.
+A request can include at most 300 page IDs.
 This API accepts the archival request and returns a task ID.
 The archival process happens asynchronously.
-Use the /longtask/<taskId> REST API to get the copy task status.
+Use the /longtask/<taskId> REST API to get the archival task status.
 
 Each content ID needs to resolve to page objects that are not already in an archived state.
 The content IDs need not belong to the same space.
@@ -878,7 +880,8 @@ The content IDs need not belong to the same space.
     {
       "id": 0
     }
-  ]
+  ],
+  "suppressNotifications": false
 }
 ```
 
@@ -889,6 +892,7 @@ The content IDs need not belong to the same space.
 |body|body|object|false|The pages to be archived.|
 |» pages|body|[object]|false|none|
 |» » id|body|integer(int64)|true|The `id` of the page to be archived.|
+|» suppressNotifications|body|boolean \| null|false|When true, suppresses archive notification emails to page creators.<br>Defaults to false when omitted or null.|
 
 > Example responses
 

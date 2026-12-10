@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAuthSessionsSessionIdRoute,
-  getAuthOauth2ProviderCallbackRoute,
-  getAuthOauth2ProviderRedirectRoute,
-  getAuthProvidersRoute,
-  postAuthOauth2TokenRoute,
   postAuthSessionsRoute,
+  deleteAuthSessionsSessionIdRoute,
+  getAuthProvidersRoute,
+  getAuthOauth2ProviderRedirectRoute,
+  getAuthOauth2ProviderCallbackRoute,
+  postAuthOauth2TokenRoute,
 } from '../routes'
 
 export const postAuthSessionsRouteHandler: RouteHandler<typeof postAuthSessionsRoute> = async (

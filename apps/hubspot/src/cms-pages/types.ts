@@ -1,5 +1,5 @@
-type NextPage = { after: string; link?: string | undefined }
-type ForwardPaging = { next?: NextPage | undefined }
+type NextPage = { after: string; link?: string }
+type ForwardPaging = { next?: NextPage }
 type RGBAColor = { a: number; b: number; g: number; r: number }
 type Angle = { units: 'DEGREES' | 'GRADIANS' | 'RADIANS' | 'TURNS'; value: number }
 type ColorStop = { color: RGBAColor }
@@ -37,7 +37,7 @@ type Styles = {
   backgroundColor: RGBAColor
   backgroundGradient: Gradient
   backgroundImage: BackgroundImage
-  breakpointStyles?: { [x: string]: BreakpointStyles } | undefined
+  breakpointStyles?: { [key: string]: BreakpointStyles }
   flexboxPositioning:
     | 'BOTTOM_CENTER'
     | 'BOTTOM_LEFT'
@@ -60,15 +60,15 @@ type LayoutSection = {
   cssStyle: string
   label: string
   name: string
-  params: { [x: string]: { [x: string]: unknown } }
+  params: { [key: string]: { [key: string]: unknown } }
   rowMetaData: RowMetaData[]
-  rows: { [x: string]: LayoutSection }[]
+  rows: { [key: string]: LayoutSection }[]
   styles: Styles
   type: string
   w: number
   x: number
 }
-type PublicAccessRule = { [x: string]: unknown }
+type PublicAccessRule = { [key: string]: unknown }
 type ContentLanguageVariation = {
   archivedInDashboard: boolean
   authorName: string
@@ -83,7 +83,7 @@ type ContentLanguageVariation = {
   publishDate: string
   slug: string
   state: string
-  tagIds?: bigint[] | undefined
+  tagIds?: bigint[]
   updated: string
 }
 type Page = {
@@ -99,7 +99,7 @@ type Page = {
   abTestId: string
   archivedAt: string
   archivedInDashboard: boolean
-  attachedStylesheets: { [x: string]: { [x: string]: unknown } }[]
+  attachedStylesheets: { [key: string]: { [key: string]: unknown } }[]
   authorName: string
   campaign: string
   categoryId: number
@@ -345,6 +345,7 @@ type Page = {
     | 'en-au'
     | 'en-bb'
     | 'en-be'
+    | 'en-bg'
     | 'en-bi'
     | 'en-bm'
     | 'en-bs'
@@ -1070,7 +1071,7 @@ type Page = {
     | 'zh-tw'
     | 'zu'
     | 'zu-za'
-  layoutSections: { [x: string]: LayoutSection }
+  layoutSections: { [key: string]: LayoutSection }
   linkRelCanonicalUrl: string
   mabExperimentId: string
   metaDescription: string
@@ -1089,57 +1090,48 @@ type Page = {
   state: string
   subcategory: string
   templatePath: string
-  themeSettingsValues: { [x: string]: { [x: string]: unknown } }
+  themeSettingsValues: { [key: string]: { [key: string]: unknown } }
   translatedFromId: string
-  translations: { [x: string]: ContentLanguageVariation }
+  translations: { [key: string]: ContentLanguageVariation }
   updated: string
   updatedById: string
   url: string
   useFeaturedImage: boolean
-  widgetContainers: { [x: string]: { [x: string]: unknown } }
-  widgets: { [x: string]: { [x: string]: unknown } }
+  widgetContainers: { [key: string]: { [key: string]: unknown } }
+  widgets: { [key: string]: { [key: string]: unknown } }
 }
 type CollectionResponseWithTotalPageForwardPaging = {
-  paging?: ForwardPaging | undefined
+  paging?: ForwardPaging
   results: Page[]
   total: number
-}
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
 }
 type AbTestCreateRequestVNext = { contentId: string; variationName: string }
 type AbTestEndRequestVNext = { abTestId: string; winnerId: string }
 type AbTestRerunRequestVNext = { abTestId: string; variationId: string }
 type BatchInputString = { inputs: string[] }
+type ErrorDetail = {
+  code?: string
+  context?: { [key: string]: string[] }
+  in?: string
+  message: string
+  subCategory?: string
+}
 type StandardError = {
   category: string
-  context: { [x: string]: string[] }
+  context: { [key: string]: string[] }
   errors: ErrorDetail[]
-  id?: string | undefined
-  links: { [x: string]: string }
+  id?: string
+  links: { [key: string]: string }
   message: string
   status: string
-  subCategory?: { [x: string]: unknown } | undefined
+  subCategory?: { [key: string]: unknown }
 }
 type BatchResponsePageWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: Page[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -1147,14 +1139,14 @@ type BatchResponsePageWithErrors = {
 type BatchInputPage = { inputs: Page[] }
 type BatchResponsePage = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: Page[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
-type BatchInputJsonNode = { inputs: { [x: string]: unknown }[] }
-type ContentCloneRequestVNext = { cloneName?: string | undefined; id: string }
+type BatchInputJsonNode = { inputs: { [key: string]: unknown }[] }
+type ContentCloneRequestVNext = { cloneName?: string; id: string }
 type ContentFolder = {
   category: number
   created: string
@@ -1165,16 +1157,16 @@ type ContentFolder = {
   updated: string
 }
 type CollectionResponseWithTotalContentFolderForwardPaging = {
-  paging?: ForwardPaging | undefined
+  paging?: ForwardPaging
   results: ContentFolder[]
   total: number
 }
 type BatchResponseContentFolderWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: ContentFolder[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
@@ -1182,14 +1174,14 @@ type BatchResponseContentFolderWithErrors = {
 type BatchInputContentFolder = { inputs: ContentFolder[] }
 type BatchResponseContentFolder = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: ContentFolder[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
-type PreviousPage = { before: string; link?: string | undefined }
-type Paging = { next?: NextPage | undefined; prev?: PreviousPage | undefined }
+type PreviousPage = { before: string; link?: string }
+type Paging = { next?: NextPage; prev?: PreviousPage }
 type VersionUser = { email: string; fullName: string; id: string }
 type ContentFolderVersion = {
   id: string
@@ -1198,7 +1190,7 @@ type ContentFolderVersion = {
   user: VersionUser
 }
 type CollectionResponseWithTotalContentFolderVersion = {
-  paging?: Paging | undefined
+  paging?: Paging
   results: ContentFolderVersion[]
   total: number
 }
@@ -1371,6 +1363,7 @@ type AttachToLangPrimaryRequestVNext = {
     | 'en-au'
     | 'en-bb'
     | 'en-be'
+    | 'en-bg'
     | 'en-bi'
     | 'en-bm'
     | 'en-bs'
@@ -1628,7 +1621,6 @@ type AttachToLangPrimaryRequestVNext = {
     | 'haw'
     | 'haw-us'
     | 'he'
-    | 'he-il'
     | 'he-il'
     | 'hi'
     | 'hi-in'
@@ -2068,7 +2060,6 @@ type AttachToLangPrimaryRequestVNext = {
     | 'xog-ug'
     | 'yav'
     | 'yav-cm'
-    | 'yi'
     | 'yi'
     | 'yi-001'
     | 'yi-ua'
@@ -2266,6 +2257,7 @@ type AttachToLangPrimaryRequestVNext = {
     | 'en-au'
     | 'en-bb'
     | 'en-be'
+    | 'en-bg'
     | 'en-bi'
     | 'en-bm'
     | 'en-bs'
@@ -2991,19 +2983,18 @@ type AttachToLangPrimaryRequestVNext = {
     | 'zh-tw'
     | 'zu'
     | 'zu-za'
-    | undefined
 }
 type ContentLanguageCloneRequestVNext = {
   id: string
-  language?: string | undefined
-  primaryLanguage?: string | undefined
-  usePublished?: boolean | undefined
+  language?: string
+  primaryLanguage?: string
+  usePublished?: boolean
 }
 type DetachFromLangGroupRequestVNext = { id: string }
 type SetNewLanguagePrimaryRequestVNext = { id: string }
 type UpdateLanguagesRequestVNext = {
   languages: {
-    [x: string]:
+    [key: string]:
       | 'aa'
       | 'ab'
       | 'ae'
@@ -3170,6 +3161,7 @@ type UpdateLanguagesRequestVNext = {
       | 'en-au'
       | 'en-bb'
       | 'en-be'
+      | 'en-bg'
       | 'en-bi'
       | 'en-bm'
       | 'en-bs'
@@ -3901,7 +3893,7 @@ type UpdateLanguagesRequestVNext = {
 type ContentScheduleRequestVNext = { id: string; publishDate: string }
 type PageVersion = { id: string; object: Page; updatedAt: string; user: VersionUser }
 type CollectionResponseWithTotalPageVersion = {
-  paging?: Paging | undefined
+  paging?: Paging
   results: PageVersion[]
   total: number
 }
@@ -3913,17 +3905,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
             output: CollectionResponseWithTotalPageForwardPaging
@@ -3933,26 +3925,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
         | { input: { json: Page }; output: Page; outputFormat: 'json'; status: 201 }
-        | { input: { json: Page }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: Page }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/ab-test/create-variation': {
@@ -3965,8 +3957,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: AbTestCreateRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -3974,12 +3966,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/ab-test/end': {
       $post:
         | { input: { json: AbTestEndRequestVNext }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { json: AbTestEndRequestVNext }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { json: AbTestEndRequestVNext }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/ab-test/rerun': {
@@ -3992,8 +3979,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: AbTestRerunRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4007,7 +3994,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 207
           }
-        | { input: { json: BatchInputString }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: BatchInputString }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/batch/create': {
@@ -4024,27 +4011,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 207
           }
-        | { input: { json: BatchInputPage }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: BatchInputPage }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/batch/read': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponsePage
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponsePageWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputString }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4052,21 +4039,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/batch/update': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponsePage
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponsePageWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4081,8 +4068,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentCloneRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4092,17 +4079,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
             output: CollectionResponseWithTotalContentFolderForwardPaging
@@ -4112,21 +4099,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
@@ -4136,7 +4123,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 201
           }
-        | { input: { json: ContentFolder }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: ContentFolder }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/folders/batch/archive': {
@@ -4148,7 +4135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 207
           }
-        | { input: { json: BatchInputString }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: BatchInputString }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/folders/batch/create': {
@@ -4167,8 +4154,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: BatchInputContentFolder }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4176,21 +4163,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/folders/batch/read': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponseContentFolder
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponseContentFolderWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputString }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4198,21 +4185,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/folders/batch/update': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponseContentFolder
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponseContentFolderWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4221,7 +4208,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
             output: ContentFolder
             outputFormat: 'json'
@@ -4229,40 +4216,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $delete:
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
+            input: { param: { objectId: string } } & { query: { archived?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $patch:
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: ContentFolder }
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: ContentFolder
+            }
             output: ContentFolder
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: ContentFolder }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: ContentFolder
+            }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4271,11 +4258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
             output: CollectionResponseWithTotalContentFolderVersion
             outputFormat: 'json'
@@ -4283,14 +4266,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4305,8 +4284,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4321,8 +4300,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4330,8 +4309,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/multi-language/attach-to-lang-group': {
       $post: {
         input: { json: AttachToLangPrimaryRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4346,8 +4325,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentLanguageCloneRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4355,8 +4334,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/multi-language/detach-from-lang-group': {
       $post: {
         input: { json: DetachFromLangGroupRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4371,8 +4350,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: SetNewLanguagePrimaryRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4380,8 +4359,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/multi-language/update-languages': {
       $post: {
         input: { json: UpdateLanguagesRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4396,8 +4375,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentScheduleRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4406,7 +4385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
             output: Page
             outputFormat: 'json'
@@ -4414,40 +4393,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $delete:
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
+            input: { param: { objectId: string } } & { query: { archived?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $patch:
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: Page }
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: Page
+            }
             output: Page
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: Page }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: Page
+            }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4460,12 +4439,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
       $patch:
         | {
             input: { param: { objectId: string } } & { json: Page }
@@ -4475,8 +4449,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & { json: Page }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4484,34 +4458,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/:objectId/draft/push-live': {
       $post:
         | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/:objectId/draft/reset': {
       $post:
         | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/landing-pages/:objectId/revisions': {
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
             output: CollectionResponseWithTotalPageVersion
             outputFormat: 'json'
@@ -4519,14 +4479,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4541,8 +4497,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4557,8 +4513,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4566,15 +4522,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/landing-pages/:objectId/revisions/:revisionId/restore-to-draft': {
       $post:
         | {
-            input: { param: { objectId: string; revisionId: bigint } }
+            input: { param: { objectId: string; revisionId: unknown } }
             output: Page
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { objectId: string; revisionId: bigint } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string; revisionId: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4584,17 +4540,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
             output: CollectionResponseWithTotalPageForwardPaging
@@ -4604,26 +4560,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                archived?: boolean | undefined
-                createdAfter?: string | undefined
-                createdAt?: string | undefined
-                createdBefore?: string | undefined
-                limit?: number | undefined
-                property?: string | undefined
-                sort?: string[] | undefined
-                updatedAfter?: string | undefined
-                updatedAt?: string | undefined
-                updatedBefore?: string | undefined
+                after?: string
+                archived?: string
+                createdAfter?: string
+                createdAt?: string
+                createdBefore?: string
+                limit?: unknown
+                property?: string
+                sort?: unknown
+                updatedAfter?: string
+                updatedAt?: string
+                updatedBefore?: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
         | { input: { json: Page }; output: Page; outputFormat: 'json'; status: 201 }
-        | { input: { json: Page }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: Page }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/ab-test/create-variation': {
@@ -4636,8 +4592,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: AbTestCreateRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4645,12 +4601,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/ab-test/end': {
       $post:
         | { input: { json: AbTestEndRequestVNext }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { json: AbTestEndRequestVNext }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { json: AbTestEndRequestVNext }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/ab-test/rerun': {
@@ -4663,8 +4614,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: AbTestRerunRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4678,7 +4629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 207
           }
-        | { input: { json: BatchInputString }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: BatchInputString }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/batch/create': {
@@ -4695,27 +4646,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 207
           }
-        | { input: { json: BatchInputPage }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: BatchInputPage }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/batch/read': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponsePage
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
+            input: { query: { archived?: string } } & { json: BatchInputString }
             output: BatchResponsePageWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputString }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputString }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4723,21 +4674,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/batch/update': {
       $post:
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponsePage
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
             output: BatchResponsePageWithErrors
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { archived?: boolean | undefined } } & { json: BatchInputJsonNode }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { archived?: string } } & { json: BatchInputJsonNode }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4752,8 +4703,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentCloneRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4761,8 +4712,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/multi-language/attach-to-lang-group': {
       $post: {
         input: { json: AttachToLangPrimaryRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4777,8 +4728,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentLanguageCloneRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4786,8 +4737,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/multi-language/detach-from-lang-group': {
       $post: {
         input: { json: DetachFromLangGroupRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4802,8 +4753,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: SetNewLanguagePrimaryRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4811,8 +4762,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/multi-language/update-languages': {
       $post: {
         input: { json: UpdateLanguagesRequestVNext }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -4827,8 +4778,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContentScheduleRequestVNext }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4837,7 +4788,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
             output: Page
             outputFormat: 'json'
@@ -4845,40 +4796,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined; property?: string | undefined }
+              query: { archived?: string; property?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
       $delete:
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
+            input: { param: { objectId: string } } & { query: { archived?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { objectId: string } } & { query: { archived?: boolean | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $patch:
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: Page }
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: Page
+            }
             output: Page
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { objectId: string } } & {
-              query: { archived?: boolean | undefined }
-            } & { json: Page }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string } } & { query: { archived?: string } } & {
+              json: Page
+            }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4891,12 +4842,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
       $patch:
         | {
             input: { param: { objectId: string } } & { json: Page }
@@ -4906,8 +4852,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & { json: Page }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4915,34 +4861,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/:objectId/draft/push-live': {
       $post:
         | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/:objectId/draft/reset': {
       $post:
         | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 204 }
-        | {
-            input: { param: { objectId: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { objectId: string } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/pages/2026-09/site-pages/:objectId/revisions': {
       $get:
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
             output: CollectionResponseWithTotalPageVersion
             outputFormat: 'json'
@@ -4950,14 +4882,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string } } & {
-              query: {
-                after?: string | undefined
-                before?: string | undefined
-                limit?: number | undefined
-              }
+              query: { after?: string; before?: string; limit?: unknown }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4972,8 +4900,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4988,8 +4916,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { objectId: string; revisionId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -4997,15 +4925,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cms/pages/2026-09/site-pages/:objectId/revisions/:revisionId/restore-to-draft': {
       $post:
         | {
-            input: { param: { objectId: string; revisionId: bigint } }
+            input: { param: { objectId: string; revisionId: unknown } }
             output: Page
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { objectId: string; revisionId: bigint } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { objectId: string; revisionId: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
